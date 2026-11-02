@@ -1,0 +1,121 @@
+{
+  "synthetic": {
+    "groups": 5,
+    "max_mean_absolute_error": 0.06666666666666288,
+    "mean_absolute_error": 0.013333333333336838,
+    "max_sided_error_absolute_error": 0.06666666666666288,
+    "declared_acceptance": {
+      "max_mean_absolute_error": 0.25,
+      "max_sided_error_absolute_error": 0.35
+    },
+    "passed": true,
+    "pixel_uncertainty_value_bound": 0.06666666666666667,
+    "scope": "One known-value chart, cold reader did not see truth or generator; not general accuracy."
+  },
+  "real": {
+    "paper_doi": "10.3389/fmicb.2022.888121",
+    "figure": "2C",
+    "category": "organic soil",
+    "groups": 5,
+    "results": [
+      {
+        "group_id": "CT",
+        "group_label": "Control without N addition",
+        "observation_id": null,
+        "value_origin": "digitized_estimate",
+        "mean_estimate": 6.118556701030927,
+        "lower_endpoint_estimate": null,
+        "upper_endpoint_estimate": 6.167525773195877,
+        "lower_error_estimate": null,
+        "upper_error_estimate": 0.04896907216494917,
+        "error_type": "SE",
+        "unit": null,
+        "missing_reason": "Lower error endpoint not visible within filled bar; no symmetry reconstruction."
+      },
+      {
+        "group_id": "CN25",
+        "group_label": "Canopy N addition, 25 kg N ha−1 year−1",
+        "observation_id": null,
+        "value_origin": "digitized_estimate",
+        "mean_estimate": 5.951030927835052,
+        "lower_endpoint_estimate": null,
+        "upper_endpoint_estimate": 6.048969072164948,
+        "lower_error_estimate": null,
+        "upper_error_estimate": 0.09793814432989656,
+        "error_type": "SE",
+        "unit": null,
+        "missing_reason": "Lower error endpoint not visible within filled bar; no symmetry reconstruction."
+      },
+      {
+        "group_id": "CN50",
+        "group_label": "Canopy N addition, 50 kg N ha−1 year−1",
+        "observation_id": null,
+        "value_origin": "digitized_estimate",
+        "mean_estimate": 5.948453608247423,
+        "lower_endpoint_estimate": null,
+        "upper_endpoint_estimate": 5.997422680412371,
+        "lower_error_estimate": null,
+        "upper_error_estimate": 0.04896907216494828,
+        "error_type": "SE",
+        "unit": null,
+        "missing_reason": "Lower error endpoint not visible within filled bar; no symmetry reconstruction."
+      },
+      {
+        "group_id": "UN25",
+        "group_label": "Understory N addition, 25 kg N ha−1 year−1",
+        "observation_id": null,
+        "value_origin": "digitized_estimate",
+        "mean_estimate": 5.927835051546392,
+        "lower_endpoint_estimate": null,
+        "upper_endpoint_estimate": 6.016752577319588,
+        "lower_error_estimate": null,
+        "upper_error_estimate": 0.088917525773196,
+        "error_type": "SE",
+        "unit": null,
+        "missing_reason": "Lower error endpoint not visible within filled bar; no symmetry reconstruction."
+      },
+      {
+        "group_id": "UN50",
+        "group_label": "Understory N addition, 50 kg N ha−1 year−1",
+        "observation_id": null,
+        "value_origin": "digitized_estimate",
+        "mean_estimate": 5.904639175257732,
+        "lower_endpoint_estimate": null,
+        "upper_endpoint_estimate": 5.952319587628866,
+        "lower_error_estimate": null,
+        "upper_error_estimate": 0.04768041237113341,
+        "error_type": "SE",
+        "unit": null,
+        "missing_reason": "Lower error endpoint not visible within filled bar; no symmetry reconstruction."
+      }
+    ],
+    "pixel_uncertainty_value_bound": 0.005154639175257732,
+    "scope": "Original numeric truth unavailable. Coordinates/legend/caption/QA checked; no real-paper accuracy claim."
+  },
+  "version": "2.0-linear-first-release",
+  "date": "2026-11-02",
+  "base_commit": "89c4cce",
+  "checks": {
+    "tests": 65,
+    "image_tests": 18,
+    "legacy_tests": 47,
+    "human_review": false
+  },
+  "trial_provenance": [
+    {
+      "case": "synthetic",
+      "raw_config_sha256": "0f93ddd75b291fe0bd2ed7e8c86b562f60cb20aa245f426486d5958c385f5792",
+      "replay_changes": "Only paths rebased; original selected pixels and calibration preserved; replay after validator fixes."
+    },
+    {
+      "case": "real",
+      "raw_config_sha256": "6ff78299b15f36b7acac9a6df54a1044fc2fd256b0e7066e95fd712d7a76f134",
+      "replay_changes": "Only paths rebased; original selected pixels and calibration preserved; replay after validator fixes."
+    }
+  ],
+  "file_hashes": {
+    "skills/ecology-meta-extraction/scripts/digitize.py": "53ce2e7531c4733f62a6525db6432cb16c935e7a2cbe93d31059999cfc46f739",
+    "skills/ecology-meta-extraction/SKILL.md": "5c8e7bb95703d25330d730eaa1787613459081fcf39bd5e9b143e921022e4bd9",
+    "examples/linear-figure/chart.png": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "synthetic": true,
+  "axis": {
+    "minimum": 10,
+    "maximum": 50
+  },
+  "records": [
+    {
+      "group_id": "G0",
+      "mean": 22.4,
+      "lower": 20.2,
+      "upper": 24.599999999999998,
+      "lower_error": 2.2,
+      "upper_error": 2.2
+    },
+    {
+      "group_id": "G1",
+      "mean": 35.8,
+      "lower": 34.4,
+      "upper": 37.199999999999996,
+      "lower_error": 1.4,
+      "upper_error": 1.4
+    },
+    {
+      "group_id": "G2",
+      "mean": 28.6,
+      "lower": 25.6,
+      "upper": 31.6,
+      "lower_error": 3.0,
+      "upper_error": 3.0
+    },
+    {
+      "group_id": "G3",
+      "mean": 42.2,
+      "lower": 40.2,
+      "upper": 44.2,
+      "lower_error": 2.0,
+      "upper_error": 2.0
+    },
+    {
+      "group_id": "G4",
+      "mean": 31.4,
+      "lower": 28.799999999999997,
+      "upper": 34.0,
+      "lower_error": 2.6,
+      "upper_error": 2.6
+    }
+  ],
+  "acceptance": {
+    "max_mean_absolute_error": 0.25,
+    "max_sided_error_absolute_error": 0.35
+  },
+  "scope": "Small predeclared image-reading pilot, not general scientific digitization accuracy."
+}

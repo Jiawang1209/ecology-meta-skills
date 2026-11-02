@@ -1,11 +1,15 @@
 ---
 name: ecology-meta-extraction
-description: Use when extracting study designs, ecological context, treatment/control statistics, or meta-analysis inputs from ecology papers and readable tables according to a research question. Also applies to auditing existing extractions for provenance. V1 covers supplied text and readable tables; figure digitization, supplement retrieval, and statistical synthesis are separate later capabilities.
+description: Use when extracting ecological study designs, context, treatment statistics or meta-analysis inputs from papers and tables, auditing provenance, or digitizing means and visible error endpoints on clear vertical linear plots. Supports supplied text, tables and calibrated figure selections; not log/broken axes, automatic overlapping-curve recovery, supplement retrieval or statistical synthesis.
 ---
 
 # Ecology Meta Extraction
 
-Turn supplied papers into a research-guided dataset whose values can be checked against their sources. V1.1 extracts reported facts; it does not calculate missing statistics or effect sizes. New records use schema 1.1; existing 1.0 records remain supported.
+Turn supplied papers into research-guided data whose values can be checked against their sources. Text/table extraction uses schema 1.1 (1.0 remains supported). V2 figure digitization produces a separate estimate ledger; never store those values as author-reported facts. Neither mode calculates missing statistics or effect sizes.
+
+## Figure tasks (V2)
+
+For a clear linear mean/error-bar plot, read [figure digitization](references/figure-digitization.md), then use `scripts/digitize.py prepare` and `convert`. The reader selects the correct panel, known ticks, groups, means and visible error endpoints; the script validates coordinates and performs deterministic conversion. Keep original source, panel, calibration, selected pixels, estimates and QA overlay. Preserve unseen points as null. Statistical error identity requires caption/method evidence; unknown identity remains unknown. A pixel-picking allowance is not a statistical confidence interval. Do not digitize log/broken/rotated axes or hidden overlapping points with this mode. Recheck the overlay and disclose approximate values and unresolved scientific context.
 
 ## Start with the research question
 
@@ -18,7 +22,7 @@ Read [the data contract](references/data-contract.md) before producing JSON. Con
 1. Create a working draft with `scripts/extraction.py init`. Register each supplied source file with `register-source`. Registration hashes bytes; it does not parse or confirm readability. Record actual access scope. Use an available PDF/text/table reader; if none can read the source, report that limitation and request readable text. For PDFs, preserve physical page numbers and visually check ambiguous table alignment. For extracted text, state that it is the source actually checked.
 2. Identify independent experiments separately from papers. Keep distinct study, comparison, group and timepoint IDs. Record design, experimental unit, blocking/pairing, ecological context, treatment dose/duration and sampling depth when reported. Never equate cores, sequencing reads or repeated observations with independent experimental replicates.
 3. Extract one group × outcome × timepoint per observation. Keep original means, medians, SD, SE, CI and units distinct; leave unreported SD null. Record design_n, sampled_n and analysed_n separately, each with its counting unit, scope and evidence. Methods may explicitly support collected samples without proving every sample entered every outcome analysis. Preserve such sampled_n; do not leave all count information hidden just because analysed_n is unknown. The compatibility n field must copy analysed_n's value/status, never another tier.
-4. Every populated field needs a source, precise locator and short supporting quote. For PDF or form-feed-paginated text, add integer page using physical PDF/text-page order; retain table/panel/row/column in locator. Prefer short continuous quotes; split distant headers/notes into separate evidence entries. For missing, unreadable, unclear or conflicting values use null/status/reason; preserve conflicting evidence. Create issues for target gaps or dependencies. V1 does not digitize figures or retrieve supplements.
+4. Every populated field needs a source, precise locator and short supporting quote. For PDF or form-feed-paginated text, add integer page using physical PDF/text-page order; retain table/panel/row/column in locator. Prefer short continuous quotes; split distant headers/notes into separate evidence entries. For missing, unreadable, unclear or conflicting values use null/status/reason; preserve conflicting evidence. Create issues for target gaps or dependencies. Route figure geometry to V2; supplement retrieval is outside this version.
 
 ## Check and deliver
 

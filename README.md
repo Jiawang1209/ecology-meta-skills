@@ -11,7 +11,7 @@ GitHub Description：
 | 阶段 | 内容 | 状态 |
 |---|---|---|
 | V1.1 | 正文/可读表格提取、三层样本量、字段证据、逐页引文核验与复核记录 | 在V1基础上补强；真实试测与限制见验证记录 |
-| V2 | 图表裁切、坐标校准、数字化取数与叠加检查 | 规划中 |
+| V2.0 | 清晰线性均值/误差线图的裁切、读者取点、坐标换算与QA叠加图 | 首版实现；估计值与作者报告值分开 |
 | V3 | 附件/关联数据集发现、提取与正文匹配 | 规划中 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
@@ -36,6 +36,19 @@ GitHub Description：
 V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
 内置 CLI 只管理、校验、导出提取记录，不是 PDF 解析器，也不是自动 meta 分析引擎。
 如果全文不可读，必须说明读到的范围。
+
+V2图像工具另提供PDF页面渲染/图片裁切与线性取点换算，依赖可选Pillow、Poppler；取点由AI或研究者阅读图像完成，
+当前不提供全自动图形识别。用法及范围见[图表取数指南](skills/ecology-meta-extraction/references/figure-digitization.md)。
+
+可直接试跑已完成取点的[已知值测试图](examples/linear-figure/chart.png)：
+
+```bash
+python3 skills/ecology-meta-extraction/scripts/digitize.py convert \
+  examples/linear-figure/digitization.json --out work/figure-demo
+```
+
+输出数字化估计CSV、校准/取点JSON和叠加检查PNG。该配置来自独立读图试跑，测试图明确为非真实研究。
+图像工具需要Pillow；它不改变原有V1记录，也不自动将几何误差长度写成单个SD/SE。
 
 ## 数据工具快速试用
 
@@ -92,4 +105,5 @@ python3 -m unittest discover -s tests -v
 首版检查及限制见 [验证记录](docs/validation/2026-11-02-v1.md)。
 真实PDF的数值核对、边界和未决问题见 [3篇论文试测](docs/validation/2026-11-02-real-paper-pilot.md)。
 样本量分级、逐页引文核验及新版复测见 [V1.1验收](docs/validation/2026-11-02-v1.1.md)。
+线性图取数、已知值误差测试及真实Figure 2C试跑见 [V2.0验收](docs/validation/2026-11-02-v2-linear-digitization.md)。
 测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。
