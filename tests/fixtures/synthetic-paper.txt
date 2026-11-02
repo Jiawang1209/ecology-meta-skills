@@ -1,0 +1,38 @@
+SYNTHETIC TEST DOCUMENT — NOT A REAL PUBLICATION. No DOI exists.
+Document id: synthetic-nitrogen-001
+
+=== PDF page 1 ===
+Nitrogen addition and soil microbial properties in a temperate grassland
+Fixture Authors (2026). Artificial material for testing extraction only.
+
+Methods
+One field experiment was conducted at a temperate grassland site. The study
+ran for two years. Three randomized blocks each contained one control plot
+and one nitrogen-addition plot (six plots in total). Nitrogen was applied at
+50 kg N ha-1 yr-1. Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment.
+Samples in Table 1 are from the final sampling occasion, after two years.
+
+=== PDF page 2 ===
+Results
+Table 1. Microbial biomass carbon at the final sampling occasion.
+Treatment | Mean | SE | Unit | n (plots)
+Control | 210 | 12 | mg C kg-1 dry soil | 3
+Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3
+SE is the standard error across the three independent plots per treatment.
+
+Table 2. Soil moisture at the same sampling occasion.
+Treatment | Median | Lower quartile | Upper quartile | Unit
+Control | 18 | 15 | 21 | %
+Nitrogen addition | 19 | 16 | 24 | %
+
+=== PDF page 3 ===
+Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+Bars show treatment summaries; error bars indicate variability.
+[The figure image and its numeric values are not included in this text.]
+
+Data availability
+Supplementary Table S1 contains plot-level microbial biomass data.
+The supplementary file, its URL, and its numeric contents are not supplied
+with this fixture. No other dataset identifier is reported.
