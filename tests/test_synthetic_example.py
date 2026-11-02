@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 
@@ -56,6 +57,22 @@ class SyntheticExampleTests(unittest.TestCase):
         self.assertTrue(any(i['status'] == 'open' and 'Supplementary Table S1' in i['message']
                             for i in self.data['issues']))
         self.assertTrue(all(o['review']['status'] != 'human_reviewed' for o in self.data['observations']))
+
+
+class V11PublicExampleTests(unittest.TestCase):
+    def test_explicit_sample_counts_and_strict_evidence_audit(self):
+        path = ROOT / 'examples/v11-synthetic/extraction.json'
+        data = json.loads(path.read_text(encoding='utf-8'))
+        self.assertEqual(data['schema_version'], '1.1')
+        for obs in data['observations']:
+            for key in ('design_n', 'sampled_n', 'analysed_n', 'n'):
+                self.assertEqual(obs['fields'][key]['value'], 3)
+        with tempfile.TemporaryDirectory() as folder:
+            result = subprocess.run([sys.executable, str(CLI), 'audit-evidence', str(path),
+                                     '--out', str(Path(folder) / 'audit'), '--strict'], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = json.loads((Path(folder) / 'audit/audit.json').read_text())
+            self.assertEqual(report['summary']['unresolved_groups'], 0)
 
 
 if __name__ == '__main__':

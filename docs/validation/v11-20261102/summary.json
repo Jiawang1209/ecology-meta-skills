@@ -1,0 +1,159 @@
+{
+  "version": "1.1",
+  "date": "2026-11-02",
+  "base_commit": "b092b13",
+  "retest": [
+    {
+      "case": "A",
+      "mode": "legacy recoding replay",
+      "records": 8,
+      "mean_se_cells": 16,
+      "matched_mean_se_cells": 16,
+      "design_n_values": [
+        3
+      ],
+      "sampled_n_populated": 0,
+      "analysed_n_populated": 0,
+      "audit": {
+        "groups": 41,
+        "occurrences": 279,
+        "matched_groups": 36,
+        "unresolved_groups": 5,
+        "status_counts": {
+          "exact_match": 36,
+          "needs_visual_review": 5
+        }
+      }
+    },
+    {
+      "case": "B",
+      "mode": "independent cold trial",
+      "records": 12,
+      "mean_se_cells": 24,
+      "matched_mean_se_cells": 24,
+      "design_n_values": [
+        4
+      ],
+      "sampled_n_populated": 12,
+      "analysed_n_populated": 0,
+      "audit": {
+        "groups": 44,
+        "occurrences": 331,
+        "matched_groups": 43,
+        "unresolved_groups": 1,
+        "status_counts": {
+          "exact_match": 43,
+          "needs_visual_review": 1
+        }
+      }
+    },
+    {
+      "case": "C",
+      "mode": "independent cold trial",
+      "records": 5,
+      "mean_se_cells": 0,
+      "matched_mean_se_cells": 0,
+      "design_n_values": [
+        4
+      ],
+      "sampled_n_populated": 5,
+      "analysed_n_populated": 0,
+      "audit": {
+        "groups": 42,
+        "occurrences": 180,
+        "matched_groups": 40,
+        "unresolved_groups": 2,
+        "status_counts": {
+          "exact_match": 40,
+          "needs_visual_review": 1,
+          "page_mismatch": 1
+        }
+      }
+    }
+  ],
+  "legacy_audit": [
+    {
+      "case": "A",
+      "exit": 1,
+      "summary": {
+        "groups": 41,
+        "occurrences": 255,
+        "matched_groups": 36,
+        "unresolved_groups": 5,
+        "status_counts": {
+          "exact_match": 36,
+          "needs_visual_review": 5
+        }
+      }
+    },
+    {
+      "case": "B",
+      "exit": 1,
+      "summary": {
+        "groups": 44,
+        "occurrences": 378,
+        "matched_groups": 38,
+        "unresolved_groups": 6,
+        "status_counts": {
+          "normalized_match": 13,
+          "not_found": 5,
+          "exact_match": 25,
+          "needs_visual_review": 1
+        }
+      }
+    },
+    {
+      "case": "C",
+      "exit": 1,
+      "summary": {
+        "groups": 36,
+        "occurrences": 159,
+        "matched_groups": 30,
+        "unresolved_groups": 6,
+        "status_counts": {
+          "exact_match": 29,
+          "needs_visual_review": 5,
+          "normalized_match": 1,
+          "page_mismatch": 1
+        }
+      }
+    }
+  ],
+  "provenance": [
+    {
+      "case": "B",
+      "mode": "independent cold trial, raw PDF/TXT, no old extraction or reference answers",
+      "original_sha256": "d6cf87fb5b00d5fc00fd78318146ecfee97af9e0d55a3c1982bce627b6a111a9",
+      "normalization": "Only source paths rebased; scientific fields/evidence untouched."
+    },
+    {
+      "case": "C",
+      "mode": "independent cold trial, raw PDF/TXT, no old extraction or reference answers",
+      "original_sha256": "01c26e7e5480ffc1ef6dba9acda2d6e53dcc0f9cb7cb5cdd74fa0cfd28dfe555",
+      "normalization": "Only source paths rebased; scientific fields/evidence untouched."
+    },
+    {
+      "case": "A",
+      "mode": "legacy recoding replay; scientific mean/SE deliberately preserved, not blind re-extraction",
+      "original_sha256": "af71ba69ba4d61c5632d215101a0d0e718acfd5f1f7a1703220a85f2f74cecd3",
+      "changes": "Schema 1.1; explicit design_n and unknown sampled_n/analysed_n; source paths rebased."
+    }
+  ],
+  "checks": {
+    "tests": 47,
+    "passed": 47,
+    "reviewer_recheck_tests": 45,
+    "human_gold_standard": false
+  },
+  "limits": [
+    "A is recoding replay, not a cold accuracy measurement.",
+    "B/C are independent cold skill trials without expected answers; no human expert review.",
+    "Strict evidence audit intentionally remains nonzero for unresolved visual text.",
+    "Quote presence cannot certify scientific support."
+  ],
+  "sha256": {
+    "skills/ecology-meta-extraction/SKILL.md": "fa17115b12964b8366d3fcc6bf19027217d5c7388d8f89c236524083225bdde7",
+    "skills/ecology-meta-extraction/scripts/extraction.py": "9da092e06859fa26e33928cfb24a463bdec2000624f173bf6d0e4329cbc8ba20",
+    "skills/ecology-meta-extraction/scripts/evidence_audit.py": "190e7c8a4b13227a669d117e0ee5e28f43c35b2e3961b23d77cebb3ffd3af684"
+  }
+}

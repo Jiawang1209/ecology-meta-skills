@@ -2,6 +2,7 @@
 """Manage traceable extraction records; never infer or extract scientific facts."""
 
 import argparse
+from collections import Counter
 import copy
 import csv
 import hashlib
@@ -13,7 +14,8 @@ import re
 import sys
 
 
-NUMERIC = {'mean', 'sd', 'se', 'n', 'median', 'q1', 'q3', 'ci_lower', 'ci_upper', 'error_value'}
+COUNT_FIELDS = {'design_n', 'sampled_n', 'analysed_n'}
+NUMERIC = {'mean', 'sd', 'se', 'n', 'median', 'q1', 'q3', 'ci_lower', 'ci_upper', 'error_value'} | COUNT_FIELDS
 REQUIRED_FIELDS = {'outcome', 'group', 'unit', 'mean', 'sd', 'se', 'n', 'experimental_unit', 'timepoint'}
 FIELD_STATUSES = {'reported', 'not_reported', 'not_accessible', 'unclear', 'conflicting'}
 REVIEW_STATUSES = {'unreviewed', 'source_checked', 'human_reviewed'}
@@ -77,8 +79,9 @@ def validate(data, base, check_files=False):
     errors, warnings = [], []
     if not isinstance(data, dict):
         return ['Root must be an object'], warnings
-    if data.get('schema_version') != '1.0':
-        errors.append('schema_version must be 1.0')
+    if data.get('schema_version') not in {'1.0', '1.1'}:
+        errors.append('schema_version must be 1.0 or 1.1')
+    is_v11 = data.get('schema_version') == '1.1'
     protocol = data.get('protocol')
     if not isinstance(protocol, dict) or not nonempty(protocol.get('question')):
         errors.append('protocol.question must be nonempty')
@@ -159,15 +162,22 @@ def validate(data, base, check_files=False):
                     errors.append(label + ': evidence source is not registered for this study')
                 if not nonempty(ev.get('locator')) or not nonempty(ev.get('quote')):
                     errors.append(label + ': evidence requires locator and quote')
-            if key in NUMERIC and value is not None:
+                if 'page' in ev and (type(ev['page']) is not int or ev['page'] <= 0):
+                    errors.append(label + ': evidence page must be a positive integer')
+            numeric_fields = NUMERIC if is_v11 else NUMERIC - COUNT_FIELDS
+            if key in numeric_fields and value is not None:
                 if not finite_number(value):
                     errors.append(label + ': expected finite number')
-                elif key == 'n' and (value <= 0 or int(value) != value):
-                    errors.append(label + ': n must be a positive integer')
+                elif key in COUNT_FIELDS | {'n'} and (value <= 0 or int(value) != value):
+                    errors.append(label + ': sample count must be a positive integer')
                 elif key in {'sd', 'se', 'error_value'} and value < 0:
                     errors.append(label + ': dispersion must be nonnegative')
             elif isinstance(value, float) and not math.isfinite(value):
                 errors.append(label + ': expected finite number')
+            if is_v11 and key in COUNT_FIELDS and value is not None:
+                for attribute in ('count_unit', 'scope'):
+                    if not nonempty(field.get(attribute)):
+                        errors.append(label + ': ' + attribute + ' required for a populated count')
             if status != 'reported':
                 warnings.append(label + ': ' + str(status))
         for lo, hi in (('ci_lower', 'ci_upper'), ('q1', 'q3')):
@@ -202,6 +212,19 @@ def validate(data, base, check_files=False):
         fields(oid, obs_fields, refs if isinstance(refs, list) else [])
         if not isinstance(obs_fields, dict) or not REQUIRED_FIELDS <= set(obs_fields):
             errors.append(oid + ': required observation fields missing: ' + ', '.join(sorted(REQUIRED_FIELDS - set(obs_fields or {}) if isinstance(obs_fields, dict) else REQUIRED_FIELDS)))
+        if is_v11 and isinstance(obs_fields, dict):
+            for name in sorted(COUNT_FIELDS - set(obs_fields)):
+                errors.append(oid + ': required sample-count field missing: ' + name)
+            legacy, analysed = obs_fields.get('n'), obs_fields.get('analysed_n')
+            if isinstance(legacy, dict) and isinstance(analysed, dict):
+                if any(legacy.get(k) != analysed.get(k) for k in ('value', 'status')):
+                    errors.append(oid + ': n must match analysed_n value and status; never substitute design_n or sampled_n')
+            sampled = obs_fields.get('sampled_n')
+            if isinstance(analysed, dict) and isinstance(sampled, dict):
+                if (all(finite_number(f.get('value')) for f in (analysed, sampled))
+                        and all(nonempty(analysed.get(k)) and analysed.get(k) == sampled.get(k) for k in ('count_unit', 'scope'))
+                        and analysed['value'] > sampled['value']):
+                    warnings.append(oid + ': analysed_n exceeds sampled_n for the same count_unit and scope; review evidence')
         review = obs.get('review')
         if not isinstance(review, dict) or review.get('status') not in REVIEW_STATUSES:
             errors.append(oid + ': invalid review status')
@@ -250,6 +273,31 @@ def write_csv(path, columns, rows):
             writer.writerow({key: csv_cell(value) for key, value in row.items()})
 
 
+def review_sections(data):
+    """Summarize repeated gaps; per-field detail remains in JSON and evidence CSV."""
+    report = ['## Source access', '']
+    report.extend('- ' + s['source_id'] + ': ' + s['access'] for s in data['sources'])
+    report.extend(['', '## Review status', ''])
+    counts = Counter(o['review']['status'] for o in data['observations'])
+    report.extend(f'- {status}: {number} observations' for status, number in sorted(counts.items()))
+    report.extend(['', '## Sample-count coverage', '',
+                   'n aliases analysed_n in schema 1.1. Counts at other tiers are never promoted automatically.'])
+    for key in sorted(COUNT_FIELDS):
+        fields = [o['fields'].get(key) if data['schema_version'] == '1.1' else None for o in data['observations']]
+        populated = sum(isinstance(f, dict) and f.get('value') is not None for f in fields)
+        absent = sum(f is None for f in fields)
+        report.append(f'- {key}: {populated} populated; {len(fields) - populated - absent} explicit missing; {absent} legacy/not collected')
+    report.extend(['', '## Missing or uncertain fields (grouped)', ''])
+    gaps = Counter((key, field['status']) for kind in ('studies', 'observations') for record in data[kind]
+                   for key, field in record['fields'].items() if field['status'] != 'reported')
+    report.extend(f'- {key}: {status} — {count} fields; see evidence.csv for each record and reason.'
+                  for (key, status), count in sorted(gaps.items()))
+    report.extend(['', '## Open issues', ''])
+    report.extend('- ' + i['issue_id'] + ' [' + i['severity'] + ']: ' + i['message']
+                  for i in data['issues'] if i['status'] == 'open')
+    return report
+
+
 def export(path, out):
     data, warnings = checked(path)
     # Refuse replacement of prior exports; paths in snapshots must remain resolvable.
@@ -261,12 +309,16 @@ def export(path, out):
     keys = sorted({key for obs in data['observations'] for key in obs['fields']})
     ids = ['observation_id', 'study_id', 'comparison_id', 'group_id', 'timepoint_id']
     # A separate namespace prevents custom fields from replacing record identities.
+    count_keys = [key for key in keys if key in COUNT_FIELDS]
     columns = ids + ['review_status'] + ['value.' + key for key in keys]
+    columns += [attribute + '.' + key for key in count_keys for attribute in ('count_unit', 'scope')]
     rows, evidence_rows = [], []
     for obs in data['observations']:
         row = {key: obs[key] for key in ids}
         row['review_status'] = obs['review']['status']
         row.update({'value.' + key: field['value'] for key, field in obs['fields'].items()})
+        row.update({attribute + '.' + key: obs['fields'].get(key, {}).get(attribute, '')
+                    for key in count_keys for attribute in ('count_unit', 'scope')})
         rows.append(row)
     for kind in ('studies', 'observations'):
         for record in data[kind]:
@@ -276,9 +328,11 @@ def export(path, out):
                     evidence_rows.append({'record_type': kind, 'record_id': rid, 'field': key,
                                           'value': field['value'], 'status': field['status'],
                                           'reason': field.get('reason', ''), 'source_id': ev.get('source_id', ''),
-                                          'locator': ev.get('locator', ''), 'quote': ev.get('quote', '')})
+                                          'locator': ev.get('locator', ''), 'quote': ev.get('quote', ''),
+                                          'page': ev.get('page', ''), 'count_unit': field.get('count_unit', ''),
+                                          'scope': field.get('scope', '')})
     write_csv(out / 'observations.csv', columns, rows)
-    write_csv(out / 'evidence.csv', ['record_type', 'record_id', 'field', 'value', 'status', 'reason', 'source_id', 'locator', 'quote'], evidence_rows)
+    write_csv(out / 'evidence.csv', ['record_type', 'record_id', 'field', 'value', 'status', 'reason', 'source_id', 'locator', 'quote', 'page', 'count_unit', 'scope'], evidence_rows)
     report = ['# Extraction review', '', data['protocol']['question'], '',
               f"Sources: {len(data['sources'])}; studies: {len(data['studies'])}; observations: {len(rows)}.", '',
               'Structure validation passed. Scientific correctness and human review are not certified.',
@@ -286,8 +340,9 @@ def export(path, out):
               'Original files are referenced, not copied into this export.', '',
               '## Pending protocol decisions', '']
     report.extend('- ' + value for value in data['protocol']['decisions_pending'])
-    report.extend(['', '## Warnings and unresolved items', ''])
-    report.extend('- ' + value for value in warnings)
+    report.extend([''] + review_sections(data))
+    # Numeric inconsistencies require attention even when fields are populated.
+    report.extend('- ' + warning for warning in warnings if 'analysed_n exceeds' in warning)
     (out / 'review.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
     print('Exported to ' + str(out))
 
@@ -309,6 +364,10 @@ def main():
     export_cli = sub.add_parser('export', help='Create JSON, CSV and a review report in a new directory')
     export_cli.add_argument('input', type=Path)
     export_cli.add_argument('--out', type=Path, required=True)
+    audit_cli = sub.add_parser('audit-evidence', help='Check quoted text and page claims; produce an audit without changing records')
+    audit_cli.add_argument('input', type=Path)
+    audit_cli.add_argument('--out', type=Path, required=True)
+    audit_cli.add_argument('--strict', action='store_true', help='Exit 1 when any evidence group remains unresolved')
     args = parser.parse_args()
     try:
         if hasattr(args, 'input'):
@@ -317,7 +376,7 @@ def main():
         if args.command == 'init':
             if not args.question.strip():
                 raise ValueError('Research question must be nonempty')
-            save_new(args.output, {'schema_version': '1.0', 'protocol': {
+            save_new(args.output, {'schema_version': '1.1', 'protocol': {
                 'question': args.question, 'inclusion_criteria': [], 'exclusion_criteria': [],
                 'outcomes': [], 'decisions_pending': ['Confirm eligibility criteria and target outcomes with the researcher.']},
                 'sources': [], 'studies': [], 'observations': [], 'issues': []})
@@ -346,6 +405,15 @@ def main():
             checked(args.input, args.check_files)
         elif args.command == 'export':
             export(args.input, args.out)
+        elif args.command == 'audit-evidence':
+            import evidence_audit
+            data, _ = checked(args.input, check_files=True)
+            report = evidence_audit.audit(data, args.input.parent)
+            evidence_audit.write_report(report, args.out, write_csv)
+            print('AUDIT report generated; unresolved groups: ' + str(report['summary']['unresolved_groups'])
+                  + '. Text matches do not certify semantic support or human review.')
+            if args.strict and report['summary']['unresolved_groups']:
+                return 1
     except (OSError, ValueError, TypeError) as exc:
         print('ERROR: ' + str(exc), file=sys.stderr)
         return 1

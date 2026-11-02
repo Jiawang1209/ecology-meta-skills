@@ -1,14 +1,14 @@
-# V1 数据契约（schema_version = "1.0"）
+# V1.1 数据契约（新记录 schema_version = "1.1"，兼容 "1.0"）
 
 本契约面向 JSON 主记录；CSV 是派生视图。Python CLI 只验证结构、引用、
-数值范围以及可选的本地文件完整性，不验证引文是否支持数值或科学判断。
+数值范围以及可选的本地文件完整性。audit-evidence 可核对引文出现位置，仍不验证引文是否支持数值或科学判断。
 不要通过构造引文、改写原文或填写推测值来使校验通过。
 
 ## 顶层结构
 
 | 键 | 类型及用途 |
 |---|---|
-| schema_version | 固定字符串 `1.0` |
+| schema_version | `1.1`（新记录）；`1.0`（旧记录仍可校验/导出，不自动迁移） |
 | protocol | question 非空字符串；inclusion_criteria、exclusion_criteria、outcomes、decisions_pending 均为字符串列表 |
 | sources | 来源对象列表，可为空（仅草稿） |
 | studies | 独立实验/研究对象列表，与论文不是一一对应关系 |
@@ -64,6 +64,10 @@ Field 的 value 只允许一个字符串、有限数字或 null；复杂生态�
 `NA` 或均值替代缺失值。原值与换算值不能混写，V1 不接受 derived 状态。
 数字字段不能填写数字字符串，n 不能用 true/false；分散度非负，n 是正整数。
 
+Evidence 可增加 page（正整数），表示物理PDF页或文本form-feed分页索引。不要使用期刊印刷页码替代物理页序。
+1.1的PDF及分页文本证据应显式记录page；纯单页文本可不填。程序可为旧locator解析页码候选，但标注legacy_locator而非改写原记录。
+table/panel/行/列名称仍写在locator中；引文匹配不验证表格单元格是否解释正确。
+
 quote 保留足以支持字段的短原文。可保留换行；不要为凑“精确引文”拼写未出现的句子。
 locators 对 PDF 使用物理页码 + 表/图号 + 行列；若阅读的是文字转录，明确标为文本页码标记，
 并说明未回查 PDF。表头、脚注、单位和误差类型需要时分别补证据。
@@ -98,7 +102,18 @@ fields 必须显式包含以下 Field，即使值为 null：
 | unit | 原报告单位；确无量纲时需来源支撑，不能自动猜测 |
 | timepoint | 此项结果的采样时点，而非笼统项目年限 |
 | experimental_unit | 此项统计量对应的独立实验单位 |
-| mean, sd, se, n | 分开保存报告均值、标准差、标准误与实际分析样本量 |
+| mean, sd, se | 分开保存报告均值、标准差、标准误 |
+| design_n | 1.1必需：每组/时点的设计重复数量；不明确时为null |
+| sampled_n | 1.1必需：实际采集数量，须明确计数单位和适用范围；不明确时为null |
+| analysed_n | 1.1必需：进入此指标/时点实际分析的数量；不明确时为null |
+| n | 兼容字段；在1.1中其value/status必须与analysed_n一致，不得填入design_n或sampled_n |
+
+三个新增计数字段仍使用Field对象。非空时必须是正整数，并包含非空count_unit与scope。
+例如count_unit="plot-level composite sample"、scope="per treatment in 2016, 0–20 cm"。
+来源里明确的采样数量可以保存为sampled_n；没有分析样本排除/缺失说明并不自动证明analysed_n等于sampled_n。
+对相同count_unit和scope，analysed_n大于sampled_n会发出复核提示，不改数值。
+旧1.0的n不自动重标为analysed_n，也不自动推断原来自定义设计重复字段的含义。
+具体例子与判断见[counts-and-evidence.md](counts-and-evidence.md)。
 
 可选数字字段：median、q1、q3、ci_lower、ci_upper、error_value；
 配合字符串字段 error_type、ci_level 说明误差和置信水平。若误差类型未知，
@@ -126,6 +141,13 @@ blocking 是对后续分析的风险标记；它不会阻止保存或交付一�
 CSV 缺失值为空；其状态和原因以 JSON/evidence.csv 为准。以公式前缀开头的字符串会
 加单引号，JSON 保留原文本。数值负号不受影响。
 observations.csv 的科学字段列统一加 `value.` 前缀（例如 value.mean），避免与 study_id 等标识列重名。
+新增计数字段同时导出count_unit.<字段>、scope.<字段>；evidence.csv也保留这些属性及page。
+review.md按缺失字段类型和复核状态汇总，逐条原因仍保留在JSON/evidence.csv。
+
+`audit-evidence <input> --out <new-directory>`先验证源文件哈希，再输出audit.json、evidence-audit.csv与review.md；
+不改写输入、不提升review、不自动判定人工核验成功。同一来源/引文/页码及页码解析依据合并展示，保留每项引用。
+默认退出0仅表示报告生成成功；加--strict时只要仍有未解决引文组就退出1。需视觉复核不是自动证明引文错误。
+PDF依赖可选pdftotext，工具缺失时报告source_unreadable；不自动安装。匹配规则和状态见[counts-and-evidence.md](counts-and-evidence.md)。
 
 退出码 0 表示命令成功/结构有效，1 表示文件或内容错误，2 表示命令行参数错误。
 warnings 可与退出码 0 并存，特别是缺失值、尚无观测、未人工复核与 open issues。

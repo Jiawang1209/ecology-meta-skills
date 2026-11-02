@@ -10,7 +10,7 @@ GitHub Description：
 
 | 阶段 | 内容 | 状态 |
 |---|---|---|
-| V1 | 研究目标驱动的正文/可读表格解析、字段级证据、实验单位编码、缺失项与复核记录 | 首版实现，模拟材料与3篇定向真实论文试测；待扩大人审校准 |
+| V1.1 | 正文/可读表格提取、三层样本量、字段证据、逐页引文核验与复核记录 | 在V1基础上补强；真实试测与限制见验证记录 |
 | V2 | 图表裁切、坐标校准、数字化取数与叠加检查 | 规划中 |
 | V3 | 附件/关联数据集发现、提取与正文匹配 | 规划中 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
@@ -53,16 +53,24 @@ protocol、studies、observations、issues，再运行：
 
 ```bash
 python3 skills/ecology-meta-extraction/scripts/extraction.py validate work/demo/extraction.json --check-files
+python3 skills/ecology-meta-extraction/scripts/extraction.py audit-evidence work/demo/extraction.json --out work/demo/audit
 python3 skills/ecology-meta-extraction/scripts/extraction.py export work/demo/extraction.json --out work/demo/export
 ```
 
 已经完成的[模拟提取示例](examples/synthetic/extraction.json)及其
 [待复核报告](examples/synthetic/export/review.md)可直接查看。
+新增[1.1计数分级示例](examples/v11-synthetic/extraction.json)，其中表格明确报告n=3，可用于试跑strict引文核验；原1.0示例保持不变。
 
 init 是空草稿；结构通过并不意味着完成提取。export 拒绝覆盖已有目录。
 输出包括 JSON 主记录、观测表 CSV、字段证据 CSV 和待复核报告。
 原始来源文件不会被复制进导出目录，移动/分享输出前需同步保留来源并核查路径。
 论文、真实提取记录与导出建议放在被 Git 忽略的 work/，不自动提交研究材料。
+
+新记录使用schema 1.1，保留design_n、sampled_n、analysed_n及其计数单位/范围；n只兼容analysed_n。
+已有1.0数据仍能校验和导出，不会被自动改写。
+audit-evidence输出引文/页码检查报告，PDF依赖可选pdftotext（Poppler）。普通退出0只表示报告已生成，
+加--strict则在有未解决引文时返回1。它不证明科学语义正确，也不会自动确认人工复核。
+详见[样本量与证据指南](skills/ecology-meta-extraction/references/counts-and-evidence.md)。
 
 ## 质量边界
 
@@ -83,4 +91,5 @@ python3 -m unittest discover -s tests -v
 相关工具选型见 [GitHub 调研记录](docs/related-projects.md)。
 首版检查及限制见 [验证记录](docs/validation/2026-11-02-v1.md)。
 真实PDF的数值核对、边界和未决问题见 [3篇论文试测](docs/validation/2026-11-02-real-paper-pilot.md)。
+样本量分级、逐页引文核验及新版复测见 [V1.1验收](docs/validation/2026-11-02-v1.1.md)。
 测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。
