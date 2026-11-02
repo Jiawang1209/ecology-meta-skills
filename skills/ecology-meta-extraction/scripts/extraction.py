@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Manage traceable extraction records; never infer or extract scientific facts."""
+
+import argparse
+import copy
+import csv
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+
+
+NUMERIC = {'mean', 'sd', 'se', 'n', 'median', 'q1', 'q3', 'ci_lower', 'ci_upper', 'error_value'}
+REQUIRED_FIELDS = {'outcome', 'group', 'unit', 'mean', 'sd', 'se', 'n', 'experimental_unit', 'timepoint'}
+FIELD_STATUSES = {'reported', 'not_reported', 'not_accessible', 'unclear', 'conflicting'}
+REVIEW_STATUSES = {'unreviewed', 'source_checked', 'human_reviewed'}
+
+
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def finite_number(value):
+    if type(value) not in (int, float):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
+def reject_constant(value):
+    raise ValueError('Non-finite JSON number: ' + value)
+
+
+def unique_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError('Duplicate JSON key: ' + key)
+        result[key] = value
+    return result
+
+
+def load(path):
+    with path.open(encoding='utf-8') as stream:
+        return json.load(stream, parse_constant=reject_constant, object_pairs_hook=unique_keys)
+
+
+def save_new(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('x', encoding='utf-8') as stream:
+        json.dump(data, stream, ensure_ascii=False, indent=2, allow_nan=False)
+        stream.write('\n')
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def source_reference(target, base, path_module=os.path):
+    try:
+        return path_module.relpath(target, base)
+    except ValueError:
+        # Windows cannot express a relative path between different drives.
+        return path_module.abspath(target)
+
+
+def validate(data, base, check_files=False):
+    errors, warnings = [], []
+    if not isinstance(data, dict):
+        return ['Root must be an object'], warnings
+    if data.get('schema_version') != '1.0':
+        errors.append('schema_version must be 1.0')
+    protocol = data.get('protocol')
+    if not isinstance(protocol, dict) or not nonempty(protocol.get('question')):
+        errors.append('protocol.question must be nonempty')
+    if isinstance(protocol, dict):
+        for key in ('inclusion_criteria', 'exclusion_criteria', 'outcomes', 'decisions_pending'):
+            value = protocol.get(key)
+            if not isinstance(value, list) or not all(nonempty(v) for v in value):
+                errors.append('protocol.' + key + ' must be a list of nonempty strings')
+        if protocol.get('decisions_pending'):
+            warnings.append('Protocol decisions remain pending')
+
+    collections = {}
+    for key, id_key in (('sources', 'source_id'), ('studies', 'study_id'),
+                        ('observations', 'observation_id'), ('issues', 'issue_id')):
+        rows = data.get(key)
+        indexed = {}
+        if not isinstance(rows, list):
+            errors.append(key + ' must be a list')
+            rows = []
+        for i, row in enumerate(rows):
+            if not isinstance(row, dict) or not nonempty(row.get(id_key)):
+                errors.append(f'{key}[{i}] requires {id_key}')
+                continue
+            identifier = row[id_key]
+            if identifier in indexed:
+                errors.append(f'Duplicate {id_key}: {identifier}')
+            indexed[identifier] = row
+        collections[key] = indexed
+    sources, studies, observations, issues = (collections[k] for k in ('sources', 'studies', 'observations', 'issues'))
+
+    for sid, source in sources.items():
+        if not nonempty(source.get('path')):
+            errors.append(sid + ': source path required')
+        if not isinstance(source.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', source['sha256']):
+            errors.append(sid + ': invalid sha256')
+        if source.get('access') not in {'full_text', 'partial', 'abstract_only'}:
+            errors.append(sid + ': invalid access scope')
+        if source.get('access') != 'full_text':
+            warnings.append(sid + ': only ' + str(source.get('access')) + ' available')
+        if check_files and nonempty(source.get('path')):
+            try:
+                actual = digest(base / source['path'])
+                if actual != source.get('sha256'):
+                    errors.append(sid + ': source SHA-256 mismatch')
+            except OSError as exc:
+                errors.append(sid + ': cannot read source: ' + str(exc))
+
+    def fields(record_id, fields_value, allowed_sources):
+        if not isinstance(fields_value, dict):
+            errors.append(record_id + ': fields must be an object')
+            return
+        for key, field in fields_value.items():
+            label = record_id + '.' + key
+            if not isinstance(field, dict) or 'value' not in field:
+                errors.append(label + ': field requires value')
+                continue
+            status, value = field.get('status'), field['value']
+            evidence = field.get('evidence')
+            if status not in FIELD_STATUSES:
+                errors.append(label + ': invalid field status')
+            if status == 'reported':
+                if value is None or not isinstance(value, (str, int, float)) or isinstance(value, bool) or (isinstance(value, str) and not nonempty(value)):
+                    errors.append(label + ': reported value must be a nonempty string or finite number')
+                if not isinstance(evidence, list) or not evidence:
+                    errors.append(label + ': reported value requires evidence')
+            elif value is not None or not nonempty(field.get('reason')):
+                errors.append(label + ': nonreported field needs null value and reason')
+            if not isinstance(evidence, list):
+                errors.append(label + ': evidence must be a list')
+                continue
+            if status == 'conflicting' and len(evidence) < 2:
+                errors.append(label + ': conflicting field requires at least two evidence entries')
+            for ev in evidence:
+                if not isinstance(ev, dict):
+                    errors.append(label + ': evidence must be an object')
+                    continue
+                if ev.get('source_id') not in allowed_sources:
+                    errors.append(label + ': evidence source is not registered for this study')
+                if not nonempty(ev.get('locator')) or not nonempty(ev.get('quote')):
+                    errors.append(label + ': evidence requires locator and quote')
+            if key in NUMERIC and value is not None:
+                if not finite_number(value):
+                    errors.append(label + ': expected finite number')
+                elif key == 'n' and (value <= 0 or int(value) != value):
+                    errors.append(label + ': n must be a positive integer')
+                elif key in {'sd', 'se', 'error_value'} and value < 0:
+                    errors.append(label + ': dispersion must be nonnegative')
+            elif isinstance(value, float) and not math.isfinite(value):
+                errors.append(label + ': expected finite number')
+            if status != 'reported':
+                warnings.append(label + ': ' + str(status))
+        for lo, hi in (('ci_lower', 'ci_upper'), ('q1', 'q3')):
+            a, b = fields_value.get(lo, {}), fields_value.get(hi, {})
+            if isinstance(a, dict) and isinstance(b, dict):
+                a, b = a.get('value'), b.get('value')
+                if type(a) in (int, float) and type(b) in (int, float) and a > b:
+                    errors.append(record_id + ': ' + lo + ' exceeds ' + hi)
+
+    for sid, study in studies.items():
+        refs = study.get('source_ids')
+        if not isinstance(refs, list) or not refs or not all(isinstance(s, str) and s in sources for s in refs):
+            errors.append(sid + ': source_ids must reference registered sources')
+            refs = []
+        if study.get('eligibility') not in {'include', 'exclude', 'uncertain'} or not nonempty(study.get('eligibility_reason')):
+            errors.append(sid + ': eligibility and eligibility_reason required')
+        fields(sid, study.get('fields'), refs)
+        if not isinstance(study.get('fields'), dict) or not {'design', 'experimental_unit'} <= set(study['fields']):
+            errors.append(sid + ': design and experimental_unit fields required')
+
+    for oid, obs in observations.items():
+        study = studies.get(obs.get('study_id')) if isinstance(obs.get('study_id'), str) else None
+        if study is None:
+            errors.append(oid + ': unknown study_id')
+        elif study.get('eligibility') == 'exclude':
+            errors.append(oid + ': excluded study must not supply observations')
+        for key in ('comparison_id', 'group_id', 'timepoint_id'):
+            if not nonempty(obs.get(key)):
+                errors.append(oid + ': ' + key + ' required')
+        obs_fields = obs.get('fields')
+        refs = study.get('source_ids', []) if study else []
+        fields(oid, obs_fields, refs if isinstance(refs, list) else [])
+        if not isinstance(obs_fields, dict) or not REQUIRED_FIELDS <= set(obs_fields):
+            errors.append(oid + ': required observation fields missing: ' + ', '.join(sorted(REQUIRED_FIELDS - set(obs_fields or {}) if isinstance(obs_fields, dict) else REQUIRED_FIELDS)))
+        review = obs.get('review')
+        if not isinstance(review, dict) or review.get('status') not in REVIEW_STATUSES:
+            errors.append(oid + ': invalid review status')
+        elif review['status'] != 'unreviewed' and not nonempty(review.get('reviewer')):
+            errors.append(oid + ': checked or reviewed status requires reviewer')
+        if isinstance(review, dict) and review.get('status') != 'human_reviewed':
+            warnings.append(oid + ': ' + str(review.get('status')) + '; not human-reviewed')
+
+    for iid, issue in issues.items():
+        if issue.get('status') not in {'open', 'resolved'} or issue.get('severity') not in {'info', 'warning', 'blocking'} or not nonempty(issue.get('message')):
+            errors.append(iid + ': invalid issue status, severity or message')
+        for key, records in (('study_id', studies), ('observation_id', observations)):
+            if issue.get(key) is not None and (not isinstance(issue[key], str) or issue[key] not in records):
+                errors.append(iid + ': unknown ' + key)
+        if issue.get('status') == 'resolved' and not nonempty(issue.get('resolution')):
+            errors.append(iid + ': resolved issue requires resolution')
+        if issue.get('status') == 'open':
+            warnings.append(iid + ': open ' + str(issue.get('severity')) + ': ' + str(issue.get('message')))
+    if not observations:
+        warnings.append('No observations; this is an empty draft, not a completed extraction')
+    return errors, warnings
+
+
+def checked(path, check_files=False):
+    data = load(path)
+    errors, warnings = validate(data, path.parent, check_files)
+    for warning in warnings:
+        print('WARNING: ' + warning)
+    if errors:
+        raise ValueError('\n'.join(errors))
+    print('VALID structure; this does not certify scientific correctness or analysis readiness.')
+    return data, warnings
+
+
+def csv_cell(value):
+    if isinstance(value, str) and value and (value[0] in '=+-@\t\r\n' or (value.lstrip() and value.lstrip()[0] in '=+-@')):
+        return "'" + value
+    return value
+
+
+def write_csv(path, columns, rows):
+    with path.open('x', encoding='utf-8', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns, lineterminator='\n')
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({key: csv_cell(value) for key, value in row.items()})
+
+
+def export(path, out):
+    data, warnings = checked(path)
+    # Refuse replacement of prior exports; paths in snapshots must remain resolvable.
+    out.mkdir(parents=True, exist_ok=False)
+    snapshot = copy.deepcopy(data)
+    for source in snapshot['sources']:
+        source['path'] = source_reference((path.parent / source['path']).resolve(), out.resolve())
+    save_new(out / 'extraction.json', snapshot)
+    keys = sorted({key for obs in data['observations'] for key in obs['fields']})
+    ids = ['observation_id', 'study_id', 'comparison_id', 'group_id', 'timepoint_id']
+    # A separate namespace prevents custom fields from replacing record identities.
+    columns = ids + ['review_status'] + ['value.' + key for key in keys]
+    rows, evidence_rows = [], []
+    for obs in data['observations']:
+        row = {key: obs[key] for key in ids}
+        row['review_status'] = obs['review']['status']
+        row.update({'value.' + key: field['value'] for key, field in obs['fields'].items()})
+        rows.append(row)
+    for kind in ('studies', 'observations'):
+        for record in data[kind]:
+            rid = record['study_id'] if kind == 'studies' else record['observation_id']
+            for key, field in record['fields'].items():
+                for ev in field['evidence'] or [{}]:
+                    evidence_rows.append({'record_type': kind, 'record_id': rid, 'field': key,
+                                          'value': field['value'], 'status': field['status'],
+                                          'reason': field.get('reason', ''), 'source_id': ev.get('source_id', ''),
+                                          'locator': ev.get('locator', ''), 'quote': ev.get('quote', '')})
+    write_csv(out / 'observations.csv', columns, rows)
+    write_csv(out / 'evidence.csv', ['record_type', 'record_id', 'field', 'value', 'status', 'reason', 'source_id', 'locator', 'quote'], evidence_rows)
+    report = ['# Extraction review', '', data['protocol']['question'], '',
+              f"Sources: {len(data['sources'])}; studies: {len(data['studies'])}; observations: {len(rows)}.", '',
+              'Structure validation passed. Scientific correctness and human review are not certified.',
+              'Source file integrity was NOT checked by export; use validate --check-files.',
+              'Original files are referenced, not copied into this export.', '',
+              '## Pending protocol decisions', '']
+    report.extend('- ' + value for value in data['protocol']['decisions_pending'])
+    report.extend(['', '## Warnings and unresolved items', ''])
+    report.extend('- ' + value for value in warnings)
+    (out / 'review.md').write_text('\n'.join(report) + '\n', encoding='utf-8')
+    print('Exported to ' + str(out))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command', required=True)
+    init = sub.add_parser('init', help='Create a draft without overwriting an existing file')
+    init.add_argument('output', type=Path)
+    init.add_argument('--question', required=True)
+    register = sub.add_parser('register-source', help='Register a local source file; does not read its scientific content')
+    register.add_argument('input', type=Path)
+    register.add_argument('source', type=Path)
+    register.add_argument('--id', required=True)
+    register.add_argument('--access', choices=['full_text', 'partial', 'abstract_only'], default='partial')
+    validate_cli = sub.add_parser('validate', help='Check structure and optionally source file integrity')
+    validate_cli.add_argument('input', type=Path)
+    validate_cli.add_argument('--check-files', action='store_true')
+    export_cli = sub.add_parser('export', help='Create JSON, CSV and a review report in a new directory')
+    export_cli.add_argument('input', type=Path)
+    export_cli.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        if hasattr(args, 'input'):
+            # Resolve once so relative source paths and atomic writes use one base.
+            args.input = args.input.resolve()
+        if args.command == 'init':
+            if not args.question.strip():
+                raise ValueError('Research question must be nonempty')
+            save_new(args.output, {'schema_version': '1.0', 'protocol': {
+                'question': args.question, 'inclusion_criteria': [], 'exclusion_criteria': [],
+                'outcomes': [], 'decisions_pending': ['Confirm eligibility criteria and target outcomes with the researcher.']},
+                'sources': [], 'studies': [], 'observations': [], 'issues': []})
+            print('Created draft ' + str(args.output))
+        elif args.command == 'register-source':
+            data, _ = checked(args.input)
+            if not nonempty(args.id) or any(s['source_id'] == args.id for s in data['sources']):
+                raise ValueError('Source id must be nonempty and unique')
+            data['sources'].append({'source_id': args.id,
+                'path': source_reference(args.source.resolve(), args.input.parent),
+                'sha256': digest(args.source), 'access': args.access, 'notes': ''})
+            # A temporary sibling plus replace prevents a failed write truncating the input.
+            import tempfile
+            temp_name = None
+            try:
+                with tempfile.NamedTemporaryFile('w', dir=args.input.parent, encoding='utf-8', delete=False) as stream:
+                    temp_name = stream.name
+                    json.dump(data, stream, ensure_ascii=False, indent=2, allow_nan=False)
+                    stream.write('\n')
+                os.replace(temp_name, args.input)
+            finally:
+                if temp_name and os.path.exists(temp_name):
+                    os.unlink(temp_name)
+            print('Registered ' + args.id)
+        elif args.command == 'validate':
+            checked(args.input, args.check_files)
+        elif args.command == 'export':
+            export(args.input, args.out)
+    except (OSError, ValueError, TypeError) as exc:
+        print('ERROR: ' + str(exc), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

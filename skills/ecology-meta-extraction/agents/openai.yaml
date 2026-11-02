@@ -1,0 +1,4 @@
+interface:
+  display_name: "生态学 Meta 文献取数"
+  short_description: "面向生态学 Meta 分析，提取论文正文与表格数据并保留证据和复核状态"
+  default_prompt: "请使用 $ecology-meta-extraction，根据我的研究目标解析提供的论文，输出可追溯数据和待复核清单。"

@@ -1,0 +1,85 @@
+# ecology-meta-skills
+
+面向生态学 meta 分析的 Agent Skills：根据研究目标解析论文，逐步支持正文、表格、图表和补充材料的数据提取，保留可回查的证据。
+
+GitHub Description：
+
+> Agent skills for ecological meta-analysis: research-guided paper parsing, traceable data extraction from text, tables, figures, and supplementary materials.
+
+以上简介描述建设方向，当前能力以此表为准：
+
+| 阶段 | 内容 | 状态 |
+|---|---|---|
+| V1 | 研究目标驱动的正文/可读表格解析、字段级证据、实验单位编码、缺失项与复核记录 | 首版实现，模拟材料验证；待真实论文校准 |
+| V2 | 图表裁切、坐标校准、数字化取数与叠加检查 | 规划中 |
+| V3 | 附件/关联数据集发现、提取与正文匹配 | 规划中 |
+| 后续 | 效应量换算及统计综合 | 未实现 |
+
+## 使用首版 skill
+
+入口：[skills/ecology-meta-extraction/SKILL.md](skills/ecology-meta-extraction/SKILL.md)。
+整个 ecology-meta-extraction 目录可放到支持 SKILL.md 的 agent 环境中；具体自动发现目录
+以所用客户端为准。也可以直接让 agent 阅读仓库内的入口及其引用文件。
+本仓库不会自动安装全局 skill、下载模型或修改 agent 配置。
+
+示例请求：
+
+```text
+请阅读 skills/ecology-meta-extraction/SKILL.md，按这个 skill 提取我提供的论文。
+研究问题：氮添加对草地土壤微生物量碳的影响是什么？
+目标指标：微生物量碳。限定野外操纵实验，排除室内培养和盆栽。
+请保留原报告均值、SD/SE、实际样本量与实验单位，不做统计量换算。
+每个字段给出来源位置和原文证据；缺失的图表、附件和不明信息单独列出。
+将工作文件存入 work/nitrogen-review/。
+```
+
+V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
+内置 CLI 只管理、校验、导出提取记录，不是 PDF 解析器，也不是自动 meta 分析引擎。
+如果全文不可读，必须说明读到的范围。
+
+## 数据工具快速试用
+
+Python 3.9+，仅使用标准库，无需安装额外 Python 包。
+
+```bash
+python3 skills/ecology-meta-extraction/scripts/extraction.py init work/demo/extraction.json \
+  --question '氮添加对土壤微生物量碳有什么影响？'
+python3 skills/ecology-meta-extraction/scripts/extraction.py register-source \
+  work/demo/extraction.json tests/fixtures/synthetic-paper.txt --id S1 --access full_text
+```
+
+随后由 agent 按[数据契约](skills/ecology-meta-extraction/references/data-contract.md)填写
+protocol、studies、observations、issues，再运行：
+
+```bash
+python3 skills/ecology-meta-extraction/scripts/extraction.py validate work/demo/extraction.json --check-files
+python3 skills/ecology-meta-extraction/scripts/extraction.py export work/demo/extraction.json --out work/demo/export
+```
+
+已经完成的[模拟提取示例](examples/synthetic/extraction.json)及其
+[待复核报告](examples/synthetic/export/review.md)可直接查看。
+
+init 是空草稿；结构通过并不意味着完成提取。export 拒绝覆盖已有目录。
+输出包括 JSON 主记录、观测表 CSV、字段证据 CSV 和待复核报告。
+原始来源文件不会被复制进导出目录，移动/分享输出前需同步保留来源并核查路径。
+论文、真实提取记录与导出建议放在被 Git 忽略的 work/，不自动提交研究材料。
+
+## 质量边界
+
+- 报告值、缺失值和未知信息明确区分，不补造 SD、样本量、坐标、附件地址或图中数值。
+- 保存论文与独立实验的关系、共享对照、区组/配对、时间点及子样本信息。
+- 字段的 source_checked 与实际 human_reviewed 分开，程序不会自动提升复核状态。
+- 结构校验、文件哈希与模拟示例无法证明真实文献的语义准确性。
+- 开始正式研究前，用约 10–20 篇有代表性的真实论文建立人工标注集，评估字段遗漏、
+  数值误差、出处正确性及需复核比例。
+
+## 开发与验证
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+设计和实施计划位于 [docs/superpowers](docs/superpowers)。
+相关工具选型见 [GitHub 调研记录](docs/related-projects.md)。
+首版检查及限制见 [验证记录](docs/validation/2026-11-02-v1.md)。
+测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。

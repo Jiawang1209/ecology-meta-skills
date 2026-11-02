@@ -36,7 +36,7 @@ observation 为一个组、一个指标、一个时间点的报告统计；实�
 ## 可复用资源
 
 一个可独立拷贝的 skills/ecology-meta-extraction 目录：简短 SKILL.md、
-生态学编码参考、JSON 数据契约、示例资产及一个标准库 CLI。
+生态学编码参考、JSON 数据契约及一个标准库 CLI；示例使用仓库中的模拟测试材料。
 CLI 支持 init、register-source、validate、export；不负责 PDF/OCR 解析。
 使用当前环境可用的 PDF 工具；无可用阅读能力时报告受阻，不虚构全文。
 

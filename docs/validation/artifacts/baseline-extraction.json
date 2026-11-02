@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "task": "Extract nitrogen-addition effects on soil microbial biomass carbon and bacterial diversity with meta-analysis inputs and ecological context",
+  "document": {
+    "document_id": "synthetic-nitrogen-001",
+    "title": "Nitrogen addition and soil microbial properties in a temperate grassland",
+    "authors": "Fixture Authors",
+    "year": 2026,
+    "synthetic": true,
+    "real_publication": false,
+    "doi": null,
+    "doi_status": "explicitly nonexistent",
+    "input_path": "tests/fixtures/synthetic-paper.txt",
+    "source_scope": "Supplied text only; no figure image, supplement, internet, or provider access"
+  },
+  "ecological_context": {
+    "ecosystem": "temperate grassland",
+    "study_type": "field experiment",
+    "number_of_sites": 1,
+    "site_location": null,
+    "coordinates": null,
+    "soil_type": null,
+    "soil_pH": null,
+    "vegetation_species": null,
+    "climate_quantities": null,
+    "nitrogen_form": null,
+    "nitrogen_rate": {
+      "value": 50,
+      "unit": "kg N ha-1 yr-1"
+    },
+    "duration": {
+      "value": 2,
+      "unit": "years"
+    },
+    "soil_depth": {
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "cm"
+    },
+    "sampling_occasion": "final sampling, after two years",
+    "provenance": {
+      "pdf_page": 1,
+      "section": "Methods"
+    },
+    "missing_value_semantics": "Null contextual fields are not reported in the supplied text"
+  },
+  "design": {
+    "experiment_count": 1,
+    "randomization": "three randomized blocks",
+    "blocks": 3,
+    "plots_per_block": {
+      "control": 1,
+      "nitrogen_addition": 1
+    },
+    "total_plots": 6,
+    "experimental_unit": "plot",
+    "n_per_treatment": 3,
+    "soil_cores_per_plot": 5,
+    "sample_processing": "Five cores per plot pooled to one composite sample per plot",
+    "cores_per_treatment": 15,
+    "cores_are_independent_replicates": false,
+    "dependence_warning": "Control and nitrogen plots share randomized blocks. Preserve block pairing; marginal summaries alone do not provide block covariance or within-block difference variance.",
+    "provenance": {
+      "pdf_page": 1,
+      "section": "Methods"
+    }
+  },
+  "outcomes": [
+    {
+      "outcome_id": "microbial_biomass_carbon_final",
+      "outcome": "soil microbial biomass carbon",
+      "taxonomic_scope": "total soil microbial biomass; not bacterial biomass specifically",
+      "unit": "mg C kg-1 dry soil",
+      "measurement_method": null,
+      "sampling_occasion": "final sampling, after two years",
+      "control": {
+        "mean": 210,
+        "reported_uncertainty": {
+          "type": "SE",
+          "value": 12
+        },
+        "n": 3,
+        "n_unit": "independent plots",
+        "derived_sd": {
+          "value": 20.784609690826528,
+          "formula": "SE * sqrt(n)",
+          "inputs": {
+            "SE": 12,
+            "n": 3
+          },
+          "status": "derived, not reported"
+        }
+      },
+      "nitrogen_addition": {
+        "mean": 252,
+        "reported_uncertainty": {
+          "type": "SE",
+          "value": 15
+        },
+        "n": 3,
+        "n_unit": "independent plots",
+        "derived_sd": {
+          "value": 25.980762113533157,
+          "formula": "SE * sqrt(n)",
+          "inputs": {
+            "SE": 15,
+            "n": 3
+          },
+          "status": "derived, not reported"
+        }
+      },
+      "descriptive_direction": "higher treatment mean under nitrogen addition",
+      "statistical_significance": "not reported and not inferred",
+      "meta_analysis_readiness": {
+        "marginal_mean_sd_n_available": true,
+        "blocked_design_effect_variance_available": false,
+        "status": "usable marginal summary inputs; block-aware uncertainty requires additional data or explicit assumptions",
+        "effect_size_computed": false,
+        "pooled_effect_computed": false
+      },
+      "provenance": {
+        "pdf_page": 2,
+        "table": "Table 1",
+        "control_row": "Control | 210 | 12 | mg C kg-1 dry soil | 3",
+        "treatment_row": "Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3",
+        "uncertainty_definition": "SE is the standard error across the three independent plots per treatment."
+      }
+    },
+    {
+      "outcome_id": "bacterial_shannon_final",
+      "outcome": "bacterial Shannon diversity",
+      "diversity_index": "Shannon",
+      "index_log_base": null,
+      "sequencing_or_assay_method": null,
+      "unit": null,
+      "sampling_occasion": null,
+      "sampling_occasion_note": "Final occasion is explicit for Table 1; Figure 2 timing is not specified in the supplied text.",
+      "control": {
+        "mean": null,
+        "sd": null,
+        "se": null,
+        "n": null
+      },
+      "nitrogen_addition": {
+        "mean": null,
+        "sd": null,
+        "se": null,
+        "n": null
+      },
+      "n_note": "Study design has three plots per arm; no figure-specific sample count is supplied, so no outcome-specific count is imputed.",
+      "reported_summary_type": "unspecified treatment summaries",
+      "reported_error_bar_type": "unspecified variability",
+      "descriptive_direction": null,
+      "statistical_significance": "not available",
+      "meta_analysis_readiness": {
+        "status": "not extractable quantitatively from supplied material",
+        "missing": [
+          "numeric treatment summaries",
+          "summary statistic type",
+          "numeric variability",
+          "variability type",
+          "outcome-specific analyzed sample size"
+        ],
+        "effect_size_computed": false,
+        "pooled_effect_computed": false
+      },
+      "provenance": {
+        "pdf_page": 3,
+        "figure": "Figure 2",
+        "source_note": "The figure image and its numeric values are not included in this text."
+      }
+    }
+  ],
+  "contextual_measurements": [
+    {
+      "variable": "soil moisture",
+      "unit": "%",
+      "sampling_occasion": "same occasion as Table 1",
+      "control": {
+        "median": 18,
+        "lower_quartile": 15,
+        "upper_quartile": 21
+      },
+      "nitrogen_addition": {
+        "median": 19,
+        "lower_quartile": 16,
+        "upper_quartile": 24
+      },
+      "interpretation_limit": "Descriptive moisture context only; medians and quartiles are not means and SDs. No mean/SD conversion or mediation inference was performed.",
+      "provenance": {
+        "pdf_page": 2,
+        "table": "Table 2"
+      }
+    }
+  ],
+  "data_availability": {
+    "mentioned_supplement": "Supplementary Table S1",
+    "mentioned_contents": "plot-level microbial biomass data",
+    "supplement_supplied": false,
+    "url": null,
+    "other_dataset_identifier": null,
+    "numeric_contents_available": false,
+    "next_needed_material": [
+      "Supplementary Table S1 with block identifiers to support block-aware analysis",
+      "Original Figure 2 or its underlying bacterial-diversity data and complete caption"
+    ],
+    "provenance": {
+      "pdf_page": 3,
+      "section": "Data availability"
+    }
+  },
+  "assessment": {
+    "microbial_biomass_carbon": "Nitrogen addition has a higher final mean (252 versus 210 mg C kg-1 dry soil). This is descriptive evidence from one synthetic experiment; no significance or general ecological conclusion is established.",
+    "bacterial_diversity": "No effect direction or magnitude can be assessed because Figure 2 values are absent.",
+    "causal_or_mechanistic_explanation": "Not established from the supplied text; moisture summaries alone do not explain the biomass contrast.",
+    "pooling": "No pooled effects computed."
+  }
+}

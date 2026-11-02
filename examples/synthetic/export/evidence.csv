@@ -1,0 +1,151 @@
+record_type,record_id,field,value,status,reason,source_id,locator,quote
+studies,ST1,design,One field experiment with three randomized blocks and control and nitrogen-addition plots,reported,,S1,"text page marker 1, Methods, experiment type",One field experiment was conducted at a temperate grassland site.
+studies,ST1,design,One field experiment with three randomized blocks and control and nitrogen-addition plots,reported,,S1,"text page marker 1, Methods, randomized blocks and treatments","Three randomized blocks each contained one control plot
+and one nitrogen-addition plot (six plots in total)."
+studies,ST1,experimental_unit,plot,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+studies,ST1,ecosystem,temperate grassland,reported,,S1,"text page marker 1, Methods, site",One field experiment was conducted at a temperate grassland site.
+studies,ST1,blocking,"Three randomized blocks, each containing one control plot and one nitrogen-addition plot",reported,,S1,"text page marker 1, Methods, randomized blocks and treatments","Three randomized blocks each contained one control plot
+and one nitrogen-addition plot (six plots in total)."
+studies,ST1,total_plots,6,reported,,S1,"text page marker 1, Methods, randomized blocks and treatments","Three randomized blocks each contained one control plot
+and one nitrogen-addition plot (six plots in total)."
+studies,ST1,design_plots_per_treatment,3,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+studies,ST1,soil_cores_per_plot,5,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+studies,ST1,sample_compositing,Five soil cores pooled into one composite sample per plot,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+studies,ST1,sampling_depth,0–10 cm,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+studies,ST1,treatment_dose,50 kg N ha-1 yr-1,reported,,S1,"text page marker 1, Methods, nitrogen rate","Nitrogen was applied at
+50 kg N ha-1 yr-1."
+studies,ST1,study_duration,two years,reported,,S1,"text page marker 1, Methods, study duration","The study
+ran for two years."
+studies,ST1,nitrogen_chemical_form,,not_reported,The supplied text reports the nitrogen rate but no chemical form.,,,
+studies,ST1,application_frequency,,not_reported,The annualized nitrogen dose does not specify application frequency.,,,
+studies,ST1,country_region,,not_reported,No country or geographic region is reported in the supplied text.,,,
+studies,ST1,coordinates,,not_reported,No coordinates are reported in the supplied text.,,,
+studies,ST1,climate_measurements,,not_reported,No measured climate variables are reported; temperate grassland is the reported ecosystem descriptor.,,,
+studies,ST1,sampling_season,,not_reported,No sampling season is reported in the supplied text.,,,
+studies,ST1,microbial_biomass_assay,,not_reported,Microbial biomass carbon assay method is not reported in the supplied text.,,,
+studies,ST1,bacterial_diversity_assay,,not_reported,"Bacterial Shannon diversity is named, but assay/sequencing and index calculation methods are not reported in the supplied text.",,,
+studies,ST1,soil_moisture_control_median,18,reported,,S1,"text page marker 2, Table 2, control row",Control | 18 | 15 | 21 | %
+studies,ST1,soil_moisture_control_median,18,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_control_median,18,reported,,S1,"text page marker 2, Table 2 caption",Table 2. Soil moisture at the same sampling occasion.
+studies,ST1,soil_moisture_control_q1,15,reported,,S1,"text page marker 2, Table 2, control row",Control | 18 | 15 | 21 | %
+studies,ST1,soil_moisture_control_q1,15,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_control_q1,15,reported,,S1,"text page marker 2, Table 2 caption",Table 2. Soil moisture at the same sampling occasion.
+studies,ST1,soil_moisture_control_q3,21,reported,,S1,"text page marker 2, Table 2, control row",Control | 18 | 15 | 21 | %
+studies,ST1,soil_moisture_control_q3,21,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_control_q3,21,reported,,S1,"text page marker 2, Table 2 caption",Table 2. Soil moisture at the same sampling occasion.
+studies,ST1,soil_moisture_control_unit,%,reported,,S1,"text page marker 2, Table 2, control row",Control | 18 | 15 | 21 | %
+studies,ST1,soil_moisture_control_unit,%,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_nitrogen_addition_median,19,reported,,S1,"text page marker 2, Table 2, nitrogen_addition row",Nitrogen addition | 19 | 16 | 24 | %
+studies,ST1,soil_moisture_nitrogen_addition_median,19,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_nitrogen_addition_median,19,reported,,S1,"text page marker 2, Table 2 caption",Table 2. Soil moisture at the same sampling occasion.
+studies,ST1,soil_moisture_nitrogen_addition_q1,16,reported,,S1,"text page marker 2, Table 2, nitrogen_addition row",Nitrogen addition | 19 | 16 | 24 | %
+studies,ST1,soil_moisture_nitrogen_addition_q1,16,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_nitrogen_addition_q1,16,reported,,S1,"text page marker 2, Table 2 caption",Table 2. Soil moisture at the same sampling occasion.
+studies,ST1,soil_moisture_nitrogen_addition_q3,24,reported,,S1,"text page marker 2, Table 2, nitrogen_addition row",Nitrogen addition | 19 | 16 | 24 | %
+studies,ST1,soil_moisture_nitrogen_addition_q3,24,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_nitrogen_addition_q3,24,reported,,S1,"text page marker 2, Table 2 caption",Table 2. Soil moisture at the same sampling occasion.
+studies,ST1,soil_moisture_nitrogen_addition_unit,%,reported,,S1,"text page marker 2, Table 2, nitrogen_addition row",Nitrogen addition | 19 | 16 | 24 | %
+studies,ST1,soil_moisture_nitrogen_addition_unit,%,reported,,S1,"text page marker 2, Table 2 column header",Treatment | Median | Lower quartile | Upper quartile | Unit
+studies,ST1,soil_moisture_timepoint,Same sampling occasion as Table 1: final sampling after two years,reported,,S1,"text page marker 2, Table 2 caption",Table 2. Soil moisture at the same sampling occasion.
+studies,ST1,soil_moisture_timepoint,Same sampling occasion as Table 1: final sampling after two years,reported,,S1,"text page marker 1, Methods, Table 1 sampling time","Samples in Table 1 are from the final sampling occasion, after two years."
+studies,ST1,soil_moisture_basis,,not_reported,The supplied text gives percent soil moisture but does not identify gravimetric/volumetric basis.,,,
+observations,O1,outcome,Microbial biomass carbon,reported,,S1,"text page marker 2, Table 1 caption",Table 1. Microbial biomass carbon at the final sampling occasion.
+observations,O1,group,Control,reported,,S1,"text page marker 2, Table 1, Control row",Control | 210 | 12 | mg C kg-1 dry soil | 3
+observations,O1,group,Control,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O1,unit,mg C kg-1 dry soil,reported,,S1,"text page marker 2, Table 1, Control row",Control | 210 | 12 | mg C kg-1 dry soil | 3
+observations,O1,unit,mg C kg-1 dry soil,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O1,timepoint,"Final sampling occasion, after two years",reported,,S1,"text page marker 1, Methods, Table 1 sampling time","Samples in Table 1 are from the final sampling occasion, after two years."
+observations,O1,timepoint,"Final sampling occasion, after two years",reported,,S1,"text page marker 2, Table 1 caption",Table 1. Microbial biomass carbon at the final sampling occasion.
+observations,O1,experimental_unit,plot,reported,,S1,"text page marker 2, Table 1, Control row",Control | 210 | 12 | mg C kg-1 dry soil | 3
+observations,O1,experimental_unit,plot,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O1,experimental_unit,plot,reported,,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O1,experimental_unit,plot,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+observations,O1,mean,210,reported,,S1,"text page marker 2, Table 1, Control row",Control | 210 | 12 | mg C kg-1 dry soil | 3
+observations,O1,mean,210,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O1,sd,,not_reported,Table 1 reports SE only; SD is not reported and has not been calculated.,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O1,sd,,not_reported,Table 1 reports SE only; SD is not reported and has not been calculated.,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O1,se,12,reported,,S1,"text page marker 2, Table 1, Control row",Control | 210 | 12 | mg C kg-1 dry soil | 3
+observations,O1,se,12,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O1,se,12,reported,,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O1,n,3,reported,,S1,"text page marker 2, Table 1, Control row",Control | 210 | 12 | mg C kg-1 dry soil | 3
+observations,O1,n,3,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O1,n,3,reported,,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O2,outcome,Microbial biomass carbon,reported,,S1,"text page marker 2, Table 1 caption",Table 1. Microbial biomass carbon at the final sampling occasion.
+observations,O2,group,Nitrogen addition,reported,,S1,"text page marker 2, Table 1, Nitrogen addition row",Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3
+observations,O2,group,Nitrogen addition,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O2,unit,mg C kg-1 dry soil,reported,,S1,"text page marker 2, Table 1, Nitrogen addition row",Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3
+observations,O2,unit,mg C kg-1 dry soil,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O2,timepoint,"Final sampling occasion, after two years",reported,,S1,"text page marker 1, Methods, Table 1 sampling time","Samples in Table 1 are from the final sampling occasion, after two years."
+observations,O2,timepoint,"Final sampling occasion, after two years",reported,,S1,"text page marker 2, Table 1 caption",Table 1. Microbial biomass carbon at the final sampling occasion.
+observations,O2,experimental_unit,plot,reported,,S1,"text page marker 2, Table 1, Nitrogen addition row",Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3
+observations,O2,experimental_unit,plot,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O2,experimental_unit,plot,reported,,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O2,experimental_unit,plot,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+observations,O2,mean,252,reported,,S1,"text page marker 2, Table 1, Nitrogen addition row",Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3
+observations,O2,mean,252,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O2,sd,,not_reported,Table 1 reports SE only; SD is not reported and has not been calculated.,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O2,sd,,not_reported,Table 1 reports SE only; SD is not reported and has not been calculated.,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O2,se,15,reported,,S1,"text page marker 2, Table 1, Nitrogen addition row",Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3
+observations,O2,se,15,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O2,se,15,reported,,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O2,n,3,reported,,S1,"text page marker 2, Table 1, Nitrogen addition row",Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3
+observations,O2,n,3,reported,,S1,"text page marker 2, Table 1 column header",Treatment | Mean | SE | Unit | n (plots)
+observations,O2,n,3,reported,,S1,"text page marker 2, Table 1 SE note",SE is the standard error across the three independent plots per treatment.
+observations,O3,outcome,Bacterial Shannon diversity,reported,,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O3,group,Control,reported,,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O3,unit,,not_reported,Figure 2 caption does not state a unit or explicitly state that the Shannon index is dimensionless.,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O3,timepoint,,not_reported,Only Table 1 is explicitly assigned to final sampling after two years; Figure 2 sampling time is not reported.,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O3,timepoint,,not_reported,Only Table 1 is explicitly assigned to final sampling after two years; Figure 2 sampling time is not reported.,S1,"text page marker 1, Methods, Table 1 sampling time","Samples in Table 1 are from the final sampling occasion, after two years."
+observations,O3,experimental_unit,plot,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+observations,O3,experimental_unit,plot,reported,,S1,"text page marker 1, Methods, randomized blocks and treatments","Three randomized blocks each contained one control plot
+and one nitrogen-addition plot (six plots in total)."
+observations,O3,mean,,unclear,"Bars are described as treatment summaries, without identifying the summary as a mean; no figure image or numeric values are provided.",S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.
+observations,O3,mean,,unclear,"Bars are described as treatment summaries, without identifying the summary as a mean; no figure image or numeric values are provided.",S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O3,sd,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.
+observations,O3,sd,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O3,se,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.
+observations,O3,se,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O3,n,,not_reported,No bacterial-diversity-specific analyzed plot count is reported; design n = 3 is not propagated to this outcome.,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O3,n,,not_reported,No bacterial-diversity-specific analyzed plot count is reported; design n = 3 is not propagated to this outcome.,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+observations,O3,error_value,,not_accessible,Figure 2 image and numeric values are not included in the supplied text.,S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O3,error_type,,unclear,The caption says variability without specifying the statistical definition.,S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.
+observations,O4,outcome,Bacterial Shannon diversity,reported,,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O4,group,Nitrogen addition,reported,,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O4,unit,,not_reported,Figure 2 caption does not state a unit or explicitly state that the Shannon index is dimensionless.,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O4,timepoint,,not_reported,Only Table 1 is explicitly assigned to final sampling after two years; Figure 2 sampling time is not reported.,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O4,timepoint,,not_reported,Only Table 1 is explicitly assigned to final sampling after two years; Figure 2 sampling time is not reported.,S1,"text page marker 1, Methods, Table 1 sampling time","Samples in Table 1 are from the final sampling occasion, after two years."
+observations,O4,experimental_unit,plot,reported,,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+observations,O4,experimental_unit,plot,reported,,S1,"text page marker 1, Methods, randomized blocks and treatments","Three randomized blocks each contained one control plot
+and one nitrogen-addition plot (six plots in total)."
+observations,O4,mean,,unclear,"Bars are described as treatment summaries, without identifying the summary as a mean; no figure image or numeric values are provided.",S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.
+observations,O4,mean,,unclear,"Bars are described as treatment summaries, without identifying the summary as a mean; no figure image or numeric values are provided.",S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O4,sd,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.
+observations,O4,sd,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O4,se,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.
+observations,O4,se,,unclear,Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.,S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O4,n,,not_reported,No bacterial-diversity-specific analyzed plot count is reported; design n = 3 is not propagated to this outcome.,S1,"text page marker 3, Figure 2 caption",Figure 2. Bacterial Shannon diversity under control and nitrogen addition.
+observations,O4,n,,not_reported,No bacterial-diversity-specific analyzed plot count is reported; design n = 3 is not propagated to this outcome.,S1,"text page marker 1, Methods, sampling and independence","Five soil cores from 0–10 cm were collected per plot and
+pooled into one composite sample per plot. The independent experimental
+replicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+observations,O4,error_value,,not_accessible,Figure 2 image and numeric values are not included in the supplied text.,S1,"text page marker 3, Figure 2 missing-image statement",[The figure image and its numeric values are not included in this text.]
+observations,O4,error_type,,unclear,The caption says variability without specifying the statistical definition.,S1,"text page marker 3, Figure 2 caption, error description",Bars show treatment summaries; error bars indicate variability.

@@ -1,0 +1,5 @@
+observation_id,study_id,comparison_id,group_id,timepoint_id,review_status,value.error_type,value.error_value,value.experimental_unit,value.group,value.mean,value.n,value.outcome,value.sd,value.se,value.timepoint,value.unit
+O1,ST1,C1,G_CONTROL,T_FINAL_2Y,source_checked,,,plot,Control,210,3,Microbial biomass carbon,,12,"Final sampling occasion, after two years",mg C kg-1 dry soil
+O2,ST1,C1,G_N,T_FINAL_2Y,source_checked,,,plot,Nitrogen addition,252,3,Microbial biomass carbon,,15,"Final sampling occasion, after two years",mg C kg-1 dry soil
+O3,ST1,C1,G_CONTROL,T_FIG2_UNSPECIFIED,source_checked,,,plot,Control,,,Bacterial Shannon diversity,,,,
+O4,ST1,C1,G_N,T_FIG2_UNSPECIFIED,source_checked,,,plot,Nitrogen addition,,,Bacterial Shannon diversity,,,,

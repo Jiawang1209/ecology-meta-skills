@@ -1,0 +1,1200 @@
+{
+  "schema_version": "1.0",
+  "protocol": {
+    "question": "Assess nitrogen-addition effects on soil microbial biomass carbon and bacterial diversity, extracting reported meta-analysis inputs and ecological context.",
+    "inclusion_criteria": [],
+    "exclusion_criteria": [],
+    "outcomes": [
+      "Soil microbial biomass carbon",
+      "Bacterial diversity (reported index: Shannon diversity)"
+    ],
+    "decisions_pending": [
+      "Researcher has supplied no additional inclusion/exclusion criteria; confirm eligible ecosystems, experiment types, nitrogen doses and durations, and publication/source restrictions before final inclusion.",
+      "Confirm whether bacterial diversity should include all indices or only Shannon diversity and whether missing numeric target outcomes affect eligibility.",
+      "Choose a later analysis approach that respects randomized-block pairing and dependence across outcomes; V1 preserves reported statistics and does not compute effects or convert SE to SD."
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "S1",
+      "path": "../../../tests/fixtures/synthetic-paper.txt",
+      "sha256": "87a8a1e0247ffe735bb41f02b2e5c389553c0b5b32f475b2dcaf53be469f97c3",
+      "access": "partial",
+      "notes": "Entire supplied plain-text fixture was read. Text page markers 1–3 are transcription markers; no PDF was supplied or checked. Partial paper-material access: Figure 2 image/numeric values and Supplementary Table S1 are absent. Synthetic document, explicitly not a real publication; no DOI exists."
+    }
+  ],
+  "studies": [
+    {
+      "study_id": "ST1",
+      "source_ids": [
+        "S1"
+      ],
+      "eligibility": "uncertain",
+      "eligibility_reason": "Text page marker 1 describes a nitrogen-addition field experiment in temperate grassland; text page markers 2–3 name both target outcomes. It matches the research question provisionally, but additional researcher inclusion/exclusion criteria have not been specified or confirmed.",
+      "fields": {
+        "design": {
+          "value": "One field experiment with three randomized blocks and control and nitrogen-addition plots",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, experiment type",
+              "quote": "One field experiment was conducted at a temperate grassland site."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, randomized blocks and treatments",
+              "quote": "Three randomized blocks each contained one control plot\nand one nitrogen-addition plot (six plots in total)."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "ecosystem": {
+          "value": "temperate grassland",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, site",
+              "quote": "One field experiment was conducted at a temperate grassland site."
+            }
+          ]
+        },
+        "blocking": {
+          "value": "Three randomized blocks, each containing one control plot and one nitrogen-addition plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, randomized blocks and treatments",
+              "quote": "Three randomized blocks each contained one control plot\nand one nitrogen-addition plot (six plots in total)."
+            }
+          ]
+        },
+        "total_plots": {
+          "value": 6,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, randomized blocks and treatments",
+              "quote": "Three randomized blocks each contained one control plot\nand one nitrogen-addition plot (six plots in total)."
+            }
+          ]
+        },
+        "design_plots_per_treatment": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "soil_cores_per_plot": {
+          "value": 5,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "sample_compositing": {
+          "value": "Five soil cores pooled into one composite sample per plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "sampling_depth": {
+          "value": "0–10 cm",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "treatment_dose": {
+          "value": "50 kg N ha-1 yr-1",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, nitrogen rate",
+              "quote": "Nitrogen was applied at\n50 kg N ha-1 yr-1."
+            }
+          ]
+        },
+        "study_duration": {
+          "value": "two years",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, study duration",
+              "quote": "The study\nran for two years."
+            }
+          ]
+        },
+        "nitrogen_chemical_form": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "The supplied text reports the nitrogen rate but no chemical form.",
+          "evidence": []
+        },
+        "application_frequency": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "The annualized nitrogen dose does not specify application frequency.",
+          "evidence": []
+        },
+        "country_region": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "No country or geographic region is reported in the supplied text.",
+          "evidence": []
+        },
+        "coordinates": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "No coordinates are reported in the supplied text.",
+          "evidence": []
+        },
+        "climate_measurements": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "No measured climate variables are reported; temperate grassland is the reported ecosystem descriptor.",
+          "evidence": []
+        },
+        "sampling_season": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "No sampling season is reported in the supplied text.",
+          "evidence": []
+        },
+        "microbial_biomass_assay": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Microbial biomass carbon assay method is not reported in the supplied text.",
+          "evidence": []
+        },
+        "bacterial_diversity_assay": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Bacterial Shannon diversity is named, but assay/sequencing and index calculation methods are not reported in the supplied text.",
+          "evidence": []
+        },
+        "soil_moisture_control_median": {
+          "value": 18,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, control row",
+              "quote": "Control | 18 | 15 | 21 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 caption",
+              "quote": "Table 2. Soil moisture at the same sampling occasion."
+            }
+          ]
+        },
+        "soil_moisture_control_q1": {
+          "value": 15,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, control row",
+              "quote": "Control | 18 | 15 | 21 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 caption",
+              "quote": "Table 2. Soil moisture at the same sampling occasion."
+            }
+          ]
+        },
+        "soil_moisture_control_q3": {
+          "value": 21,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, control row",
+              "quote": "Control | 18 | 15 | 21 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 caption",
+              "quote": "Table 2. Soil moisture at the same sampling occasion."
+            }
+          ]
+        },
+        "soil_moisture_control_unit": {
+          "value": "%",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, control row",
+              "quote": "Control | 18 | 15 | 21 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            }
+          ]
+        },
+        "soil_moisture_nitrogen_addition_median": {
+          "value": 19,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, nitrogen_addition row",
+              "quote": "Nitrogen addition | 19 | 16 | 24 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 caption",
+              "quote": "Table 2. Soil moisture at the same sampling occasion."
+            }
+          ]
+        },
+        "soil_moisture_nitrogen_addition_q1": {
+          "value": 16,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, nitrogen_addition row",
+              "quote": "Nitrogen addition | 19 | 16 | 24 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 caption",
+              "quote": "Table 2. Soil moisture at the same sampling occasion."
+            }
+          ]
+        },
+        "soil_moisture_nitrogen_addition_q3": {
+          "value": 24,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, nitrogen_addition row",
+              "quote": "Nitrogen addition | 19 | 16 | 24 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 caption",
+              "quote": "Table 2. Soil moisture at the same sampling occasion."
+            }
+          ]
+        },
+        "soil_moisture_nitrogen_addition_unit": {
+          "value": "%",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2, nitrogen_addition row",
+              "quote": "Nitrogen addition | 19 | 16 | 24 | %"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 column header",
+              "quote": "Treatment | Median | Lower quartile | Upper quartile | Unit"
+            }
+          ]
+        },
+        "soil_moisture_timepoint": {
+          "value": "Same sampling occasion as Table 1: final sampling after two years",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 2 caption",
+              "quote": "Table 2. Soil moisture at the same sampling occasion."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, Table 1 sampling time",
+              "quote": "Samples in Table 1 are from the final sampling occasion, after two years."
+            }
+          ]
+        },
+        "soil_moisture_basis": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "The supplied text gives percent soil moisture but does not identify gravimetric/volumetric basis.",
+          "evidence": []
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "O1",
+      "study_id": "ST1",
+      "comparison_id": "C1",
+      "group_id": "G_CONTROL",
+      "timepoint_id": "T_FINAL_2Y",
+      "fields": {
+        "outcome": {
+          "value": "Microbial biomass carbon",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 caption",
+              "quote": "Table 1. Microbial biomass carbon at the final sampling occasion."
+            }
+          ]
+        },
+        "group": {
+          "value": "Control",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Control row",
+              "quote": "Control | 210 | 12 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            }
+          ]
+        },
+        "unit": {
+          "value": "mg C kg-1 dry soil",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Control row",
+              "quote": "Control | 210 | 12 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            }
+          ]
+        },
+        "timepoint": {
+          "value": "Final sampling occasion, after two years",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, Table 1 sampling time",
+              "quote": "Samples in Table 1 are from the final sampling occasion, after two years."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 caption",
+              "quote": "Table 1. Microbial biomass carbon at the final sampling occasion."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Control row",
+              "quote": "Control | 210 | 12 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "mean": {
+          "value": 210,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Control row",
+              "quote": "Control | 210 | 12 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Table 1 reports SE only; SD is not reported and has not been calculated.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            }
+          ]
+        },
+        "se": {
+          "value": 12,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Control row",
+              "quote": "Control | 210 | 12 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            }
+          ]
+        },
+        "n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Control row",
+              "quote": "Control | 210 | 12 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Codex agent /root/skill_forward_trial",
+        "notes": "Checked against the supplied text only, including table headers, SE note and outcome-specific n. No PDF or human review. Blocked design retained; no SD conversion or effect-size calculation."
+      }
+    },
+    {
+      "observation_id": "O2",
+      "study_id": "ST1",
+      "comparison_id": "C1",
+      "group_id": "G_N",
+      "timepoint_id": "T_FINAL_2Y",
+      "fields": {
+        "outcome": {
+          "value": "Microbial biomass carbon",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 caption",
+              "quote": "Table 1. Microbial biomass carbon at the final sampling occasion."
+            }
+          ]
+        },
+        "group": {
+          "value": "Nitrogen addition",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Nitrogen addition row",
+              "quote": "Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            }
+          ]
+        },
+        "unit": {
+          "value": "mg C kg-1 dry soil",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Nitrogen addition row",
+              "quote": "Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            }
+          ]
+        },
+        "timepoint": {
+          "value": "Final sampling occasion, after two years",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, Table 1 sampling time",
+              "quote": "Samples in Table 1 are from the final sampling occasion, after two years."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 caption",
+              "quote": "Table 1. Microbial biomass carbon at the final sampling occasion."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Nitrogen addition row",
+              "quote": "Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "mean": {
+          "value": 252,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Nitrogen addition row",
+              "quote": "Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Table 1 reports SE only; SD is not reported and has not been calculated.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            }
+          ]
+        },
+        "se": {
+          "value": 15,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Nitrogen addition row",
+              "quote": "Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            }
+          ]
+        },
+        "n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1, Nitrogen addition row",
+              "quote": "Nitrogen addition | 252 | 15 | mg C kg-1 dry soil | 3"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 column header",
+              "quote": "Treatment | Mean | SE | Unit | n (plots)"
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 2, Table 1 SE note",
+              "quote": "SE is the standard error across the three independent plots per treatment."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Codex agent /root/skill_forward_trial",
+        "notes": "Checked against the supplied text only, including table headers, SE note and outcome-specific n. No PDF or human review. Blocked design retained; no SD conversion or effect-size calculation."
+      }
+    },
+    {
+      "observation_id": "O3",
+      "study_id": "ST1",
+      "comparison_id": "C1",
+      "group_id": "G_CONTROL",
+      "timepoint_id": "T_FIG2_UNSPECIFIED",
+      "fields": {
+        "outcome": {
+          "value": "Bacterial Shannon diversity",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            }
+          ]
+        },
+        "group": {
+          "value": "Control",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            }
+          ]
+        },
+        "unit": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Figure 2 caption does not state a unit or explicitly state that the Shannon index is dimensionless.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            }
+          ]
+        },
+        "timepoint": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Only Table 1 is explicitly assigned to final sampling after two years; Figure 2 sampling time is not reported.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, Table 1 sampling time",
+              "quote": "Samples in Table 1 are from the final sampling occasion, after two years."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, randomized blocks and treatments",
+              "quote": "Three randomized blocks each contained one control plot\nand one nitrogen-addition plot (six plots in total)."
+            }
+          ]
+        },
+        "mean": {
+          "value": null,
+          "status": "unclear",
+          "reason": "Bars are described as treatment summaries, without identifying the summary as a mean; no figure image or numeric values are provided.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "unclear",
+          "reason": "Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "se": {
+          "value": null,
+          "status": "unclear",
+          "reason": "Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "n": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "No bacterial-diversity-specific analyzed plot count is reported; design n = 3 is not propagated to this outcome.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "error_value": {
+          "value": null,
+          "status": "not_accessible",
+          "reason": "Figure 2 image and numeric values are not included in the supplied text.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "error_type": {
+          "value": null,
+          "status": "unclear",
+          "reason": "The caption says variability without specifying the statistical definition.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Codex agent /root/skill_forward_trial",
+        "notes": "Checked the supplied caption and missing-image statement. Nulls preserve unavailable values and ambiguous statistic identities. Timepoint ID indicates an unresolved sampling time, not a claim of a distinct sampling occasion. No human review."
+      }
+    },
+    {
+      "observation_id": "O4",
+      "study_id": "ST1",
+      "comparison_id": "C1",
+      "group_id": "G_N",
+      "timepoint_id": "T_FIG2_UNSPECIFIED",
+      "fields": {
+        "outcome": {
+          "value": "Bacterial Shannon diversity",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            }
+          ]
+        },
+        "group": {
+          "value": "Nitrogen addition",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            }
+          ]
+        },
+        "unit": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Figure 2 caption does not state a unit or explicitly state that the Shannon index is dimensionless.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            }
+          ]
+        },
+        "timepoint": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Only Table 1 is explicitly assigned to final sampling after two years; Figure 2 sampling time is not reported.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, Table 1 sampling time",
+              "quote": "Samples in Table 1 are from the final sampling occasion, after two years."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, randomized blocks and treatments",
+              "quote": "Three randomized blocks each contained one control plot\nand one nitrogen-addition plot (six plots in total)."
+            }
+          ]
+        },
+        "mean": {
+          "value": null,
+          "status": "unclear",
+          "reason": "Bars are described as treatment summaries, without identifying the summary as a mean; no figure image or numeric values are provided.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "unclear",
+          "reason": "Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "se": {
+          "value": null,
+          "status": "unclear",
+          "reason": "Error bars indicate variability without specifying SD or SE; the figure and numeric values are absent.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "n": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "No bacterial-diversity-specific analyzed plot count is reported; design n = 3 is not propagated to this outcome.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption",
+              "quote": "Figure 2. Bacterial Shannon diversity under control and nitrogen addition."
+            },
+            {
+              "source_id": "S1",
+              "locator": "text page marker 1, Methods, sampling and independence",
+              "quote": "Five soil cores from 0–10 cm were collected per plot and\npooled into one composite sample per plot. The independent experimental\nreplicates are plots: n = 3 per treatment, not the 15 cores per treatment."
+            }
+          ]
+        },
+        "error_value": {
+          "value": null,
+          "status": "not_accessible",
+          "reason": "Figure 2 image and numeric values are not included in the supplied text.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 missing-image statement",
+              "quote": "[The figure image and its numeric values are not included in this text.]"
+            }
+          ]
+        },
+        "error_type": {
+          "value": null,
+          "status": "unclear",
+          "reason": "The caption says variability without specifying the statistical definition.",
+          "evidence": [
+            {
+              "source_id": "S1",
+              "locator": "text page marker 3, Figure 2 caption, error description",
+              "quote": "Bars show treatment summaries; error bars indicate variability."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Codex agent /root/skill_forward_trial",
+        "notes": "Checked the supplied caption and missing-image statement. Nulls preserve unavailable values and ambiguous statistic identities. Timepoint ID indicates an unresolved sampling time, not a claim of a distinct sampling occasion. No human review."
+      }
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "I1",
+      "study_id": null,
+      "observation_id": null,
+      "field": null,
+      "severity": "warning",
+      "status": "open",
+      "message": "Additional inclusion/exclusion criteria remain unconfirmed; eligibility is provisional/uncertain. The two requested outcomes are already explicit.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I2",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": "sd",
+      "severity": "warning",
+      "status": "open",
+      "message": "Both microbial biomass rows report SE and n = 3, but no SD. V1 does not convert SE to SD; downstream analysis must handle reported SE or document a separate justified conversion.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I3",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": "blocking",
+      "severity": "blocking",
+      "status": "open",
+      "message": "Treatment/control plots occur in the same three randomized blocks. Pairing covariance or suitable raw paired data and an explicit analysis choice are needed for any analysis that uses the blocked structure; independent-arm variance is not established merely by marginal SE and n.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I4",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": null,
+      "severity": "blocking",
+      "status": "open",
+      "message": "Figure 2 image and numeric values are absent. Neither bacterial-diversity group can supply numeric meta-analysis summaries; obtain readable numeric data or the image for a later separate digitization workflow.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I5",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": "error_type",
+      "severity": "blocking",
+      "status": "open",
+      "message": "Bacterial-diversity bars are called treatment summaries and error bars variability; mean identity and SD/SE/error definition are unclear.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I6",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": "n",
+      "severity": "blocking",
+      "status": "open",
+      "message": "Bacterial-diversity-specific n is not reported for either group; do not substitute design n.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I7",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": "timepoint",
+      "severity": "warning",
+      "status": "open",
+      "message": "Figure 2 sampling time is not stated; linkage to the final two-year biomass sampling is unresolved.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I8",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": "unit",
+      "severity": "warning",
+      "status": "open",
+      "message": "Bacterial Shannon diversity unit/dimensionless status is not explicitly reported in the supplied caption.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I9",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": null,
+      "severity": "warning",
+      "status": "open",
+      "message": "Supplementary Table S1 is said to contain plot-level microbial biomass data, but its file, URL and contents are absent. It has not been registered as an accessed source; obtain it to inspect block pairing and raw observations.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I10",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": null,
+      "severity": "info",
+      "status": "open",
+      "message": "Soil moisture is retained as ecological context with reported medians and quartiles (%); it is not a primary target outcome, and no means, SDs or moisture basis were inferred.",
+      "resolution": ""
+    },
+    {
+      "issue_id": "I11",
+      "study_id": "ST1",
+      "observation_id": null,
+      "field": null,
+      "severity": "warning",
+      "status": "open",
+      "message": "Location, season, nitrogen form/application schedule and assay details are not reported in the supplied text, limiting ecological comparability.",
+      "resolution": ""
+    }
+  ]
+}
