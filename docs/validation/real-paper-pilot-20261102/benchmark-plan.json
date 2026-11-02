@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-02",
+  "skill_commit": "a792374fe8cbba6d74ab5d4c2c18e73352394fa2",
+  "skill_sha256": "86cbd035fd451d6e385bab23e4b70b3070c1e3e978f1ad622a1f41a732cc3e54",
+  "selection": "Purposive small pilot: numeric table, factorial repeated-year table, and figure-only boundary. Not random or representative accuracy benchmark.",
+  "conditions": "Blind independent extraction agents receive PDF and raw pdftotext only, skill and research task; no reference XML or expected values. Skill unchanged during primary test.",
+  "cases": [
+    {
+      "id": "A",
+      "pmcid": "PMC9606763",
+      "targets": [
+        "SOC in Table 1",
+        "bacterial Shannon index in Table 2"
+      ],
+      "scope": "All original nitrogen treatments in those targets; preserve reported values and context."
+    },
+    {
+      "id": "B",
+      "pmcid": "PMC12196170",
+      "targets": [
+        "MBC in Table 1"
+      ],
+      "scope": "All reported years and precipitation/nitrogen treatment combinations; preserve precipitation strata and repeated-year dependence."
+    },
+    {
+      "id": "C",
+      "pmcid": "PMC9226683",
+      "targets": [
+        "Bacterial Shannon diversity in organic soil layer"
+      ],
+      "scope": "All original nitrogen treatments. V1 cannot digitize; preserve unavailable numerical summaries as missing and distinguish organic/mineral/litter."
+    }
+  ],
+  "metrics": [
+    "Structural and source-integrity validation",
+    "Target group-timepoint coverage",
+    "Exact mean and SE cell agreement against publisher XML and visually checked PDF",
+    "Error type and unreported-SD handling",
+    "Source quote presence and relevant table/page supports",
+    "Experimental unit, dose/depth/timepoint and dependence coding",
+    "Figure-only unsupported-value abstention"
+  ],
+  "limits": "Parent agent reference and audits are AI-assisted, not an independent human expert gold standard. Report unresolved ambiguity and any correction separately. No pooled meta-analysis."
+}

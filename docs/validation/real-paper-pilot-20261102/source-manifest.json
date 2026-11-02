@@ -1,0 +1,82 @@
+{
+  "xml_sources": [
+    {
+      "pmcid": "PMC9606763",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9606763/fullTextXML",
+      "sha256": "9bfdb956ea26f06a3a4f48b2d36def24a41e22a72879c003826f8b5f39115985",
+      "title": "The responses to long-term nitrogen addition of soil bacterial, fungal, and archaeal communities in a desert ecosystem",
+      "ids": {
+        "pmcid": "PMC9606763",
+        "pmcaid": "9606763",
+        "pmcaiid": "9606763",
+        "pmid": "36312972",
+        "doi": "10.3389/fmicb.2022.1015588"
+      },
+      "licenses": [
+        "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms."
+      ],
+      "retrieved_at": "2026-11-02T14:13:24.889961+00:00"
+    },
+    {
+      "pmcid": "PMC12196170",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12196170/fullTextXML",
+      "sha256": "42ae48a1fe7fa2d02a4343d90da229d63f202e5baca319c08a61743d688d0712",
+      "title": "Interactive Effects of Precipitation and Nitrogen on Soil Microbial Communities in a Desert Ecosystem",
+      "ids": {
+        "pmcid": "PMC12196170",
+        "pmcid-ver": "PMC12196170.1",
+        "pmcaid": "12196170",
+        "pmcaiid": "12196170",
+        "pmid": "40572279",
+        "doi": "10.3390/microorganisms13061393",
+        "publisher-id": "microorganisms-13-01393"
+      },
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/)."
+      ],
+      "retrieved_at": "2026-11-02T14:13:27.313722+00:00"
+    },
+    {
+      "pmcid": "PMC9226683",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9226683/fullTextXML",
+      "sha256": "b767a57ed482ba8471bded80bb660e0d3e82a1a66de69dc298cfb739c26c34db",
+      "title": "Canopy and Understory Nitrogen Addition Alters Organic Soil Bacterial Communities but Not Fungal Communities in a Temperate Forest",
+      "ids": {
+        "pmcid": "PMC9226683",
+        "pmcid-ver": "PMC9226683.1",
+        "pmcaid": "9226683",
+        "pmcaiid": "9226683",
+        "pmid": "35756006",
+        "doi": "10.3389/fmicb.2022.888121"
+      },
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms."
+      ],
+      "retrieved_at": "2026-11-02T14:13:29.578226+00:00"
+    }
+  ],
+  "pdf_sources": [
+    {
+      "pmcid": "PMC9606763",
+      "url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.1015588/pdf",
+      "bytes": 2278069,
+      "sha256": "7d2ebf3f7e3add151a5a9eb2b0c3706c77286ca99146bc83abe9778f23ce07e2",
+      "status": "downloaded"
+    },
+    {
+      "pmcid": "PMC12196170",
+      "url": "https://mdpi-res.com/d_attachment/microorganisms/microorganisms-13-01393/article_deploy/microorganisms-13-01393.pdf",
+      "bytes": 1274103,
+      "sha256": "41b8dfa72ac1fe75ce01a19a4599af553cf2eca47791d4f905dbe37c74aab79f",
+      "status": "downloaded"
+    },
+    {
+      "pmcid": "PMC9226683",
+      "url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.888121/pdf",
+      "bytes": 7026886,
+      "sha256": "fcfe492c372cd79a8cf1b15d40ffd5e7ae889498e72a8df973ad77c4d516f0b5",
+      "status": "downloaded"
+    }
+  ],
+  "input_format": "Original publisher PDFs plus unedited pdftotext -layout output; sources are not committed."
+}

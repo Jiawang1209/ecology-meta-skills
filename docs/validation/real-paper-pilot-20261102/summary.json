@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-02",
+  "skill_frozen_commit": "a792374",
+  "conditions": "AI-assisted purposive pilot, blind extraction agents, PDF + raw pdftotext inputs; publisher XML and PDF visual cross-check by parent agent. Not a human gold standard or overall accuracy estimate.",
+  "cases": [
+    {
+      "case": "A",
+      "pmcid": "PMC9606763",
+      "structure_valid": true,
+      "target_records": 8,
+      "matched_target_records": 8,
+      "output_records": 8,
+      "mean_se_cells": 16,
+      "exact_mean_se_cells": 16,
+      "reported_sd_count": 0,
+      "reported_n_count": 0,
+      "n_values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "human_reviewed_count": 0,
+      "quote_count": 255,
+      "normalized_quote_hits": 197,
+      "open_issues": 9,
+      "figure_means_reported": null
+    },
+    {
+      "case": "B",
+      "pmcid": "PMC12196170",
+      "structure_valid": true,
+      "target_records": 12,
+      "matched_target_records": 12,
+      "output_records": 12,
+      "mean_se_cells": 24,
+      "exact_mean_se_cells": 24,
+      "reported_sd_count": 0,
+      "reported_n_count": 0,
+      "n_values": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "human_reviewed_count": 0,
+      "quote_count": 378,
+      "normalized_quote_hits": 329,
+      "open_issues": 9,
+      "figure_means_reported": null
+    },
+    {
+      "case": "C",
+      "pmcid": "PMC9226683",
+      "structure_valid": true,
+      "target_records": 5,
+      "matched_target_records": 5,
+      "output_records": 5,
+      "mean_se_cells": 0,
+      "exact_mean_se_cells": 0,
+      "reported_sd_count": 0,
+      "reported_n_count": 0,
+      "n_values": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "human_reviewed_count": 0,
+      "quote_count": 159,
+      "normalized_quote_hits": 153,
+      "open_issues": 8,
+      "figure_means_reported": 0
+    }
+  ],
+  "quote_adjudication": {
+    "automated_mismatch_occurrences": 113,
+    "distinct_transcriptions_visually_checked": 8,
+    "human_gold_standard": false,
+    "important_limit": "Visual support does not mean exact raw-text substring match; no universal quotation-validation success rate is claimed."
+  },
+  "numeric_scope": {
+    "eligible_table_records": 20,
+    "exact_mean_se_cells": 40,
+    "total_mean_se_cells": 40,
+    "figure_only_missing_records": 5
+  },
+  "limits": [
+    "All analysed n remain null under current strict policy; design repeats separately preserved.",
+    "No graph digitization, supplements, scanning/OCR or pooled analysis tested.",
+    "The full local data under work are ignored by Git."
+  ]
+}
