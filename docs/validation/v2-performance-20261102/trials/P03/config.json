@@ -1,0 +1,182 @@
+{
+  "digitization_version": "1.0",
+  "source": {
+    "path": "input.png",
+    "sha256": "14654ea3f90d36a21c6b9ae77d3efd8146b8916b2a789a5c5242df9697aa6d27",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "14654ea3f90d36a21c6b9ae77d3efd8146b8916b2a789a5c5242df9697aa6d27",
+    "width": 250,
+    "height": 205
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "14654ea3f90d36a21c6b9ae77d3efd8146b8916b2a789a5c5242df9697aa6d27",
+    "width": 250,
+    "height": 205,
+    "crop": [
+      0,
+      0,
+      250,
+      205
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          30,
+          175
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          30,
+          25
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          30,
+          100
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          30,
+          138
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          30,
+          63
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 1
+  },
+  "error": {
+    "type": "SE",
+    "confidence_level": null,
+    "evidence": [
+      {
+        "locator": "Image bottom note (also transcribed in supplied companion caption.txt)",
+        "quote": "Bars show means; errors show SE."
+      }
+    ],
+    "note": "Companion caption.txt was read for reliable semantic identification of Figure 1A, Response, mg/kg, group IDs and SE; no tiny-image OCR claim. Bottom image note was also visually inspected at 4x nearest-neighbor display."
+  },
+  "pixel_uncertainty": 1.0,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "mean_pixel": [
+        62,
+        131.5
+      ],
+      "lower_pixel": [
+        62,
+        137
+      ],
+      "upper_pixel": [
+        62,
+        126.5
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "mean_pixel": [
+        98,
+        86
+      ],
+      "lower_pixel": [
+        98,
+        92.5
+      ],
+      "upper_pixel": [
+        98,
+        79.5
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "mean_pixel": [
+        132.5,
+        111
+      ],
+      "lower_pixel": [
+        132.5,
+        119
+      ],
+      "upper_pixel": [
+        132.5,
+        102.5
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "mean_pixel": [
+        167.5,
+        65
+      ],
+      "lower_pixel": [
+        167.5,
+        72.5
+      ],
+      "upper_pixel": [
+        167.5,
+        57.5
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "mean_pixel": [
+        202.5,
+        103
+      ],
+      "lower_pixel": [
+        202.5,
+        109
+      ],
+      "upper_pixel": [
+        202.5,
+        96.5
+      ],
+      "missing_reason": null
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "Codex performance trial reader B",
+    "notes": "Original source 250x205. Coordinates and 1 original-pixel picking allowance use original panel grid. Display enlarged 4x nearest neighbor only. Both ends individually visible for every group; no symmetry reconstruction. Axis starts at 10. Agent visually checked initial overlay against source: anchors/check ticks lie on labeled axis positions; M/L/U selections align with bar tops and individually visible caps. No coordinate correction needed. No human review."
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "environment": {
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "python": "3.9.6"
+  },
+  "scope": {
+    "warmups": 1,
+    "repeats": 5,
+    "p95": "Nearest rank per actual n; with n <= 5, equals maximum, not a stable tail estimate.",
+    "scope": "CLI wall time including Python launch, local I/O and QA generation. Excludes AI reading/selection. Mac max RSS from /usr/bin/time -l in bytes; subprocesses may have separate peaks.",
+    "image_measured_repeats": 5,
+    "pdf_measured_repeats": 3
+  },
+  "summary": [
+    {
+      "case": "P01",
+      "phase": "prepare_image",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.28388283400000014,
+      "p95_seconds": 0.300839917,
+      "max_rss_mib": 51.4375,
+      "failures": 0
+    },
+    {
+      "case": "P01",
+      "phase": "convert",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.3369185000000001,
+      "p95_seconds": 0.345044916,
+      "max_rss_mib": 62.125,
+      "failures": 0
+    },
+    {
+      "case": "P02",
+      "phase": "prepare_image",
+      "width": 500,
+      "height": 410,
+      "n": 5,
+      "median_seconds": 0.2178244170000001,
+      "p95_seconds": 0.39863987499999975,
+      "max_rss_mib": 39.796875,
+      "failures": 0
+    },
+    {
+      "case": "P02",
+      "phase": "convert",
+      "width": 500,
+      "height": 410,
+      "n": 5,
+      "median_seconds": 0.2451822090000002,
+      "p95_seconds": 0.3197276249999996,
+      "max_rss_mib": 45.734375,
+      "failures": 0
+    },
+    {
+      "case": "P03",
+      "phase": "prepare_image",
+      "width": 250,
+      "height": 205,
+      "n": 5,
+      "median_seconds": 0.18017237499999972,
+      "p95_seconds": 0.2175825419999997,
+      "max_rss_mib": 36.203125,
+      "failures": 0
+    },
+    {
+      "case": "P03",
+      "phase": "convert",
+      "width": 250,
+      "height": 205,
+      "n": 5,
+      "median_seconds": 0.20136445900000055,
+      "p95_seconds": 0.2337380419999997,
+      "max_rss_mib": 38.671875,
+      "failures": 0
+    },
+    {
+      "case": "P04",
+      "phase": "prepare_image",
+      "width": 500,
+      "height": 410,
+      "n": 5,
+      "median_seconds": 0.19432250000000018,
+      "p95_seconds": 0.2108849579999994,
+      "max_rss_mib": 40.703125,
+      "failures": 0
+    },
+    {
+      "case": "P04",
+      "phase": "convert",
+      "width": 500,
+      "height": 410,
+      "n": 5,
+      "median_seconds": 0.22898404200000044,
+      "p95_seconds": 0.2312520419999995,
+      "max_rss_mib": 43.234375,
+      "failures": 0
+    },
+    {
+      "case": "P05",
+      "phase": "prepare_image",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.24854229200000155,
+      "p95_seconds": 0.2566121670000001,
+      "max_rss_mib": 51.453125,
+      "failures": 0
+    },
+    {
+      "case": "P05",
+      "phase": "convert",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.3200153340000007,
+      "p95_seconds": 0.3482409999999998,
+      "max_rss_mib": 63.03125,
+      "failures": 0
+    },
+    {
+      "case": "P06",
+      "phase": "prepare_image",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.2640720829999985,
+      "p95_seconds": 0.28852504199999984,
+      "max_rss_mib": 51.40625,
+      "failures": 0
+    },
+    {
+      "case": "P06",
+      "phase": "convert",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.30829225000000093,
+      "p95_seconds": 0.33519541700000133,
+      "max_rss_mib": 63.90625,
+      "failures": 0
+    },
+    {
+      "case": "R1000",
+      "phase": "prepare_image",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.2762080420000004,
+      "p95_seconds": 0.34155799999999914,
+      "max_rss_mib": 51.875,
+      "failures": 0
+    },
+    {
+      "case": "R1000",
+      "phase": "convert",
+      "width": 1000,
+      "height": 820,
+      "n": 5,
+      "median_seconds": 0.3345581250000009,
+      "p95_seconds": 0.37761712500000044,
+      "max_rss_mib": 62.75,
+      "failures": 0
+    },
+    {
+      "case": "R2000",
+      "phase": "prepare_image",
+      "width": 2000,
+      "height": 1640,
+      "n": 5,
+      "median_seconds": 0.5082879160000005,
+      "p95_seconds": 0.5296301250000006,
+      "max_rss_mib": 98.578125,
+      "failures": 0
+    },
+    {
+      "case": "R2000",
+      "phase": "convert",
+      "width": 2000,
+      "height": 1640,
+      "n": 5,
+      "median_seconds": 0.6291190420000028,
+      "p95_seconds": 0.6390039590000001,
+      "max_rss_mib": 138.328125,
+      "failures": 0
+    },
+    {
+      "case": "R3000",
+      "phase": "prepare_image",
+      "width": 3000,
+      "height": 2460,
+      "n": 5,
+      "median_seconds": 0.8865852089999962,
+      "p95_seconds": 0.9929974160000015,
+      "max_rss_mib": 176.78125,
+      "failures": 0
+    },
+    {
+      "case": "R3000",
+      "phase": "convert",
+      "width": 3000,
+      "height": 2460,
+      "n": 5,
+      "median_seconds": 1.0858212500000022,
+      "p95_seconds": 1.235798041999999,
+      "max_rss_mib": 272.75,
+      "failures": 0
+    },
+    {
+      "case": "PDF150",
+      "phase": "prepare_pdf",
+      "width": 1241,
+      "height": 1624,
+      "n": 3,
+      "median_seconds": 0.8374499590000042,
+      "p95_seconds": 0.8756438750000015,
+      "max_rss_mib": 75.96875,
+      "failures": 0
+    },
+    {
+      "case": "PDF300",
+      "phase": "prepare_pdf",
+      "width": 2481,
+      "height": 3248,
+      "n": 3,
+      "median_seconds": 2.0694615410000026,
+      "p95_seconds": 2.093988166999999,
+      "max_rss_mib": 191.796875,
+      "failures": 0
+    }
+  ]
+}

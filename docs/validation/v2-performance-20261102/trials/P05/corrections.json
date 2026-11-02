@@ -1,0 +1,7 @@
+{
+  "coordinate_corrections": [],
+  "review_update": "After initial overlay inspection, review notes/status updated only. Caption is a companion input; SE evidence also visibly appears within original image footer.",
+  "tool_failures": [
+    "Final conversion rejected agent_reviewed status: Invalid review status; retained unreviewed and described actual agent QA in notes."
+  ]
+}

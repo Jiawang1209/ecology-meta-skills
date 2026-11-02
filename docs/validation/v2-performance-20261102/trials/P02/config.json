@@ -1,0 +1,182 @@
+{
+  "digitization_version": "1.0",
+  "source": {
+    "path": "input.png",
+    "sha256": "89d1d48a63ac14e5471ec25da395bf5dd672f936c1c63aa7deceef7fdc6bd4e1",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "89d1d48a63ac14e5471ec25da395bf5dd672f936c1c63aa7deceef7fdc6bd4e1",
+    "width": 500,
+    "height": 410
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "89d1d48a63ac14e5471ec25da395bf5dd672f936c1c63aa7deceef7fdc6bd4e1",
+    "width": 500,
+    "height": 410,
+    "crop": [
+      0,
+      0,
+      500,
+      410
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          60,
+          350.5
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          60,
+          50.5
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          60,
+          275.5
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          60,
+          200.5
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          60,
+          125.5
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 1
+  },
+  "error": {
+    "type": "SE",
+    "confidence_level": null,
+    "evidence": [
+      {
+        "locator": "Image bottom caption",
+        "quote": "Bars show means; errors show SE."
+      }
+    ],
+    "note": "Companion caption.txt was explicitly read; SE definition is also visually discernible on PNG. Figure 1A from companion caption, not inferred from tiny label OCR."
+  },
+  "pixel_uncertainty": 1,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "mean_pixel": [
+        125,
+        232.5
+      ],
+      "lower_pixel": [
+        125,
+        246
+      ],
+      "upper_pixel": [
+        125,
+        219
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "mean_pixel": [
+        195,
+        145.5
+      ],
+      "lower_pixel": [
+        195,
+        165
+      ],
+      "upper_pixel": [
+        195,
+        126
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "mean_pixel": [
+        265,
+        277
+      ],
+      "lower_pixel": [
+        265,
+        286
+      ],
+      "upper_pixel": [
+        265,
+        268
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "mean_pixel": [
+        335,
+        113.5
+      ],
+      "lower_pixel": [
+        335,
+        129
+      ],
+      "upper_pixel": [
+        335,
+        97
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "mean_pixel": [
+        405,
+        199.5
+      ],
+      "lower_pixel": [
+        405,
+        221.5
+      ],
+      "upper_pixel": [
+        405,
+        176
+      ],
+      "missing_reason": null
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "AI agent perf_reader_a",
+    "notes": "Original 500 x 410 source PNG and initial QA overlay visually inspected by AI agent. Separate 2x display enlargement used only for reading; original panel pixels used for all geometry. All G0-G4 bar tops and both visible error caps align; nonzero baseline 10 and independent check ticks verified. No geometric corrections required. Companion caption.txt explicitly read; no tiny-PNG OCR claim. Synthetic figure only; no paper/methods, sample counts, independence or ecological context checked. No human review. One original pixel is a picking allowance, not total uncertainty."
+  }
+}

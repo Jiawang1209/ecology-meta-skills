@@ -1,0 +1,99 @@
+{
+  "digitization_version": "1.0",
+  "value_origin": "digitized_estimate",
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "calibration": {
+    "slope_per_pixel": -0.06666666666666667,
+    "intercept": 56.733333333333334
+  },
+  "pixel_uncertainty_value_bound": 0.13333333333333333,
+  "difference_uncertainty_value_bound": 0.26666666666666666,
+  "uncertainty_note": "Picking allowance only, with fixed anchors; not a statistical CI and not total digitization uncertainty.",
+  "confidence_level": null,
+  "analysis_ready": false,
+  "review": {
+    "status": "unreviewed",
+    "reviewer": "Codex perf_reader_c",
+    "notes": "Agent inspected original image, companion caption, generated overlay and review.md. All selected means, both visible endpoints and tick labels align; no coordinates changed. No human review."
+  },
+  "warnings": [],
+  "results": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 23.06666666666667,
+      "lower_endpoint_estimate": 21.53333333333333,
+      "upper_endpoint_estimate": 24.933333333333334,
+      "lower_error_estimate": 1.5333333333333385,
+      "upper_error_estimate": 1.8666666666666636,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 34.46666666666667,
+      "lower_endpoint_estimate": 32.53333333333333,
+      "upper_endpoint_estimate": 36.733333333333334,
+      "lower_error_estimate": 1.9333333333333371,
+      "upper_error_estimate": 2.2666666666666657,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 28.8,
+      "lower_endpoint_estimate": 26.333333333333336,
+      "upper_endpoint_estimate": 31.533333333333335,
+      "lower_error_estimate": 2.466666666666665,
+      "upper_error_estimate": 2.7333333333333343,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 40.6,
+      "lower_endpoint_estimate": 39.46666666666667,
+      "upper_endpoint_estimate": 42.0,
+      "lower_error_estimate": 1.1333333333333329,
+      "upper_error_estimate": 1.3999999999999986,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 32.0,
+      "lower_endpoint_estimate": 29.733333333333334,
+      "upper_endpoint_estimate": 34.53333333333333,
+      "lower_error_estimate": 2.2666666666666657,
+      "upper_error_estimate": 2.5333333333333314,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    }
+  ],
+  "configuration_sha256": "cca3ddc96a5b2dcd23b35cb177dd117d1da2020e0923021de430d0f8e59b85bb",
+  "input_configuration_sha256": "51fdb719812de7e2602e85c491f31f993cb54484da844307f6ccc9f8a7001b4e"
+}

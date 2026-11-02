@@ -1,0 +1,19 @@
+{
+  "case": "P07",
+  "mode_applies": false,
+  "reason": "Visible y ticks 1, 10, 100, 1000 occur at equal vertical spacings, so the axis is logarithmic, outside current linear-plot mode.",
+  "scientific_inputs": [
+    "original image.png",
+    "companion caption.txt"
+  ],
+  "groups": [
+    "G0",
+    "G1",
+    "G2",
+    "G3",
+    "G4"
+  ],
+  "numerical_digitization": "declined",
+  "convert_run": false,
+  "human_reviewed": false
+}

@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-02",
+  "version": "9a70cdf",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "python": "3.9.6",
+  "pillow": "10.4.0",
+  "cpu_count": 10,
+  "production_hashes": {
+    "skills/ecology-meta-extraction/scripts/digitize.py": "53ce2e7531c4733f62a6525db6432cb16c935e7a2cbe93d31059999cfc46f739",
+    "skills/ecology-meta-extraction/SKILL.md": "5c8e7bb95703d25330d730eaa1787613459081fcf39bd5e9b143e921022e4bd9",
+    "skills/ecology-meta-extraction/references/figure-digitization.md": "577f0bbb395d09fecb473a0de176d820e152834cb5927b7b3040a7aba3daa8c1"
+  },
+  "inputs": [
+    {
+      "id": "R1000",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.png": "f14f35fed22a46dcf2abb6eac1445245e585b9a6f114196e02660dfb2c561993"
+      }
+    },
+    {
+      "id": "P05",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.png": "a8c577d668d8a290d5844d3629fc3ce30f19c94a242a8279be4cee9cb1237093"
+      }
+    },
+    {
+      "id": "P02",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.png": "89d1d48a63ac14e5471ec25da395bf5dd672f936c1c63aa7deceef7fdc6bd4e1"
+      }
+    },
+    {
+      "id": "P03",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.png": "14654ea3f90d36a21c6b9ae77d3efd8146b8916b2a789a5c5242df9697aa6d27"
+      }
+    },
+    {
+      "id": "P04",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.jpg": "f3f1ddf85e6e9ce3ffea119a0e3a869e36623f74e81ab9155b6c507f547025d1"
+      }
+    },
+    {
+      "id": "P01",
+      "image_files": {
+        "caption.txt": "712869737924ceac53942968c2c9abfc8c97de9861c39ea7a4ee386dacda9f43",
+        "image.png": "1912d86b2c8c6d625319a062572d4f1cd35577b8e4933900b0a24ea375d2e969"
+      }
+    },
+    {
+      "id": "P06",
+      "image_files": {
+        "caption.txt": "057caa2f944a142f1875025809ec672299bf58c70a148d28e52607d23ea33edf",
+        "image.png": "02402535a011f5f027b534eea984ba902ab9bdcb81a09537e78ee36d1e42aadb"
+      }
+    },
+    {
+      "id": "R2000",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.png": "fe9082bdf5e4cb5598930164d141bf13e35f36aa3a333085a6de4d9ed057ee1b"
+      }
+    },
+    {
+      "id": "P07",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.png": "bf5870c4153cc2602b3e06feb1064b73817a28d855423c841dc8f42da7e77fe1"
+      }
+    },
+    {
+      "id": "R3000",
+      "image_files": {
+        "caption.txt": "966b21dd82d82c8b06d297969a0194c65a6179c436cd374e61bb973d5afc827e",
+        "image.png": "2a3928e2b871fe1a9fc56988352a29ceb55e51eb1496edf57740a7cea9ffdc54"
+      }
+    }
+  ],
+  "guide_hash_note": "Added after trials; git diff confirms guide unchanged from frozen commit."
+}

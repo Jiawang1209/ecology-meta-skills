@@ -106,4 +106,5 @@ python3 -m unittest discover -s tests -v
 真实PDF的数值核对、边界和未决问题见 [3篇论文试测](docs/validation/2026-11-02-real-paper-pilot.md)。
 样本量分级、逐页引文核验及新版复测见 [V1.1验收](docs/validation/2026-11-02-v1.1.md)。
 线性图取数、已知值误差测试及真实Figure 2C试跑见 [V2.0验收](docs/validation/2026-11-02-v2-linear-digitization.md)。
+图像变化、遮挡失败、独立读图与本机耗时/内存见 [V2.0性能测试](docs/validation/2026-11-02-v2-performance.md)。
 测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。

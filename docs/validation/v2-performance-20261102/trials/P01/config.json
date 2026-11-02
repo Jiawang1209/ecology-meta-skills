@@ -1,0 +1,182 @@
+{
+  "digitization_version": "1.0",
+  "source": {
+    "path": "input.png",
+    "sha256": "1912d86b2c8c6d625319a062572d4f1cd35577b8e4933900b0a24ea375d2e969",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "1912d86b2c8c6d625319a062572d4f1cd35577b8e4933900b0a24ea375d2e969",
+    "width": 1000,
+    "height": 820
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "1912d86b2c8c6d625319a062572d4f1cd35577b8e4933900b0a24ea375d2e969",
+    "width": 1000,
+    "height": 820,
+    "crop": [
+      0,
+      0,
+      1000,
+      820
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          121,
+          701
+        ],
+        "value": -20
+      },
+      {
+        "pixel": [
+          121,
+          101
+        ],
+        "value": 20
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          121,
+          551
+        ],
+        "value": -10
+      },
+      {
+        "pixel": [
+          121,
+          401
+        ],
+        "value": 0
+      },
+      {
+        "pixel": [
+          121,
+          251
+        ],
+        "value": 10
+      }
+    ],
+    "check_tolerance_pixels": 2
+  },
+  "error": {
+    "type": "SD",
+    "confidence_level": null,
+    "evidence": [
+      {
+        "locator": "Image bottom caption",
+        "quote": "Points show means; errors show SD."
+      }
+    ],
+    "note": "The companion caption.txt was explicitly read, and the same SD definition is visible in the image. Caption identifies synthetic Figure 1A."
+  },
+  "pixel_uncertainty": 1,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "mean_pixel": [
+        250,
+        570
+      ],
+      "lower_pixel": [
+        250,
+        605
+      ],
+      "upper_pixel": [
+        250,
+        536
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "mean_pixel": [
+        390,
+        330
+      ],
+      "lower_pixel": [
+        390,
+        354
+      ],
+      "upper_pixel": [
+        390,
+        306
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "mean_pixel": [
+        530,
+        440
+      ],
+      "lower_pixel": [
+        530,
+        482
+      ],
+      "upper_pixel": [
+        530,
+        398
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "mean_pixel": [
+        670,
+        209
+      ],
+      "lower_pixel": [
+        670,
+        237
+      ],
+      "upper_pixel": [
+        670,
+        180
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "mean_pixel": [
+        810,
+        294
+      ],
+      "lower_pixel": [
+        810,
+        326
+      ],
+      "upper_pixel": [
+        810,
+        263
+      ],
+      "missing_reason": null
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "AI agent perf_reader_a",
+    "notes": "Original 1000 x 820 PNG and initial QA overlay visually inspected by AI agent. All five G0-G4 means and both endpoints visibly align; axis ticks and group labels checked. No geometric corrections required. Companion caption.txt explicitly read; unit also visible on image. Synthetic figure only: no paper/methods, sample counts, independence or ecological context checked. No human review. Picking tolerance refers to original pixels and is not total uncertainty."
+  }
+}

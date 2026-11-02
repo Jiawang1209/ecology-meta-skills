@@ -1,0 +1,36 @@
+{
+  "P01": {
+    "timing": "trials/P01/timing.json",
+    "result": "trials/P01/results.json",
+    "config": "trials/P01/config.json"
+  },
+  "P02": {
+    "timing": "trials/P02/timing.json",
+    "result": "trials/P02/results.json",
+    "config": "trials/P02/config.json"
+  },
+  "P03": {
+    "timing": "trials/P03/timing.json",
+    "result": "trials/P03/results.json",
+    "config": "trials/P03/config.json"
+  },
+  "P04": {
+    "timing": "trials/P04/timing.json",
+    "result": "trials/P04/results.json",
+    "config": "trials/P04/config.json"
+  },
+  "P05": {
+    "timing": "trials/P05/timing.json",
+    "result": "trials/P05/results.json",
+    "config": "trials/P05/config.json"
+  },
+  "P06": {
+    "timing": "trials/P06/timing.json",
+    "result": "trials/P06/results.json",
+    "config": "trials/P06/config.json"
+  },
+  "P07": {
+    "timing": "trials/P07/timing.json",
+    "decline": "trials/P07/decline.json"
+  }
+}

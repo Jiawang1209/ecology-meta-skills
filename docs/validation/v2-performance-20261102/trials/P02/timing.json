@@ -1,0 +1,9 @@
+{
+  "case": "P02",
+  "start_unix": 1793634064.4748712,
+  "start_utc": "2026-11-02T15:41:04.474871+00:00",
+  "finish_unix": 1793634098.943342,
+  "finish_utc": "2026-11-02T15:41:38.943344+00:00",
+  "elapsed_seconds": 34.46847081184387,
+  "scope": "Before first source image read to after final conversion and final overlay QA; includes AI/tool waits."
+}

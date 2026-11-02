@@ -1,0 +1,182 @@
+{
+  "digitization_version": "1.0",
+  "source": {
+    "path": "input.jpg",
+    "sha256": "f3f1ddf85e6e9ce3ffea119a0e3a869e36623f74e81ab9155b6c507f547025d1",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "4ea0341dae5efd12064ee469f3b5565819a7deaa54bad22e1b218320f1e44988",
+    "width": 500,
+    "height": 410
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "4ea0341dae5efd12064ee469f3b5565819a7deaa54bad22e1b218320f1e44988",
+    "width": 500,
+    "height": 410,
+    "crop": [
+      0,
+      0,
+      500,
+      410
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          60,
+          350
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          60,
+          50
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          60,
+          200
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          60,
+          275
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          60,
+          125
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 1
+  },
+  "error": {
+    "type": "SE",
+    "confidence_level": null,
+    "evidence": [
+      {
+        "locator": "Image bottom note, y\u2248391 (also transcribed in supplied companion caption.txt)",
+        "quote": "Bars show means; errors show SE."
+      }
+    ],
+    "note": "Read supplied companion caption.txt for Figure 1A, semantic labels and confirmation. Unit and bottom SE note also visibly legible in original 500x410 JPEG; no OCR used."
+  },
+  "pixel_uncertainty": 1.5,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "mean_pixel": [
+        125,
+        238.5
+      ],
+      "lower_pixel": [
+        125,
+        254
+      ],
+      "upper_pixel": [
+        125,
+        223
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "mean_pixel": [
+        195,
+        158.5
+      ],
+      "lower_pixel": [
+        195,
+        170
+      ],
+      "upper_pixel": [
+        195,
+        147
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "mean_pixel": [
+        265,
+        269.5
+      ],
+      "lower_pixel": [
+        265,
+        283
+      ],
+      "upper_pixel": [
+        265,
+        256
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "mean_pixel": [
+        335,
+        102
+      ],
+      "lower_pixel": [
+        335,
+        120
+      ],
+      "upper_pixel": [
+        335,
+        84
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "mean_pixel": [
+        405,
+        187
+      ],
+      "lower_pixel": [
+        405,
+        206
+      ],
+      "upper_pixel": [
+        405,
+        167
+      ],
+      "missing_reason": null
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "Codex performance trial reader B",
+    "notes": "Original 500x410 JPEG prepared without enlargement or recropping. All geometry selected in original pixel grid. 1.5-pixel picking allowance accounts for antialiasing/compression and line width; excludes anchor error. Both endpoint caps individually visible for every group. Baseline value 10. Agent visually inspected initial overlay: anchors and three check ticks aligned, M markers at visible bar tops and L/U at individually visible endpoint caps. No coordinate correction needed. No human review."
+  }
+}

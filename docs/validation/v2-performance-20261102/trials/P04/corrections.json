@@ -1,0 +1,10 @@
+[
+  {
+    "stage": "initial_selection",
+    "changes": "All groups and both endpoints selected individually from original JPEG geometry."
+  },
+  {
+    "stage": "overlay_QA",
+    "changes": "No coordinate correction; review status changed to source_checked with actual agent reviewer."
+  }
+]

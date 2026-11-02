@@ -1,0 +1,99 @@
+{
+  "digitization_version": "1.0",
+  "value_origin": "digitized_estimate",
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "calibration": {
+    "slope_per_pixel": -0.06666666666666667,
+    "intercept": 26.733333333333334
+  },
+  "pixel_uncertainty_value_bound": 0.06666666666666667,
+  "difference_uncertainty_value_bound": 0.13333333333333333,
+  "uncertainty_note": "Picking allowance only, with fixed anchors; not a statistical CI and not total digitization uncertainty.",
+  "confidence_level": null,
+  "analysis_ready": false,
+  "review": {
+    "status": "source_checked",
+    "reviewer": "AI agent perf_reader_a",
+    "notes": "Original 1000 x 820 PNG and initial QA overlay visually inspected by AI agent. All five G0-G4 means and both endpoints visibly align; axis ticks and group labels checked. No geometric corrections required. Companion caption.txt explicitly read; unit also visible on image. Synthetic figure only: no paper/methods, sample counts, independence or ecological context checked. No human review. Picking tolerance refers to original pixels and is not total uncertainty."
+  },
+  "warnings": [],
+  "results": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": -11.266666666666666,
+      "lower_endpoint_estimate": -13.600000000000001,
+      "upper_endpoint_estimate": -9.0,
+      "lower_error_estimate": 2.3333333333333357,
+      "upper_error_estimate": 2.2666666666666657,
+      "error_type": "SD",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 4.733333333333334,
+      "lower_endpoint_estimate": 3.133333333333333,
+      "upper_endpoint_estimate": 6.333333333333336,
+      "lower_error_estimate": 1.6000000000000014,
+      "upper_error_estimate": 1.6000000000000014,
+      "error_type": "SD",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": -2.599999999999998,
+      "lower_endpoint_estimate": -5.399999999999999,
+      "upper_endpoint_estimate": 0.20000000000000284,
+      "lower_error_estimate": 2.8000000000000007,
+      "upper_error_estimate": 2.8000000000000007,
+      "error_type": "SD",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 12.8,
+      "lower_endpoint_estimate": 10.933333333333335,
+      "upper_endpoint_estimate": 14.733333333333334,
+      "lower_error_estimate": 1.8666666666666654,
+      "upper_error_estimate": 1.9333333333333336,
+      "error_type": "SD",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 7.133333333333333,
+      "lower_endpoint_estimate": 5.0,
+      "upper_endpoint_estimate": 9.200000000000003,
+      "lower_error_estimate": 2.133333333333333,
+      "upper_error_estimate": 2.06666666666667,
+      "error_type": "SD",
+      "unit": "mg/kg",
+      "missing_reason": null
+    }
+  ],
+  "configuration_sha256": "38ed368fac832c03593b62d6bd8a478d17d5218ea18ed17f896f3ba738f50ba5",
+  "input_configuration_sha256": "410e5966bf42386ba39c2a6e27e9289bdf531099be85a5227757eba51bff6587"
+}

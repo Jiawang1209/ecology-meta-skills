@@ -1,0 +1,99 @@
+{
+  "digitization_version": "1.0",
+  "value_origin": "digitized_estimate",
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "calibration": {
+    "slope_per_pixel": -0.26666666666666666,
+    "intercept": 56.666666666666664
+  },
+  "pixel_uncertainty_value_bound": 0.26666666666666666,
+  "difference_uncertainty_value_bound": 0.5333333333333333,
+  "uncertainty_note": "Picking allowance only, with fixed anchors; not a statistical CI and not total digitization uncertainty.",
+  "confidence_level": null,
+  "analysis_ready": false,
+  "review": {
+    "status": "source_checked",
+    "reviewer": "Codex performance trial reader B",
+    "notes": "Original source 250x205. Coordinates and 1 original-pixel picking allowance use original panel grid. Display enlarged 4x nearest neighbor only. Both ends individually visible for every group; no symmetry reconstruction. Axis starts at 10. Agent visually checked initial overlay against source: anchors/check ticks lie on labeled axis positions; M/L/U selections align with bar tops and individually visible caps. No coordinate correction needed. No human review."
+  },
+  "warnings": [],
+  "results": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 21.6,
+      "lower_endpoint_estimate": 20.133333333333333,
+      "upper_endpoint_estimate": 22.93333333333333,
+      "lower_error_estimate": 1.4666666666666686,
+      "upper_error_estimate": 1.3333333333333286,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 33.733333333333334,
+      "lower_endpoint_estimate": 31.999999999999996,
+      "upper_endpoint_estimate": 35.46666666666667,
+      "lower_error_estimate": 1.7333333333333378,
+      "upper_error_estimate": 1.7333333333333343,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 27.066666666666666,
+      "lower_endpoint_estimate": 24.93333333333333,
+      "upper_endpoint_estimate": 29.333333333333332,
+      "lower_error_estimate": 2.1333333333333364,
+      "upper_error_estimate": 2.2666666666666657,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 39.33333333333333,
+      "lower_endpoint_estimate": 37.33333333333333,
+      "upper_endpoint_estimate": 41.33333333333333,
+      "lower_error_estimate": 2.0,
+      "upper_error_estimate": 2.0,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "observation_id": null,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 29.2,
+      "lower_endpoint_estimate": 27.599999999999998,
+      "upper_endpoint_estimate": 30.93333333333333,
+      "lower_error_estimate": 1.6000000000000014,
+      "upper_error_estimate": 1.7333333333333307,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": null
+    }
+  ],
+  "configuration_sha256": "e0bf06725aa642a1f2b6b5d2714f33b221f2c6aef92874f4ed0c5afddc1e7462",
+  "input_configuration_sha256": "7da338946fc44b91e9a5b4b9262a0033d99ac65d943eaeb50f45a7c913dedde7"
+}

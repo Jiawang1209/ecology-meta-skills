@@ -1,0 +1,182 @@
+{
+  "digitization_version": "1.0",
+  "source": {
+    "path": "input.png",
+    "sha256": "a8c577d668d8a290d5844d3629fc3ce30f19c94a242a8279be4cee9cb1237093",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "a8c577d668d8a290d5844d3629fc3ce30f19c94a242a8279be4cee9cb1237093",
+    "width": 1000,
+    "height": 820
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "a8c577d668d8a290d5844d3629fc3ce30f19c94a242a8279be4cee9cb1237093",
+    "width": 1000,
+    "height": 820,
+    "crop": [
+      0,
+      0,
+      1000,
+      820
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          120,
+          701
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          120,
+          101
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          120,
+          551
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          120,
+          401
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          120,
+          251
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 2
+  },
+  "error": {
+    "type": "SE",
+    "confidence_level": null,
+    "evidence": [
+      {
+        "locator": "image footer",
+        "quote": "Bars show means; errors show SE."
+      }
+    ],
+    "note": "Image footer establishes SE; supplied companion caption.txt was also read and agrees."
+  },
+  "pixel_uncertainty": 2,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "mean_pixel": [
+        250,
+        505
+      ],
+      "lower_pixel": [
+        250,
+        528
+      ],
+      "upper_pixel": [
+        250,
+        477
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "mean_pixel": [
+        390,
+        334
+      ],
+      "lower_pixel": [
+        390,
+        363
+      ],
+      "upper_pixel": [
+        390,
+        300
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "mean_pixel": [
+        530,
+        419
+      ],
+      "lower_pixel": [
+        530,
+        456
+      ],
+      "upper_pixel": [
+        530,
+        378
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "mean_pixel": [
+        670,
+        242
+      ],
+      "lower_pixel": [
+        670,
+        259
+      ],
+      "upper_pixel": [
+        670,
+        221
+      ],
+      "missing_reason": null
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "mean_pixel": [
+        810,
+        371
+      ],
+      "lower_pixel": [
+        810,
+        405
+      ],
+      "upper_pixel": [
+        810,
+        333
+      ],
+      "missing_reason": null
+    }
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewer": "Codex perf_reader_c",
+    "notes": "Agent inspected original image, companion caption, generated overlay and review.md. All selected means, both visible endpoints and tick labels align; no coordinates changed. No human review."
+  }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "stage": "initial_selection",
+    "changes": "Prepared untouched metadata retained; tick, mean, endpoint selections filled from original-resolution geometry."
+  },
+  {
+    "stage": "overlay_QA",
+    "changes": "No coordinate correction; recorded agent overlay inspection only."
+  },
+  {
+    "stage": "validation_correction",
+    "failure": "Invalid review status for agent_reviewed; convert exited 1",
+    "changes": "status changed to allowed source_checked; reviewer remains Codex reader B. No pixel changes."
+  }
+]
