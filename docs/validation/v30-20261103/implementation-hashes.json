@@ -1,0 +1,11 @@
+{
+  "skills/ecology-meta-extraction/SKILL.md": "c97651da049e36cb72d173d5c2cefa610d67abd7d3d2a7be8b792da0bed406fe",
+  "skills/ecology-meta-extraction/references/supplements.md": "6a85d3934f96bae5ac55572dc00c4bc6114c0fd8387e0508686e37d2171a5bae",
+  "skills/ecology-meta-extraction/agents/openai.yaml": "a98ae4474823c6ce0cb3bcc30d291cbae61c99e958249aed4d90d86d7ee22c02",
+  "skills/ecology-meta-extraction/scripts/supplements.py": "d55d19d379a683c3ac7e7b6bb9b56f058c886a39bde54c57592bcbeee04b19a9",
+  "skills/ecology-meta-extraction/scripts/supplement_discovery.py": "995c2874338f9864cb3685c4962291a031b6a7378ef88e2ad87158474f4a7783",
+  "skills/ecology-meta-extraction/scripts/supplement_io.py": "8c2c7a6957caeab16a4c7390f72ff010b6f45e802e1cbc5a17a9dd2a3fd4f9d5",
+  "skills/ecology-meta-extraction/scripts/supplement_registry.py": "62a28de88346932d3ed2ceca94f01921fdd153728de4f039cc09f4e0345583b6",
+  "skills/ecology-meta-extraction/scripts/supplement_bundle.py": "b83868faba4312b307d521d547601f0ab01c6aaa3baaf23785bf30cf619626a0",
+  "skills/ecology-meta-extraction/scripts/review_bundle.py": "8daff511c227f8887e6f6b511050335a991f13de04b927098651da3c846bc177"
+}

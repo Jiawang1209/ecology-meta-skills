@@ -1,0 +1,163 @@
+{
+  "full_tests": {
+    "total": 120,
+    "passed": 120,
+    "skipped": 0
+  },
+  "no_site_tests": {
+    "total": 120,
+    "passed": 75,
+    "skipped": 45
+  },
+  "independent_supplement_tests": 24,
+  "independent_review": {
+    "checked_utc": "2026-11-03T14:40:03.520113+00:00",
+    "review_result": "No remaining concrete blockers found in reviewed V3.0 scope; acceptable for local commit after root final checks.",
+    "fixed_repros": "final-review-223855.json",
+    "offline_real_package_verification": "real-portability-223939/results.json",
+    "tests": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p test_supplements.py",
+      "passed": 24,
+      "seconds": 14.491
+    },
+    "live_vs_replay_scope": "Acquired assets/request histories are retained from initial online runs; final parser declarations are an explicitly tagged offline reindex of unchanged saved sources. Independent reviewer made no external downloads during code review.",
+    "doc_limits_verified": [
+      "Attachment scientific contents remain unparsed and unclassified.",
+      "ZIP members are directory-only filename matches, not extracted bytes or scientific data.",
+      "Query options remain observed requests, without claims of unverified filtering behavior.",
+      "Association source_checked does not promote attachment contents or human review."
+    ],
+    "archive_history_proof": [
+      {
+        "pmcid": "PMC9606763",
+        "archive_status": "downloaded",
+        "format": "zip",
+        "contents_parsed": false,
+        "members": [
+          "Data_Sheet_1.docx"
+        ],
+        "attempts": [
+          {
+            "status": 200,
+            "error": null,
+            "asset_id": "S0009"
+          }
+        ],
+        "replay_declaration": {
+          "captured_registry_sha256": "4c59454f2f4d24b03b4909a9f78ab7cd40ddcc4a2bc68fbf68f41d9d6bddaa31",
+          "network_requested": false,
+          "note": "Final parser declarations regenerated from unchanged saved sources; acquired bytes and request attempts retained."
+        }
+      },
+      {
+        "pmcid": "PMC12196170",
+        "archive_status": "downloaded",
+        "format": "zip",
+        "contents_parsed": false,
+        "members": [
+          "microorganisms-13-01393-s001.zip"
+        ],
+        "attempts": [
+          {
+            "status": 200,
+            "error": null,
+            "asset_id": "S0009"
+          }
+        ],
+        "replay_declaration": {
+          "captured_registry_sha256": "a0172c6f7cf769ec583cac70e07966a203acbd1d5fdb6df4de9aa31f5b34e7ed",
+          "network_requested": false,
+          "note": "Final parser declarations regenerated from unchanged saved sources; acquired bytes and request attempts retained."
+        }
+      },
+      {
+        "pmcid": "PMC9226683",
+        "archive_status": "downloaded",
+        "format": "zip",
+        "contents_parsed": false,
+        "members": [
+          "Table_1.docx"
+        ],
+        "attempts": [
+          {
+            "status": 200,
+            "error": null,
+            "asset_id": "S0009"
+          }
+        ],
+        "replay_declaration": {
+          "captured_registry_sha256": "194eacd91c7d3130b5b24c4f9cbe913df2b2091fe892905a82d166d6331d3a3f",
+          "network_requested": false,
+          "note": "Final parser declarations regenerated from unchanged saved sources; acquired bytes and request attempts retained."
+        }
+      },
+      {
+        "pmcid": "PMC5770617",
+        "archive_status": "downloaded",
+        "format": "zip",
+        "contents_parsed": false,
+        "members": [
+          "Presentation_1.PDF"
+        ],
+        "attempts": [
+          {
+            "status": null,
+            "error": "The read operation timed out",
+            "asset_id": null
+          },
+          {
+            "status": null,
+            "error": "The read operation timed out",
+            "asset_id": null
+          },
+          {
+            "status": 200,
+            "error": null,
+            "asset_id": "S0009"
+          }
+        ],
+        "replay_declaration": {
+          "captured_registry_sha256": "2694a6b5b22abee20724c59e48788fcd100641eb673d8cdb79ff66833937b96b",
+          "network_requested": false,
+          "note": "Final parser declarations regenerated from unchanged saved sources; acquired bytes and request attempts retained."
+        }
+      },
+      {
+        "pmcid": "PMC9944454",
+        "archive_status": "downloaded",
+        "format": "zip",
+        "contents_parsed": false,
+        "members": [
+          "Data_Sheet_1.docx"
+        ],
+        "attempts": [
+          {
+            "status": 200,
+            "error": null,
+            "asset_id": "S0009"
+          }
+        ],
+        "replay_declaration": {
+          "captured_registry_sha256": "b1675e2fa81bbcbf069f56e86d28a0e2ffc37fdffcb5a0da3963fbfbaf9578d6",
+          "network_requested": false,
+          "note": "Final parser declarations regenerated from unchanged saved sources; acquired bytes and request attempts retained."
+        }
+      }
+    ],
+    "source_sha256": {
+      "supplement_discovery.py": "995c2874338f9864cb3685c4962291a031b6a7378ef88e2ad87158474f4a7783",
+      "supplement_io.py": "8c2c7a6957caeab16a4c7390f72ff010b6f45e802e1cbc5a17a9dd2a3fd4f9d5",
+      "supplement_registry.py": "62a28de88346932d3ed2ceca94f01921fdd153728de4f039cc09f4e0345583b6",
+      "supplement_bundle.py": "052a5b754fbd7bd05c96adaea6983a46aa76f9590aebdaa94c759aeb14b8fb0d",
+      "supplements.py": "d55d19d379a683c3ac7e7b6bb9b56f058c886a39bde54c57592bcbeee04b19a9",
+      "review_bundle.py": "5a928cd14b279c28d38a5c128845ef7fdbfdb73818ac3f0d47810d7dc077e6e3"
+    }
+  },
+  "scope": "Five real papers, cache-assisted discovery and observed public API archives; final offline reindex after parser fixes. No member extraction or statistical parsing.",
+  "release_review_links": {
+    "packages_rebuilt": 5,
+    "downloaded_file_links_internal": true,
+    "same_acquired_bytes": true,
+    "original_estimates_and_audit_unchanged": true
+  }
+}

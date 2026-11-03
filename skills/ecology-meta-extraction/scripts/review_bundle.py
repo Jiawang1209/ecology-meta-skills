@@ -13,6 +13,7 @@ import tempfile
 from extraction import digest, export, load, save_new, source_reference, validate, write_csv
 from evidence_audit import audit, write_report
 from linkage import assess, pinned
+from supplement_bundle import add as add_supplements, assess_bindings, package as package_supplements
 
 
 def init(path, figures, out):
@@ -43,6 +44,7 @@ def init(path, figures, out):
 def build(path, out):
     if out.exists():raise ValueError('Output directory already exists: '+str(out))
     path=path.resolve();manifest=load(path);analysis=assess(manifest,path.parent)
+    registries=assess_bindings(manifest,analysis['extraction'],path.parent)
     out=out.absolute();out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.ecology-review-',dir=out.parent) as temporary:
         stage=Path(temporary)/'package';stage.mkdir();(stage/'sources').mkdir();(stage/'inputs').mkdir()
@@ -64,6 +66,7 @@ def build(path, out):
         audit_records=[]
         portable_manifest=copy.deepcopy(manifest)
         portable_manifest['extraction']={'path':'inputs/extraction.json','sha256':digest(extraction_path)}
+        supplement_summaries=package_supplements(registries,portable_manifest,stage,copy_source)
         figure_entries=[]
         log=io.StringIO()
         with contextlib.redirect_stdout(log):
@@ -111,6 +114,7 @@ def build(path, out):
                 'figures':figure_entries,'linked_estimates':rows,'unlinked':analysis['unlinked'],
                 'linkage_audit_records':audit_records,
                 'warnings':analysis['warnings'],'evidence_audit_summary':audit_report['summary']}
+        if supplement_summaries:report['supplements']=supplement_summaries
         lines=['# Unified extraction review','',extraction['protocol']['question'],'',
                'Not analysis-ready. Reported statistics and digitized estimates remain separate.',
                'No sample counts, units, statistics or review states were promoted automatically.','',
@@ -126,6 +130,17 @@ def build(path, out):
         lines.extend('- '+f['figure_id']+': [overlay]('+f['overlay']+')' for f in figure_entries)
         lines.extend(['','## Unlinked or excluded groups',''])
         lines.extend('- '+r['figure_id']+'/'+r['figure_group_id']+' ['+r['status']+']: '+r['reason'] for r in analysis['unlinked'])
+        if supplement_summaries:
+            lines.extend(['','## Supplements — contents unparsed','',
+                          'Files/archives and directory names are registered only. No attachment statistics or review states were promoted.'])
+            for summary in supplement_summaries:
+                lines.append('- '+summary['paper_id']+': [registry]('+summary['registry']['path']+'); downloaded '+str(summary['downloaded'])
+                             +'; failed '+str(summary['failed'])+'; unresolved '+str(summary['unresolved'])
+                             +'; source access failures '+str(summary['source_access_failures'])+'; association '+summary['association_review']['status'])
+                for record in summary['records']:
+                    label=str(record.get('filename') or record['label'])
+                    if record.get('file_path'):label='['+label+']('+record['file_path']+')'
+                    lines.append('  - '+record['record_id']+' ['+record['status']+']: '+label+'; unparsed')
         lines.extend(['','## Open extraction issues',''])
         lines.extend('- '+i['issue_id']+' ['+i['severity']+']: '+i['message'] for i in extraction['issues'] if i['status']=='open')
         lines.extend(['','## Checks to review',''])
@@ -150,10 +165,14 @@ def main():
     p.add_argument('extraction',type=Path);p.add_argument('--figure',type=Path,action='append',default=[]);p.add_argument('--out',type=Path,required=True)
     p=sub.add_parser('build',help='Validate links and create a new portable review package')
     p.add_argument('input',type=Path);p.add_argument('--out',type=Path,required=True)
+    p=sub.add_parser('add-supplements',help='Copy linkage to a new manifest with an explicit article/study supplement binding')
+    p.add_argument('input',type=Path);p.add_argument('registry',type=Path);p.add_argument('--source-id',required=True);p.add_argument('--study-id',action='append',required=True)
+    p.add_argument('--reason',required=True);p.add_argument('--reviewer',required=True);p.add_argument('--source-checked',action='store_true');p.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
     try:
         if args.command=='init':init(args.extraction,args.figure,args.out)
-        else:build(args.input,args.out)
+        elif args.command=='build':build(args.input,args.out)
+        else:add_supplements(args.input,args.registry,args.source_id,args.study_id,args.reason,args.reviewer,args.out,args.source_checked)
     except (OSError,ValueError,TypeError,KeyError) as exc:
         print('ERROR: '+str(exc),file=sys.stderr);return 1
     return 0

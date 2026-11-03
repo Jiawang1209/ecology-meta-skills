@@ -13,7 +13,8 @@ GitHub Description：
 | V1.1 | 正文/可读表格提取、三层样本量、字段证据、逐页引文核验与复核记录 | 在V1基础上补强；真实试测与限制见验证记录 |
 | V2.1 | 线性图裁切、读者取点、坐标换算、QA；逐侧可见性判定及CI百分数核对 | 已修复并用新模拟图复测；估计值与作者报告值分开 |
 | V2.2 | 显式关联研究/处理/时点/分层，复制来源的统一复核包 | 已实现；5篇真实论文流程验证，数值金标准及未决项见验收 |
-| V3 | 附件/关联数据集发现、提取与正文匹配 | 规划中 |
+| V3.0 | 公开附件发现、下载登记及复核包接入；仓库入口分开保留 | 已实现并跑通5篇；档案包只核验目录，内容未解析 |
+| V3.1 | 附件表格/数据读取，与正文及图形数值核对 | 规划中 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 ## 使用首版 skill
@@ -68,6 +69,16 @@ python3 skills/ecology-meta-extraction/scripts/review_bundle.py build \
 
 先查看生成的review.md，再核对reported/与figures/。包始终analysis_ready=false；未知值、阻断问题和未关联组保持可见。
 省略图形的正文包不依赖Pillow；带图包需要现有图像工具依赖。完整真实论文包默认保留在work/，不自动提交。
+
+## 公开附件登记
+
+按[附件指南](skills/ecology-meta-extraction/references/supplements.md)准备原论文、DOI及实际JATS/HTML/文本来源，
+运行supplements.py discover/fetch/validate。发现来源、访问失败、仓库入口与真实文件分别登记，拒绝把HTTP200验证码页当作附件。
+可显式使用有主来源文档和PMCID依据的Europe PMC补充材料档案包接口，不猜出版方文件地址。
+
+review_bundle.py add-supplements将登记表绑定到明确的正文来源/研究，再build生成含证据和文件的可移动包。
+附件内容仍为unparsed，不会写入mean/sd/se/n，也不会自动解决已有科学问题。ZIP目录名匹配不等于成员内容解析。
+本次5篇的直接PMC文件链接返回验证页，实际取得的是5个Europe PMC档案包；详见V3.0验收。
 
 ## 数据工具快速试用
 
@@ -128,4 +139,5 @@ python3 -m unittest discover -s tests -v
 图像变化、遮挡失败、独立读图与本机耗时/内存见 [V2.0性能测试](docs/validation/2026-11-02-v2-performance.md)。
 遮挡端点/CI百分数修复及4张新图复测见 [V2.1验收](docs/validation/2026-11-03-v2.1-endpoint-ci.md)。
 正文/图形关联、可移动包与5篇真实论文验证见 [V2.2验收](docs/validation/2026-11-03-v2.2-review-bundle.md)。
+附件发现、公开获取与登记接入见 [V3.0验收](docs/validation/2026-11-03-v3-supplements.md)。
 测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。
