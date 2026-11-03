@@ -44,5 +44,11 @@
       "figures_reconverted": 1
     }
   ],
-  "independent_review": "18 bundle and 15 evidence-audit tests pass; copied synthetic package verified/rebuilt; no remaining blockers in reviewed scope."
+  "independent_review": "18 bundle and 15 evidence-audit tests pass; copied synthetic package verified/rebuilt; no remaining blockers in reviewed scope.",
+  "generated_report_format_fix": {
+    "scientific_csv_and_reported_records_unchanged": true,
+    "all_five_package_file_hashes_reverified": true,
+    "public_example_moved_and_rebuilt": true,
+    "full_tests_rerun": 96
+  }
 }

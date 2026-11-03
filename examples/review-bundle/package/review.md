@@ -29,4 +29,3 @@ Unresolved quote/page checks: 0.
 
 
 ## Checks to review
-

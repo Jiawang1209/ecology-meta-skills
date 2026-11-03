@@ -32,4 +32,3 @@ n aliases analysed_n in schema 1.1. Counts at other tiers are never promoted aut
 - sd: not_reported — 5 fields; see evidence.csv for each record and reason.
 
 ## Open issues
-

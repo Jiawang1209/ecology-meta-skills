@@ -38,7 +38,9 @@ def score(packages, reference, out):
             estimates.append(dict(pmcid=pmc,**{k:row.get(k) for k in ('observation_id','group_id','timepoint_id','context.outcome','context.unit',
                 'context.design_n','context.sampled_n','context.analysed_n','context_status.analysed_n','value_origin','mean_estimate',
                 'lower_endpoint_estimate','upper_endpoint_estimate','lower_error_estimate','upper_error_estimate','error_type',
-                'lower_endpoint_status','upper_endpoint_status','link_review_status')}))
+                'lower_endpoint_status','upper_endpoint_status','link_review_status') + tuple(
+                    'context_' + attribute + '.' + key
+                    for key in ('design_n','sampled_n','analysed_n') for attribute in ('count_unit','scope'))}))
         rows.append(dict(pmcid=pmc,mode=mode,observations=len(reported['observations']),figures=len(bundle['figures']),
                          links=len(bundle['linked_estimates']),unlinked_groups=len(bundle['unlinked']),
                          explicit_missing_reported_means=sum(o['fields']['mean']['value'] is None for o in reported['observations']),

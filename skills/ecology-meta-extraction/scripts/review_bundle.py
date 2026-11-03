@@ -132,7 +132,10 @@ def build(path, out):
         # Original field gaps are grouped in reported/review.md; retain every warning in JSON.
         _, original_warnings=validate(analysis['extraction'],analysis['extraction_path'].parent)
         lines.extend('- '+w for w in analysis['warnings'] if w not in original_warnings)
-        (stage/'review.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+        (stage/'review.md').write_text('\n'.join(lines).rstrip()+'\n',encoding='utf-8')
+        for report_name in ('reported/review.md','evidence-audit/review.md'):
+            generated=stage/report_name
+            generated.write_text(generated.read_text(encoding='utf-8').rstrip()+'\n',encoding='utf-8')
         report['files']=[{'path':str(p.relative_to(stage)),'sha256':digest(p)} for p in sorted(stage.rglob('*')) if p.is_file()]
         save_new(stage/'bundle.json',report)
         # copytree's exclusive destination creation refuses replacement, including empty dirs.
