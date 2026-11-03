@@ -15,3 +15,16 @@
 
 后续每批在此追加：基线/owner/文件范围、red→green证据、真实案例结果、审查发现与解决、未决限制及提交主题。
 实际提交哈希通过该批Git记录及后续批次入口记录核对，不在尚未形成的提交中伪造自身哈希。
+
+## 2026-11-04 B1：有界清单与来源重放
+
+- 入口：B0 `e090d41`；唯一owner `b1_implementer`，独立worktree `codex/v31-b1-contents`；主流程按固定3文件集成。
+- 新增 content_inventory.py、supplement_contents.py、test_content_inventory.py；V3.0登记保持unparsed，不改原文件。
+- RED：21项因缺模块失败，另保存根归档未按哈希命名的失败；GREEN：26项新增测试通过。
+- 主流程集成全回归：146 tests OK，46.080s，证据 work/v3.1-20261104/b1-integration.log。
+- 5份真实清单共11节点：三篇ZIP→DOCX、一篇ZIP→PDF、一篇ZIP→ZIP→PDF；原V3的50个登记/资产文件哈希不变。
+- 5份final及5份moved-check均离线重放通过，复制的registry/asset逐字节相同；失败测试覆盖路径、重复、加密、symlink、CRC、篡改、预算、深度和拒绝覆盖。
+- 规格审查 b1_spec_review、随后代码审查 b1_quality_review 均通过；审查文件哈希与最终owner版本一致。
+- 证据：work/v3.1-20261104/b1-report.md、b1-spec-review.md、b1-quality-review.md、b1-trials-final-summary.json。初轮/失败输出保留。
+- 限额约束内容检查/归档扩展，不是整个进程内存或V3来源快照大小上限；原V3 validate会先读取源资产。原子发布支持macOS/Linux；登记资产须为内部相对路径，旧包中跨目录asset引用不能直接作为inventory输入。
+- 尚未读科学内容；B2继续。提交主题：`feat: inventory supplement contents with bounded provenance replay`。
