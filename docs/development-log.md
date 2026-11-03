@@ -28,3 +28,27 @@
 - 证据：work/v3.1-20261104/b1-report.md、b1-spec-review.md、b1-quality-review.md、b1-trials-final-summary.json。初轮/失败输出保留。
 - 限额约束内容检查/归档扩展，不是整个进程内存或V3来源快照大小上限；原V3 validate会先读取源资产。原子发布支持macOS/Linux；登记资产须为内部相对路径，旧包中跨目录asset引用不能直接作为inventory输入。
 - 尚未读科学内容；B2继续。提交主题：`feat: inventory supplement contents with bounded provenance replay`。
+
+## 2026-11-04 B2：物理定位读取
+
+- 入口：B1 `fafe171`；唯一owner `b2_implementer`，worktree `codex/v31-b2-readers`；集成新reader、CLI两分支和测试共3文件。
+- RED：11项缺实现失败；增加content-types/Office预算等边界测试先失败再修复。GREEN：15项新增测试；主流程集成161 tests OK，46.100s。
+- 规格审查 b2_spec_review、随后质量审查 b2_quality_review 均通过；额外篡改/依赖/进程/输出上限探针通过，root/owner文件哈希相同。
+- 5篇final读取均源重放通过，实际移走原输出路径后再验证通过；原内容/登记/源文件不改。PDF共18物理页，DOCX共7个物理表。
+- 自包含readings/contents链保留版本、源SHA、物理页/行或body/table/row/cell。PDF仅布局文本，无自动表格/OCR；DOCX仅直接body结构，图/修订/其他story等如实partial。
+- 证据：work/v3.1-20261104/b2-implementation-report.md、b2-case-summary.json、b2-spec-review.md、b2-quality-review.md、b2-integration.log；初轮与最终输出分开保留。
+- 后端缺失/读取错误/版本变化不报validated=true；必须看逐节点replay_verified，不能只看到命令生成文件便认定读取成功。
+
+下表是交付后的AI来源核对结论，不是reader自动科学分类；完整原稿保留在docx-scout/、pdf-zip-scout/。图内数值不在本批读取范围。
+
+| PMCID | B2读取 | 目标适用性（B3继续结构化） |
+|---|---|---|
+| PMC9606763 | DOCX，1×1布局表及7×8表 | SOC出现在Mantel相关系数列，不是SOC均值表 |
+| PMC12196170 | PDF 12页，S5物理p5 | 2016 Shannon六组打印中心数±误差数可读；表内mean/SD/SE/n身份未定 |
+| PMC9226683 | DOCX，19/25/11行；S1为11物理格，声明grid12 | S1有土壤性质mean±SE但无Shannon；TC不能当SOC |
+| PMC5770617 | PDF 6页 | ANCOVA/PCA表不提供20°C total PLFA目标组均值 |
+| PMC9944454 | DOCX，8×3及4×2表 | 引物/序列表及DNA图说明不提供MBC目标数值表 |
+
+- 新独立读者 independent_s5_s3_check 在不看旧转录下读18 cells；交付后中心/误差/字母均一致。12个S3原单元格有小数跨行，原始字符串不同；明确拼接后相同，保留初次严格比较和两份原稿，不用通用去空白规则“修正”数字。
+- 证据：work/v3.1-20261104/independent-121/independent-first-draft.json、cross-reader-comparison.json、cross-reader-comparison-with-wraps.json。这是模型交叉核对，不是human gold。
+- B3将独立录入候选及角色/映射，不改原19观测。提交主题：`feat: read pinned supplement text with physical locators`。

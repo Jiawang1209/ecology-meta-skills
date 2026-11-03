@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from content_inventory import DEFAULT_LIMITS, inventory, validate
+from attachment_readers import read_contents, validate_readings
 
 
 def main():
@@ -18,12 +19,26 @@ def main():
         command.add_argument('--'+key.replace('_', '-'), type=int, default=default)
     command = sub.add_parser('validate')
     command.add_argument('contents', type=Path)
+    command = sub.add_parser('read')
+    command.add_argument('contents', type=Path)
+    command.add_argument('--out', type=Path, required=True)
+    command = sub.add_parser('validate-readings')
+    command.add_argument('readings', type=Path)
     args = parser.parse_args()
     try:
         if args.command == 'inventory':
             path = inventory(args.registry, args.out, **{key: getattr(args, key) for key in DEFAULT_LIMITS})
             data = validate(path)
             print(str(path)+': '+str(len(data['nodes']))+' verified inventory nodes; documents remain unread.')
+        elif args.command == 'read':
+            path = read_contents(args.contents, args.out)
+            print(str(path)+': portable physical attachment readings; scientific classification not performed.')
+        elif args.command == 'validate-readings':
+            report = validate_readings(args.readings)
+            if not report['validated']:
+                print('NOT VALIDATED: source inventory verified; document replay unavailable, failed or backend changed.', file=sys.stderr)
+                return 1
+            print('VALID source-replayed physical readings; scope limitations and unreviewed status remain.')
         else:
             data = validate(args.contents)
             print('VALID offline source-replayed inventory; '+str(len(data['nodes']))+' nodes; scientific contents remain unparsed.')
