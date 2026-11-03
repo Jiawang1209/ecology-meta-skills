@@ -1,0 +1,173 @@
+{
+  "validation_version": "1.0",
+  "date": "2026-11-04",
+  "scope": "V3.1 bounded supplement content workflow; five-paper model checks, not human gold",
+  "baseline_commit": "e52eea3",
+  "batches_before_final": {
+    "B0": "e090d41",
+    "B1": "fafe171",
+    "B2": "687d195",
+    "B3": "eba7219"
+  },
+  "tests": {
+    "full": {
+      "total": 196,
+      "skipped": 0,
+      "seconds": 56.197,
+      "result": "OK"
+    },
+    "no_site": {
+      "total": 196,
+      "skipped": 46,
+      "executed": 150,
+      "seconds": 28.636,
+      "result": "OK; image-dependent tests skipped"
+    }
+  },
+  "cases": [
+    {
+      "pmcid": "PMC9606763",
+      "observations": 4,
+      "figure_links": 0,
+      "open_issues": 2,
+      "blocking_issues": 0,
+      "unresolved_quote_groups": 0,
+      "candidates": 0,
+      "unknown_plus_minus": 0,
+      "unlinked": 0,
+      "checks": 0,
+      "coverage_nodes": 2,
+      "files_verified": 40,
+      "markdown_links_verified": 12,
+      "analysis_ready": false,
+      "portable_rebuild_verified": true
+    },
+    {
+      "pmcid": "PMC12196170",
+      "observations": 6,
+      "figure_links": 0,
+      "open_issues": 3,
+      "blocking_issues": 1,
+      "unresolved_quote_groups": 0,
+      "candidates": 18,
+      "unknown_plus_minus": 6,
+      "unlinked": 18,
+      "checks": 0,
+      "coverage_nodes": 3,
+      "files_verified": 41,
+      "markdown_links_verified": 12,
+      "analysis_ready": false,
+      "portable_rebuild_verified": true
+    },
+    {
+      "pmcid": "PMC9226683",
+      "observations": 5,
+      "figure_links": 5,
+      "open_issues": 9,
+      "blocking_issues": 5,
+      "unresolved_quote_groups": 2,
+      "candidates": 0,
+      "unknown_plus_minus": 0,
+      "unlinked": 0,
+      "checks": 0,
+      "coverage_nodes": 2,
+      "files_verified": 49,
+      "markdown_links_verified": 13,
+      "analysis_ready": false,
+      "portable_rebuild_verified": true
+    },
+    {
+      "pmcid": "PMC5770617",
+      "observations": 2,
+      "figure_links": 2,
+      "open_issues": 4,
+      "blocking_issues": 0,
+      "unresolved_quote_groups": 5,
+      "candidates": 0,
+      "unknown_plus_minus": 0,
+      "unlinked": 0,
+      "checks": 0,
+      "coverage_nodes": 2,
+      "files_verified": 49,
+      "markdown_links_verified": 13,
+      "analysis_ready": false,
+      "portable_rebuild_verified": true
+    },
+    {
+      "pmcid": "PMC9944454",
+      "observations": 2,
+      "figure_links": 2,
+      "open_issues": 3,
+      "blocking_issues": 0,
+      "unresolved_quote_groups": 3,
+      "candidates": 0,
+      "unknown_plus_minus": 0,
+      "unlinked": 0,
+      "checks": 0,
+      "coverage_nodes": 2,
+      "files_verified": 49,
+      "markdown_links_verified": 13,
+      "analysis_ready": false,
+      "portable_rebuild_verified": true
+    }
+  ],
+  "totals": {
+    "observations": 19,
+    "figure_links": 9,
+    "open_issues": 21,
+    "blocking_issues": 6,
+    "unresolved_quote_groups": 10,
+    "candidates": 18,
+    "unknown_plus_minus": 6,
+    "checks": 0,
+    "coverage_nodes": 11
+  },
+  "preserved_baseline_files": 197,
+  "original_difference_count": 0,
+  "forward_test": {
+    "synthetic": true,
+    "independent_model_usage": true,
+    "input_files_preserved": 7,
+    "candidates": 1,
+    "provisional_mappings": 1,
+    "checks": {
+      "equal": 3,
+      "missing": 5,
+      "incomparable": 2
+    },
+    "moved_files_byte_identical": 28,
+    "human_reviewed": false,
+    "analysis_ready": false,
+    "limits": "Ordinary DOCX only. Old synthetic source/protocol inconsistencies retained; first audit wrapper failed, corrected v2 offline rebuild succeeded."
+  },
+  "code_sha256": {
+    "evidence_audit.py": "02e3f06d68826a3b6ec2ab872dba24993e9611d4abf3b4e1b41d0631a732d79a",
+    "supplement_candidates.py": "d208f64214265289ac7a116a80c3662f8d4e7f3a084d82eb30f7f034772fd7dd",
+    "figure_contract.py": "ea2eb7743d0ace95fa0cf11f49ee436046ec9ad2376270f0e46f0272026b0597",
+    "supplement_io.py": "8c2c7a6957caeab16a4c7390f72ff010b6f45e802e1cbc5a17a9dd2a3fd4f9d5",
+    "supplement_bundle.py": "f5a589787280513bd143f10928f73996e8cd9d391da01afe36f4d266b5880274",
+    "linkage.py": "8a620e0a8ec2467a4fe85be18070c34368e010c6f8a2db45cd2d96a63e4d6106",
+    "review_bundle.py": "550cc8d133119f7ca9ac2852ac4290f802f97d2e972af368902da357b1e0aadb",
+    "attachment_readers.py": "939f948ba74e735aacbbebf7e0c1b1be03ef2f7a5fcca8b709800fce6d4bd5b5",
+    "supplement_content_bundle.py": "054bcb3171067e40b9ed8fb38d52820cdcc981ce2fb28f8dfd632fd9797b06f7",
+    "supplements.py": "d55d19d379a683c3ac7e7b6bb9b56f058c886a39bde54c57592bcbeee04b19a9",
+    "content_inventory.py": "5a23f95c2fbd57ac603b545d60fbd1c78246488d968de28c6193738ef0cb7ce2",
+    "extraction.py": "9da092e06859fa26e33928cfb24a463bdec2000624f173bf6d0e4329cbc8ba20",
+    "supplement_registry.py": "62a28de88346932d3ed2ceca94f01921fdd153728de4f039cc09f4e0345583b6",
+    "supplement_discovery.py": "995c2874338f9864cb3685c4962291a031b6a7378ef88e2ad87158474f4a7783",
+    "digitize.py": "c5c457a59d94b85b8a0fe679b4b06f7b3c1ef05894ce59d5c992e09c8ed911bd",
+    "supplement_contents.py": "f0bdcdc5a32e6bd60a6146a418f13b19a7793a10f756a82aec48b7f488931dc4"
+  },
+  "analysis_ready": false,
+  "human_gold": false,
+  "real_statistical_agreement_claimed": false,
+  "limits": [
+    "DOCX direct body scope; drawings/complex structures partial",
+    "PDF Poppler layout text only; no OCR or automatic tables",
+    "Role/context/visual join assertions require scientific review",
+    "Real 18 candidates have no compatible linked numerical checks; six unknown statistics, twelve different target",
+    "Python socket operations denied during actual moved-package rebuild; not OS network isolation",
+    "Original V3 ledger remains unparsed; current content is a separate sidecar",
+    "Atomic publication macOS/Linux; inventory registry assets must use internal relative paths"
+  ]
+}

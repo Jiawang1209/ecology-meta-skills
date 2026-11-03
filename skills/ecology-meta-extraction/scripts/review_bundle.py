@@ -43,8 +43,10 @@ def init(path, figures, out):
 
 def build(path, out):
     if out.exists():raise ValueError('Output directory already exists: '+str(out))
-    path=path.resolve();manifest=load(path);analysis=assess(manifest,path.parent)
-    registries=assess_bindings(manifest,analysis['extraction'],path.parent)
+    path=path.resolve();manifest=load(path)
+    extraction_input=load(pinned(manifest.get('extraction'),path.parent,'extraction'))
+    registries=assess_bindings(manifest,extraction_input,path.parent)
+    analysis=assess(manifest,path.parent)
     out=out.absolute();out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.ecology-review-',dir=out.parent) as temporary:
         stage=Path(temporary)/'package';stage.mkdir();(stage/'sources').mkdir();(stage/'inputs').mkdir()
@@ -103,6 +105,9 @@ def build(path, out):
             write_report(audit(extraction,extraction_path.parent,extra_records=audit_records),stage/'evidence-audit',write_csv)
         (stage/'build.log').write_text(log.getvalue().replace(str(stage),'.'),encoding='utf-8')
         save_new(stage/'linkage.json',portable_manifest)
+        if any('attachment_content' in summary for summary in supplement_summaries):
+            from supplement_content_bundle import crosscheck
+            crosscheck(supplement_summaries,stage/'linkage.json',stage)
         rows=analysis['linked_estimates'];columns=sorted({k for r in rows for k in r})
         write_csv(stage/'linked-estimates.csv',columns or ['figure_id','figure_group_id','observation_id','mean_estimate'],rows)
         evidence_rows=analysis['link_evidence']
@@ -131,8 +136,13 @@ def build(path, out):
         lines.extend(['','## Unlinked or excluded groups',''])
         lines.extend('- '+r['figure_id']+'/'+r['figure_group_id']+' ['+r['status']+']: '+r['reason'] for r in analysis['unlinked'])
         if supplement_summaries:
-            lines.extend(['','## Supplements — contents unparsed','',
-                          'Files/archives and directory names are registered only. No attachment statistics or review states were promoted.'])
+            has_content=any('attachment_content' in summary for summary in supplement_summaries)
+            if has_content:
+                lines.extend(['','## Supplements — immutable V3.0 registration snapshot','',
+                              'The registry retains its historical unparsed content status. Current reading scope, replay results and candidate coverage appear in the Attachment content sections below. No attachment statistics or review states were promoted.'])
+            else:
+                lines.extend(['','## Supplements — contents unparsed','',
+                              'Files/archives and directory names are registered only. No attachment statistics or review states were promoted.'])
             for summary in supplement_summaries:
                 lines.append('- '+summary['paper_id']+': [registry]('+summary['registry']['path']+'); downloaded '+str(summary['downloaded'])
                              +'; failed '+str(summary['failed'])+'; unresolved '+str(summary['unresolved'])
@@ -140,7 +150,10 @@ def build(path, out):
                 for record in summary['records']:
                     label=str(record.get('filename') or record['label'])
                     if record.get('file_path'):label='['+label+']('+record['file_path']+')'
-                    lines.append('  - '+record['record_id']+' ['+record['status']+']: '+label+'; unparsed')
+                    lines.append('  - '+record['record_id']+' ['+record['status']+']: '+label+('; historical registry status: unparsed' if has_content else '; unparsed'))
+            if has_content:
+                from supplement_content_bundle import markdown
+                lines.extend(markdown(supplement_summaries))
         lines.extend(['','## Open extraction issues',''])
         lines.extend('- '+i['issue_id']+' ['+i['severity']+']: '+i['message'] for i in extraction['issues'] if i['status']=='open')
         lines.extend(['','## Checks to review',''])
@@ -168,11 +181,17 @@ def main():
     p=sub.add_parser('add-supplements',help='Copy linkage to a new manifest with an explicit article/study supplement binding')
     p.add_argument('input',type=Path);p.add_argument('registry',type=Path);p.add_argument('--source-id',required=True);p.add_argument('--study-id',action='append',required=True)
     p.add_argument('--reason',required=True);p.add_argument('--reviewer',required=True);p.add_argument('--source-checked',action='store_true');p.add_argument('--out',type=Path,required=True)
+    p=sub.add_parser('add-candidates',help='Attach a verified B3 sidecar to an existing explicit supplement binding')
+    p.add_argument('input',type=Path);p.add_argument('candidates',type=Path);p.add_argument('--source-id',required=True)
+    p.add_argument('--reason',required=True);p.add_argument('--reviewer',required=True);p.add_argument('--source-checked',action='store_true');p.add_argument('--out',type=Path,required=True)
     args=parser.parse_args()
     try:
         if args.command=='init':init(args.extraction,args.figure,args.out)
         elif args.command=='build':build(args.input,args.out)
-        else:add_supplements(args.input,args.registry,args.source_id,args.study_id,args.reason,args.reviewer,args.out,args.source_checked)
+        elif args.command=='add-supplements':add_supplements(args.input,args.registry,args.source_id,args.study_id,args.reason,args.reviewer,args.out,args.source_checked)
+        else:
+            from supplement_content_bundle import add
+            add(args.input,args.candidates,args.source_id,args.reason,args.reviewer,args.out,args.source_checked)
     except (OSError,ValueError,TypeError,KeyError) as exc:
         print('ERROR: '+str(exc),file=sys.stderr);return 1
     return 0

@@ -1,4 +1,4 @@
 interface:
   display_name: "生态学 Meta 文献取数"
-  short_description: "生态学 Meta 正文取数、线性图估计及公开附件登记，生成可追溯复核包"
-  default_prompt: "请使用 $ecology-meta-extraction，根据研究目标解析论文、关联线性图估计或发现登记公开附件，输出可追溯数据与复核包；附件内容未解析时明确保留未知。"
+  short_description: "生态学 Meta 正文取数、线性图估计及附件读取，生成可追溯复核包"
+  default_prompt: "请使用 $ecology-meta-extraction，根据研究目标提取正文、线性图估计或附件候选，保留原始出处、统计身份及未决项，输出可移动复核包。"

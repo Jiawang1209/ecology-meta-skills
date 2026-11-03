@@ -69,3 +69,18 @@
 - 83个输入及v1固定90文件SHA不变；最终候选SHA不变。原19观测/图形估计/引文审计未写回，B4继续打包核验。
 - 证据：b3-implementation.report、b3-spec-review.md、b3-quality-review.md、b3-curation/CURATION-REPORT.md及相关初稿/RED日志（均在work/v3.1-20261104/）。
 - 提交主题：`feat: validate source-bound supplement candidates and crosschecks`。
+
+## 2026-11-04 B4：接入可移动包与关闭有限goal
+
+- 入口：B3 `eba7219`；唯一生产owner b4_implementer，worktree codex/v31-b4-bundles；主流程同步skill/指南/示例与验收记录。
+- 新增supplement_content_bundle.py，扩展review_bundle.py/supplement_bundle.py及7项集成测试。初次RED为缺失add-candidates；最后加强负例隔离和实际错误断言，未复用受篡改输入。
+- 可选candidate_artifact仅接入已有同论文/source/study绑定；按verified allowlist复制源链，深层字节/hash不变，portable linkage保存后重算crosscheck。旧manifest无optional field不触发内容读取依赖。
+- b4_spec_review、b4_quality_review独立通过。另有orphan association、越界study、仅更新文件SHA掩盖科学内容修改和symlink负例，均拒绝且不发布输出。
+- 五篇owner v1-initial及根工作区v2-root-integration/v3-final分别保存；根最终五案构建、真实移根后包内离线重建全部成功。检查Python socket连接禁用，不宣称OS网络隔离；工具/Poppler仍为本地外部依赖。
+- 最终根全量196 tests OK，56.197s，无跳过；无site-packages 196项OK，28.636s，执行150/跳过46图像依赖项。日志b4-final-tests.log、b4-final-no-site-tests.log。
+- 根最终v3-final：五包228文件项/63本地Markdown链接有效；原197文件SHA不变；19observations、9estimates、21open/6blocking、10quote未决均保持，全部analysis_ready=false。11节点coverage/18候选/6未知±/12非目标，真实checks=0。
+- 独立v31_skill_forward_test不读tests/旧转录，按新入口完成普通DOCX→候选→显式临时映射→包→移根离线重建；输入7文件哈希、28移动文件字节保留。10checks equal3/missing5/incomparable2；旧模拟protocol/target差异和4组引文失败如实保留，非人工金标准。
+- 行为试跑19命令中两非零均保留：自建socket封装器失败（另存修正版后成功）、预期strict audit exit1；没有skill CLI意外失败。完整报告forward-test-output/report.md。
+- 据实测摩擦补完整模拟候选/映射JSON、未分层原计数保留说明；仅有sidecar的新首页明确旧unparsed是V3.0历史快照。旧无sidecar呈现不变，质量增量复核通过；最终review_bundle.py SHA550cc8d133119f7ca9ac2852ac4290f802f97d2e972af368902da357b1e0aadb。
+- skill静态验证、示例JSON/本地链接及Git空白检查通过。公开验收及机器汇总在docs/validation/2026-11-04-v3.1-supplement-content.md、v31-20261104/summary.json；原论文/失败/初稿/各版包均留work。
+- 本批提交主题：`feat: package supplement candidates in portable reviews`。最终提交后将原生goal标complete；后续人工参考集/统计综合不自动继续，不push/部署/全局安装。

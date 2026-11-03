@@ -80,3 +80,9 @@ source_unreadable/page_mismatch等审计状态。对于PDF图注，文字提取�
 
 这个包始终analysis_ready=false。结构一致性无法证明选对土层、处理、年份或独立实验；读者必须据原文判断。
 正式使用需研究者复核纳入标准、计数范围、共享对照、图形估计精度及统计依赖。
+
+## 附件内容（V3.1可选）
+
+已有V3.0附件绑定时，可按[附件内容指南](supplement-contents.md)用`add-candidates`添加同一论文的候选artifact。
+build保留其完整读取来源链，在包内重新派生对照；V3.0登记仍是未解析的历史快照，最新读取scope和候选另外显示。
+候选不会改写原observations、issues、图形估计或引文审计状态。移动包后仍可用包内linkage.json重新build。

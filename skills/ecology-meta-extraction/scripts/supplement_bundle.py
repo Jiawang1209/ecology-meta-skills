@@ -30,7 +30,11 @@ def assess_bindings(manifest,extraction,base):
         checked_review(entry.get('review'),'Supplement binding')
         key=article['sha256']
         if key in seen:raise ValueError('Select one registry version per paper; retain earlier versions as history')
-        seen.add(key);checked.append(dict(entry=entry,path=path,data=registry))
+        content=None
+        if 'candidate_artifact' in entry or 'candidate_association' in entry:
+            from supplement_content_bundle import assess_content
+            content=assess_content(entry,registry,base)
+        seen.add(key);checked.append(dict(entry=entry,path=path,data=registry,content=content))
     return checked
 
 
@@ -49,7 +53,9 @@ def add(linkage,registry,source_id,study_ids,reason,reviewer,out,source_checked=
     def relocate(ref):ref['path']=source_reference((linkage.parent/ref['path']).resolve(),out.resolve().parent)
     relocate(snapshot['extraction'])
     for f in snapshot.get('figures',[]):relocate(f['config'])
-    for s in snapshot['supplements']:relocate(s['registry'])
+    for s in snapshot['supplements']:
+        relocate(s['registry'])
+        if 'candidate_artifact' in s:relocate(s['candidate_artifact'])
     save_new(out,snapshot)
 
 
@@ -62,6 +68,11 @@ def package(checked,portable_manifest,stage,copy_source):
             asset['path']=source_reference(copied,folder)
         path=folder/'supplements.json';save_new(path,registry);validate_registry(path)
         binding=copy.deepcopy(item['entry']);binding['registry']={'path':str(path.relative_to(stage)),'sha256':digest(path)}
+        content=None
+        if item.get('content') is not None:
+            from supplement_content_bundle import package_content
+            content=package_content(item,folder,stage)
+            binding['candidate_artifact']=content['candidate_artifact']
         portable_manifest.setdefault('supplements',[])[index-1]=binding
         assets={a['asset_id']:a for a in registry['assets']};record_views=[]
         for record in registry['records']:
@@ -77,4 +88,5 @@ def package(checked,portable_manifest,stage,copy_source):
             source_count=len(registry['origins']),
             archive_memberships=registry.get('archive_memberships',[]),content_status='unparsed',
             records=record_views))
+        if content is not None:summaries[-1]['attachment_content']=content
     return summaries

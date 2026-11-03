@@ -1,0 +1,96 @@
+# V3.1：附件内容、候选与核对
+
+用于已经取得并通过V3.0校验的附件。输出独立的内容清单、读取快照及候选ledger，逐层保存来源和哈希。
+本批支持普通/嵌套ZIP、DOCX直接body文字/物理表格和PDF布局文字。图片、OCR、任意Office格式及自动科学语义分类不在此模式。
+
+## 1. 离线内容清单
+
+```bash
+python3 <skill-dir>/scripts/supplement_contents.py inventory work/retrieval/supplements.json --out work/contents
+python3 <skill-dir>/scripts/supplement_contents.py validate work/contents/contents.json
+```
+
+登记资产必须为登记目录内的相对路径；输入使用原retrieval登记，不直接使用旧review包中跨目录的asset引用。
+清单复制原登记/资产字节，物化归档节点为哈希文件名；node_id、parent_id、原成员名、record/asset、depth、SHA与bytes可追溯。
+Office是文档叶子，不把其XML成员当成论文附件表。未下载记录显式skipped，未支持格式保持unsupported。
+
+默认32MiB/member、128MiB内容检查总量、200项（含目录/Office内部项）、深度3、压缩比200；CLI显式调整但仍有硬上限。
+这不是整个进程或V3来源快照的内存/大小上限。拒绝路径穿越、重复、链接、加密、CRC错误和超限；整次失败不发布半成品。
+原子防覆盖发布支持macOS/Linux。所有输出目录必须全新；保留失败日志和旧输出，不覆盖后重跑。
+validate从原登记字节重放整棵树，不只相信用户可编辑的node哈希；它不是防止所有来源和pin同时被替换的真实性签名。
+
+## 2. 带物理定位读取
+
+```bash
+python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.json --out work/readings
+python3 <skill-dir>/scripts/supplement_contents.py validate-readings work/readings/readings.json
+```
+
+readings内复制完整contents快照，引用为内部相对路径。读取记录固定node_id/source SHA/reading_id，review初始unreviewed。
+DOCX保留直接body段落、物理table/row/cell、gridSpan/vMerge/gridBefore等。索引均从1开始，不能用计算grid列替换物理cell，不能填充合并/空格；DOCX没有渲染页码。
+绘图、嵌套表、修订、其他story等给partial范围；不声称读到了其中数字。XML仅支持UTF-8及既定Word命名空间，损坏/超限有明确read_error。
+PDF依赖已装pdfinfo/pdftotext（Poppler）；封面算物理p1，每页保存layout_text和1-based行，保留空白/行界。不是自动PDF表格，不做OCR/图数字化。
+
+验证要看validated和逐节点replay_verified。缺工具、读取错误或后端版本变化不能标成validated=true；DOCX独立工作。
+同版本重放核对原文/结构；不同版本的布局差异需要保留旧快照另建新版本，不能改quote只为通过匹配。
+
+## 3. 原文约束候选
+
+```bash
+python3 <skill-dir>/scripts/supplement_candidates.py init work/readings/readings.json --out work/candidates
+```
+
+init只生成带完整readings快照的空草稿。由读者阅读后填写candidates.json的coverage、candidates和mappings；不自动识别统计量。
+首次填写可参照[完整模拟候选/映射JSON](candidate-example.md)，仅借用结构，不能照抄其数值、ID、出处或复核状态。
+每个B2节点恰有coverage，状态为pending/no_target_summary/wrong_statistic_for_target/candidates_recorded/needs_visual_review，写reason和review。
+“文字/数值表无目标摘要，但图未数字化”与“文件未读”要分开，不能由没有匹配关键词断言论文没有数据。
+
+候选结构的关键字段：
+
+| 字段 | 填写约束 |
+|---|---|
+| candidate_id、node_id、document_sha256、reading_id | 由固定B2读取定位，不可用另一附件同名文件替代 |
+| role | group_summary/central_unknown/raw_observation/correlation/model_statistic/loading/sequence/other；相关r、PCA载荷、df、序列不是组均值 |
+| summary_kind、dispersion_kind | mean/median/unknown；SD/SE/CI/unknown/none。typed mean/SD/SE限直接local角色证据，不能从跨对象图注自动提升 |
+| raw_text、evidence | 保存原转录及精确原文；语义解释仍需review。evidence_id、source身份、scope(local/cross_object)、ref和quote均必需 |
+| fields | 全部context和numeric字段都要有value/status/reason/evidence，缺值null；status为reported/not_reported/unclear |
+| review | unreviewed/source_checked/human_reviewed；已检查者必须真实署名，不能把AI改成人工复核 |
+
+context字段：outcome、group、timepoint、unit、soil_layer、sampling_depth、temperature、incubation_temperature。
+numeric字段：central、plus_minus、mean、sd、se、n、design_n、sampled_n、analysed_n。
+不明±只填plus_minus，不明中心身份只填central；mean/sd/se继续null。相应中心/mean和±/typed误差同时填写时数值必须一致。
+n只复制analysed_n；已报计数另有count_unit/scope，不能把design_n或混样芯数当analysis n。
+若仅见n=3但层级/单位/范围不明，将原计数保留在raw_text、原文证据与null字段reason中，不强行归入某一层级。
+
+证据ref可为`{kind:"docx_cell",table:1,row:2,physical_cell:3}`、`{kind:"docx_block",body_child_index:4}`或`{kind:"pdf",page:5,line_start:11,line_end:11}`。
+PDF行号是页内行，不是全文行；远处caption/header/值分别引用短quote。跨对象解释单列cross_object，不作为local数值/角色证据。
+reported numeric还需token：text、fragments（evidence_id/start/end，字符切片从0开始，end不包含）及join_reason。
+token必须覆盖原物理来源里的完整数字（支持ASCII十进制/e计数及字母后缀），不可裁掉位数、符号或指数；重复quote需quote_start明确出现位置（ref定位文字中的0-based字符偏移）。
+复杂数字格式不猜测换算。跨行拼接用精确片段，并写join_reason与visual_review(status/reviewer/reason)；保留原行，不能通用删除数字内空白。
+typed mean/sd/se另需role_evidence指向local的明确mean/SE/SD文字；这些词的匹配不是统计语义证明。
+
+```bash
+python3 <skill-dir>/scripts/supplement_candidates.py validate work/candidates/candidates.json
+python3 <skill-dir>/scripts/supplement_candidates.py compare work/candidates/candidates.json --linkage work/linkage.json --out work/crosscheck
+```
+
+linked mapping需显式observation/source/group、study/comparison/timepoint、outcome/unit及正文已报分层、reason/evidence/review。
+target_content_sha256由模块同名函数计算，仅去除extraction.sources[].path，保留数据/问题/复核状态。移动路径不会失效，改科学内容会失效。
+已知组/时点/单位/土层不符拒绝；一方已知另一方未知不可比。outcome别名需解释和证据，不证明TC=SOC或DNA=MBC。
+不确定候选用unresolved/excluded及null observation_id；未填mapping也会派生未处理记录，不自动连接。
+图形对照必须指定现有已绑定同一观测的figure_id/group，图值保持estimated，误差逐侧比较；未知单位/误差角色不当作SD/SE。
+crosscheck为派生equal/different/missing/incomparable，保留双方值及理由，不覆盖/平均/转换。equal只是精确数值相等，不是科学一致或独立性证明。
+
+## 4. 接入已有附件绑定
+
+```bash
+python3 <skill-dir>/scripts/review_bundle.py add-candidates work/linkage-v3.json work/candidates/candidates.json \
+  --source-id PDF --reason '已核对同论文来源与研究范围；候选保留未决项' \
+  --reviewer '实际agent或研究者' --out work/linkage-v31.json
+python3 <skill-dir>/scripts/review_bundle.py build work/linkage-v31.json --out work/review-v31
+```
+
+先有同论文的add-supplements绑定。候选artifact是可选引用，不改变V3.0登记的unparsed历史状态。
+包保留原ZIP、成员/读取/候选来源链与重新派生对照，首页显示未读/无目标/未知±/不可比和复核入口。
+原观测、图形估计、引文未决及analysis_ready=false保留；有新的附件数字也不自动解决旧问题。
+移动整包后用包内linkage.json再次build到新目录，检查包内文件SHA和新报告。正式meta仍需研究者确认数据角色、单位、实际分析n和统计依赖。

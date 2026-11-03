@@ -14,7 +14,7 @@ GitHub Description：
 | V2.1 | 线性图裁切、读者取点、坐标换算、QA；逐侧可见性判定及CI百分数核对 | 已修复并用新模拟图复测；估计值与作者报告值分开 |
 | V2.2 | 显式关联研究/处理/时点/分层，复制来源的统一复核包 | 已实现；5篇真实论文流程验证，数值金标准及未决项见验收 |
 | V3.0 | 公开附件发现、下载登记及复核包接入；仓库入口分开保留 | 已实现并跑通5篇；档案包只核验目录，内容未解析 |
-| V3.1 | 附件表格/数据读取，与正文及图形数值核对 | 规划中 |
+| V3.1 | 有界归档来源链、DOCX/PDF定位读取、独立候选与显式核对 | 已实现；196项测试、五篇迁移重建及使用性试跑，统计语义仍需复核 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 ## 使用首版 skill
@@ -77,8 +77,30 @@ python3 skills/ecology-meta-extraction/scripts/review_bundle.py build \
 可显式使用有主来源文档和PMCID依据的Europe PMC补充材料档案包接口，不猜出版方文件地址。
 
 review_bundle.py add-supplements将登记表绑定到明确的正文来源/研究，再build生成含证据和文件的可移动包。
-附件内容仍为unparsed，不会写入mean/sd/se/n，也不会自动解决已有科学问题。ZIP目录名匹配不等于成员内容解析。
+V3.0登记快照保持unparsed，不会写入mean/sd/se/n，也不会自动解决已有科学问题。ZIP目录名匹配不等于成员内容解析。
 本次5篇的直接PMC文件链接返回验证页，实际取得的是5个Europe PMC档案包；详见V3.0验收。
+
+## 附件实际读取与候选
+
+按[V3.1指南](skills/ecology-meta-extraction/references/supplement-contents.md)，从已校验的retrieval登记建立新目录：
+
+```bash
+python3 skills/ecology-meta-extraction/scripts/supplement_contents.py inventory \
+  work/supplement-retrieval/supplements.json --out work/contents
+python3 skills/ecology-meta-extraction/scripts/supplement_contents.py read \
+  work/contents/contents.json --out work/readings
+python3 skills/ecology-meta-extraction/scripts/supplement_candidates.py init \
+  work/readings/readings.json --out work/candidates
+```
+
+ZIP按源字节重放并保留父子链；DOCX保留物理表/行/格，PDF保留物理页和布局行。PDF需已有Poppler，
+DOCX用标准库；原子防覆盖发布支持macOS/Linux。图片、复杂Word结构和其他格式保留未读范围，不自动OCR或猜数据。
+读者据原文填写候选、精确证据/数字片段及显式映射，再validate/compare；init成功只说明空草稿已生成。
+不明中心数和±保留原样，不能自动变mean/SE；跨行数字须明确视觉拼接。候选独立于旧观测，
+add-candidates将其接入已有论文/研究附件绑定，build生成可移动复核包和派生对照，仍analysis_ready=false。
+
+当前五篇的内容清单已确认是3份DOCX和2份PDF（其中一篇嵌套ZIP）。附件目标数字不是每篇都有；
+S5六组Shannon中心数/±的统计身份仍未定，S3十二条mean±SE不属于旧Shannon目标。人工科学复核仍未完成。
 
 ## 数据工具快速试用
 
@@ -131,6 +153,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
+当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。
 相关工具选型见 [GitHub 调研记录](docs/related-projects.md)。
 首版检查及限制见 [验证记录](docs/validation/2026-11-02-v1.md)。
 真实PDF的数值核对、边界和未决问题见 [3篇论文试测](docs/validation/2026-11-02-real-paper-pilot.md)。
@@ -140,4 +163,5 @@ python3 -m unittest discover -s tests -v
 遮挡端点/CI百分数修复及4张新图复测见 [V2.1验收](docs/validation/2026-11-03-v2.1-endpoint-ci.md)。
 正文/图形关联、可移动包与5篇真实论文验证见 [V2.2验收](docs/validation/2026-11-03-v2.2-review-bundle.md)。
 附件发现、公开获取与登记接入见 [V3.0验收](docs/validation/2026-11-03-v3-supplements.md)。
+附件内容/候选、五篇离线迁移、独立试跑及保留边界见 [V3.1验收](docs/validation/2026-11-04-v3.1-supplement-content.md)。
 测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。
