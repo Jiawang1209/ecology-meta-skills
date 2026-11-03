@@ -52,3 +52,20 @@
 - 新独立读者 independent_s5_s3_check 在不看旧转录下读18 cells；交付后中心/误差/字母均一致。12个S3原单元格有小数跨行，原始字符串不同；明确拼接后相同，保留初次严格比较和两份原稿，不用通用去空白规则“修正”数字。
 - 证据：work/v3.1-20261104/independent-121/independent-first-draft.json、cross-reader-comparison.json、cross-reader-comparison-with-wraps.json。这是模型交叉核对，不是human gold。
 - B3将独立录入候选及角色/映射，不改原19观测。提交主题：`feat: read pinned supplement text with physical locators`。
+
+## 2026-11-04 B3：来源约束候选与显式对照
+
+- 入口：B2 `687d195`；唯一生产owner b3_implementer，worktree codex/v31-b3-candidates。另由b3_real_case_curator只写work下的独立curation脚本/版本目录。
+- 新增supplement_candidates.py及测试；init/validate/compare使用自包含B2来源、精确物理quote和numeric slices。程序只验证声明及字面出处，不证明统计角色/语义。
+- typed mean/SD/SE需要local角色证据，中心数和±独立存储；n只兼容analysed_n；显式组/时点/单位/分层不符拒绝，未知则不可比；图形右值保留estimated身份和逐侧误差，不做平均/转换。
+- 对照对象固定target_content_sha256：仅去除extraction.sources[].path后的canonical内容指纹。避免新增附件绑定导致整份linkage哈希循环；数据/问题/复核状态改变仍失效。报告另外保留实际文件哈希。
+- RED→GREEN：初轮13项，补齐typed pair内部一致性、source DOI、V2真实端点键与estimated标记、双向分层未知、未知图单位、未映射候选等。
+- 规格审查发现反向分层未知及未知图单位仍被比较，已修复复查；质量审查抓到短quote可将10裁成1的P1及指数/Unicode负号变体，暂停提交，改为完整物理来源span检查后复查通过。初审、旧模块、探针和失败日志全部保留。
+- 最终28项新增测试；主流程全回归189 tests OK，59.478s（b3-integration-source-boundary.log）。此前174/184/185等运行仅作历史证据，不冒称最终版验收。
+- 最终module SHA d208f64214265289ac7a116a80c3662f8d4e7f3a084d82eb30f7f034772fd7dd；规格再验和质量复查均绑定此版本，28focused与5份实际artifact均通过。
+- 五篇真实artifact：work/v3.1-20261104/b3-curation/v2-final/<PMCID>/candidates.json。共11节点覆盖；121含18候选：S5六条center/±unknown、6 unresolved，S3十二条mean±SE为非旧Shannon目标、12 excluded；所有n层级null。其余4篇无目标数字摘要表，图未digitize、不能排除图中数字。
+- v2原生成报告对应旧实现哈希，最终实现重验另存b3-spec-final-validation-source-boundary.json、b3-quality-final-validation.json、b3-real-source-boundary.report；不回写旧curation原稿或伪造原运行版本。
+- 真实checks=0，不能说新旧统计数值一致；模拟正例实际验证equal/different/missing/incomparable及图形端点路径。18 cells的独立模型转录一致也不等于人工金标准。
+- 83个输入及v1固定90文件SHA不变；最终候选SHA不变。原19观测/图形估计/引文审计未写回，B4继续打包核验。
+- 证据：b3-implementation.report、b3-spec-review.md、b3-quality-review.md、b3-curation/CURATION-REPORT.md及相关初稿/RED日志（均在work/v3.1-20261104/）。
+- 提交主题：`feat: validate source-bound supplement candidates and crosschecks`。
