@@ -1,0 +1,258 @@
+{
+  "digitization_version": "1.1",
+  "source": {
+    "path": "input.png",
+    "sha256": "5b1c012c93fa6f1da1d782c99fdef08b91cd9661e752ed58cb59fc3e36d9b1e2",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "5b1c012c93fa6f1da1d782c99fdef08b91cd9661e752ed58cb59fc3e36d9b1e2",
+    "width": 900,
+    "height": 720
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "5b1c012c93fa6f1da1d782c99fdef08b91cd9661e752ed58cb59fc3e36d9b1e2",
+    "width": 900,
+    "height": 720,
+    "crop": [
+      0,
+      0,
+      900,
+      720
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 3",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          106,
+          611
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          106,
+          86
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          106,
+          479
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          106,
+          348
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          106,
+          217
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 2
+  },
+  "error": {
+    "type": "CI",
+    "confidence_level": 95,
+    "confidence_level_unit": "percent",
+    "evidence": [
+      {
+        "locator": "image footer; also provided companion caption.txt",
+        "quote": "Bars show means and 95% confidence intervals."
+      }
+    ],
+    "note": "Explicit supplied companion caption.txt read for figure/panel identity and 95% CI definition; image footer visually corroborates confidence level. No automated OCR used."
+  },
+  "pixel_uncertainty": 1.5,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "observation_id": null,
+      "mean_pixel": [
+        220,
+        423
+      ],
+      "lower_pixel": [
+        220,
+        449
+      ],
+      "upper_pixel": [
+        220,
+        384
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured lower vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured upper vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        }
+      }
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "observation_id": null,
+      "mean_pixel": [
+        345,
+        311
+      ],
+      "lower_pixel": [
+        345,
+        330
+      ],
+      "upper_pixel": [
+        345,
+        281
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured lower vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured upper vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        }
+      }
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "observation_id": null,
+      "mean_pixel": [
+        470,
+        380
+      ],
+      "lower_pixel": [
+        470,
+        410
+      ],
+      "upper_pixel": [
+        470,
+        338
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured lower vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured upper vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        }
+      }
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "observation_id": null,
+      "mean_pixel": [
+        595,
+        242
+      ],
+      "lower_pixel": [
+        595,
+        265
+      ],
+      "upper_pixel": [
+        595,
+        208
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured lower vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured upper vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        }
+      }
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "observation_id": null,
+      "mean_pixel": [
+        720,
+        341
+      ],
+      "lower_pixel": [
+        720,
+        376
+      ],
+      "upper_pixel": [
+        720,
+        296
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured lower vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "uncapped_endpoint",
+          "note": "Clear unobscured upper vertical shaft terminus; no letters or white masks touch it.",
+          "style_evidence": "All five error bars in this same panel lack caps at both ends, and all ten endpoints are clear and away from lettering; consistent uncapped style."
+        }
+      }
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "cold-a independent digitization agent",
+    "notes": "Agent visually checked unmarked original and initial QA overlay. All five bar-top means and all ten individual shaft endpoints align. Every error bar is genuinely uncapped by consistent unobscured same-panel style, with no lettering nearby; each endpoint selected independently, no symmetry assumed. Calibrations and three check ticks align on the nonzero linear 10-to-50 axis. Explicit companion caption provides Figure 3A identity and 95% CI; visible footer corroborates. Agent source checking only, no human review. No coordinate corrections or external scoring."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "first_image_inspection_start_utc": "2026-11-03T02:13:13.940925+00:00",
+  "start_epoch_seconds": 1793671993.941141,
+  "after_original_and_overlay_qa_utc": "2026-11-03T02:13:44.391448+00:00",
+  "end_epoch_seconds": 1793672024.3916779,
+  "elapsed_seconds_including_model_and_tool_waits": 30.450536966323853,
+  "elapsed_seconds": 30.450536966323853
+}

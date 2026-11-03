@@ -1,0 +1,324 @@
+{
+  "date": "2026-11-03",
+  "cases": [
+    {
+      "id": "H01",
+      "width": 900,
+      "height": 720,
+      "records": [
+        {
+          "group_id": "G0",
+          "mean": 22.7,
+          "lower": 20.9,
+          "upper": 25.3,
+          "lower_error": 1.8,
+          "upper_error": 2.6,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G1",
+          "mean": 36.2,
+          "lower": 34.1,
+          "upper": 39.300000000000004,
+          "lower_error": 2.1,
+          "upper_error": 3.1,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": false
+          }
+        },
+        {
+          "group_id": "G2",
+          "mean": 28.4,
+          "lower": 26.799999999999997,
+          "upper": 30.7,
+          "lower_error": 1.6,
+          "upper_error": 2.3,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G3",
+          "mean": 40.8,
+          "lower": 38.4,
+          "upper": 43.5,
+          "lower_error": 2.4,
+          "upper_error": 2.7,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": false
+          }
+        },
+        {
+          "group_id": "G4",
+          "mean": 32.6,
+          "lower": 30.900000000000002,
+          "upper": 35.9,
+          "lower_error": 1.7,
+          "upper_error": 3.3,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        }
+      ],
+      "error_type": "CI",
+      "confidence_level": 90,
+      "supported": true,
+      "image": "trials/H01/input.png",
+      "sha256": "e79bd5be2da79103090135053d783b7a6b44df9177e711eb05fad0fb2d94f639",
+      "genuinely_uncapped": false
+    },
+    {
+      "id": "H02",
+      "width": 900,
+      "height": 720,
+      "records": [
+        {
+          "group_id": "G0",
+          "mean": 24.3,
+          "lower": 22.3,
+          "upper": 27.2,
+          "lower_error": 2.0,
+          "upper_error": 2.9,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G1",
+          "mean": 32.8,
+          "lower": 31.4,
+          "upper": 35.0,
+          "lower_error": 1.4,
+          "upper_error": 2.2,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G2",
+          "mean": 27.6,
+          "lower": 25.3,
+          "upper": 30.700000000000003,
+          "lower_error": 2.3,
+          "upper_error": 3.1,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G3",
+          "mean": 38.1,
+          "lower": 36.300000000000004,
+          "upper": 40.6,
+          "lower_error": 1.8,
+          "upper_error": 2.5,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G4",
+          "mean": 30.5,
+          "lower": 27.9,
+          "upper": 33.9,
+          "lower_error": 2.6,
+          "upper_error": 3.4,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        }
+      ],
+      "error_type": "CI",
+      "confidence_level": 95,
+      "supported": true,
+      "image": "trials/H02/input.png",
+      "sha256": "5b1c012c93fa6f1da1d782c99fdef08b91cd9661e752ed58cb59fc3e36d9b1e2",
+      "genuinely_uncapped": true
+    },
+    {
+      "id": "H03",
+      "width": 450,
+      "height": 360,
+      "records": [
+        {
+          "group_id": "G0",
+          "mean": 26.8,
+          "lower": 24.900000000000002,
+          "upper": 29.6,
+          "lower_error": 1.9,
+          "upper_error": 2.8,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G1",
+          "mean": 35.3,
+          "lower": 32.599999999999994,
+          "upper": 38.8,
+          "lower_error": 2.7,
+          "upper_error": 3.5,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G2",
+          "mean": 21.7,
+          "lower": 20.2,
+          "upper": 24.0,
+          "lower_error": 1.5,
+          "upper_error": 2.3,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G3",
+          "mean": 41.2,
+          "lower": 39.0,
+          "upper": 44.1,
+          "lower_error": 2.2,
+          "upper_error": 2.9,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G4",
+          "mean": 31.4,
+          "lower": 29.0,
+          "upper": 34.6,
+          "lower_error": 2.4,
+          "upper_error": 3.2,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        }
+      ],
+      "error_type": "CI",
+      "confidence_level": 99,
+      "supported": true,
+      "image": "trials/H03/input.png",
+      "sha256": "674f236610ff1d0208bce3b35106fda0ac9c893f21186a49994fc28ad75e4253",
+      "genuinely_uncapped": false
+    },
+    {
+      "id": "H04",
+      "width": 900,
+      "height": 720,
+      "records": [
+        {
+          "group_id": "G0",
+          "mean": 23.9,
+          "lower": 21.7,
+          "upper": 27.099999999999998,
+          "lower_error": 2.2,
+          "upper_error": 3.2,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G1",
+          "mean": 33.2,
+          "lower": 31.500000000000004,
+          "upper": 35.800000000000004,
+          "lower_error": 1.7,
+          "upper_error": 2.6,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G2",
+          "mean": 29.7,
+          "lower": 27.3,
+          "upper": 33.0,
+          "lower_error": 2.4,
+          "upper_error": 3.3,
+          "visible": {
+            "mean": true,
+            "lower": false,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G3",
+          "mean": 39.6,
+          "lower": 37.7,
+          "upper": 42.4,
+          "lower_error": 1.9,
+          "upper_error": 2.8,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        },
+        {
+          "group_id": "G4",
+          "mean": 31.1,
+          "lower": 29.1,
+          "upper": 33.800000000000004,
+          "lower_error": 2.0,
+          "upper_error": 2.7,
+          "visible": {
+            "mean": true,
+            "lower": true,
+            "upper": true
+          }
+        }
+      ],
+      "error_type": "CI",
+      "confidence_level": null,
+      "supported": true,
+      "image": "trials/H04/input.png",
+      "sha256": "3a5c117a446ba409f8f243ed876c1b1dc7bd7d9d246e2fabe245608c566846f7",
+      "genuinely_uncapped": false
+    }
+  ],
+  "accuracy_rules": {
+    "mean_absolute_error_range_fraction": 0.01,
+    "sided_error_absolute_error_range_fraction": 0.015
+  },
+  "limits": "Four new single-template synthetic holdouts, one reading each, no population accuracy estimate.",
+  "skill_commit": "0043796f0b09873baf2bd71c785f313408fadf50",
+  "implementation_state": "Baseline commit plus working-tree changes frozen by pre-trial-hashes.json."
+}

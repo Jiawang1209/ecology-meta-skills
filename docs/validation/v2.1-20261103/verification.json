@@ -1,0 +1,33 @@
+{
+  "full_tests": {
+    "total": 78,
+    "passed": 78,
+    "skipped": 0
+  },
+  "no_site": {
+    "total": 78,
+    "passed": 47,
+    "skipped": 31
+  },
+  "historical_runtime_smoke": {
+    "commands": 36,
+    "failures": 0,
+    "note": "Fixed synthetic oracle; image-only compatibility smoke, not AI extraction accuracy."
+  },
+  "public_config_replay": {
+    "initial_configs": 4,
+    "final_configs": 4,
+    "all_success": true,
+    "point_changes": 0,
+    "result_differences": "Only input_configuration_sha256 and configuration_sha256 due to relocated paths."
+  },
+  "skill_validator": "valid",
+  "historical_artifacts": "unchanged",
+  "independent_agent_review": {
+    "focused_tests": 31,
+    "score_reproduced": true,
+    "replayed_configs": 8,
+    "blocking_findings": 0,
+    "human_review": false
+  }
+}

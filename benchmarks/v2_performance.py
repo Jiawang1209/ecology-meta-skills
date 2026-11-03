@@ -172,6 +172,16 @@ def runtime(suite, out, repeats, pdf):
                 raise RuntimeError('prepare failed: ' + str(folder))
             data = json.loads((prepared/'digitization.json').read_text())
             data.update(copy.deepcopy(case['oracle_for_runtime_only']))
+            # Adapt historical coordinate-only oracles to the new figure contract.
+            # These declarations come from synthetic truth, never from AI reading;
+            # this loop measures CLI runtime only, not visual extraction accuracy.
+            data['error']['confidence_level_unit'] = 'percent'
+            for point in data['points']:
+                point['endpoint_assessment'] = {
+                    side: {'status': 'visible' if point.get(side + '_pixel') is not None else 'obscured',
+                           'basis': 'cap' if point.get(side + '_pixel') is not None else None,
+                           'note': 'Fixed synthetic oracle for runtime isolation only.'}
+                    for side in ('lower', 'upper')}
             (prepared/'digitization.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
             records.append(dict(case=case['id'], width=case['width'], height=case['height'], phase='prepare_image',
                                 repeat=repeat, warmup=repeat==0, **timing))

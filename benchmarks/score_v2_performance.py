@@ -79,6 +79,21 @@ def score(bundle, out):
         ci_ok = data['confidence_level'] == case['confidence_level']
         origin_ok = data['value_origin'] == 'digitized_estimate' and all(r['value_origin'] == 'digitized_estimate' for r in rows.values())
         units_ok = all(r['unit'] == 'mg/kg' for r in rows.values())
+        contract_checks = {}
+        if 'genuinely_uncapped' in case:
+            # V2.1 holdouts exercise explicit reader declarations as well as numbers.
+            assessment_ok = config['digitization_version'] == data['digitization_version'] == '1.1'
+            for expected in case['records']:
+                for side in ('lower', 'upper'):
+                    row = rows[expected['group_id']]
+                    status = row.get(side + '_endpoint_status')
+                    if expected['visible'][side]:
+                        expected_basis = 'uncapped_endpoint' if case['genuinely_uncapped'] else 'cap'
+                        assessment_ok &= status == 'visible' and row.get(side + '_endpoint_basis') == expected_basis
+                    else:
+                        assessment_ok &= status in ('obscured', 'uncertain')
+            ci_unit_ok = data.get('confidence_level_unit') == ('percent' if case['confidence_level'] is not None else None)
+            contract_checks = dict(assessment_correct=bool(assessment_ok), ci_unit_correct=ci_unit_ok)
         outside = sum(r['status'] == 'outside_threshold' for r in case_rows)
         summaries.append(dict(case=name, elapsed_seconds=elapsed, mean_count=len(mean_errors),
                               mean_mae=statistics.mean(mean_errors), mean_max_error=max(mean_errors),
@@ -90,7 +105,8 @@ def score(bundle, out):
                               error_type_correct=identity_ok, ci_level_correct=ci_ok,
                               expected_confidence_level=case['confidence_level'], actual_confidence_level=data['confidence_level'],
                               origin_correct=origin_ok, units_correct=units_ok,
-                              passed=not (missing or hidden_emitted or outside) and identity_ok and ci_ok and origin_ok and units_ok))
+                              **contract_checks,
+                              passed=not (missing or hidden_emitted or outside) and identity_ok and ci_ok and origin_ok and units_ok and all(contract_checks.values())))
     measured = [r for r in comparisons if r['absolute_error'] is not None]
     means = [r['absolute_error'] for r in measured if r['metric'] == 'mean']
     sides = [r for r in measured if r['metric'].endswith('_error')]
@@ -100,6 +116,8 @@ def score(bundle, out):
                                   visible_sided_mean_relative_error=statistics.mean(r['relative_error'] for r in sides),
                                   visible_sided_max_relative_error=max(r['relative_error'] for r in sides)),
                    scope='One cold reading per case, synthetic holdouts, no human gold-standard claim. Hidden values excluded from numeric accuracy and penalized separately. CI level is percentage, without rescaling reader output.')
+    if 'implementation_state' in truth:
+        summary['implementation_state'] = truth['implementation_state']
     out.mkdir(parents=True, exist_ok=False)
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
     with (out / 'accuracy-comparison.csv').open('w', newline='', encoding='utf-8') as stream:

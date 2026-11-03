@@ -1,0 +1,248 @@
+{
+  "digitization_version": "1.1",
+  "source": {
+    "path": "input.png",
+    "sha256": "674f236610ff1d0208bce3b35106fda0ac9c893f21186a49994fc28ad75e4253",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "674f236610ff1d0208bce3b35106fda0ac9c893f21186a49994fc28ad75e4253",
+    "width": 450,
+    "height": 360
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "674f236610ff1d0208bce3b35106fda0ac9c893f21186a49994fc28ad75e4253",
+    "width": 450,
+    "height": 360,
+    "crop": [
+      0,
+      0,
+      450,
+      360
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 3",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          53,
+          305
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          53,
+          43
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          53,
+          239
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          53,
+          174
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          53,
+          108
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 2
+  },
+  "error": {
+    "type": "CI",
+    "confidence_level": 99,
+    "confidence_level_unit": "percent",
+    "evidence": [
+      {
+        "locator": "Image footer",
+        "quote": "Bars show means and 99% confidence intervals."
+      }
+    ],
+    "note": "Image footer supports CI identity and 99 percent level. Companion caption.txt was read and supplied Figure 3A and group descriptions; evidence quote is also visible in source image."
+  },
+  "pixel_uncertainty": 1.5,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "observation_id": null,
+      "mean_pixel": [
+        110,
+        195
+      ],
+      "lower_pixel": [
+        110,
+        207
+      ],
+      "upper_pixel": [
+        110,
+        176
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal lower cap and connecting vertical line visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal upper cap and connecting vertical line visible."
+        }
+      }
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "observation_id": null,
+      "mean_pixel": [
+        173,
+        139
+      ],
+      "lower_pixel": [
+        173,
+        157
+      ],
+      "upper_pixel": [
+        173,
+        116
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal lower cap and connecting vertical line visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal upper cap and connecting vertical line visible."
+        }
+      }
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "observation_id": null,
+      "mean_pixel": [
+        235,
+        228
+      ],
+      "lower_pixel": [
+        235,
+        238
+      ],
+      "upper_pixel": [
+        235,
+        213
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal lower cap and connecting vertical line visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal upper cap and connecting vertical line visible."
+        }
+      }
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "observation_id": null,
+      "mean_pixel": [
+        298,
+        100
+      ],
+      "lower_pixel": [
+        298,
+        115
+      ],
+      "upper_pixel": [
+        298,
+        81
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal lower cap and connecting vertical line visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal upper cap and connecting vertical line visible."
+        }
+      }
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "observation_id": null,
+      "mean_pixel": [
+        360,
+        165
+      ],
+      "lower_pixel": [
+        360,
+        180
+      ],
+      "upper_pixel": [
+        360,
+        144
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal lower cap and connecting vertical line visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Complete horizontal upper cap and connecting vertical line visible."
+        }
+      }
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "Codex cold reader B (agent)",
+    "notes": "Unmarked original and QA overlay visually checked on original coordinate grid. All selected means, ticks and ten visible capped endpoints align; no coordinate corrections. Companion caption.txt consulted for figure/panel context and CI wording, corroborated by image footer. Synthetic source only; no human review, no n or study-design inference."
+  }
+}

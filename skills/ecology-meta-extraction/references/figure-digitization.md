@@ -1,4 +1,4 @@
-# V2.0：线性均值/误差线图数字化
+# V2.1：线性均值/误差线图数字化
 
 ## 适用范围与阅读责任
 
@@ -28,7 +28,8 @@ crop为原页面像素的[left, top, right, bottom]，左上包含、右下不�
 ## 2. 填写digitization.json
 
 prepare生成的source/page_image/panel_image元数据不手工改写。只填写目标、校准、误差身份、点位和review。
-数据格式使用digitization_version="1.0"，它是V2图像侧记录格式，不是V1提取JSON的schema_version。
+新prepare使用digitization_version="1.1"，它是图像侧记录格式，不是V1提取JSON的schema_version。
+旧1.0仍可读取，但缺少逐侧判断时输出unassessed警告；不能用降级版本绕过端点检查再声称通过新版验收。
 
 ```json
 {
@@ -38,11 +39,16 @@ prepare生成的source/page_image/panel_image元数据不手工改写。只填�
     "anchors": [{"pixel": [60, 640], "value": 5.0}, {"pixel": [60, 40], "value": 6.5}],
     "check_ticks": [{"pixel": [60, 240], "value": 6.0}], "check_tolerance_pixels": 2
   },
-  "error": {"type": "unknown", "confidence_level": null, "evidence": [], "note": "待核实图注"},
+  "error": {"type": "unknown", "confidence_level": null, "confidence_level_unit": "percent",
+            "evidence": [], "note": "待核实图注"},
   "pixel_uncertainty": 2,
   "points": [{"group_id": "CT", "group_label": "Control", "observation_id": "O_CT",
               "mean_pixel": [190, 200], "lower_pixel": null, "upper_pixel": [190, 176],
-              "missing_reason": "下端点不可见，不重建"}]
+              "missing_reason": "下端点不可见，不重建",
+              "endpoint_assessment": {
+                "lower": {"status": "obscured", "basis": null, "note": "柱体遮住下误差帽"},
+                "upper": {"status": "visible", "basis": "cap", "note": "可见完整横帽及连接竖线"}
+              }}]
 }
 ```
 
@@ -57,11 +63,30 @@ prepare生成的source/page_image/panel_image元数据不手工改写。只填�
   图轴反向时尤其注意。垂直误差端点应与均值x对齐（3像素容差）。
 - 不清楚的点填null，missing_reason解释缺口。均值缺失仍可保留可见端点，但不能计算侧误差；
   只有一侧可见时只输出该侧长度，不对称时保留两侧，不镜像、不平均。
+- 每侧endpoint_assessment必填status、basis、note，按数值lower/upper对应：
+  visible须有坐标及basis=cap或uncapped_endpoint；obscured/uncertain须坐标和basis均null并说明原因。
+  error.type=none时两侧用not_applicable及null坐标/basis，其余误差类型不能用not_applicable。
+  判断记录不是程序视觉认证，不能仅为了通过校验宣称visible。
 - error.type为SD/SE/CI/unknown/none。SD、SE、CI至少一条原图注/方法的locator和短quote，PDF可加page。
   全部evidence均指本记录source文件；相关引文的科学解释仍需读取者核查。
-  CI的confidence_level可以null，但不能默认95。未定义的误差身份保留unknown。
+  未定义的误差身份保留unknown。
+- CI的confidence_level以百分数填写：90% CI写90，confidence_level_unit写percent，不能写0.9或自动乘100。
+  非空水平在1.1中须有明确该百分数CI水平的error.evidence原文，如“90% confidence intervals”或“CI (90%)”。
+  程序识别常见英文及中文百分数CI表达并交叉核对；多个矛盾水平或无法识别的表述应核实对应引文，
+  暂无法确认则填null并说明，不编造引文来过校验，也不默认95。明确的0.9% CI可以写0.9，
+  但必须显式percent且原文确实支持0.9%；旧记录中没有单位的0到1值会拒绝，绝不静默转换。
 - pixel_uncertainty为读者声明的取点像素容差；它不是抽样不确定度。选择像素、图像分辨率、遮挡和线宽均影响估计。
   prepare默认1像素只作初值，应根据实际图像调整。
+
+### 遮挡与真正无帽误差条
+
+先在未标注原图检查端点，再看叠加图。核对竖线是否连续到真实终点、横帽是否完整、附近是否有字母/白底遮盖/柱体。
+字母下方突然终止的残余线段不是可靠端点；即使它与均值对齐、数值合理，仍需保留该侧null并标obscured或uncertain。
+不要用字母位置、对称性、邻组误差或放大插值重建隐藏端点。可见均值和另一侧继续保存。
+
+没有横帽也可能是作者实际绘图样式。若远离遮挡、终点清晰，且同图其他未遮挡误差条或原文能支持这种样式，
+可用basis=uncapped_endpoint，另填style_evidence（例如“同面板三个无遮挡组也均无横帽，竖线端点清晰”）。
+没有样式依据时标uncertain；不能把“看得到竖线末端”本身当作样式依据。
 
 ## 3. 换算与复核
 
@@ -74,7 +99,8 @@ python3 <skill-dir>/scripts/digitize.py convert work/figure/panel-prepared/digit
 
 - digitization.json：保留校准、取点及可解析来源路径的快照；results.json含来源性质、换算结果和限制。
 - data.csv：逐组mean_estimate、lower_endpoint_estimate、upper_endpoint_estimate及两侧error_estimate。
-  每行明确value_origin=digitized_estimate；error_type是经证据确认的类型或unknown。
+  每行明确value_origin=digitized_estimate；error_type是经证据确认的类型或unknown，另保留各侧status/basis/note。
+  results.json及review.md明确CI水平与percent单位，不把CI水平和像素取点容差混淆。
 - panel.png：未标注面板副本；overlay.png：均值M、下端L、上端U、校准A和核对刻度T。
   叠加图右侧增加图例，该新增区域不是取点坐标的一部分。
 - review.md：未定单位、缺失点、校准外推、误差身份和复核限制。
@@ -87,5 +113,6 @@ python3 <skill-dir>/scripts/digitize.py convert work/figure/panel-prepared/digit
 两侧误差长度与统计身份分开保存；不自动生成单个sd_estimate/se_estimate或从CI换算SE。
 
 结果不改写V1的reported值，也不改变V1中未知的实际分析n。共享对照、实验单位和统计独立性仍需原文编码。
-review只记录真实发生的复核，不能将convert成功写成human_reviewed。命令默认不完成研究者人审。
+review.status只允许unreviewed/source_checked/human_reviewed；agent实际检查可写source_checked并注明agent身份，
+不能发明agent_reviewed，也不能将convert成功写成human_reviewed。命令默认不完成研究者人审。
 原始源文件和prepared中的全页图被引用而非重新打包，移动结果前应保留并核查相应文件。

@@ -1,0 +1,8 @@
+{
+  "cli_failures": [],
+  "coordinate_corrections": [],
+  "scientific_decisions": [
+    "G1 and G3 upper endpoints left null because lettering obscures true endpoints; no reconstruction."
+  ],
+  "caption_disclosure": "Explicitly read supplied suite/H01/caption.txt; no automated OCR used."
+}

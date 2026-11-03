@@ -1,0 +1,22 @@
+{
+  "H01": {
+    "config": "trials/H01/config.json",
+    "result": "trials/H01/results.json",
+    "timing": "trials/H01/timing.json"
+  },
+  "H02": {
+    "config": "trials/H02/config.json",
+    "result": "trials/H02/results.json",
+    "timing": "trials/H02/timing.json"
+  },
+  "H03": {
+    "config": "trials/H03/config.json",
+    "result": "trials/H03/results.json",
+    "timing": "trials/H03/timing.json"
+  },
+  "H04": {
+    "config": "trials/H04/config.json",
+    "result": "trials/H04/results.json",
+    "timing": "trials/H04/timing.json"
+  }
+}

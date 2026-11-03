@@ -1,0 +1,1 @@
+No coordinate corrections after original/overlay QA. Review metadata changed from unreviewed to source_checked by agent. G2 lower endpoint null from first reading due to white-backed letter occlusion. No symmetry reconstruction. Enlargement used only for display, original coordinates preserved. No CLI failures observed.

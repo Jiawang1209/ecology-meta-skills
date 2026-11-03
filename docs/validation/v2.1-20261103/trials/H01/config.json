@@ -1,0 +1,242 @@
+{
+  "digitization_version": "1.1",
+  "source": {
+    "path": "input.png",
+    "sha256": "e79bd5be2da79103090135053d783b7a6b44df9177e711eb05fad0fb2d94f639",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "e79bd5be2da79103090135053d783b7a6b44df9177e711eb05fad0fb2d94f639",
+    "width": 900,
+    "height": 720
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "e79bd5be2da79103090135053d783b7a6b44df9177e711eb05fad0fb2d94f639",
+    "width": 900,
+    "height": 720,
+    "crop": [
+      0,
+      0,
+      900,
+      720
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 3",
+    "panel_id": "A",
+    "outcome": "Response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          106,
+          611
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          106,
+          86
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          106,
+          479
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          106,
+          348
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          106,
+          217
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 2
+  },
+  "error": {
+    "type": "CI",
+    "confidence_level": 90,
+    "confidence_level_unit": "percent",
+    "evidence": [
+      {
+        "locator": "image footer; also provided companion caption.txt",
+        "quote": "Bars show means and 90% confidence intervals."
+      }
+    ],
+    "note": "Identity and 90 percent level read from explicit supplied companion caption and confirmed against visible image footer. Figure/panel identity from companion caption, not tiny-text OCR."
+  },
+  "pixel_uncertainty": 1.5,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "observation_id": null,
+      "mean_pixel": [
+        220,
+        444
+      ],
+      "lower_pixel": [
+        220,
+        467
+      ],
+      "upper_pixel": [
+        220,
+        410
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal lower cap connected to vertical error shaft inside bar."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal upper cap connected to vertical error shaft."
+        }
+      }
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "observation_id": null,
+      "mean_pixel": [
+        345,
+        267
+      ],
+      "lower_pixel": [
+        345,
+        294
+      ],
+      "upper_pixel": null,
+      "missing_reason": "Upper true endpoint/cap is not visible beneath statistical lettering; no symmetry reconstruction.",
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal lower cap connected to vertical error shaft inside bar."
+        },
+        "upper": {
+          "status": "obscured",
+          "basis": null,
+          "note": "Shaft terminates below ab lettering without a visible true cap; capped style elsewhere prevents treating residual shaft as uncapped endpoint."
+        }
+      }
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "observation_id": null,
+      "mean_pixel": [
+        470,
+        369
+      ],
+      "lower_pixel": [
+        470,
+        390
+      ],
+      "upper_pixel": [
+        470,
+        339
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal lower cap connected to vertical error shaft inside bar."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal upper cap connected to vertical error shaft."
+        }
+      }
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "observation_id": null,
+      "mean_pixel": [
+        595,
+        206
+      ],
+      "lower_pixel": [
+        595,
+        238
+      ],
+      "upper_pixel": null,
+      "missing_reason": "Upper true endpoint/cap is not visible beneath statistical lettering; no symmetry reconstruction.",
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal lower cap connected to vertical error shaft inside bar."
+        },
+        "upper": {
+          "status": "obscured",
+          "basis": null,
+          "note": "Shaft terminates below ab lettering without a visible true cap; capped style elsewhere prevents treating residual shaft as uncapped endpoint."
+        }
+      }
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "observation_id": null,
+      "mean_pixel": [
+        720,
+        314
+      ],
+      "lower_pixel": [
+        720,
+        336
+      ],
+      "upper_pixel": [
+        720,
+        271
+      ],
+      "missing_reason": null,
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal lower cap connected to vertical error shaft inside bar."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Visible horizontal upper cap connected to vertical error shaft."
+        }
+      }
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "cold-a independent digitization agent",
+    "notes": "Agent visually checked original image, 2x display enlargement, original again, and QA overlay. Calibrations align with 10 and 50; three intermediate ticks align. All bar-top means and visible individual caps align. G1/G3 upper endpoints remain null because statistical lettering masks their true ends. Explicit supplied companion caption establishes Figure 3A, unit and 90% CI; image footer corroborates CI text. This is agent source checking, not human review. No coordinate corrections after overlay and no external score consulted."
+  }
+}

@@ -43,6 +43,8 @@ class DigitizeTests(unittest.TestCase):
 
     def configured(self):
         data = self.prepare()
+        # Original regression cases intentionally exercise the supported legacy format.
+        data['digitization_version'] = '1.0'
         data['target'] = {'figure_id': 'Figure 1', 'panel_id': 'A', 'outcome': 'Synthetic response', 'unit': 'mg/kg'}
         data['y_axis'] = {'scale': 'linear', 'orientation': 'vertical',
                           'anchors': [{'pixel': [20, 250], 'value': 0}, {'pixel': [20, 50], 'value': 100}],
@@ -54,6 +56,157 @@ class DigitizeTests(unittest.TestCase):
                            'mean_pixel': [100, 170], 'lower_pixel': [100, 180], 'upper_pixel': [100, 160],
                            'missing_reason': ''}]
         return data
+
+    def configured_v11(self):
+        data = self.configured_once()
+        data['digitization_version'] = '1.1'
+        data['points'][0]['endpoint_assessment'] = {
+            side: {'status': 'visible', 'basis': 'cap', 'note': 'Clearly visible horizontal cap.'}
+            for side in ('lower', 'upper')}
+        return data
+
+    def ci(self, data, level=90, quote='Means with 90% confidence intervals.'):
+        data['error'].update(type='CI', confidence_level=level, confidence_level_unit='percent',
+                             evidence=[{'locator': 'Figure caption', 'quote': quote}])
+        return data
+
+    def test_prepare_uses_assessed_version_and_percent_unit(self):
+        data = self.prepare()
+        self.assertEqual(data['digitization_version'], '1.1')
+        self.assertEqual(data['error']['confidence_level_unit'], 'percent')
+
+    def test_ci_fraction_is_rejected_without_silent_rescaling(self):
+        data = self.ci(self.configured_once(), level=0.9)
+        data['error'].pop('confidence_level_unit')
+        result, _, out = self.convert(data, 'ambiguous-ci')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('percent', result.stderr)
+        self.assertFalse(out.exists())
+        self.assertEqual(json.loads(self.path.read_text())['error']['confidence_level'], 0.9)
+
+    def test_ci_percent_must_agree_with_confidence_quote(self):
+        for index, (level, quote) in enumerate([(0.9, '90% CI'), (95, '90% confidence intervals'),
+                                                (90, 'confidence level of 95 percent'),
+                                                (90, '95％置信区间')]):
+            data = self.ci(self.configured_v11(), level, quote)
+            result, _, out = self.convert(data, 'ci-mismatch-' + str(index))
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('confidence', result.stderr)
+            self.assertFalse(out.exists())
+
+    def test_ci_percentage_display_and_low_percentage_are_explicit(self):
+        for index, (level, quote) in enumerate([(90, '90% confidence intervals'),
+                                               (90, 'CI (90%)'), (90, '置信水平为90%'),
+                                               (0.9, '0.9% CI')]):
+            result, report, out = self.convert(self.ci(self.configured_v11(), level, quote), 'ci-valid-' + str(index))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(report['confidence_level'], level)
+            self.assertEqual(report['confidence_level_unit'], 'percent')
+            self.assertIn(str(level) + '%', (out / 'review.md').read_text())
+
+    def test_v11_ci_requires_unit_and_explicit_level_evidence(self):
+        cases = []
+        data = self.ci(self.configured_v11());data['error'].pop('confidence_level_unit');cases.append(data)
+        data = self.ci(self.configured_v11(), quote='Means and confidence intervals.');cases.append(data)
+        data = self.ci(self.configured_v11());data['error']['confidence_level_unit'] = 'probability';cases.append(data)
+        for index, data in enumerate(cases):
+            self.assertNotEqual(self.convert(data, 'ci-incomplete-' + str(index))[0].returncode, 0)
+        data = self.ci(self.configured_v11(), level=None, quote='Means and confidence intervals.')
+        result, report, _ = self.convert(data, 'unknown-ci')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIsNone(report['confidence_level'])
+
+    def test_assessment_rejects_obscured_or_uncertain_coordinates(self):
+        for version in ('1.0', '1.1'):
+            for status in ('obscured', 'uncertain'):
+                data = self.configured_v11();data['digitization_version'] = version
+                data['points'][0]['endpoint_assessment']['upper'] = {
+                    'status': status, 'basis': None, 'note': 'Letter overlaps the upper endpoint.'}
+                result, _, out = self.convert(data, version + status)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('upper', result.stderr)
+                self.assertFalse(out.exists())
+
+    def test_assessed_missing_side_stays_null_and_exports_status(self):
+        data = self.configured_v11()
+        data['points'][0].update(upper_pixel=None, missing_reason='Upper endpoint hidden by letters.')
+        data['points'][0]['endpoint_assessment']['upper'] = {
+            'status': 'obscured', 'basis': None, 'note': 'Cap and top stem hidden; remaining shaft is not an endpoint.'}
+        result, report, out = self.convert(data)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row = report['results'][0]
+        self.assertEqual(row['upper_endpoint_status'], 'obscured')
+        self.assertIsNone(row['upper_endpoint_estimate'])
+        self.assertIsNone(row['upper_error_estimate'])
+        self.assertEqual(row['lower_error_estimate'], 5)
+        self.assertIn('obscured', (out / 'review.md').read_text())
+        with (out / 'data.csv').open() as stream:
+            self.assertEqual(next(csv.DictReader(stream))['upper_endpoint_status'], 'obscured')
+
+    def test_v11_requires_assessment_and_visible_basis(self):
+        cases = []
+        data = self.configured_v11();data['points'][0].pop('endpoint_assessment');cases.append(data)
+        data = self.configured_v11();data['points'][0]['endpoint_assessment']['upper']['basis'] = None;cases.append(data)
+        data = self.configured_v11();data['points'][0]['upper_pixel'] = None;data['points'][0]['missing_reason'] = 'Unclear';cases.append(data)
+        data = self.configured_v11();data['points'][0]['endpoint_assessment']['upper']['status'] = 'invented';cases.append(data)
+        for index, data in enumerate(cases):
+            self.assertNotEqual(self.convert(data, 'assessment-incomplete-' + str(index))[0].returncode, 0)
+
+    def test_genuine_uncapped_end_requires_style_evidence(self):
+        data = self.configured_v11()
+        data['points'][0]['endpoint_assessment']['upper'].update(basis='uncapped_endpoint',
+                                                                note='Clear terminus, away from annotations.')
+        result, _, _ = self.convert(data, 'unsupported-uncapped')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('style_evidence', result.stderr)
+        data['points'][0]['endpoint_assessment']['upper']['style_evidence'] = 'Other unobscured groups also use uncapped vertical error bars.'
+        result, report, _ = self.convert(data, 'supported-uncapped')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(report['results'][0]['upper_endpoint_basis'], 'uncapped_endpoint')
+
+    def test_legacy_geometry_is_unassessed_without_fabricating_review(self):
+        result, report, _ = self.convert(self.configured_once())
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('upper_endpoint_status', report['results'][0])
+        self.assertEqual(report['results'][0]['upper_endpoint_status'], 'unassessed')
+        self.assertTrue(any('legacy' in w.lower() and 'assess' in w.lower() for w in report['warnings']))
+        self.assertEqual(report['review']['status'], 'unreviewed')
+
+    def test_ci_parser_does_not_reinterpret_signed_or_malformed_tokens(self):
+        for index, (level, quote) in enumerate([(5, '95,5% confidence intervals'),
+                                               (90, '-90% confidence intervals'),
+                                               (90, '+90% confidence intervals'),
+                                               (90, '1e90% confidence intervals'),
+                                               (90, '1e-90% confidence intervals')]):
+            with self.subTest(quote=quote):
+                result, _, out = self.convert(self.ci(self.configured_v11(), level, quote), 'malformed-ci-' + str(index))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertFalse(out.exists())
+
+    def test_legacy_low_ci_requires_matching_percent_quote(self):
+        data = self.ci(self.configured_once(), level=0.9, quote='Means and confidence intervals.')
+        result, _, out = self.convert(data, 'legacy-low-ci-no-quote')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(out.exists())
+        data['error']['evidence'][0]['quote'] = '0.9% confidence intervals'
+        result, report, _ = self.convert(data, 'legacy-low-ci-matching-quote')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(report['confidence_level'], 0.9)
+
+    def test_no_error_bars_use_not_applicable_without_inventing_endpoints(self):
+        data = self.configured_v11()
+        data['points'][0].update(lower_pixel=None, upper_pixel=None)
+        data['points'][0]['endpoint_assessment'] = {
+            side: {'status': 'not_applicable', 'basis': None, 'note': 'Original has no error bars.'}
+            for side in ('lower', 'upper')}
+        self.assertNotEqual(self.convert(data, 'invalid-na')[0].returncode, 0)
+        data['error'].update(type='none', confidence_level=None, evidence=[])
+        result, report, _ = self.convert(data, 'valid-na')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        row = report['results'][0]
+        self.assertEqual(row['lower_endpoint_status'], 'not_applicable')
+        self.assertIsNone(row['lower_error_estimate'])
+        self.assertIsNone(row['upper_endpoint_estimate'])
 
     def convert(self, data, name='converted'):
         self.path.write_text(json.dumps(data), encoding='utf-8')

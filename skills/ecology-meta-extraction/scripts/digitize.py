@@ -11,6 +11,7 @@ import sys
 import tempfile
 
 from extraction import digest, finite_number, load, nonempty, source_reference, write_csv
+from figure_contract import confidence_level, endpoint_assessment
 
 
 def pillow():
@@ -84,7 +85,7 @@ def prepare(source, out, page=None, crop=None, dpi=200):
         out.mkdir(parents=True, exist_ok=False)
         image.save(out / 'page.png')
         panel.save(out / 'panel.png')
-    data = {'digitization_version': '1.0',
+    data = {'digitization_version': '1.1',
             'source': {'path': source_reference(source, out.resolve()), 'sha256': source_hash,
                        'kind': 'pdf' if is_pdf else 'image', 'page': page, 'render_dpi': dpi if is_pdf else None},
             'page_image': {'path': 'page.png', 'sha256': digest(out / 'page.png'),
@@ -94,7 +95,8 @@ def prepare(source, out, page=None, crop=None, dpi=200):
             'target': {'figure_id': '', 'panel_id': '', 'outcome': '', 'unit': None},
             'y_axis': {'scale': 'linear', 'orientation': 'vertical', 'anchors': [],
                        'check_ticks': [], 'check_tolerance_pixels': 2},
-            'error': {'type': 'unknown', 'confidence_level': None, 'evidence': [], 'note': 'Error identity not yet established.'},
+            'error': {'type': 'unknown', 'confidence_level': None, 'confidence_level_unit': 'percent',
+                      'evidence': [], 'note': 'Error identity not yet established.'},
             'pixel_uncertainty': 1.0, 'points': [],
             'review': {'status': 'unreviewed', 'reviewer': None, 'notes': ''}}
     save_json(out / 'digitization.json', data)
@@ -163,8 +165,9 @@ def calibration(axis, size):
 
 def validate_and_convert(data, base):
     obj(data, 'digitization')
-    if data.get('digitization_version') != '1.0':
-        raise ValueError('digitization_version must be 1.0')
+    version = data.get('digitization_version')
+    if version not in ('1.0', '1.1'):
+        raise ValueError('digitization_version must be 1.0 or 1.1')
     source_path = asset(data.get('source'), base, 'source')
     source = data['source']
     with source_path.open('rb') as stream:
@@ -211,9 +214,8 @@ def validate_and_convert(data, base):
             raise ValueError('Evidence page must be a positive physical page')
     if error['type'] in {'SD', 'SE', 'CI'} and not evidence:
         raise ValueError('A statistical error type requires caption/method evidence')
-    level = error.get('confidence_level')
-    if level is not None and (error['type'] != 'CI' or not finite_number(level) or not 0 < level < 100):
-        raise ValueError('confidence_level is only valid for CI and must be between 0 and 100')
+    warnings = []
+    level = confidence_level(error, version, warnings)
     review = obj(data.get('review'), 'review')
     if review.get('status') not in {'unreviewed', 'source_checked', 'human_reviewed'}:
         raise ValueError('Invalid review status')
@@ -222,7 +224,7 @@ def validate_and_convert(data, base):
     points = data.get('points')
     if not isinstance(points, list) or not points:
         raise ValueError('At least one point/group record is required')
-    rows, warnings, ids = [], [], set()
+    rows, ids = [], set()
     if error['type'] == 'unknown':
         warnings.append('Error-bar identity is unknown; lengths are geometric estimates, not assigned SD/SE/CI.')
     if target.get('unit') is None:
@@ -238,6 +240,7 @@ def validate_and_convert(data, base):
         ids.add(gid)
         selected = {name: point(record.get(name + '_pixel'), panel.size, gid + '.' + name, nullable=True)
                     for name in ('mean', 'lower', 'upper')}
+        assessments = endpoint_assessment(record, selected, error['type'], version, warnings)
         if any(p is None for p in selected.values()) and not (error['type'] == 'none' and selected['mean'] is not None):
             if not nonempty(record.get('missing_reason')):
                 raise ValueError(gid + ': missing points require missing_reason')
@@ -264,17 +267,21 @@ def validate_and_convert(data, base):
                'upper_endpoint_estimate': upper, 'lower_error_estimate': mean - lower if mean is not None and lower is not None else None,
                'upper_error_estimate': upper - mean if mean is not None and upper is not None else None,
                'error_type': error['type'], 'unit': target.get('unit'), 'missing_reason': record.get('missing_reason', '')}
+        for side in ('lower', 'upper'):
+            for field in ('status', 'basis', 'note'):
+                row[side + '_endpoint_' + field] = assessments[side].get(field)
         if any(isinstance(v, (int, float)) and not finite_number(v) for v in row.values()):
             raise ValueError(gid + ': non-finite error magnitude')
         rows.append(row)
     bound = abs(slope) * uncertainty
     if not finite_number(2 * bound):
         raise ValueError('Pixel allowance produces a non-finite value bound')
-    report = {'digitization_version': '1.0', 'value_origin': 'digitized_estimate', 'target': target,
+    report = {'digitization_version': version, 'value_origin': 'digitized_estimate', 'target': target,
               'calibration': {'slope_per_pixel': slope, 'intercept': intercept},
               'pixel_uncertainty_value_bound': bound, 'difference_uncertainty_value_bound': 2 * bound,
               'uncertainty_note': 'Picking allowance only, with fixed anchors; not a statistical CI and not total digitization uncertainty.',
-              'confidence_level': level, 'analysis_ready': False, 'review': review,
+              'confidence_level': level, 'confidence_level_unit': 'percent' if level is not None else None,
+              'analysis_ready': False, 'review': review,
               'warnings': warnings, 'results': rows}
     return report, panel
 
@@ -337,12 +344,19 @@ def convert(path, out):
              'The original source and full-page image are referenced, not copied; retain the preparation directory.',
              'No V1 reported fields or original images were overwritten. Human review was not performed by this command.', '',
              'Error type: ' + data['error']['type'] + '; each visible side remains separate. Missing sides are never reconstructed.',
+             'CI confidence level: ' + (format(report['confidence_level'], 'g') + '%' if report['confidence_level'] is not None else 'not established / not applicable'),
              report['uncertainty_note'],
              'Per-point allowance: ' + str(report['pixel_uncertainty_value_bound']) + '; per-difference bound: ' + str(report['difference_uncertainty_value_bound']),
              '', '## Review status', '', data['review']['status'],
              'Reviewer: ' + str(data['review'].get('reviewer')),
              'Notes: ' + str(data['review'].get('notes', '')), '', '## Warnings', '']
     lines.extend('- ' + warning for warning in report['warnings'])
+    lines.extend(['', '## Reader endpoint assessments', '',
+                  'Declarations are checked for consistency; this command does not detect occlusion.'])
+    for row in report['results']:
+        for side in ('lower', 'upper'):
+            lines.append('- ' + row['group_id'] + ' ' + side + ': ' + row[side + '_endpoint_status']
+                         + '; basis=' + str(row[side + '_endpoint_basis']) + '; ' + row[side + '_endpoint_note'])
     lines.extend(['', 'Check group identity, tick values, mean vs significance labels, endpoint visibility and caption evidence on the original page.',
                   'A hash or calibration check cannot establish that the reader selected the correct scientific points.'])
     (out / 'review.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')

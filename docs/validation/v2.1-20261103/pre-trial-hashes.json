@@ -1,0 +1,8 @@
+{
+  "skills/ecology-meta-extraction/SKILL.md": "02d1398faa900d7cf423b6f6c1586312ab78d96b75e1a3cc984fd3c0c7fe66aa",
+  "skills/ecology-meta-extraction/references/figure-digitization.md": "f4d1df7851656e31ed12a2fa360e1f98045ef4b75038e3e0dad59141b892dd38",
+  "skills/ecology-meta-extraction/scripts/digitize.py": "c5c457a59d94b85b8a0fe679b4b06f7b3c1ef05894ce59d5c992e09c8ed911bd",
+  "skills/ecology-meta-extraction/scripts/figure_contract.py": "932b8752ad5cba38dd011b2144e18f52ef3273c099ca034d0cb1913f451c4778",
+  "work/v2.1-20261103/suite/truth.json": "e6c53585cadf8d9d5664b900113cace6c3a68729b9c10fc71702bdac5fa7d70c",
+  "benchmarks/v2_1_holdouts.py": "305f6015f27e8a31fcd43a010cb68bbdcb0c5c9087bbf78dd9bce8091a78123f"
+}
