@@ -12,6 +12,7 @@ GitHub Description：
 |---|---|---|
 | V1.1 | 正文/可读表格提取、三层样本量、字段证据、逐页引文核验与复核记录 | 在V1基础上补强；真实试测与限制见验证记录 |
 | V2.1 | 线性图裁切、读者取点、坐标换算、QA；逐侧可见性判定及CI百分数核对 | 已修复并用新模拟图复测；估计值与作者报告值分开 |
+| V2.2 | 显式关联研究/处理/时点/分层，复制来源的统一复核包 | 已实现；5篇真实论文流程验证，数值金标准及未决项见验收 |
 | V3 | 附件/关联数据集发现、提取与正文匹配 | 规划中 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
@@ -52,6 +53,21 @@ python3 skills/ecology-meta-extraction/scripts/digitize.py convert \
 
 输出数字化估计CSV、校准/取点JSON和叠加检查PNG。该配置来自独立读图试跑，测试图明确为非真实研究。
 图像工具需要Pillow；它不改变原有V1记录，也不自动将几何误差长度写成单个SD/SE。
+
+## 正文与图形的统一复核包
+
+按[关联指南](skills/ecology-meta-extraction/references/review-bundle.md)创建显式清单，确认研究、比较、时点、组别、指标、单位及土层/温度，
+再构建包含正文值、独立图形估计、源文件、字段/链接证据和QA的可移动包。没有自动按组名连接，也不会覆盖正文统计量。
+
+可重放已填写的[模拟关联示例](examples/review-bundle/linkage.json)：
+
+```bash
+python3 skills/ecology-meta-extraction/scripts/review_bundle.py build \
+  examples/review-bundle/linkage.json --out work/review-demo
+```
+
+先查看生成的review.md，再核对reported/与figures/。包始终analysis_ready=false；未知值、阻断问题和未关联组保持可见。
+省略图形的正文包不依赖Pillow；带图包需要现有图像工具依赖。完整真实论文包默认保留在work/，不自动提交。
 
 ## 数据工具快速试用
 
@@ -111,4 +127,5 @@ python3 -m unittest discover -s tests -v
 线性图取数、已知值误差测试及真实Figure 2C试跑见 [V2.0验收](docs/validation/2026-11-02-v2-linear-digitization.md)。
 图像变化、遮挡失败、独立读图与本机耗时/内存见 [V2.0性能测试](docs/validation/2026-11-02-v2-performance.md)。
 遮挡端点/CI百分数修复及4张新图复测见 [V2.1验收](docs/validation/2026-11-03-v2.1-endpoint-ci.md)。
+正文/图形关联、可移动包与5篇真实论文验证见 [V2.2验收](docs/validation/2026-11-03-v2.2-review-bundle.md)。
 测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。

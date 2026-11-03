@@ -1,0 +1,9 @@
+group_id,source_id,quote,claimed_page,page_origin,matched_pages,status,reference_count,detail
+Q1,TXT,"Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,unscoped,1,exact_match,11,Single-page source match; no page claim supplied.
+Q2,TXT,Three independent plots per group were sampled and analysed at day 30.,,unscoped,1,exact_match,26,Single-page source match; no page claim supplied.
+Q3,TXT,G0 is one shared control; G1–G4 are treatment groups.,,unscoped,1,exact_match,1,Single-page source match; no page claim supplied.
+Q4,TXT,G0 | 22.4 | 2.2 | mg/kg | 3,,unscoped,1,exact_match,5,Single-page source match; no page claim supplied.
+Q5,TXT,G1 | 35.8 | 1.4 | mg/kg | 3,,unscoped,1,exact_match,5,Single-page source match; no page claim supplied.
+Q6,TXT,G2 | 28.6 | 3.0 | mg/kg | 3,,unscoped,1,exact_match,5,Single-page source match; no page claim supplied.
+Q7,TXT,G3 | 42.2 | 2.0 | mg/kg | 3,,unscoped,1,exact_match,5,Single-page source match; no page claim supplied.
+Q8,TXT,G4 | 31.4 | 2.6 | mg/kg | 3,,unscoped,1,exact_match,5,Single-page source match; no page claim supplied.

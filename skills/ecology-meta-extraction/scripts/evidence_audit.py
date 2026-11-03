@@ -89,7 +89,8 @@ def check_quote(quote, page, source):
     return status, [], 'No text match. Check the source/quote and PDF layout; do not rewrite evidence merely to make it pass.'
 
 
-def audit(data, base):
+def audit(data, base, extra_records=None):
+    """Audit original fields and optional separate linkage records without merging them."""
     sources = {}
     for source in data['sources']:
         path = (base / source['path']).resolve()
@@ -98,23 +99,25 @@ def audit(data, base):
         except OSError as exc:
             sources[source['source_id']] = {'kind': 'unknown', 'reader': None, 'pages': [], 'error': str(exc)}
     groups = {}
-    for kind, id_key in (('studies', 'study_id'), ('observations', 'observation_id')):
-        for record in data[kind]:
-            for field_name, field in record['fields'].items():
-                for index, evidence in enumerate(field['evidence']):
-                    page, origin = claimed_page(evidence)
-                    key = (evidence['source_id'], evidence['quote'], page, origin)
-                    if key not in groups:
-                        source = sources[evidence['source_id']]
-                        status, matches, detail = check_quote(evidence['quote'], page, source)
-                        groups[key] = {'group_id': 'Q' + str(len(groups) + 1), 'source_id': evidence['source_id'],
-                                       'source_kind': source['kind'], 'reader': source['reader'],
-                                       'source_page_count': len(source['pages']), 'quote': evidence['quote'],
-                                       'claimed_page': page, 'page_origin': origin, 'matched_pages': matches,
-                                       'status': status, 'detail': detail, 'references': []}
-                    groups[key]['references'].append({'record_type': kind, 'record_id': record[id_key],
-                                                      'field': field_name, 'evidence_index': index,
-                                                      'locator': evidence['locator']})
+    records = [(kind, id_key, record) for kind, id_key in (('studies', 'study_id'), ('observations', 'observation_id'))
+               for record in data[kind]]
+    records.extend(('linkages', 'link_id', record) for record in (extra_records or []))
+    for kind, id_key, record in records:
+        for field_name, field in record['fields'].items():
+            for index, evidence in enumerate(field['evidence']):
+                page, origin = claimed_page(evidence)
+                key = (evidence['source_id'], evidence['quote'], page, origin)
+                if key not in groups:
+                    source = sources[evidence['source_id']]
+                    status, matches, detail = check_quote(evidence['quote'], page, source)
+                    groups[key] = {'group_id': 'Q' + str(len(groups) + 1), 'source_id': evidence['source_id'],
+                                   'source_kind': source['kind'], 'reader': source['reader'],
+                                   'source_page_count': len(source['pages']), 'quote': evidence['quote'],
+                                   'claimed_page': page, 'page_origin': origin, 'matched_pages': matches,
+                                   'status': status, 'detail': detail, 'references': []}
+                groups[key]['references'].append({'record_type': kind, 'record_id': record[id_key],
+                                                  'field': field_name, 'evidence_index': index,
+                                                  'locator': evidence['locator']})
     groups = list(groups.values())
     counts = Counter(group['status'] for group in groups)
     return {'audit_version': '1.0', 'schema_version': data['schema_version'],

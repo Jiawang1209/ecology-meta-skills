@@ -1,0 +1,13 @@
+WARNING: DEMO_G0.sd: not_reported
+WARNING: DEMO_G0: source_checked; not human-reviewed
+WARNING: DEMO_G1.sd: not_reported
+WARNING: DEMO_G1: source_checked; not human-reviewed
+WARNING: DEMO_G2.sd: not_reported
+WARNING: DEMO_G2: source_checked; not human-reviewed
+WARNING: DEMO_G3.sd: not_reported
+WARNING: DEMO_G3: source_checked; not human-reviewed
+WARNING: DEMO_G4.sd: not_reported
+WARNING: DEMO_G4: source_checked; not human-reviewed
+VALID structure; this does not certify scientific correctness or analysis readiness.
+Exported to ./reported
+Converted 5 groups to digitized estimates in ./figures/figure-001/result

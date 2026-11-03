@@ -1,0 +1,124 @@
+{
+  "linkage_version": "1.0",
+  "extraction": {
+    "path": "inputs/extraction.json",
+    "sha256": "5fb89109696ea47e24b8b749913eee2e11df12cf6c0297f8757e42c68183852b"
+  },
+  "figures": [
+    {
+      "figure_id": "F1",
+      "config": {
+        "path": "figures/figure-001/input/digitization.json",
+        "sha256": "e036893beb439a438ed445c2025158365ccff385d9076c1fdea045913c34d83b"
+      },
+      "source_id": "FIG",
+      "context": {
+        "study_id": "DEMO",
+        "comparison_id": "ALL_VS_G0",
+        "timepoint_id": "DAY30",
+        "outcome": "Synthetic response",
+        "unit": "mg/kg",
+        "fields": {},
+        "study_fields": {}
+      },
+      "outcome_alias_reason": null,
+      "links": [
+        {
+          "figure_group_id": "G0",
+          "status": "linked",
+          "observation_id": "DEMO_G0",
+          "expected_group_id": "G0",
+          "reason": "Explicit synthetic group identity in chart and text.",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G0 | 22.4 | 2.2 | mg/kg | 3"
+            }
+          ],
+          "review": {
+            "status": "source_checked",
+            "reviewer": "Synthetic fixture author",
+            "notes": "No human research review."
+          }
+        },
+        {
+          "figure_group_id": "G1",
+          "status": "linked",
+          "observation_id": "DEMO_G1",
+          "expected_group_id": "G1",
+          "reason": "Explicit synthetic group identity in chart and text.",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G1 | 35.8 | 1.4 | mg/kg | 3"
+            }
+          ],
+          "review": {
+            "status": "source_checked",
+            "reviewer": "Synthetic fixture author",
+            "notes": "No human research review."
+          }
+        },
+        {
+          "figure_group_id": "G2",
+          "status": "linked",
+          "observation_id": "DEMO_G2",
+          "expected_group_id": "G2",
+          "reason": "Explicit synthetic group identity in chart and text.",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G2 | 28.6 | 3.0 | mg/kg | 3"
+            }
+          ],
+          "review": {
+            "status": "source_checked",
+            "reviewer": "Synthetic fixture author",
+            "notes": "No human research review."
+          }
+        },
+        {
+          "figure_group_id": "G3",
+          "status": "linked",
+          "observation_id": "DEMO_G3",
+          "expected_group_id": "G3",
+          "reason": "Explicit synthetic group identity in chart and text.",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G3 | 42.2 | 2.0 | mg/kg | 3"
+            }
+          ],
+          "review": {
+            "status": "source_checked",
+            "reviewer": "Synthetic fixture author",
+            "notes": "No human research review."
+          }
+        },
+        {
+          "figure_group_id": "G4",
+          "status": "linked",
+          "observation_id": "DEMO_G4",
+          "expected_group_id": "G4",
+          "reason": "Explicit synthetic group identity in chart and text.",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G4 | 31.4 | 2.6 | mg/kg | 3"
+            }
+          ],
+          "review": {
+            "status": "source_checked",
+            "reviewer": "Synthetic fixture author",
+            "notes": "No human research review."
+          }
+        }
+      ]
+    }
+  ]
+}

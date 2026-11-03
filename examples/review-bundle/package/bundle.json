@@ -1,0 +1,606 @@
+{
+  "bundle_version": "1.0",
+  "analysis_ready": false,
+  "input_linkage_sha256": "d5df43f0c8d2fb947288a8ab5510c17759b17ed54dfaed4524ece445794af639",
+  "input_extraction_sha256": "3c5451de1c1c21f6a414dfbf94524cc8961a9c890f35aba6ecf6abd94c106c88",
+  "limits": "Explicit context and file integrity checks do not prove scientific meaning, visibility, independence or human review. Estimates never replace reported values.",
+  "figures": [
+    {
+      "figure_id": "F1",
+      "original_config_sha256": "f939019f1abf58c9eedfd51303cdd7d694739854fe85c272242232ea5c545992",
+      "config": {
+        "path": "figures/figure-001/result/digitization.json",
+        "sha256": "55f2042a026361466283f1a6c4143c1b1987aefc304301820a4381846d7a69a7"
+      },
+      "results": {
+        "path": "figures/figure-001/result/results.json",
+        "sha256": "f9c45d230b7a4b55f0cdb4b88b545d435ad56521896e3747ce9d5d2b7052adaa"
+      },
+      "overlay": "figures/figure-001/result/overlay.png"
+    }
+  ],
+  "linked_estimates": [
+    {
+      "figure_id": "F1",
+      "figure_group_id": "G0",
+      "observation_id": "DEMO_G0",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G0",
+      "timepoint_id": "DAY30",
+      "source_id": "FIG",
+      "source_sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+      "physical_page": null,
+      "figure_label": "Figure 1",
+      "panel_label": "A",
+      "reported_mean": 22.4,
+      "reported_mean_status": "reported",
+      "reported_sd": null,
+      "reported_se": 2.2,
+      "confidence_level": null,
+      "confidence_level_unit": null,
+      "link_review_status": "source_checked",
+      "observation_review_status": "source_checked",
+      "figure_review_status": "source_checked",
+      "analysis_ready": false,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 22.400000000000006,
+      "lower_endpoint_estimate": 20.200000000000003,
+      "upper_endpoint_estimate": 24.6,
+      "lower_error_estimate": 2.200000000000003,
+      "upper_error_estimate": 2.1999999999999957,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": "",
+      "lower_endpoint_status": "visible",
+      "lower_endpoint_basis": "cap",
+      "lower_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "upper_endpoint_status": "visible",
+      "upper_endpoint_basis": "cap",
+      "upper_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "context.outcome": "Synthetic response",
+      "context_status.outcome": "reported",
+      "context.unit": "mg/kg",
+      "context_status.unit": "reported",
+      "context.group": "G0",
+      "context_status.group": "reported",
+      "context.timepoint": "day 30",
+      "context_status.timepoint": "reported",
+      "context.experimental_unit": "independent plot",
+      "context_status.experimental_unit": "reported",
+      "context.mean": 22.4,
+      "context_status.mean": "reported",
+      "context.se": 2.2,
+      "context_status.se": "reported",
+      "context.sd": null,
+      "context_status.sd": "not_reported",
+      "context.design_n": 3,
+      "context_status.design_n": "reported",
+      "context_count_unit.design_n": "independent plot",
+      "context_scope.design_n": "per group at day 30",
+      "context.sampled_n": 3,
+      "context_status.sampled_n": "reported",
+      "context_count_unit.sampled_n": "independent plot",
+      "context_scope.sampled_n": "per group at day 30",
+      "context.analysed_n": 3,
+      "context_status.analysed_n": "reported",
+      "context_count_unit.analysed_n": "independent plot",
+      "context_scope.analysed_n": "per group at day 30",
+      "context.n": 3,
+      "context_status.n": "reported",
+      "study_context.design": "five-group plot experiment",
+      "study_context_status.design": "reported",
+      "study_context.experimental_unit": "independent plot",
+      "study_context_status.experimental_unit": "reported",
+      "study_context.shared_control": "G0 used once",
+      "study_context_status.shared_control": "reported"
+    },
+    {
+      "figure_id": "F1",
+      "figure_group_id": "G1",
+      "observation_id": "DEMO_G1",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G1",
+      "timepoint_id": "DAY30",
+      "source_id": "FIG",
+      "source_sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+      "physical_page": null,
+      "figure_label": "Figure 1",
+      "panel_label": "A",
+      "reported_mean": 35.8,
+      "reported_mean_status": "reported",
+      "reported_sd": null,
+      "reported_se": 1.4,
+      "confidence_level": null,
+      "confidence_level_unit": null,
+      "link_review_status": "source_checked",
+      "observation_review_status": "source_checked",
+      "figure_review_status": "source_checked",
+      "analysis_ready": false,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 35.800000000000004,
+      "lower_endpoint_estimate": 34.400000000000006,
+      "upper_endpoint_estimate": 37.2,
+      "lower_error_estimate": 1.3999999999999986,
+      "upper_error_estimate": 1.3999999999999986,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": "",
+      "lower_endpoint_status": "visible",
+      "lower_endpoint_basis": "cap",
+      "lower_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "upper_endpoint_status": "visible",
+      "upper_endpoint_basis": "cap",
+      "upper_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "context.outcome": "Synthetic response",
+      "context_status.outcome": "reported",
+      "context.unit": "mg/kg",
+      "context_status.unit": "reported",
+      "context.group": "G1",
+      "context_status.group": "reported",
+      "context.timepoint": "day 30",
+      "context_status.timepoint": "reported",
+      "context.experimental_unit": "independent plot",
+      "context_status.experimental_unit": "reported",
+      "context.mean": 35.8,
+      "context_status.mean": "reported",
+      "context.se": 1.4,
+      "context_status.se": "reported",
+      "context.sd": null,
+      "context_status.sd": "not_reported",
+      "context.design_n": 3,
+      "context_status.design_n": "reported",
+      "context_count_unit.design_n": "independent plot",
+      "context_scope.design_n": "per group at day 30",
+      "context.sampled_n": 3,
+      "context_status.sampled_n": "reported",
+      "context_count_unit.sampled_n": "independent plot",
+      "context_scope.sampled_n": "per group at day 30",
+      "context.analysed_n": 3,
+      "context_status.analysed_n": "reported",
+      "context_count_unit.analysed_n": "independent plot",
+      "context_scope.analysed_n": "per group at day 30",
+      "context.n": 3,
+      "context_status.n": "reported",
+      "study_context.design": "five-group plot experiment",
+      "study_context_status.design": "reported",
+      "study_context.experimental_unit": "independent plot",
+      "study_context_status.experimental_unit": "reported",
+      "study_context.shared_control": "G0 used once",
+      "study_context_status.shared_control": "reported"
+    },
+    {
+      "figure_id": "F1",
+      "figure_group_id": "G2",
+      "observation_id": "DEMO_G2",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G2",
+      "timepoint_id": "DAY30",
+      "source_id": "FIG",
+      "source_sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+      "physical_page": null,
+      "figure_label": "Figure 1",
+      "panel_label": "A",
+      "reported_mean": 28.6,
+      "reported_mean_status": "reported",
+      "reported_sd": null,
+      "reported_se": 3.0,
+      "confidence_level": null,
+      "confidence_level_unit": null,
+      "link_review_status": "source_checked",
+      "observation_review_status": "source_checked",
+      "figure_review_status": "source_checked",
+      "analysis_ready": false,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 28.600000000000005,
+      "lower_endpoint_estimate": 25.600000000000005,
+      "upper_endpoint_estimate": 31.6,
+      "lower_error_estimate": 3.0,
+      "upper_error_estimate": 2.9999999999999964,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": "",
+      "lower_endpoint_status": "visible",
+      "lower_endpoint_basis": "cap",
+      "lower_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "upper_endpoint_status": "visible",
+      "upper_endpoint_basis": "cap",
+      "upper_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "context.outcome": "Synthetic response",
+      "context_status.outcome": "reported",
+      "context.unit": "mg/kg",
+      "context_status.unit": "reported",
+      "context.group": "G2",
+      "context_status.group": "reported",
+      "context.timepoint": "day 30",
+      "context_status.timepoint": "reported",
+      "context.experimental_unit": "independent plot",
+      "context_status.experimental_unit": "reported",
+      "context.mean": 28.6,
+      "context_status.mean": "reported",
+      "context.se": 3.0,
+      "context_status.se": "reported",
+      "context.sd": null,
+      "context_status.sd": "not_reported",
+      "context.design_n": 3,
+      "context_status.design_n": "reported",
+      "context_count_unit.design_n": "independent plot",
+      "context_scope.design_n": "per group at day 30",
+      "context.sampled_n": 3,
+      "context_status.sampled_n": "reported",
+      "context_count_unit.sampled_n": "independent plot",
+      "context_scope.sampled_n": "per group at day 30",
+      "context.analysed_n": 3,
+      "context_status.analysed_n": "reported",
+      "context_count_unit.analysed_n": "independent plot",
+      "context_scope.analysed_n": "per group at day 30",
+      "context.n": 3,
+      "context_status.n": "reported",
+      "study_context.design": "five-group plot experiment",
+      "study_context_status.design": "reported",
+      "study_context.experimental_unit": "independent plot",
+      "study_context_status.experimental_unit": "reported",
+      "study_context.shared_control": "G0 used once",
+      "study_context_status.shared_control": "reported"
+    },
+    {
+      "figure_id": "F1",
+      "figure_group_id": "G3",
+      "observation_id": "DEMO_G3",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G3",
+      "timepoint_id": "DAY30",
+      "source_id": "FIG",
+      "source_sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+      "physical_page": null,
+      "figure_label": "Figure 1",
+      "panel_label": "A",
+      "reported_mean": 42.2,
+      "reported_mean_status": "reported",
+      "reported_sd": null,
+      "reported_se": 2.0,
+      "confidence_level": null,
+      "confidence_level_unit": null,
+      "link_review_status": "source_checked",
+      "observation_review_status": "source_checked",
+      "figure_review_status": "source_checked",
+      "analysis_ready": false,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 42.266666666666666,
+      "lower_endpoint_estimate": 40.266666666666666,
+      "upper_endpoint_estimate": 44.2,
+      "lower_error_estimate": 2.0,
+      "upper_error_estimate": 1.9333333333333371,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": "",
+      "lower_endpoint_status": "visible",
+      "lower_endpoint_basis": "cap",
+      "lower_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "upper_endpoint_status": "visible",
+      "upper_endpoint_basis": "cap",
+      "upper_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "context.outcome": "Synthetic response",
+      "context_status.outcome": "reported",
+      "context.unit": "mg/kg",
+      "context_status.unit": "reported",
+      "context.group": "G3",
+      "context_status.group": "reported",
+      "context.timepoint": "day 30",
+      "context_status.timepoint": "reported",
+      "context.experimental_unit": "independent plot",
+      "context_status.experimental_unit": "reported",
+      "context.mean": 42.2,
+      "context_status.mean": "reported",
+      "context.se": 2.0,
+      "context_status.se": "reported",
+      "context.sd": null,
+      "context_status.sd": "not_reported",
+      "context.design_n": 3,
+      "context_status.design_n": "reported",
+      "context_count_unit.design_n": "independent plot",
+      "context_scope.design_n": "per group at day 30",
+      "context.sampled_n": 3,
+      "context_status.sampled_n": "reported",
+      "context_count_unit.sampled_n": "independent plot",
+      "context_scope.sampled_n": "per group at day 30",
+      "context.analysed_n": 3,
+      "context_status.analysed_n": "reported",
+      "context_count_unit.analysed_n": "independent plot",
+      "context_scope.analysed_n": "per group at day 30",
+      "context.n": 3,
+      "context_status.n": "reported",
+      "study_context.design": "five-group plot experiment",
+      "study_context_status.design": "reported",
+      "study_context.experimental_unit": "independent plot",
+      "study_context_status.experimental_unit": "reported",
+      "study_context.shared_control": "G0 used once",
+      "study_context_status.shared_control": "reported"
+    },
+    {
+      "figure_id": "F1",
+      "figure_group_id": "G4",
+      "observation_id": "DEMO_G4",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G4",
+      "timepoint_id": "DAY30",
+      "source_id": "FIG",
+      "source_sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+      "physical_page": null,
+      "figure_label": "Figure 1",
+      "panel_label": "A",
+      "reported_mean": 31.4,
+      "reported_mean_status": "reported",
+      "reported_sd": null,
+      "reported_se": 2.6,
+      "confidence_level": null,
+      "confidence_level_unit": null,
+      "link_review_status": "source_checked",
+      "observation_review_status": "source_checked",
+      "figure_review_status": "source_checked",
+      "analysis_ready": false,
+      "value_origin": "digitized_estimate",
+      "mean_estimate": 31.400000000000002,
+      "lower_endpoint_estimate": 28.800000000000004,
+      "upper_endpoint_estimate": 34.0,
+      "lower_error_estimate": 2.599999999999998,
+      "upper_error_estimate": 2.599999999999998,
+      "error_type": "SE",
+      "unit": "mg/kg",
+      "missing_reason": "",
+      "lower_endpoint_status": "visible",
+      "lower_endpoint_basis": "cap",
+      "lower_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "upper_endpoint_status": "visible",
+      "upper_endpoint_basis": "cap",
+      "upper_endpoint_note": "Synthetic example: horizontal cap visible.",
+      "context.outcome": "Synthetic response",
+      "context_status.outcome": "reported",
+      "context.unit": "mg/kg",
+      "context_status.unit": "reported",
+      "context.group": "G4",
+      "context_status.group": "reported",
+      "context.timepoint": "day 30",
+      "context_status.timepoint": "reported",
+      "context.experimental_unit": "independent plot",
+      "context_status.experimental_unit": "reported",
+      "context.mean": 31.4,
+      "context_status.mean": "reported",
+      "context.se": 2.6,
+      "context_status.se": "reported",
+      "context.sd": null,
+      "context_status.sd": "not_reported",
+      "context.design_n": 3,
+      "context_status.design_n": "reported",
+      "context_count_unit.design_n": "independent plot",
+      "context_scope.design_n": "per group at day 30",
+      "context.sampled_n": 3,
+      "context_status.sampled_n": "reported",
+      "context_count_unit.sampled_n": "independent plot",
+      "context_scope.sampled_n": "per group at day 30",
+      "context.analysed_n": 3,
+      "context_status.analysed_n": "reported",
+      "context_count_unit.analysed_n": "independent plot",
+      "context_scope.analysed_n": "per group at day 30",
+      "context.n": 3,
+      "context_status.n": "reported",
+      "study_context.design": "five-group plot experiment",
+      "study_context_status.design": "reported",
+      "study_context.experimental_unit": "independent plot",
+      "study_context_status.experimental_unit": "reported",
+      "study_context.shared_control": "G0 used once",
+      "study_context_status.shared_control": "reported"
+    }
+  ],
+  "unlinked": [],
+  "linkage_audit_records": [
+    {
+      "link_id": "L1",
+      "figure_id": "F1",
+      "figure_group_id": "G0",
+      "observation_id": "DEMO_G0",
+      "fields": {
+        "association": {
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G0 | 22.4 | 2.2 | mg/kg | 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "link_id": "L2",
+      "figure_id": "F1",
+      "figure_group_id": "G1",
+      "observation_id": "DEMO_G1",
+      "fields": {
+        "association": {
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G1 | 35.8 | 1.4 | mg/kg | 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "link_id": "L3",
+      "figure_id": "F1",
+      "figure_group_id": "G2",
+      "observation_id": "DEMO_G2",
+      "fields": {
+        "association": {
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G2 | 28.6 | 3.0 | mg/kg | 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "link_id": "L4",
+      "figure_id": "F1",
+      "figure_group_id": "G3",
+      "observation_id": "DEMO_G3",
+      "fields": {
+        "association": {
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G3 | 42.2 | 2.0 | mg/kg | 3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "link_id": "L5",
+      "figure_id": "F1",
+      "figure_group_id": "G4",
+      "observation_id": "DEMO_G4",
+      "fields": {
+        "association": {
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Table 1 group row",
+              "quote": "G4 | 31.4 | 2.6 | mg/kg | 3"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "warnings": [
+    "DEMO_G0.sd: not_reported",
+    "DEMO_G0: source_checked; not human-reviewed",
+    "DEMO_G1.sd: not_reported",
+    "DEMO_G1: source_checked; not human-reviewed",
+    "DEMO_G2.sd: not_reported",
+    "DEMO_G2: source_checked; not human-reviewed",
+    "DEMO_G3.sd: not_reported",
+    "DEMO_G3: source_checked; not human-reviewed",
+    "DEMO_G4.sd: not_reported",
+    "DEMO_G4: source_checked; not human-reviewed"
+  ],
+  "evidence_audit_summary": {
+    "groups": 8,
+    "occurrences": 63,
+    "matched_groups": 8,
+    "unresolved_groups": 0,
+    "status_counts": {
+      "exact_match": 8
+    }
+  },
+  "files": [
+    {
+      "path": "build.log",
+      "sha256": "bd947f5f72350b4e8bba430a296bce8fb710180d6927b03ef4652e1317dd52c3"
+    },
+    {
+      "path": "evidence-audit/audit.json",
+      "sha256": "c43a79f2a3c285b9287052e4353200fe36011c511c53ff6a0eaf0741d9df7b8a"
+    },
+    {
+      "path": "evidence-audit/evidence-audit.csv",
+      "sha256": "c0416a24c6ac5f305aa71c833f5e8ee6bc760d7d588060a7c3ecf9d30013c30e"
+    },
+    {
+      "path": "evidence-audit/review.md",
+      "sha256": "3a0fbb853a68cfac780e4dd2d34039b11608b030ea3c95012eb7975011ad236e"
+    },
+    {
+      "path": "figures/figure-001/input/digitization.json",
+      "sha256": "e036893beb439a438ed445c2025158365ccff385d9076c1fdea045913c34d83b"
+    },
+    {
+      "path": "figures/figure-001/input/page.png",
+      "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b"
+    },
+    {
+      "path": "figures/figure-001/input/panel.png",
+      "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b"
+    },
+    {
+      "path": "figures/figure-001/result/data.csv",
+      "sha256": "f7ab45f8384ecbc5a70822e419e3e0ea5605e7af347eb72e2d1ff08372bd25c4"
+    },
+    {
+      "path": "figures/figure-001/result/digitization.json",
+      "sha256": "55f2042a026361466283f1a6c4143c1b1987aefc304301820a4381846d7a69a7"
+    },
+    {
+      "path": "figures/figure-001/result/overlay.png",
+      "sha256": "16e6328ea493556d1326172f267fa123d77e8d8ef4026a5f918d6371d1b6244f"
+    },
+    {
+      "path": "figures/figure-001/result/panel.png",
+      "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b"
+    },
+    {
+      "path": "figures/figure-001/result/results.json",
+      "sha256": "f9c45d230b7a4b55f0cdb4b88b545d435ad56521896e3747ce9d5d2b7052adaa"
+    },
+    {
+      "path": "figures/figure-001/result/review.md",
+      "sha256": "d1118c8d999ce210e5a4b370c1ebb7413b2ca23c79485944651d6157b518c22b"
+    },
+    {
+      "path": "inputs/extraction.json",
+      "sha256": "5fb89109696ea47e24b8b749913eee2e11df12cf6c0297f8757e42c68183852b"
+    },
+    {
+      "path": "link-evidence.csv",
+      "sha256": "7e389cdf42b7d1760852a9cb5ab08b9e82a233d057140db612f2f7b3a1a141ad"
+    },
+    {
+      "path": "linkage.json",
+      "sha256": "4a3b22ecbe595dccdfeb172c8936bc65ac8c518b872f18503ab2db48bf918ea7"
+    },
+    {
+      "path": "linked-estimates.csv",
+      "sha256": "6d4194c678d090565a5312c617f82f4d75240756f7180c9a7dd79556d0da283f"
+    },
+    {
+      "path": "reported/evidence.csv",
+      "sha256": "9455ce639e9eca4e3c058c5b440eeda8ee62c627b78eaf8d38b88307191c0094"
+    },
+    {
+      "path": "reported/extraction.json",
+      "sha256": "5fb89109696ea47e24b8b749913eee2e11df12cf6c0297f8757e42c68183852b"
+    },
+    {
+      "path": "reported/observations.csv",
+      "sha256": "2d835251bd601626fec2e2d62ebf6f7016843f08209052b54c62420998411190"
+    },
+    {
+      "path": "reported/review.md",
+      "sha256": "be81c0e6c8b0c5cb336c9411399a0a7d20dfaa915dcab029855beaabbc676997"
+    },
+    {
+      "path": "review.md",
+      "sha256": "5df29d77500a19309e143d830dba91a8be9e198dd88559961b1ff25ca3ebd18d"
+    },
+    {
+      "path": "sources/e459c9db189cfa020f859bc3cdbf377debf94fac2b18a82897499d26ca3920f2.txt",
+      "sha256": "e459c9db189cfa020f859bc3cdbf377debf94fac2b18a82897499d26ca3920f2"
+    },
+    {
+      "path": "sources/e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b.png",
+      "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b"
+    }
+  ]
+}

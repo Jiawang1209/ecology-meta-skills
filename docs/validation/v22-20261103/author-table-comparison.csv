@@ -1,0 +1,9 @@
+pmcid,group,field,reference,actual,match
+PMC9606763,CK,mean,2.94,2.94,True
+PMC9606763,CK,se,0.48,0.48,True
+PMC9606763,N1,mean,4.84,4.84,True
+PMC9606763,N1,se,1.03,1.03,True
+PMC9606763,N2,mean,3.38,3.38,True
+PMC9606763,N2,se,0.18,0.18,True
+PMC9606763,N3,mean,3.21,3.21,True
+PMC9606763,N3,se,0.14,0.14,True

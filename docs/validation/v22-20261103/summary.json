@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-03",
+  "cases": [
+    {
+      "pmcid": "PMC9606763",
+      "mode": "fresh_table",
+      "observations": 4,
+      "figures": 0,
+      "links": 0,
+      "unlinked_groups": 0,
+      "explicit_missing_reported_means": 0,
+      "open_blocking_issues": 0,
+      "audit_unresolved": 0,
+      "file_hashes_verified": 15
+    },
+    {
+      "pmcid": "PMC12196170",
+      "mode": "fresh_unsupported_geometry",
+      "observations": 6,
+      "figures": 0,
+      "links": 0,
+      "unlinked_groups": 0,
+      "explicit_missing_reported_means": 6,
+      "open_blocking_issues": 1,
+      "audit_unresolved": 0,
+      "file_hashes_verified": 15
+    },
+    {
+      "pmcid": "PMC9226683",
+      "mode": "reused_figure_replay",
+      "observations": 5,
+      "figures": 1,
+      "links": 5,
+      "unlinked_groups": 0,
+      "explicit_missing_reported_means": 5,
+      "open_blocking_issues": 5,
+      "audit_unresolved": 2,
+      "file_hashes_verified": 24
+    },
+    {
+      "pmcid": "PMC5770617",
+      "mode": "fresh_figure",
+      "observations": 2,
+      "figures": 1,
+      "links": 2,
+      "unlinked_groups": 0,
+      "explicit_missing_reported_means": 2,
+      "open_blocking_issues": 0,
+      "audit_unresolved": 5,
+      "file_hashes_verified": 24
+    },
+    {
+      "pmcid": "PMC9944454",
+      "mode": "fresh_figure",
+      "observations": 2,
+      "figures": 1,
+      "links": 2,
+      "unlinked_groups": 0,
+      "explicit_missing_reported_means": 2,
+      "open_blocking_issues": 0,
+      "audit_unresolved": 3,
+      "file_hashes_verified": 24
+    }
+  ],
+  "totals": {
+    "papers": 5,
+    "observations": 19,
+    "figure_links": 9,
+    "author_table_cells": 8,
+    "matching_author_table_cells": 8,
+    "unresolved_audit_groups": 10
+  },
+  "limits": "Purposive five-paper workflow test. Four fresh cases plus one reused figure replay. Only eight author table cells have numerical references; no original numerical gold for plotted means. No human gold or general accuracy claim."
+}

@@ -1,0 +1,814 @@
+{
+  "schema_version": "1.1",
+  "protocol": {
+    "question": "Synthetic demonstration of explicit figure links, not a scientific review.",
+    "inclusion_criteria": [
+      "Synthetic example only"
+    ],
+    "exclusion_criteria": [],
+    "outcomes": [
+      "Synthetic response"
+    ],
+    "decisions_pending": []
+  },
+  "sources": [
+    {
+      "source_id": "TXT",
+      "path": "context.txt",
+      "sha256": "e459c9db189cfa020f859bc3cdbf377debf94fac2b18a82897499d26ca3920f2",
+      "access": "full_text",
+      "notes": "Synthetic context."
+    },
+    {
+      "source_id": "FIG",
+      "path": "../linear-figure/chart.png",
+      "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+      "access": "full_text",
+      "notes": "Known synthetic chart."
+    }
+  ],
+  "studies": [
+    {
+      "study_id": "DEMO",
+      "source_ids": [
+        "TXT",
+        "FIG"
+      ],
+      "eligibility": "include",
+      "eligibility_reason": "Synthetic validation material only.",
+      "fields": {
+        "design": {
+          "value": "five-group plot experiment",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "independent plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        },
+        "shared_control": {
+          "value": "G0 used once",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G0 is one shared control; G1–G4 are treatment groups."
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "DEMO_G0",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G0",
+      "timepoint_id": "DAY30",
+      "fields": {
+        "outcome": {
+          "value": "Synthetic response",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "unit": {
+          "value": "mg/kg",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G0 | 22.4 | 2.2 | mg/kg | 3"
+            }
+          ]
+        },
+        "group": {
+          "value": "G0",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G0 | 22.4 | 2.2 | mg/kg | 3"
+            }
+          ]
+        },
+        "timepoint": {
+          "value": "day 30",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "independent plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        },
+        "mean": {
+          "value": 22.4,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G0 | 22.4 | 2.2 | mg/kg | 3"
+            }
+          ]
+        },
+        "se": {
+          "value": 2.2,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G0 | 22.4 | 2.2 | mg/kg | 3"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Only SE is supplied by this synthetic source.",
+          "evidence": []
+        },
+        "design_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "sampled_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "analysed_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Synthetic fixture author",
+        "notes": "Illustrative example only; no human research review."
+      }
+    },
+    {
+      "observation_id": "DEMO_G1",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G1",
+      "timepoint_id": "DAY30",
+      "fields": {
+        "outcome": {
+          "value": "Synthetic response",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "unit": {
+          "value": "mg/kg",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G1 | 35.8 | 1.4 | mg/kg | 3"
+            }
+          ]
+        },
+        "group": {
+          "value": "G1",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G1 | 35.8 | 1.4 | mg/kg | 3"
+            }
+          ]
+        },
+        "timepoint": {
+          "value": "day 30",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "independent plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        },
+        "mean": {
+          "value": 35.8,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G1 | 35.8 | 1.4 | mg/kg | 3"
+            }
+          ]
+        },
+        "se": {
+          "value": 1.4,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G1 | 35.8 | 1.4 | mg/kg | 3"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Only SE is supplied by this synthetic source.",
+          "evidence": []
+        },
+        "design_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "sampled_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "analysed_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Synthetic fixture author",
+        "notes": "Illustrative example only; no human research review."
+      }
+    },
+    {
+      "observation_id": "DEMO_G2",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G2",
+      "timepoint_id": "DAY30",
+      "fields": {
+        "outcome": {
+          "value": "Synthetic response",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "unit": {
+          "value": "mg/kg",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G2 | 28.6 | 3.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "group": {
+          "value": "G2",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G2 | 28.6 | 3.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "timepoint": {
+          "value": "day 30",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "independent plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        },
+        "mean": {
+          "value": 28.6,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G2 | 28.6 | 3.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "se": {
+          "value": 3.0,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G2 | 28.6 | 3.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Only SE is supplied by this synthetic source.",
+          "evidence": []
+        },
+        "design_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "sampled_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "analysed_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Synthetic fixture author",
+        "notes": "Illustrative example only; no human research review."
+      }
+    },
+    {
+      "observation_id": "DEMO_G3",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G3",
+      "timepoint_id": "DAY30",
+      "fields": {
+        "outcome": {
+          "value": "Synthetic response",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "unit": {
+          "value": "mg/kg",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G3 | 42.2 | 2.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "group": {
+          "value": "G3",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G3 | 42.2 | 2.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "timepoint": {
+          "value": "day 30",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "independent plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        },
+        "mean": {
+          "value": 42.2,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G3 | 42.2 | 2.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "se": {
+          "value": 2.0,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G3 | 42.2 | 2.0 | mg/kg | 3"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Only SE is supplied by this synthetic source.",
+          "evidence": []
+        },
+        "design_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "sampled_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "analysed_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Synthetic fixture author",
+        "notes": "Illustrative example only; no human research review."
+      }
+    },
+    {
+      "observation_id": "DEMO_G4",
+      "study_id": "DEMO",
+      "comparison_id": "ALL_VS_G0",
+      "group_id": "G4",
+      "timepoint_id": "DAY30",
+      "fields": {
+        "outcome": {
+          "value": "Synthetic response",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "unit": {
+          "value": "mg/kg",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G4 | 31.4 | 2.6 | mg/kg | 3"
+            }
+          ]
+        },
+        "group": {
+          "value": "G4",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G4 | 31.4 | 2.6 | mg/kg | 3"
+            }
+          ]
+        },
+        "timepoint": {
+          "value": "day 30",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment."
+            }
+          ]
+        },
+        "experimental_unit": {
+          "value": "independent plot",
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        },
+        "mean": {
+          "value": 31.4,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G4 | 31.4 | 2.6 | mg/kg | 3"
+            }
+          ]
+        },
+        "se": {
+          "value": 2.6,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "G4 | 31.4 | 2.6 | mg/kg | 3"
+            }
+          ]
+        },
+        "sd": {
+          "value": null,
+          "status": "not_reported",
+          "reason": "Only SE is supplied by this synthetic source.",
+          "evidence": []
+        },
+        "design_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "sampled_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "analysed_n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ],
+          "count_unit": "independent plot",
+          "scope": "per group at day 30"
+        },
+        "n": {
+          "value": 3,
+          "status": "reported",
+          "evidence": [
+            {
+              "source_id": "TXT",
+              "locator": "Synthetic context, Table 1 or design statement",
+              "quote": "Three independent plots per group were sampled and analysed at day 30."
+            }
+          ]
+        }
+      },
+      "review": {
+        "status": "source_checked",
+        "reviewer": "Synthetic fixture author",
+        "notes": "Illustrative example only; no human research review."
+      }
+    }
+  ],
+  "issues": []
+}

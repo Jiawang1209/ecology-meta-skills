@@ -1,0 +1,11 @@
+SYNTHETIC CONTEXT — NOT RESEARCH; no real paper or DOI.
+Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.
+Three independent plots per group were sampled and analysed at day 30.
+G0 is one shared control; G1–G4 are treatment groups.
+Table 1. Group | mean | SE | unit | analysed plots
+G0 | 22.4 | 2.2 | mg/kg | 3
+G1 | 35.8 | 1.4 | mg/kg | 3
+G2 | 28.6 | 3.0 | mg/kg | 3
+G3 | 42.2 | 2.0 | mg/kg | 3
+G4 | 31.4 | 2.6 | mg/kg | 3
+Errors are standard errors (SE); SD is not provided.

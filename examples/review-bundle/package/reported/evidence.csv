@@ -1,0 +1,64 @@
+record_type,record_id,field,value,status,reason,source_id,locator,quote,page,count_unit,scope
+studies,DEMO,design,five-group plot experiment,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+studies,DEMO,experimental_unit,independent plot,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+studies,DEMO,shared_control,G0 used once,reported,,TXT,"Synthetic context, Table 1 or design statement",G0 is one shared control; G1–G4 are treatment groups.,,,
+observations,DEMO_G0,outcome,Synthetic response,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G0,unit,mg/kg,reported,,TXT,"Synthetic context, Table 1 or design statement",G0 | 22.4 | 2.2 | mg/kg | 3,,,
+observations,DEMO_G0,group,G0,reported,,TXT,"Synthetic context, Table 1 or design statement",G0 | 22.4 | 2.2 | mg/kg | 3,,,
+observations,DEMO_G0,timepoint,day 30,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G0,experimental_unit,independent plot,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G0,mean,22.4,reported,,TXT,"Synthetic context, Table 1 or design statement",G0 | 22.4 | 2.2 | mg/kg | 3,,,
+observations,DEMO_G0,se,2.2,reported,,TXT,"Synthetic context, Table 1 or design statement",G0 | 22.4 | 2.2 | mg/kg | 3,,,
+observations,DEMO_G0,sd,,not_reported,Only SE is supplied by this synthetic source.,,,,,,
+observations,DEMO_G0,design_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G0,sampled_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G0,analysed_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G0,n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G1,outcome,Synthetic response,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G1,unit,mg/kg,reported,,TXT,"Synthetic context, Table 1 or design statement",G1 | 35.8 | 1.4 | mg/kg | 3,,,
+observations,DEMO_G1,group,G1,reported,,TXT,"Synthetic context, Table 1 or design statement",G1 | 35.8 | 1.4 | mg/kg | 3,,,
+observations,DEMO_G1,timepoint,day 30,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G1,experimental_unit,independent plot,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G1,mean,35.8,reported,,TXT,"Synthetic context, Table 1 or design statement",G1 | 35.8 | 1.4 | mg/kg | 3,,,
+observations,DEMO_G1,se,1.4,reported,,TXT,"Synthetic context, Table 1 or design statement",G1 | 35.8 | 1.4 | mg/kg | 3,,,
+observations,DEMO_G1,sd,,not_reported,Only SE is supplied by this synthetic source.,,,,,,
+observations,DEMO_G1,design_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G1,sampled_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G1,analysed_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G1,n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G2,outcome,Synthetic response,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G2,unit,mg/kg,reported,,TXT,"Synthetic context, Table 1 or design statement",G2 | 28.6 | 3.0 | mg/kg | 3,,,
+observations,DEMO_G2,group,G2,reported,,TXT,"Synthetic context, Table 1 or design statement",G2 | 28.6 | 3.0 | mg/kg | 3,,,
+observations,DEMO_G2,timepoint,day 30,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G2,experimental_unit,independent plot,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G2,mean,28.6,reported,,TXT,"Synthetic context, Table 1 or design statement",G2 | 28.6 | 3.0 | mg/kg | 3,,,
+observations,DEMO_G2,se,3.0,reported,,TXT,"Synthetic context, Table 1 or design statement",G2 | 28.6 | 3.0 | mg/kg | 3,,,
+observations,DEMO_G2,sd,,not_reported,Only SE is supplied by this synthetic source.,,,,,,
+observations,DEMO_G2,design_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G2,sampled_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G2,analysed_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G2,n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G3,outcome,Synthetic response,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G3,unit,mg/kg,reported,,TXT,"Synthetic context, Table 1 or design statement",G3 | 42.2 | 2.0 | mg/kg | 3,,,
+observations,DEMO_G3,group,G3,reported,,TXT,"Synthetic context, Table 1 or design statement",G3 | 42.2 | 2.0 | mg/kg | 3,,,
+observations,DEMO_G3,timepoint,day 30,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G3,experimental_unit,independent plot,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G3,mean,42.2,reported,,TXT,"Synthetic context, Table 1 or design statement",G3 | 42.2 | 2.0 | mg/kg | 3,,,
+observations,DEMO_G3,se,2.0,reported,,TXT,"Synthetic context, Table 1 or design statement",G3 | 42.2 | 2.0 | mg/kg | 3,,,
+observations,DEMO_G3,sd,,not_reported,Only SE is supplied by this synthetic source.,,,,,,
+observations,DEMO_G3,design_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G3,sampled_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G3,analysed_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G3,n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G4,outcome,Synthetic response,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G4,unit,mg/kg,reported,,TXT,"Synthetic context, Table 1 or design statement",G4 | 31.4 | 2.6 | mg/kg | 3,,,
+observations,DEMO_G4,group,G4,reported,,TXT,"Synthetic context, Table 1 or design statement",G4 | 31.4 | 2.6 | mg/kg | 3,,,
+observations,DEMO_G4,timepoint,day 30,reported,,TXT,"Synthetic context, Table 1 or design statement","Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",,,
+observations,DEMO_G4,experimental_unit,independent plot,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,
+observations,DEMO_G4,mean,31.4,reported,,TXT,"Synthetic context, Table 1 or design statement",G4 | 31.4 | 2.6 | mg/kg | 3,,,
+observations,DEMO_G4,se,2.6,reported,,TXT,"Synthetic context, Table 1 or design statement",G4 | 31.4 | 2.6 | mg/kg | 3,,,
+observations,DEMO_G4,sd,,not_reported,Only SE is supplied by this synthetic source.,,,,,,
+observations,DEMO_G4,design_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G4,sampled_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G4,analysed_n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,independent plot,per group at day 30
+observations,DEMO_G4,n,3,reported,,TXT,"Synthetic context, Table 1 or design statement",Three independent plots per group were sampled and analysed at day 30.,,,

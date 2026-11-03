@@ -1,0 +1,48 @@
+{
+  "full_tests": {
+    "passed": 96,
+    "skipped": 0
+  },
+  "no_site_tests": {
+    "passed": 51,
+    "skipped": 45
+  },
+  "cases": [
+    {
+      "pmcid": "PMC9606763",
+      "raw_study_observation_facts_unchanged": true,
+      "all_pinned_paths_internal": true,
+      "source_hashes_valid": true,
+      "figures_reconverted": 0
+    },
+    {
+      "pmcid": "PMC12196170",
+      "raw_study_observation_facts_unchanged": true,
+      "all_pinned_paths_internal": true,
+      "source_hashes_valid": true,
+      "figures_reconverted": 0
+    },
+    {
+      "pmcid": "PMC9226683",
+      "raw_study_observation_facts_unchanged": true,
+      "all_pinned_paths_internal": true,
+      "source_hashes_valid": true,
+      "figures_reconverted": 1
+    },
+    {
+      "pmcid": "PMC5770617",
+      "raw_study_observation_facts_unchanged": true,
+      "all_pinned_paths_internal": true,
+      "source_hashes_valid": true,
+      "figures_reconverted": 1
+    },
+    {
+      "pmcid": "PMC9944454",
+      "raw_study_observation_facts_unchanged": true,
+      "all_pinned_paths_internal": true,
+      "source_hashes_valid": true,
+      "figures_reconverted": 1
+    }
+  ],
+  "independent_review": "18 bundle and 15 evidence-audit tests pass; copied synthetic package verified/rebuilt; no remaining blockers in reviewed scope."
+}

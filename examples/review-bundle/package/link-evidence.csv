@@ -1,0 +1,6 @@
+figure_id,figure_group_id,observation_id,source_id,locator,quote,page
+F1,G0,DEMO_G0,TXT,Table 1 group row,G0 | 22.4 | 2.2 | mg/kg | 3,
+F1,G1,DEMO_G1,TXT,Table 1 group row,G1 | 35.8 | 1.4 | mg/kg | 3,
+F1,G2,DEMO_G2,TXT,Table 1 group row,G2 | 28.6 | 3.0 | mg/kg | 3,
+F1,G3,DEMO_G3,TXT,Table 1 group row,G3 | 42.2 | 2.0 | mg/kg | 3,
+F1,G4,DEMO_G4,TXT,Table 1 group row,G4 | 31.4 | 2.6 | mg/kg | 3,

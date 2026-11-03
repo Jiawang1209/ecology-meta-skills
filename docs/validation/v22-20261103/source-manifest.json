@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-03",
+  "sources": [
+    {
+      "pmcid": "PMC9606763",
+      "doi": "10.3389/fmicb.2022.1015588",
+      "title": "The responses to long-term nitrogen addition of soil bacterial, fungal, and archaeal communities in a desert ecosystem",
+      "license": [
+        "This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms."
+      ],
+      "pdf_url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.1015588/pdf",
+      "pdf_sha256": "7d2ebf3f7e3add151a5a9eb2b0c3706c77286ca99146bc83abe9778f23ce07e2",
+      "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9606763/fullTextXML",
+      "xml_sha256": "9bfdb956ea26f06a3a4f48b2d36def24a41e22a72879c003826f8b5f39115985",
+      "reuse": "Sources retained from V1 real-paper pilot."
+    },
+    {
+      "pmcid": "PMC12196170",
+      "doi": "10.3390/microorganisms13061393",
+      "title": "Interactive Effects of Precipitation and Nitrogen on Soil Microbial Communities in a Desert Ecosystem",
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0/Licensee MDPI, Basel, Switzerland. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license (https://creativecommons.org/licenses/by/4.0/)."
+      ],
+      "pdf_url": "https://mdpi-res.com/d_attachment/microorganisms/microorganisms-13-01393/article_deploy/microorganisms-13-01393.pdf",
+      "pdf_sha256": "41b8dfa72ac1fe75ce01a19a4599af553cf2eca47791d4f905dbe37c74aab79f",
+      "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12196170/fullTextXML",
+      "xml_sha256": "42ae48a1fe7fa2d02a4343d90da229d63f202e5baca319c08a61743d688d0712",
+      "reuse": "Sources retained from V1 real-paper pilot."
+    },
+    {
+      "pmcid": "PMC9226683",
+      "doi": "10.3389/fmicb.2022.888121",
+      "title": "Canopy and Understory Nitrogen Addition Alters Organic Soil Bacterial Communities but Not Fungal Communities in a Temperate Forest",
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0/This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms."
+      ],
+      "pdf_url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2022.888121/pdf",
+      "pdf_sha256": "fcfe492c372cd79a8cf1b15d40ffd5e7ae889498e72a8df973ad77c4d516f0b5",
+      "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9226683/fullTextXML",
+      "xml_sha256": "b767a57ed482ba8471bded80bb660e0d3e82a1a66de69dc298cfb739c26c34db",
+      "reuse": "Sources retained from V1 real-paper pilot."
+    },
+    {
+      "pmcid": "PMC5770617",
+      "doi": "10.3389/fmicb.2017.02382",
+      "title": "Exogenous Nitrogen Addition Reduced the Temperature Sensitivity of Microbial Respiration without Altering the Microbial Community Composition",
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0/This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) or licensor are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms."
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "pdf_url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2017.02382/pdf",
+      "pdf_sha256": "c2248b54f1ddb4eb5b5c04feaeafd511f7b112e0f31c2fe7a7b36d5d2a6633c0",
+      "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5770617/fullTextXML",
+      "xml_sha256": "439bcdc6aff384519b036eed1d5f093b5b28eec4841f0e5cde016d9c701725a8",
+      "retrieved_utc": "2026-11-03T08:46:58.922195+00:00"
+    },
+    {
+      "pmcid": "PMC9944454",
+      "doi": "10.3389/fmicb.2023.1120466",
+      "title": "Nitrate as an alternative electron acceptor destabilizes the mineral associated organic carbon in moisturized deep soil depths",
+      "license": [
+        "https://creativecommons.org/licenses/by/4.0/This is an open-access article distributed under the terms of the Creative Commons Attribution License (CC BY). The use, distribution or reproduction in other forums is permitted, provided the original author(s) and the copyright owner(s) are credited and that the original publication in this journal is cited, in accordance with accepted academic practice. No use, distribution or reproduction is permitted which does not comply with these terms."
+      ],
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "pdf_url": "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2023.1120466/pdf",
+      "pdf_sha256": "cfa648e8979cd446824ca845cf467d90439e39f18711084d8972196da5091694",
+      "xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9944454/fullTextXML",
+      "xml_sha256": "25dbb99c4b56413a1e273225332508dcecd5612bf54de97f6b673537ecf08e6d",
+      "retrieved_utc": "2026-11-03T08:46:58.922195+00:00"
+    }
+  ],
+  "not_counted": "PMC6642627 PDF access failed (403); XML-only candidate excluded."
+}

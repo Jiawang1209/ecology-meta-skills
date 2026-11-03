@@ -1,0 +1,58 @@
+[
+  {
+    "case": "A",
+    "pmcid": "PMC9606763",
+    "outcome": "SOC",
+    "group": "CK",
+    "time": "2021",
+    "mean": 2.94,
+    "se": 0.48,
+    "sd": null,
+    "unit": "g/kg",
+    "n_design": 3,
+    "unit_experiment": "quadrat",
+    "table": "tab1"
+  },
+  {
+    "case": "A",
+    "pmcid": "PMC9606763",
+    "outcome": "SOC",
+    "group": "N1",
+    "time": "2021",
+    "mean": 4.84,
+    "se": 1.03,
+    "sd": null,
+    "unit": "g/kg",
+    "n_design": 3,
+    "unit_experiment": "quadrat",
+    "table": "tab1"
+  },
+  {
+    "case": "A",
+    "pmcid": "PMC9606763",
+    "outcome": "SOC",
+    "group": "N2",
+    "time": "2021",
+    "mean": 3.38,
+    "se": 0.18,
+    "sd": null,
+    "unit": "g/kg",
+    "n_design": 3,
+    "unit_experiment": "quadrat",
+    "table": "tab1"
+  },
+  {
+    "case": "A",
+    "pmcid": "PMC9606763",
+    "outcome": "SOC",
+    "group": "N3",
+    "time": "2021",
+    "mean": 3.21,
+    "se": 0.14,
+    "sd": null,
+    "unit": "g/kg",
+    "n_design": 3,
+    "unit_experiment": "quadrat",
+    "table": "tab1"
+  }
+]

@@ -1,0 +1,593 @@
+{
+  "audit_version": "1.0",
+  "schema_version": "1.1",
+  "limits": "Text/page matching checks quotation presence only, not field meaning, scientific correctness, analysis readiness or human review. Unmatched PDF text may be visible on the rendered page.",
+  "summary": {
+    "groups": 8,
+    "occurrences": 63,
+    "matched_groups": 8,
+    "unresolved_groups": 0,
+    "status_counts": {
+      "exact_match": 8
+    }
+  },
+  "groups": [
+    {
+      "group_id": "Q1",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "Synthetic response (mg/kg), measured at day 30 in a five-group plot experiment.",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "studies",
+          "record_id": "DEMO",
+          "field": "design",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "outcome",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "timepoint",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "outcome",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "timepoint",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "outcome",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "timepoint",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "outcome",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "timepoint",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "outcome",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "timepoint",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        }
+      ]
+    },
+    {
+      "group_id": "Q2",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "Three independent plots per group were sampled and analysed at day 30.",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "studies",
+          "record_id": "DEMO",
+          "field": "experimental_unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "experimental_unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "design_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "sampled_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "analysed_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "experimental_unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "design_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "sampled_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "analysed_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "experimental_unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "design_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "sampled_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "analysed_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "experimental_unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "design_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "sampled_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "analysed_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "experimental_unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "design_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "sampled_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "analysed_n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "n",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        }
+      ]
+    },
+    {
+      "group_id": "Q3",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "G0 is one shared control; G1–G4 are treatment groups.",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "studies",
+          "record_id": "DEMO",
+          "field": "shared_control",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        }
+      ]
+    },
+    {
+      "group_id": "Q4",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "G0 | 22.4 | 2.2 | mg/kg | 3",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "group",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "mean",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G0",
+          "field": "se",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "linkages",
+          "record_id": "L1",
+          "field": "association",
+          "evidence_index": 0,
+          "locator": "Table 1 group row"
+        }
+      ]
+    },
+    {
+      "group_id": "Q5",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "G1 | 35.8 | 1.4 | mg/kg | 3",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "group",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "mean",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G1",
+          "field": "se",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "linkages",
+          "record_id": "L2",
+          "field": "association",
+          "evidence_index": 0,
+          "locator": "Table 1 group row"
+        }
+      ]
+    },
+    {
+      "group_id": "Q6",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "G2 | 28.6 | 3.0 | mg/kg | 3",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "group",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "mean",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G2",
+          "field": "se",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "linkages",
+          "record_id": "L3",
+          "field": "association",
+          "evidence_index": 0,
+          "locator": "Table 1 group row"
+        }
+      ]
+    },
+    {
+      "group_id": "Q7",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "G3 | 42.2 | 2.0 | mg/kg | 3",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "group",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "mean",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G3",
+          "field": "se",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "linkages",
+          "record_id": "L4",
+          "field": "association",
+          "evidence_index": 0,
+          "locator": "Table 1 group row"
+        }
+      ]
+    },
+    {
+      "group_id": "Q8",
+      "source_id": "TXT",
+      "source_kind": "text",
+      "reader": "utf-8",
+      "source_page_count": 1,
+      "quote": "G4 | 31.4 | 2.6 | mg/kg | 3",
+      "claimed_page": null,
+      "page_origin": "unscoped",
+      "matched_pages": [
+        1
+      ],
+      "status": "exact_match",
+      "detail": "Single-page source match; no page claim supplied.",
+      "references": [
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "unit",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "group",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "mean",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "observations",
+          "record_id": "DEMO_G4",
+          "field": "se",
+          "evidence_index": 0,
+          "locator": "Synthetic context, Table 1 or design statement"
+        },
+        {
+          "record_type": "linkages",
+          "record_id": "L5",
+          "field": "association",
+          "evidence_index": 0,
+          "locator": "Table 1 group row"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "digitization_version": "1.1",
+  "source": {
+    "path": "../../../sources/e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b.png",
+    "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+    "kind": "image",
+    "page": null,
+    "render_dpi": null
+  },
+  "page_image": {
+    "path": "page.png",
+    "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+    "width": 1000,
+    "height": 820
+  },
+  "panel_image": {
+    "path": "panel.png",
+    "sha256": "e60bd680f8ef9aeaea648707e3c51f89c5a3f7057a22fcb2906e630fa4963c3b",
+    "width": 1000,
+    "height": 820,
+    "crop": [
+      0,
+      0,
+      1000,
+      820
+    ]
+  },
+  "target": {
+    "figure_id": "Figure 1",
+    "panel_id": "A",
+    "outcome": "Synthetic response",
+    "unit": "mg/kg"
+  },
+  "y_axis": {
+    "scale": "linear",
+    "orientation": "vertical",
+    "anchors": [
+      {
+        "pixel": [
+          114,
+          700.5
+        ],
+        "value": 10
+      },
+      {
+        "pixel": [
+          114,
+          100.5
+        ],
+        "value": 50
+      }
+    ],
+    "check_ticks": [
+      {
+        "pixel": [
+          114,
+          550.5
+        ],
+        "value": 20
+      },
+      {
+        "pixel": [
+          114,
+          400.5
+        ],
+        "value": 30
+      },
+      {
+        "pixel": [
+          114,
+          250.5
+        ],
+        "value": 40
+      }
+    ],
+    "check_tolerance_pixels": 1
+  },
+  "error": {
+    "type": "SE",
+    "confidence_level": null,
+    "evidence": [
+      {
+        "locator": "chart.png, bottom caption at approximately x130–660, y774–791",
+        "quote": "Mean ± SE"
+      }
+    ],
+    "note": "Companion caption.txt line 2 explicitly states: Bars show means; error bars show standard errors (SE). The image bottom caption independently confirms Mean ± SE. This is a synthetic test document, not a real paper.",
+    "confidence_level_unit": "percent"
+  },
+  "pixel_uncertainty": 1,
+  "points": [
+    {
+      "group_id": "G0",
+      "group_label": "G0",
+      "mean_pixel": [
+        250,
+        514.5
+      ],
+      "lower_pixel": [
+        250,
+        547.5
+      ],
+      "upper_pixel": [
+        250,
+        481.5
+      ],
+      "observation_id": "DEMO_G0",
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        }
+      }
+    },
+    {
+      "group_id": "G1",
+      "group_label": "G1",
+      "mean_pixel": [
+        390,
+        313.5
+      ],
+      "lower_pixel": [
+        390,
+        334.5
+      ],
+      "upper_pixel": [
+        390,
+        292.5
+      ],
+      "observation_id": "DEMO_G1",
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        }
+      }
+    },
+    {
+      "group_id": "G2",
+      "group_label": "G2",
+      "mean_pixel": [
+        530,
+        421.5
+      ],
+      "lower_pixel": [
+        530,
+        466.5
+      ],
+      "upper_pixel": [
+        530,
+        376.5
+      ],
+      "observation_id": "DEMO_G2",
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        }
+      }
+    },
+    {
+      "group_id": "G3",
+      "group_label": "G3",
+      "mean_pixel": [
+        670,
+        216.5
+      ],
+      "lower_pixel": [
+        670,
+        246.5
+      ],
+      "upper_pixel": [
+        670,
+        187.5
+      ],
+      "observation_id": "DEMO_G3",
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        }
+      }
+    },
+    {
+      "group_id": "G4",
+      "group_label": "G4",
+      "mean_pixel": [
+        810,
+        379.5
+      ],
+      "lower_pixel": [
+        810,
+        418.5
+      ],
+      "upper_pixel": [
+        810,
+        340.5
+      ],
+      "observation_id": "DEMO_G4",
+      "endpoint_assessment": {
+        "lower": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        },
+        "upper": {
+          "status": "visible",
+          "basis": "cap",
+          "note": "Synthetic example: horizontal cap visible."
+        }
+      }
+    }
+  ],
+  "review": {
+    "status": "source_checked",
+    "reviewer": "Codex agent v2_synthetic_trial",
+    "notes": "Agent visually inspected chart and supplied caption; original group IDs and mg/kg preserved. Half-pixel centers selected from observed 2-pixel strokes; no hidden geometry inferred. Human review has not occurred. Overlay inspection pending separately documented QA."
+  }
+}
