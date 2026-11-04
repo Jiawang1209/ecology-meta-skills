@@ -288,3 +288,13 @@
 - 首轮20测试/433全量/spec PASS后，quality独立发现ref额外标签noop bypass与真实第二quote occurrence误拒。保留CHANGES_REQUIRED/原冻结/失败；只helper/test最小修复，用resolver真实键+实际quote offsets，新增反向控制。最终22新增、owner435 OK192.340s；root435 OK192.870s、22-S OK30.477s无skip，skill检查通过。
 - 独立spec fixed22+五新增探针PASS，quality fixed22+两原缺陷+五corner PASS；两次冻结/报告不覆盖。八file在最终验证窗口一致，root仅任务进度文档更新；923历史/33冻结/145原准备来源/六项十篇准备streamSHA无差异。
 - 本批主题 feat: close correction lifecycle with scoped revision provenance；工程R补项关闭，连续goal仍active。接十篇实际source-first jobs，再B4分批预测冻结/评价器/材料包及B5/F；正式H/独立数值参考pending，不push/install/统计综合。
+
+## 2026-11-05 V3.4 B3：十篇实际宿主任务与迁移
+
+- 延续Nov4工作根，跨本地午夜执行但不重命名旧pins。代码固定a0d7eef，十fresh fork-none实际identity握手后claim；初波留存3 running观测，后续主控调度2reader+隔离B4Aowner。未结claim峰值5包含已交付待主控验收，不能作runningreader计数。
+- 保持原5dev/5heldout/20sources、targets/protocols/split/numeric，只DEV03在newrun冻结已校准分号。十attempt+十result/head20，9partial/1needs_input；815AI未审notes/20coverage，typedcandidate0/canonicalobs0，无人审/科学准确率。
+- 10XML/6XLSX/2CSV/TXT/DOCX，19complete+1DOCXpartial(revision_properties_not_read)。有限语义选录、raw/secondary/model区分；48declared_unacquired+2历史401/family/publication unknown原样，不自动汇总或推n。
+- hostreports保留各自scope/commands/timings/截断：一例宽搜同文件refs/审稿子文后排除、写前SyntaxError、两次数字crop被拒后才首有效发布。所有首稿全output pins、accepted和collection副本一致；主控已见heldout01部分numeric进度，确切UTC未知但顺序/区间已记，不冒称正式盲测。
+- collection592files/271113089B；全包真move、durable592before/afterSHA一致，原run存在但guard拒读。Frozenoutertoolchain-B-S-I验证，十已知Python validator子进程guard+return0；非OSsandbox/外部runtime仍需兼容。根原run549pins采集前后不变。
+- 独立actual证据审查123/123PASS，2283唯一文件流hash、20原source mapping、923/33/145/6/5保护集、28py Gita0d7eef外锚及首稿链核查通过。仅metadata/hash/静态harness，未重复guard/435，未认证平台身份/科学语义；root并发声明与可核范围分开。
+- 本批无生产算法变化，沿用435软件基线+已有B3/R规格质量审查，实际流程/移根及独立证据为新增验证。主题 test: validate ten actual source-first jobs and portable collection；随后B4A/B/C和B5/F，goal active，不push/部署/安装/统计模型。
