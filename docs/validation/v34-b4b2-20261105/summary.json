@@ -1,0 +1,80 @@
+{
+  "schema_version": "v34-b4b2-validation/1",
+  "engineering_status": "bounded_graph_evaluator_passed",
+  "base_commit": "1c67d33489b4f2d924ff276c18d2a3c2a4db5e2c",
+  "window": "final-003",
+  "source_files": 9,
+  "root_full": {
+    "tests": 512,
+    "seconds": 369.279,
+    "result": "OK"
+  },
+  "root_no_site": {
+    "tests": 6,
+    "seconds": 39.802,
+    "result": "OK"
+  },
+  "spec": "PASS",
+  "quality": "PASS",
+  "bounded_graph_scope": [
+    "original_raster",
+    "categorical_x",
+    "linear_y",
+    "mean"
+  ],
+  "public_graph_positive": {
+    "synthetic": true,
+    "within_tolerance": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "absolute_y_error": "1",
+    "scientific_values": null
+  },
+  "actual_human_positive": "not_run_no_actual_inputs",
+  "compatibility": {
+    "legacy_Git_entries": 246,
+    "current_instruction_pins": 13,
+    "actual_old_evaluation_files": 617,
+    "old_report_pins_unchanged": true,
+    "current_guarded_children": 10
+  },
+  "actual_no_reference": {
+    "files": 618,
+    "bytes": 273570149,
+    "prediction_files": 581,
+    "prediction_pins_unchanged": true,
+    "true_move": true,
+    "report_pins_unchanged": true,
+    "current_guarded_children": 10,
+    "all_child_returncodes_zero": true,
+    "scientific_metric_objects": 3040,
+    "scientific_values": null,
+    "current_jobs": 10,
+    "partial_jobs": 9,
+    "needs_input_jobs": 1,
+    "review_required_claims": 815,
+    "api_seconds": 42.781923459,
+    "instrumentation_not_OS_sandbox": true
+  },
+  "preservation": {
+    "counts": [
+      923,
+      33,
+      145,
+      6,
+      5
+    ],
+    "counts_overlap": true,
+    "unique_files": 1112,
+    "differences": 0
+  },
+  "remaining_engineering": [
+    "B4C_annotation_kits",
+    "B5_independent_forward",
+    "F_integrated_acceptance"
+  ],
+  "scientific_status": "pending_human",
+  "analysis_ready": false,
+  "goal": "active"
+}

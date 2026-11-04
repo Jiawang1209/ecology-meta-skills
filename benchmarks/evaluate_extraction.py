@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""B4A immutable prediction freezes and replay-derived assertion views.
+"""Immutable prediction archives and scoped source-bound field/graph evaluation.
 
-No reference loading, matching, scoring, annotation, or scientific approval.
+Replay frozen inputs before loading external references; scientific release gates remain separate.
 Use an externally retained PredictionReceipt to anchor the original freeze.
 """
 import argparse
@@ -650,6 +650,9 @@ EVALUATION_OPTIONS = dict(context_adapter='candidate-target-context/1',numeric='
                           matching='full_context_stable_one_to_one/1',reference='extraction-reference/1',
                           graph='disabled_without_supported_prediction_representation_and_actual_approval',analysis_ready=False)
 
+GRAPH_EVALUATION_VERSION = 'extraction-evaluation/2'
+GRAPH_EVALUATION_DERIVATION = 'source-bound-scoped-graph-evaluation/2'
+GRAPH_EVALUATION_OPTIONS = dict(EVALUATION_OPTIONS,graph='current-raster-y-mean/1',graph_view='evaluation-graph-view/1',approval_view='evaluation-approval-view/1',reference_completion='field_or_graph/1')
 
 @dataclass(frozen=True)
 class EvaluationReceipt:
@@ -659,12 +662,12 @@ class EvaluationReceipt:
     bytes: int
 
 
-def _load_reference(path,protocol_index):
+def _load_reference(path,protocol_index,graph_mode=False):
     import evaluation_reference
-    return evaluation_reference.load_reference(path,path.parent,protocol_index,_strict_load,_path_set)
+    return evaluation_reference.load_reference(path,path.parent,protocol_index,_strict_load,_path_set,graph_mode=graph_mode)
 
 
-def _evaluation_inputs(receipt,protocol):
+def _evaluation_inputs(receipt,protocol,graph_mode=True):
     import evaluation_context
     import evaluation_reference
     validated=validate_predictions(receipt);root=Path(receipt.path).parent
@@ -674,12 +677,21 @@ def _evaluation_inputs(receipt,protocol):
     if protocol.read_bytes()!=(root/'protocols.json').read_bytes():raise ValueError('Pinned protocol index must be byte-identical to sealed freeze')
     # Per-job protocols were already bound by historical/full trusted replay.
     rules_path=batch._safe(root,expected['numeric_rules_pin']['path'])
-    evaluation_reference.validate_rules(_strict_load(rules_path))
+    rules=evaluation_reference.validate_rules(_strict_load(rules_path))
     view=evaluation_context.derive(root,validated)
+    if not graph_mode:
+        import evaluation_graph
+        if rules['schema_version']!='numeric-rules/1' or any('graph_output_contract' in evaluation_graph.effective_target(_strict_load(batch._safe(root,r['protocol_pin']['path']))) for r in validated['protocol_index']['revisions']):raise ValueError('Graph declarations/actual policy require evaluation derivation /2')
+        evaluation_graph.derive(root,validated,rules,{'validated_metadata':[]},[],_strict_load)
+    if graph_mode:
+        import evaluation_graph
+        approval,declarations=evaluation_graph.derive_policy(root,validated,rules,_strict_load)
+        graph=evaluation_graph.derive(root,validated,rules,approval,declarations,_strict_load)
+        validated.update(_graph_mode=bool(declarations or rules['schema_version']=='numeric-rules/2'),_graph_view=graph,_approval_view=approval,_graph_rules=rules)
     return validated,view
 
 
-def _evaluation_families(index):
+def _evaluation_families(index,effective_source=None):
     """Retain byte-overlap and explicit B0 identity hints; never certify identity."""
     declared={};declarations=[]
     for revision in index['revisions']:
@@ -693,14 +705,25 @@ def _evaluation_families(index):
     for (component,value),rows in sorted(declared.items()):
         if len({r['split'] for r in rows})>1:
             overlaps.append(dict(component=component,declared_id=value,revisions=rows,status='declared_cross_split_overlap_hint',automatic_merge=False,independence_certified=False))
-    source=copy.deepcopy(index['cross_split_source_overlap']);blocked=bool(source or overlaps)
+    source=copy.deepcopy(index['cross_split_source_overlap'] if effective_source is None else effective_source);blocked=bool(source or overlaps)
     return dict(status='blocked' if blocked else 'pending',cross_split_source_overlap=source,declared_cross_split_overlap=overlaps,
                 declarations=declarations,independence_certified=False,
                 reasons=['Cross-split source bytes or declared paper/experiment family overlap retained; no automatic merge or independence certification.'] if blocked else ['Family identity and actual independent-sample review remain pending.'])
 
 
-def _evaluation_result(root,validated,view,reference):
+def _freeze_validation(validated,root,graph_mode):
+    result=dict(validated=True,full_graph_replayed=True,head=validated['head'])
+    if graph_mode:
+        runtime=_strict_load(Path(root)/'run/runtime.json');archive=_strict_load(Path(root)/'predictions.json')
+        result.update(runtime_inventory_sha256=hashlib.sha256(batch.canonical(runtime['skill']['module_pins'])).hexdigest(),
+                      archive_inventory_sha256=hashlib.sha256(batch.canonical(archive['tool_pins'])).hexdigest())
+    else:result.update(runtime_profile_id=validated['runtime_profile_id'],archive_profile_id=validated['archive_profile_id'])
+    return result
+
+
+def _evaluation_result(root,validated,view,reference,graph_mode=False):
     import evaluation_reference as ref
+    if graph_mode and reference is not None and reference['eligible_human'] and reference['synthetic'] is not True and batch.load(Path(root)/'run/manifest.json').get('synthetic') is not False:raise ValueError('NEWV2 actual-human scientific evaluation requires an explicit actual run')
     revisions={(r['job_id'],r['revision']):r for r in validated['protocol_index']['revisions']}
     views={tuple(row['claim_key']):row for row in view['claims']}
     rows=[]
@@ -732,17 +755,30 @@ def _evaluation_result(root,validated,view,reference):
             if batch.load(Path(root)/'run/manifest.json').get('synthetic') is not True:raise ValueError('Synthetic software evidence requires a declared synthetic run')
             synthetic.update(status='computed_synthetic_only',strata=compared['strata'])
         elif human:strata=compared['strata']
-    family_gate=_evaluation_families(validated['protocol_index']);family=family_gate['status']=='blocked'
+    actual_graph=None
+    if graph_mode:
+        import evaluation_graph
+        graph_count=len(validated['_graph_view']['predictions'])
+        engineering['graph_review_required_fraction']=ref.metric(graph_count,graph_count,['Current graph picks remain unreviewed predictions; policy approval is not point-truth review.'])
+        graph=evaluation_graph.compare(validated['_graph_view'],validated['_approval_view'],validated['_graph_rules'],reference)
+        if reference and reference['synthetic']:
+            synthetic['graph_diagnostics']=graph
+            if graph['errors']:synthetic['status']='computed_synthetic_only'
+        else:actual_graph=graph
+    family_gate=_evaluation_families(validated['protocol_index'],validated['_approval_view']['effective_scientific_source_overlap'] if graph_mode else None);family=family_gate['status']=='blocked'
     slots=[]
     for slot in validated['current_slots']:
         revision=revisions[(slot['job_id'],slot['revision'])]
         slots.append(dict(copy.deepcopy(slot),split=revision['split'],protocol_sha256=revision['protocol_pin']['sha256'],missing_materials=copy.deepcopy(revision['missing_materials'])))
     pending=any(s['status'] not in ('succeeded',) for s in slots)
     critical={name:sum(m['denominator']-m['numerator'] for s in strata if s['partition']=='atomic' for metric_name,m in s['metrics'].items() if metric_name==name) for name in ('author_direct_decimal_exact','role_correct','unit_correct','n_tier_correct','source_correct','origin_correct')}
+    if actual_graph:
+        critical['graph_within_approved_range']=actual_graph['within_approved_range']['denominator']-actual_graph['within_approved_range']['numerator']
+        critical['graph_missing_required_points']=len(actual_graph['missing_required_reference_ids'])
     release_blocked=bool(family) or human and any(critical.values())
-    return dict(synthetic=batch.load(Path(root)/'run/manifest.json').get('synthetic') is True,
-                engineering_status='passed',corpus_status='partial' if pending else 'complete_traceable_results',
-                metrics_status='partial' if human and any(m['denominator'] for s in strata for m in s['metrics'].values()) else 'not_evaluable',
+    result=dict(synthetic=batch.load(Path(root)/'run/manifest.json').get('synthetic') is True,
+                engineering_status='passed',corpus_status='partial' if pending or graph_mode and validated['_graph_view']['coverage_gaps'] else 'complete_traceable_results',
+                metrics_status='partial' if human and (any(m['denominator'] for s in strata for m in s['metrics'].values()) or actual_graph and actual_graph['within_approved_range']['denominator']) else 'not_evaluable',
                 scientific_status='blocked' if release_blocked else 'pending_scientific_gates' if human else 'pending_human',
                 reference_gate=dict(status='passed' if human else 'pending',label=label,eligible_actual_human=human,
                                     reasons=reference_reasons or ([] if human else ['Synthetic/AI/absent inputs do not supply actual human scientific truth.']),
@@ -757,6 +793,8 @@ def _evaluation_result(root,validated,view,reference):
                                        absolute_error_lexical=None,statistical_CI=None,
                                        reasons=['No supported graph prediction representation paired with independently recorded image/panel/axes/point and pre-view actual human approved frozen range.','B4A complete final-dataset snapshots and implicit graph values remain unsupported.']),
                 analysis_ready=False)
+    if actual_graph is not None:result['graph_diagnostics']=actual_graph
+    return result
 
 
 def _evaluation_out(receipt,reference,out):
@@ -780,11 +818,12 @@ def evaluate_predictions(receipt,reference_manifest,pinned_protocol_index,out):
     if not isinstance(receipt,PredictionReceipt):raise ValueError('External PredictionReceipt required')
     root,reference_path,out=_evaluation_out(receipt,reference_manifest,out)
     validated,view=_evaluation_inputs(receipt,pinned_protocol_index)
+    graph_mode=validated['_graph_mode']
     first_access=batch.now() if reference_path is not None else None
     reference_before=batch._pins(reference_path.parent) if reference_path else None
-    reference=_load_reference(reference_path,validated['protocol_index']) if reference_path is not None else None
+    reference=_load_reference(reference_path,validated['protocol_index'],graph_mode=True) if reference_path is not None and graph_mode else _load_reference(reference_path,validated['protocol_index']) if reference_path is not None else None
     if reference_path and reference_before!=batch._pins(reference_path.parent):raise ValueError('Reference input changed during first access')
-    result=_evaluation_result(root,validated,view,reference)
+    result=_evaluation_result(root,validated,view,reference,graph_mode)
     before=batch._pins(root)
     with batch._new_output(out) as stage:
         shutil.copytree(root,stage/'prediction')
@@ -792,16 +831,18 @@ def evaluate_predictions(receipt,reference_manifest,pinned_protocol_index,out):
         (stage/'implementation').mkdir()
         for name,path in _tools().items():shutil.copyfile(path,stage/'implementation'/name)
         implementation=[batch._pin(stage,'implementation/'+name) for name in _tools()]
-        options=copy.deepcopy(EVALUATION_OPTIONS);batch._write(stage/'options.json',options)
+        options=copy.deepcopy(GRAPH_EVALUATION_OPTIONS if graph_mode else EVALUATION_OPTIONS);batch._write(stage/'options.json',options)
         batch._write(stage/'context-view.json',view)
         batch._write(stage/'protocols.json',validated['protocol_index'])
-        report=dict(schema_version=EVALUATION_VERSION,derivation_contract=EVALUATION_DERIVATION,created_at=batch.now(),
+        if graph_mode:
+            batch._write(stage/'graph-view.json',validated['_graph_view']);batch._write(stage/'approval-view.json',validated['_approval_view'])
+        report=dict(schema_version=GRAPH_EVALUATION_VERSION if graph_mode else EVALUATION_VERSION,derivation_contract=GRAPH_EVALUATION_DERIVATION if graph_mode else EVALUATION_DERIVATION,created_at=batch.now(),
                     prediction_receipt=dict(path='prediction/predictions.json',sha256=receipt.sha256,bytes=receipt.bytes),
                     original_prediction_receipt=dict(path=str(receipt.path),sha256=receipt.sha256,bytes=receipt.bytes),
                     protocol_pin=batch._pin(stage,'protocols.json'),reference_pin=batch._pin(stage,'reference/'+reference_path.name) if reference_path else None,
                     context_view_pin=batch._pin(stage,'context-view.json'),options_pin=batch._pin(stage,'options.json'),
                     frozen_at=batch.load(root/'predictions.json')['frozen_at'],
-                    freeze_validation=dict(validated=True,full_graph_replayed=True,head=validated['head'],runtime_profile_id=validated['runtime_profile_id'],archive_profile_id=validated['archive_profile_id']),
+                    freeze_validation=_freeze_validation(validated,root,graph_mode),
                     reference_access=dict(status='read' if reference_path else 'not_requested',first_access_at=first_access,
                                           method='local_read_after_freeze_context_rules_validation' if reference_path else 'none',
                                           declaration_exposure=copy.deepcopy(reference['manifest']['method']) if reference else None,
@@ -817,6 +858,10 @@ def evaluate_predictions(receipt,reference_manifest,pinned_protocol_index,out):
                                  'Source-bound context declarations remain predictions, not source truth.',
                                  'Binaries are not vendored; compatible runtime is required for full typed replay.'],
                     files=[])
+        if graph_mode:
+            import evaluation_graph
+            report['evaluator_runtime']['graph_decoder']=evaluation_graph.decoder_metadata(validated['_graph_view'])
+        if graph_mode:report.update(graph_view_pin=batch._pin(stage,'graph-view.json'),approval_view_pin=batch._pin(stage,'approval-view.json'))
         report.update(result)
         report['files']=batch._pins(stage);batch._write(stage/'evaluation.json',report)
         if batch._pins(root)!=before or reference_path and batch._pins(reference_path.parent)!=reference_before:raise ValueError('Evaluation input changed during publication')
@@ -836,7 +881,10 @@ def validate_evaluation(receipt):
     from evaluation_context import shape,text,array
     result_keys={'synthetic','engineering_status','corpus_status','metrics_status','scientific_status','reference_gate','family_gates','scientific_gates','release_gate','independent_heldout_claim','current_slots','history','strata','engineering_metrics','synthetic_software_evidence','matching','graph_diagnostics','analysis_ready'}
     keys={'schema_version','derivation_contract','created_at','prediction_receipt','original_prediction_receipt','protocol_pin','reference_pin','context_view_pin','options_pin','frozen_at','freeze_validation','reference_access','evaluator_runtime','portability','limitations','files'}|result_keys
-    if not isinstance(report,dict) or set(report)!=keys or report['schema_version']!=EVALUATION_VERSION or report['derivation_contract']!=EVALUATION_DERIVATION or report['analysis_ready'] is not False:raise ValueError('Unsupported evaluation report schema/derivation')
+    if not isinstance(report,dict):raise ValueError('Unsupported evaluation report object')
+    graph_mode=report.get('schema_version')==GRAPH_EVALUATION_VERSION and report.get('derivation_contract')==GRAPH_EVALUATION_DERIVATION
+    if graph_mode:keys|={'graph_view_pin','approval_view_pin'}
+    if not isinstance(report,dict) or set(report)!=keys or (not graph_mode and (report['schema_version']!=EVALUATION_VERSION or report['derivation_contract']!=EVALUATION_DERIVATION)) or report['analysis_ready'] is not False:raise ValueError('Unsupported evaluation report schema/derivation')
     batch._utc(report['created_at']);batch._utc(report['frozen_at'])
     for pin in array(report['files'],'evaluation files'):_b4_pin_shape(pin);batch._verify(root,pin)
     names=[p['path'] for p in report['files']]
@@ -846,7 +894,7 @@ def validate_evaluation(receipt):
     for key,filename in (('protocol_pin','protocols.json'),('context_view_pin','context-view.json'),('options_pin','options.json')):
         if report[key]!=batch._pin(root,filename):raise ValueError('Report sideview pin differs: '+key)
     runtime=report['evaluator_runtime']
-    shape(runtime,('implementation_pins','options_sha256','interpreter','readers','saved_code_authority'),'evaluation runtime')
+    shape(runtime,{'implementation_pins','options_sha256','interpreter','readers','saved_code_authority'}|({'graph_decoder'} if graph_mode else set()),'evaluation runtime')
     shape(runtime['interpreter'],('version','executable_sha256'),'evaluation interpreter')
     text(runtime['interpreter']['version'],'interpreter version')
     if not isinstance(runtime['interpreter']['executable_sha256'],str) or not batch.SHA.fullmatch(runtime['interpreter']['executable_sha256']):raise ValueError('Invalid evaluator interpreter hash')
@@ -870,30 +918,54 @@ def validate_evaluation(receipt):
     original=report['original_prediction_receipt']
     if not isinstance(original,dict) or set(original)!={'path','sha256','bytes'} or not isinstance(original['path'],str) or not Path(original['path']).is_absolute() or (original['sha256'],original['bytes'])!=(p['sha256'],p['bytes']):raise ValueError('Original prediction anchor differs')
     local=PredictionReceipt(str(root/p['path']),p['sha256'],p['bytes'])
-    validated,view=_evaluation_inputs(local,root/report['protocol_pin']['path'])
-    expected_validation=dict(validated=True,full_graph_replayed=True,head=validated['head'],runtime_profile_id=validated['runtime_profile_id'],archive_profile_id=validated['archive_profile_id'])
+    validated,view=_evaluation_inputs(local,root/report['protocol_pin']['path'],graph_mode=graph_mode)
+    if graph_mode:
+        for key,name,derived in (('graph_view_pin','graph-view.json',validated['_graph_view']),('approval_view_pin','approval-view.json',validated['_approval_view'])):
+            _b4_pin_shape(report[key]);batch._verify(root,report[key])
+            if report[key]!=batch._pin(root,name) or batch.canonical(_strict_load(root/name))!=batch.canonical(derived):raise ValueError('Graph/approval sideview differs from current trusted rederivation')
+    current_decoder=None
+    if graph_mode:
+        import evaluation_graph
+        from evaluation_context import text
+        saved=runtime['graph_decoder'];shape(saved,('name','required','available','version','vendored'),'historical graph decoder')
+        current_decoder=evaluation_graph.decoder_metadata(validated['_graph_view'])
+        if saved['name']!='Pillow' or saved['vendored'] is not False or saved['required'] is not current_decoder['required']:raise ValueError('Graph decoder requirement mismatch')
+        if saved['required']:
+            if saved['available'] is not True:raise ValueError('Graph decoder was unavailable during claimed replay')
+            text(saved['version'],'historical graph decoder version')
+        elif saved['available'] is not None or saved['version'] is not None:raise ValueError('Unrequested graph decoder must not assert a measurement')
+    expected_validation=_freeze_validation(validated,root/'prediction',graph_mode)
+    # Immutable B4B1 reports recorded these exact creator-local profile names.
+    # Current replay recognizes their complete Git-pinned inventories as legacy;
+    # permit only those two explicit historical names, never rewrite the report.
+    if not isinstance(report['freeze_validation'],dict):raise ValueError('Invalid freeze replay evidence')
+    if not graph_mode:
+        for key,legacy,created in (('runtime_profile_id','legacy-b4b1-runtime','current-runtime'),('archive_profile_id','legacy-b4b1-predictions','current-predictions')):
+            if expected_validation[key]==legacy and report['freeze_validation'].get(key)==created:expected_validation[key]=created
     if batch.canonical(report['freeze_validation'])!=batch.canonical(expected_validation):raise ValueError('Freeze replay evidence mismatch')
     if batch.canonical(view)!=batch.canonical(_strict_load(root/report['context_view_pin']['path'])):raise ValueError('Evaluation context differs from trusted rederivation')
     options=_strict_load(root/report['options_pin']['path'])
-    if batch.canonical(options)!=batch.canonical(EVALUATION_OPTIONS) or report['evaluator_runtime']['options_sha256']!=hashlib.sha256(batch.canonical(options)).hexdigest():raise ValueError('Unsupported evaluation options')
+    if batch.canonical(options)!=batch.canonical(GRAPH_EVALUATION_OPTIONS if graph_mode else EVALUATION_OPTIONS) or report['evaluator_runtime']['options_sha256']!=hashlib.sha256(batch.canonical(options)).hexdigest():raise ValueError('Unsupported evaluation options')
     refpin=report['reference_pin'];reference=None
     reference_names=set()
     if refpin is not None:
         _b4_pin_shape(refpin);reference_path=batch._verify(root,refpin)
         if not refpin['path'].startswith('reference/'):raise ValueError('Invalid reference input location')
-        reference=_load_reference(reference_path,validated['protocol_index'])
+        reference=_load_reference(reference_path,validated['protocol_index'],graph_mode=True) if graph_mode else _load_reference(reference_path,validated['protocol_index'])
         reference_names={'reference/'+p for p in batch._files(root/'reference')}
         batch._utc(report['reference_access']['first_access_at'])
         if report['reference_access']['status']!='read' or report['reference_access']['method']!='local_read_after_freeze_context_rules_validation' or report['reference_access']['declaration_exposure']!=reference['manifest']['method']:raise ValueError('Reference exposure/history mismatch')
         if not datetime.fromisoformat(report['frozen_at'])<=datetime.fromisoformat(report['reference_access']['first_access_at'])<=datetime.fromisoformat(report['created_at']):raise ValueError('Invalid evaluation/reference UTC sequence')
     elif report['reference_access']['status']!='not_requested' or report['reference_access']['method']!='none' or report['reference_access']['first_access_at'] is not None or report['reference_access']['declaration_exposure'] is not None:raise ValueError('Absent reference access mismatch')
     expected_names={'prediction/'+p for p in batch._files(root/'prediction')}|reference_names|{p['path'] for p in implementation}|{'context-view.json','protocols.json','options.json'}
+    if graph_mode:expected_names|={'graph-view.json','approval-view.json'}
     if set(names)!=expected_names:raise ValueError('Evaluation has unowned files')
     if report['frozen_at']!=batch.load(root/'prediction/predictions.json')['frozen_at']:raise ValueError('Freeze time mismatch')
-    derived=_evaluation_result(root/'prediction',validated,view,reference)
+    derived=_evaluation_result(root/'prediction',validated,view,reference,graph_mode)
     if any(batch.canonical(report[k])!=batch.canonical(derived[k]) for k in result_keys):raise ValueError('Evaluation result differs from current trusted rederivation')
-    return dict(validated=True,schema_version=EVALUATION_VERSION,derivation_contract=EVALUATION_DERIVATION,
-                replay='current_trusted_contract_rederivation',analysis_ready=False)
+    result=dict(validated=True,schema_version=report['schema_version'],derivation_contract=report['derivation_contract'],replay='current_trusted_contract_rederivation',analysis_ready=False)
+    if graph_mode:result['current_graph_decoder']=current_decoder
+    return result
 
 
 class _ArgumentParser(argparse.ArgumentParser):

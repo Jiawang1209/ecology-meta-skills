@@ -26,13 +26,26 @@ def decimal(value):
 
 def validate_rules(rules):
     shape(rules,RULE_KEYS,'numeric-rules/1')
-    if rules['schema_version']!='numeric-rules/1':raise ValueError('Unsupported frozen numeric rules version')
+    if rules['schema_version'] not in ('numeric-rules/1','numeric-rules/2'):raise ValueError('Unsupported frozen numeric rules version')
     for name in ('version','freeze_scope','change_rule'):text(rules[name],'numeric '+name)
     batch._utc(rules['frozen_at'])
     expected=dict(author_direct='Decimal_exact',display_rounding=None,aliases=[],numeric_tolerance=None,
                   unit_conversion=False,raw_aggregation=False,sd_se_conversion=False,
                   graph_numeric_evaluation='disabled_pending_actual_human_pre_view_approval',graph_tolerance=None,
                   actual_human_approval=None,scientific_approval_status='pending_H',metrics_status='not_evaluable',reference_status='pending_human')
+    if rules['schema_version']=='numeric-rules/2':
+        from evaluation_graph import nonnegative, sha
+        expected.pop('graph_tolerance');expected.pop('actual_human_approval')
+        expected['graph_numeric_evaluation']='enabled_actual_human_pre_view_approval'
+        tolerance=rules['graph_tolerance']
+        shape(tolerance,('schema_version','adapter','metric','absolute_range_lexical','approved_policy_sha256'),'actual graph tolerance')
+        if tolerance['schema_version']!='graph-range-policy/2' or tolerance['adapter']!='current-raster-y-mean/1' or tolerance['metric']!='absolute_y_read_off_error':raise ValueError('Unsupported actual graph tolerance')
+        nonnegative(tolerance['absolute_range_lexical']);sha(tolerance['approved_policy_sha256'])
+        approval=rules['actual_human_approval']
+        shape(approval,('schema_version','approval_record_source_pin','approved_policy_sha256','approved_at','method','prediction_exposure','reference_exposure'),'actual graph approval binding')
+        if approval['schema_version']!='graph-human-approval-binding/1' or approval['method']!='external_source_first_policy_approval' or approval['prediction_exposure']!='none_declared' or approval['reference_exposure']!='none_declared':raise ValueError('Invalid actual approval exposure/method')
+        pin_shape(approval['approval_record_source_pin']);sha(approval['approved_policy_sha256']);batch._utc(approval['approved_at'])
+        if approval['approved_policy_sha256']!=tolerance['approved_policy_sha256']:raise ValueError('Actual approval/range policy SHA mismatch')
     for name,value in expected.items():
         if batch.canonical(rules[name])!=batch.canonical(value):raise ValueError('Unsupported or unapproved frozen numeric rule: '+name)
     return rules
@@ -65,8 +78,10 @@ def _strings(values,where):
     for value in array(values,where):text(value,where)
 
 
-def _locator(value):
+def _locator(value, *, graph_mode=False):
     if not isinstance(value,dict):raise ValueError('Invalid physical reference locator')
+    if graph_mode and value.get('kind')=='image_panel':
+        shape(value,('kind','figure','panel'),'reviewed raster panel locator');text(value['figure'],'reviewed figure');text(value['panel'],'reviewed panel');return
     keys={'docx_block':{'kind','body_child_index'},'docx_cell':{'kind','table','row','physical_cell'},
           'delimited_cell':{'kind','record','physical_cell'},'xlsx_cell':{'kind','sheet_id','cell','value_source'},
           'pdf':{'kind','page','line_start','line_end'}}
@@ -78,7 +93,7 @@ def _locator(value):
     if value['kind']=='pdf' and value['line_end']<value['line_start']:raise ValueError('Invalid PDF line interval')
 
 
-def load_reference(path,root,protocol_index,strict_load,path_set):
+def load_reference(path,root,protocol_index,strict_load,path_set, *, graph_mode=False):
     """Strict closed local input. Called only after predictive replay/context/rules."""
     manifest=strict_load(path)
     shape(manifest,('schema_version','synthetic','reference_kind','created_at','human_gold','protocol_index_pin','source_pins','record_pins','external_record_pins','graph_reference_pins','annotators','record_origin','method','coverage','adjudication','review_status','files','limitations','analysis_ready'),'reference manifest')
@@ -181,7 +196,7 @@ def load_reference(path,root,protocol_index,strict_load,path_set):
             shape(material,('source_sha256','locators'),'reviewed material')
             if material['source_sha256'] not in source_shas&own_sources:raise ValueError('Scope source is not exact own frozen input')
             for locator in array(material['locators'],'reviewed locators'):
-                _locator(locator);key=(material['source_sha256'],batch.canonical(locator))
+                _locator(locator,graph_mode=graph_mode);key=(material['source_sha256'],batch.canonical(locator))
                 if key in materials:raise ValueError('Duplicate reviewed source locator')
                 materials.add(key)
         if not materials:raise ValueError('Coverage requires exact reviewed materials/locators')
@@ -244,12 +259,16 @@ def load_reference(path,root,protocol_index,strict_load,path_set):
             records.append(record)
     graph_docs=[]
     for pin in pins(manifest['graph_reference_pins']):
-        doc=strict_load(checked(pin));validate_graph_document(doc,synthetic,checked,external_pins,actors,protocol_index['numeric_rules_pin']);graph_docs.append(doc)
+        doc=strict_load(checked(pin))
+        if graph_mode and doc.get('schema_version')=='graph-y-reference-points/1':
+            validate_y_graph_document(doc,synthetic,checked,external_pins,actors,protocol_index['numeric_rules_pin'],scopes,adjudication,eligible_human,label,human_records,strict_load,sources)
+        else:validate_graph_document(doc,synthetic,checked,external_pins,actors,protocol_index['numeric_rules_pin'])
+        graph_docs.append(doc)
     if used!=set(by_path):raise ValueError('Reference has unowned files')
-    if eligible_human and not any(r['_human_completed'] for r in records):
+    if eligible_human and not completed_support(records,graph_docs,allow_graph=graph_mode):
         eligible_human=False;eligibility_reasons.append('No field bound to actual completed external review/resolution records.')
     return dict(manifest=manifest,records=records,scopes=scopes,eligible_human=eligible_human,label=label,synthetic=synthetic,
-                eligibility_reasons=eligibility_reasons,graphs=graph_docs)
+                eligibility_reasons=eligibility_reasons,graphs=graph_docs,human_records=human_records)
 
 
 def _scope_identity(scope,value):
@@ -430,3 +449,73 @@ def synthetic_graph_error(prediction,reference,absolute_range):
     return dict(absolute_error_lexical=str(error),approved_absolute_range_lexical=absolute_range,within_range=error<=t,
                 within_approved_range=metric(int(error<=t),1),
                 evidence_kind='synthetic_software_evidence',actual_human_approval=False)
+
+
+def validate_y_graph_document(doc,synthetic,checked,external_pins,actors,rules_pin,scopes,adjudication,eligible_human,label,human_records,strict_load,sources):
+    shape(doc,('schema_version','synthetic','points','analysis_ready'),'y graph reference')
+    if doc['schema_version']!='graph-y-reference-points/1' or doc['synthetic'] is not synthetic or doc['analysis_ready'] is not False:raise ValueError('Invalid y graph reference flags')
+    ids=set()
+    for p in array(doc['points'],'y reference points'):
+        shape(p,('point_id','scope_id','context','source_image_pin','figure','panel','figure_group_id','x_semantics','axis_y','y_lexical','role','unit_y','frozen_rule_document_pin','frozen_rule_json_pointer','approval_record_pin','external_record_pins','annotator_ids','review_status','adjudication'),'y graph reference point')
+        pid=text(p['point_id'],'graph point ID')
+        if pid in ids:raise ValueError('Duplicate graph point ID')
+        ids.add(pid);context(p['context']);scope=scopes.get(p['scope_id'])
+        if scope is None or not _scope_identity(scope,p['context']):raise ValueError('Graph point outside explicit reference scope')
+        key=context_key(p['context'])
+        if scope['completeness']=='enumerated_targets_only' and key is not None and key not in scope['_contexts']:raise ValueError('Graph context not enumerated')
+        for name in ('figure','panel','figure_group_id'):
+            if p[name] is not None:text(p[name],name)
+        for name in ('source_image_pin','frozen_rule_document_pin','approval_record_pin'):
+            if p[name] is not None:checked(p[name])
+        if synthetic and p['approval_record_pin'] is not None:
+            declaration=strict_load(checked(p['approval_record_pin']))
+            if not isinstance(declaration,dict) or declaration.get('synthetic') is not True or declaration.get('record_origin')=='external_human_record' or declaration.get('actor_kind')=='human':raise ValueError('Synthetic graph declaration must be clearly software-only')
+        if p['frozen_rule_document_pin'] is not None and any(p['frozen_rule_document_pin'][k]!=rules_pin[k] for k in ('sha256','bytes')):raise ValueError('Graph rule not exact frozen numeric rule')
+        if p['frozen_rule_json_pointer'] not in (None,'/graph_tolerance'):raise ValueError('Unsupported graph rule pointer')
+        external_pins(p['external_record_pins']);_strings(p['annotator_ids'],'graph annotators')
+        if any(a not in actors for a in p['annotator_ids']):raise ValueError('Unknown graph annotator')
+        if p['x_semantics']!='categorical_group' or p['axis_y'] not in ('linear','unknown',None):raise ValueError('Unsupported y graph axis semantics')
+        if p['y_lexical'] is not None and decimal(p['y_lexical']) is None:raise ValueError('Invalid finite y reference lexical')
+        atom(p['role']);atom(p['unit_y']);adjudication(p['adjudication'])
+        if p['review_status'] not in ('reviewed','unreviewed','unresolved'):raise ValueError('Invalid graph review state')
+        # A closed image file is not evidence that the source/panel was reviewed.
+        resolved=p['review_status']=='reviewed' and key is not None and p['y_lexical'] is not None and p['axis_y']=='linear' and p['role']==dict(state='known',value='group_summary_mean') and p['unit_y']['state']=='known' and p['source_image_pin'] is not None and p['figure'] is not None and p['panel'] is not None
+        p['_image_reviewed']=False
+        if resolved:
+            image=p['source_image_pin'];locator=dict(kind='image_panel',figure=p['figure'],panel=p['panel'])
+            if image not in sources:raise ValueError('Known reviewed graph point image is not a declared original scientific reference source')
+            if (image['sha256'],batch.canonical(locator)) not in scope['_materials']:raise ValueError('Known reviewed graph point lacks exact image/panel reviewed coverage')
+            p['_image_reviewed']=scope['review_status']=='reviewed'
+        linked={v['path'] for v in p['external_record_pins']}
+        p['_human_completed']=p['_image_reviewed'] and eligible_human and bool(linked) and bool(p['annotator_ids']) and all(any(pid in r['reference_record_ids'] and p['scope_id'] in r['scope_ids'] for path,r in human_records.items() if path in linked and r['annotator_id']==aid and r['kind'] in ('source_first_read','completed_review') and p['source_image_pin'] in r['input_material_pins']) for aid in p['annotator_ids'])
+        if label=='independent_human_reference':
+            resolutions={v['path'] for v in p['adjudication']['external_record_pins']}
+            p['_human_completed']=p['_human_completed'] and independent_point_reads(p,human_records,actors) and p['adjudication']['status']=='resolved' and any(r['kind']=='resolution' and pid in r['reference_record_ids'] and p['scope_id'] in r['scope_ids'] for path,r in human_records.items() if path in resolutions)
+        elif label=='single_reviewer_reference':p['_human_completed']=p['_human_completed'] and p['adjudication']['status']=='not_needed_single_reviewer' and bool(p['adjudication']['limitations'])
+
+
+def completed_support(records,graphs, *, allow_graph=False,software_mode=False):
+    """Separate field/graph completion; software flags never activate human gate."""
+    flag='_software_completed' if software_mode else '_human_completed'
+    return any(r.get(flag) for r in records) or allow_graph and any(p.get(flag) for doc in graphs if doc['schema_version']=='graph-y-reference-points/1' for p in doc['points'])
+
+
+def independent_point_reads(point,records,actors, *, software_mode=False):
+    """Require independent source-first reads of THIS point, scope and image.
+
+    Actual calls use only already validated external-human-annotation/1 records.
+    Explicit software mode is reserved for synthetic helper evidence, never
+    selected by public input or used to activate actual reference eligibility.
+    """
+    linked={p['path'] for p in point['external_record_pins']};readers={}
+    actor_kind='synthetic' if software_mode else 'human'
+    schema='synthetic-point-reader/1' if software_mode else 'external-human-annotation/1'
+    for path,record in records.items():
+        aid=record['annotator_id']
+        if path not in linked or aid not in point['annotator_ids'] or actors.get(aid,{}).get('actor_kind')!=actor_kind:continue
+        if record.get('schema_version')!=schema or software_mode and record.get('synthetic') is not True:continue
+        if record['kind']!='source_first_read' or record['prediction_exposure']!='none_declared':continue
+        if point['point_id'] not in record['reference_record_ids'] or point['scope_id'] not in record['scope_ids']:continue
+        if point['source_image_pin'] not in record['input_material_pins']:continue
+        readers.setdefault(aid,[]).append(record)
+    return len(readers)>=2 and all(any(set(readers)-{aid}<=set(r['independent_of']) for r in rows) for aid,rows in readers.items())

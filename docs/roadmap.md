@@ -49,3 +49,6 @@ P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](.
 - 2026-11-05 B4B0：root474/39-S及双审、两实际旧产物current-trusted重放通过；详见[报告](validation/2026-11-05-v3.4-b4b0-compatibility.md)。跨工具producer P2明确转B4B1首项；工程goal继续。
 
 - 2026-11-05 B4B1字段评价/来源context、P2入口修复通过；root506/31-S及实际617文件报告重放见[验收](validation/2026-11-05-v3.4-b4b1-evaluator.md)。继续B4B2公开图形预测接入/actual规则工程、P3帮助、C/B5/F；科学H未提供。
+
+
+2026-11-05 B4B2：公开raster/categorical-X/linear-Y mean图形评价、严格actual规则/point-bound参考/混合provenance gate及P3帮助完成；root512 PASS369.279s、6-S PASS39.802s，最终规格/质量PASS。实际旧617文件报告兼容、新618文件273570149B报告真move/current10子进程重放、原581预测pins及1112 unique保护通过。先前规格三问题和质量synthetic-run问题已修复，失败窗口保留；actual H正例未运行，不伪造身份/批准/标签。见[验收](validation/2026-11-05-v3.4-b4b2-graph.md)。继续C标注包/B5/F，goal active。

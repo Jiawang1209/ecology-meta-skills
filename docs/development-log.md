@@ -326,3 +326,6 @@
 - Root final003506PASS298.795s;31 no-sitePASS72.880s; owner002506PASS287.778s plus fixture-only00316/32 retests. Final11 SHA stable; spec/quality PASS withP3 helpdefer;139 old Git entries and13 current instructions match.
 - Actual no-reference617file/273499209B report trueMOVE/guarded argparse/current10 children0; original581 freeze and report pins unchanged.9partial/1needs_input,815 review-required assertions,3040 scientific metrics null. Preservation1112unique (923/33/145/6/5 overlapping seals) passes. [Validation](validation/2026-11-05-v3.4-b4b1-evaluator.md).
 - Next B4B2 closes a confirmed ENGINEERING graph-positive public-route gap using existing digitize and a bounded current candidate/supporting-file consumer; actual rule2 branch implemented while authentic H remains external. P3 module CLI description fixed there. ThenC kits/B5/F; continuousgoalactive, no push/install/deploy.
+
+
+2026-11-05 B4B2：公开raster/categorical-X/linear-Y mean图形评价、严格actual规则/point-bound参考/混合provenance gate及P3帮助完成；root512 PASS369.279s、6-S PASS39.802s，最终规格/质量PASS。实际旧617文件报告兼容、新618文件273570149B报告真move/current10子进程重放、原581预测pins及1112 unique保护通过。先前规格三问题和质量synthetic-run问题已修复，失败窗口保留；actual H正例未运行，不伪造身份/批准/标签。见[验收](validation/2026-11-05-v3.4-b4b2-graph.md)。继续C标注包/B5/F，goal active。
