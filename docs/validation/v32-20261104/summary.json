@@ -1,0 +1,108 @@
+{
+  "report_type": "public_compact_engineering_summary",
+  "software_version": "V3.2",
+  "analysis_ready": false,
+  "gates": {
+    "software_replay": "passed",
+    "independent_numeric_validation": "not_evaluable",
+    "human_scientific_confirmation": "pending_human"
+  },
+  "totals": {
+    "fields": 102,
+    "applied": 12,
+    "proposed": 90,
+    "blocked": 0,
+    "human_confirmed": 0,
+    "pending_human": 102,
+    "context_blocked_fields": 102,
+    "unreported_context_fields": 102,
+    "cases": 2,
+    "real_workflow": 2,
+    "synthetic": 0
+  },
+  "source_target_comparison": {
+    "incomparable": 60
+  },
+  "cases": [
+    {
+      "paper_id": "PMC9772447",
+      "dataset_id": "6640d720d464fb8f4315567d8e48771c371921d9dbd1a772c56f54276c30b728",
+      "reviewed": {
+        "path": "positive-curation/r2-demo-v1/run-002/PMC9772447/dataset/reviewed.json",
+        "sha256": "fac54584f626f957614947ecf9056fd15978ee1c3eb93b56714c139304a9d200"
+      },
+      "counts": {
+        "fields": 34,
+        "applied": 4,
+        "proposed": 30,
+        "blocked": 0,
+        "human_confirmed": 0,
+        "pending_human": 34,
+        "context_blocked_fields": 34,
+        "unreported_context_fields": 34
+      },
+      "target_fingerprints": {
+        "parent": "9281ae3d1558c33860263e293844fdbcdbada19d4a291c76567b08ef82ac0a12",
+        "derived": "05e4de1555912023064ab67f3f2e57b8a659a1729e8e3037c9709e93e4c4e2bf"
+      }
+    },
+    {
+      "paper_id": "SOIL-10-779-2024",
+      "dataset_id": "8e375f2fb5f3c015a54626ed598a4d16c8ae7fe7aea8ac1de85a320d86ed38db",
+      "reviewed": {
+        "path": "positive-curation/r2-demo-v1/run-002/SOIL-10-779-2024/dataset/reviewed.json",
+        "sha256": "5ad6e0d7e48da7836ad0867e6b0850bba9d80cd8df4cfc430bf3806b9eeb6bba"
+      },
+      "counts": {
+        "fields": 68,
+        "applied": 8,
+        "proposed": 60,
+        "blocked": 0,
+        "human_confirmed": 0,
+        "pending_human": 68,
+        "context_blocked_fields": 68,
+        "unreported_context_fields": 68
+      },
+      "target_fingerprints": {
+        "parent": "22c536871bfede5df91bffb53b1ccc2c1f9b88e09f06b3fc9561e86bb8cad5a3",
+        "derived": "5836b67ee3fdb80d768335ca5cb45f258fc15285c9a25c93b46e90621674e3d5"
+      }
+    }
+  ],
+  "tests": {
+    "full": {
+      "count": 242,
+      "seconds": 83.656,
+      "skipped": 0,
+      "result": "OK"
+    },
+    "no_site": {
+      "count": 242,
+      "seconds": 50.979,
+      "skipped": 46,
+      "result": "OK"
+    }
+  },
+  "preservation": {
+    "baseline_files": 923,
+    "changed": []
+  },
+  "code_sha256": {
+    "skills/ecology-meta-extraction/scripts/review_decisions.py": "d1c7745813c442c8b697e850770c329030deff69bf2bc3afa667af8ebd3eac4e",
+    "skills/ecology-meta-extraction/scripts/reviewed_dataset.py": "ed8da604e51cd36adc356cef6c6c26883d958e915d76ef63a845b6f9f9420bee",
+    "benchmarks/validate_review_closure.py": "4c2e148ebc2cba758c127199f686b91123c4d1f67851ca9d15e2b9db60952c41",
+    "tests/test_review_closure_benchmark.py": "af5e954cf15299e0e3e206b0228fffbd4b7b391d0981fcefc1088dd54fbf2cd6"
+  },
+  "independent_use": {
+    "applied": 0,
+    "blocked": 2,
+    "human_fields": 0,
+    "original_files_unchanged": 111,
+    "moved_files_unchanged": 153,
+    "reason": "mapping deferred; unresolved local sampling depth",
+    "unexpected_cli_failures": 1,
+    "documentation_fixed": "explicit parent_head_sha256 required"
+  },
+  "evidence_root": "work/v3-finish-20261104",
+  "full_report_sha256": "9041f5a3b0d182f8fd85e8390931d71ee7cc7e1a3bdda9f834ddedd49b18c270"
+}

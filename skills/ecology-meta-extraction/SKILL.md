@@ -1,6 +1,6 @@
 ---
 name: ecology-meta-extraction
-description: Use when extracting ecological study context and statistics, auditing paper evidence, digitizing clear vertical linear mean/error plots, or reading DOCX/PDF supplements into source-bound candidates and explicit review comparisons. Keeps reported values, estimates and uncertain statistics separate; does not perform effect-size conversion or statistical synthesis.
+description: Use when extracting ecological study context and statistics, auditing paper evidence, digitizing clear vertical linear mean/error plots, reading DOCX/PDF supplements, or recording source-bound review decisions and versioned field exports. Keeps author values, estimates and uncertain claims separate; does not perform effect-size conversion or statistical synthesis.
 ---
 
 # Ecology Meta Extraction
@@ -14,6 +14,12 @@ Read [supplement discovery and registration](references/supplements.md). Use `sc
 For actual attachment contents, read [supplement reading and candidate evidence](references/supplement-contents.md). Inventory verified downloads with `supplement_contents.py inventory`, then `read` the resulting contents manifest. ZIP chains are bounded and replayed; DOCX retains physical cells and merge metadata, PDF retains physical pages/layout lines through installed Poppler. Inspect per-document scope, partial coverage and replay results. Images, complex Word structures and unsupported formats need explicit remaining-work notes.
 
 Use `supplement_candidates.py init/validate/compare` for a separate candidate ledger. Keep unknown central/± identities as such; only direct local role evidence supports typed mean/SD/SE. Numeric tokens must cover the printed number at its original physical location, including its sign/exponent; a cropped quote cannot justify a cropped value. Wrapped numbers need exact source slices, a stated visual join and an identified reviewer. Preserve original reader drafts before cross-checking. Explicitly map compatible study/group/timepoint/outcome/unit/strata or retain unresolved/excluded reasons. The optional `review_bundle.py add-candidates` binding carries this evidence into a portable review; it does not update old observations, counts, estimates or review states. Source replay verifies declared text and tokens, not their scientific interpretation.
+
+## Review decisions and dataset versions (V3.2)
+
+Read [reviewed datasets](references/reviewed-datasets.md) when checking existing candidates, recording acceptance/defer/rejection/corrections, or preparing a new data version. Use `review_decisions.py init/record/validate/status`; accept a field and its mapping independently. AI source checks remain AI declarations. Actual human confirmation needs an actual external researcher record with explicit scope; permission to develop software is not approval of scientific values.
+
+Use `reviewed_dataset.py materialize/validate/export` for self-contained provisional versions and field exports. Preserve stale/unknown context, experimental units and count tiers; never turn approval into a new statistical identity. Check `inputs_verified`, not only process exit status. Inspect field origins, blocked/proposed rows and lineage. A human_confirmed field view may correctly be empty; coverage still includes all provisional candidates. Keep original data/issues/reviews and every prior decision, and require explicit rebind for a changed target. New values remain analysis_ready=false and are not an independent reference for checking themselves.
 
 ## Figure tasks (V2)
 

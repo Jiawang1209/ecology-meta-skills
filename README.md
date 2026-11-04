@@ -15,6 +15,7 @@ GitHub Description：
 | V2.2 | 显式关联研究/处理/时点/分层，复制来源的统一复核包 | 已实现；5篇真实论文流程验证，数值金标准及未决项见验收 |
 | V3.0 | 公开附件发现、下载登记及复核包接入；仓库入口分开保留 | 已实现并跑通5篇；档案包只核验目录，内容未解析 |
 | V3.1 | 有界归档来源链、DOCX/PDF定位读取、独立候选与显式核对 | 已实现；196项测试、五篇迁移重建及使用性试跑，统计语义仍需复核 |
+| V3.2 | 不可变复核决定、新数据版本及字段导出 | 工程已实现；两篇真实流程、人工/独立数值门槛待完成 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 ## 使用首版 skill
@@ -165,3 +166,5 @@ python3 -m unittest discover -s tests -v
 附件发现、公开获取与登记接入见 [V3.0验收](docs/validation/2026-11-03-v3-supplements.md)。
 附件内容/候选、五篇离线迁移、独立试跑及保留边界见 [V3.1验收](docs/validation/2026-11-04-v3.1-supplement-content.md)。
 测试文献明确为模拟材料，不存在 DOI，不得用于科学结论。
+
+V3.2 的复核决定、新版本与导出用法见[指南](skills/ecology-meta-extraction/references/reviewed-datasets.md)，工程与科学边界见[验收](docs/validation/2026-11-04-v3.2-review-closure.md)。

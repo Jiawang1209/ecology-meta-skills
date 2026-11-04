@@ -128,3 +128,13 @@
 - 两真实case6候选应用12字段，24条新PDF证据page逐条匹配B3ref.page；原token精度单独保存、base stats原null不改、60比较incomparable，human0/analysisfalse。
 - positive-curation/r2-demo-v1/run-002由90c97版生成；最终ed8da604只读复验20份JSON/CSV/移动副本全部valid，2643受保护文件未改。明确记录生成/复验不同hash，旧f6产物缺page失败保留，不改旧版本伪造通过。
 - 提交主题`feat: materialize versioned reviewed datasets and field exports`；随后R3/R4工程交付与科学pending分开记录，再直接V3.3，不关闭连续goal。
+
+## 2026-11-04 R3/R4：V3.2工程交付与真实使用
+
+- 基线7ed6cb6；R34 owner r34_acceptance_driver，worktree codex/v3-r34-review-acceptance。新增工程验证CLI与6项测试，RED→GREEN；r34_spec_review和独立b1_quality_review均PASS。code SHA4c2e148e，完整hash在公开summary。
+- 根集成242 tests OK83.656s；no-site242 OK50.979s，46图依赖跳过。源链/派生值实际复算，报告不接受手填期望计数、重复case/dataset或越界路径，不把自填pin当验证。
+- 两篇真实不同目标case（MBC/SOC）重放102字段/12 applied/90 proposed/H0；60对原目标比较incomparable。实际源及AI双读完整，但缺独立数值参考、统一获批protocol及人类决定，原R3科学正例gate保留pending，不能称同目标科学验证或准确率。
+- 独立r4_skill_forward不看tests/他人稿件，仅核SOIL C1 mean/SD后AI accept、mapping保守defer；得到0 applied/2 blocked，符合不强补上下文的边界。111输入SHA不变；3完整产物真实move共153文件未变，禁socket/拒读原输入路径后重放通过。
+- 保留首轮record缺parent_head失败；指南补显式当前head，准确列record仅自动补ID/时间/input fingerprint/空supersedes。无真人记录、无自动分析放行。
+- 完成SKILL、指南、README、路线、公开验收与仅元信息/计数/hash的summary；原923保护文件SHA未变。完整原文/失败/初稿留work，不把第三方论文内容提交公开仓库。
+- 本批提交主题`feat: validate and document portable review closure`；V3.2工程完成后直接V3.3 D0，不关闭连续goal。人工科学H/独立数值not_evaluable单独保留。
