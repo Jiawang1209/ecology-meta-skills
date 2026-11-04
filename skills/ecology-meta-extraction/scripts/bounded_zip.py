@@ -40,6 +40,12 @@ class StrictZipReader:
         self.archive=archive;self.entries=entries;self.limits=limits
         self.files_checked=0;self.bytes_checked=0;self._members={};self._read=set()
         _require(len(entries) <= limits['max_files'],'ZIP exceeds max_files')
+        # Reuse ZipFile's EOF-anchored end-record parser: ZIP64 may appear only
+        # at archive level even when every member uses classic sizes/headers.
+        # Do not search payload or comment bytes for arbitrary ZIP64 signatures.
+        end = zipfile._EndRecData(archive.fp)
+        _require(end is not None and end[zipfile._ECD_SIGNATURE] == zipfile.stringEndArchive,
+                 'ZIP64 archive end records are outside the restricted ZIP reader')
         # ZipFile has already parsed the central directory. Its absolute start
         # bounds every local record; never let payload/header spans enter it.
         central=archive.start_dir

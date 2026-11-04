@@ -19,6 +19,20 @@ Office是文档叶子，不把其XML成员当成论文附件表。未下载记�
 原子防覆盖发布支持macOS/Linux。所有输出目录必须全新；保留失败日志和旧输出，不覆盖后重跑。
 validate从原登记字节重放整棵树，不只相信用户可编辑的node哈希；它不是防止所有来源和pin同时被替换的真实性签名。
 
+### 内容清单版本与父归档完整流（V3.3 D2.5）
+
+默认API `inventory(..., content_version='1.0')`及CLI继续旧1.0重放规则、limits和字节输出，不自动升级旧包。
+新链推荐显式选择content1.1，再显式选择reading1.1：
+
+```bash
+python3 <skill-dir>/scripts/supplement_contents.py inventory work/retrieval/supplements.json --content-version 1.1 --out work/contents-11
+python3 <skill-dir>/scripts/supplement_contents.py read work/contents-11/contents.json --reading-version 1.1 --out work/readings-11
+```
+
+新清单固定`integrity_backend=zip-stream@1.0`。所有普通/嵌套ZIP及Office内部成员（包括不解析的二进制和customXml）复用bounded_zip完整流校验：实际EOF/CRC/大小、本地与中央结构、descriptor及跨度；只支持STORED/raw-DEFLATE，ZIP64、加密及其他方法明确拒绝。
+全局预算计根容器、目录、嵌套成员及Office内部项；每次解压前把全局剩余预算传入reader，多个根/同归档兄弟/嵌套归档均不重置总量。Office仍为叶节点；合法输入的nodes/objects/usage和旧1.0一致，只有版本/完整性元信息不同。
+validate按保存的版本及固定backend离线重放；未知版本/backend、缺失backend、带新backend的1.0声明和源篡改拒绝。1.0历史清单不因此获得1.1严格完整流保证；如需升级，从原登记字节新建目录，保留旧快照。
+
 ## 2. 带物理定位读取
 
 ```bash

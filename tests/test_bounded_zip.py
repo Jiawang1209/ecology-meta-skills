@@ -46,6 +46,19 @@ def package(payload=b'abc', *, method=8, case='normal', descriptor=False):
     return local+central+struct.pack('<IHHHHIIH',0x06054b50,0,0,1,1,len(central),len(local),0)
 
 
+def archive_zip64_end(body, saturated=False):
+    """Archive-level ZIP64 with ordinary members and no member ZIP64 extras."""
+    end=body.rfind(b'PK\x05\x06')
+    count=struct.unpack_from('<H',body,end+10)[0]
+    central_size,central_offset=struct.unpack_from('<II',body,end+12)
+    record=struct.pack('<4sQ2H2I4Q',b'PK\x06\x06',44,45,45,0,0,count,count,central_size,central_offset)
+    locator=struct.pack('<4sIQI',b'PK\x06\x07',0,end,1)
+    classic=bytearray(body[end:])
+    if saturated:
+        struct.pack_into('<HHII',classic,8,0xffff,0xffff,0xffffffff,0xffffffff)
+    return body[:end]+record+locator+classic
+
+
 class BoundedZipTests(unittest.TestCase):
     def setUp(self):
         self.assertIsNotNone(bounded_zip,'strong member reader is not implemented')
@@ -81,6 +94,16 @@ class BoundedZipTests(unittest.TestCase):
                 with self.assertRaises(ValueError):self.read(package(case=case))
         with self.assertRaises(ValueError):self.read(package(case='descriptor_crc',descriptor=True))
         with self.assertRaises(ValueError):self.read(package(method=12))
+
+    def test_archive_level_zip64_is_rejected_without_scanning_payload_or_comment_markers(self):
+        for saturated in (False,True):
+            with self.subTest(saturated=saturated):
+                with self.assertRaisesRegex(ValueError,'ZIP64'):self.read(archive_zip64_end(package(),saturated))
+        marker=b'PK\x06\x06'+b'PK\x06\x07'
+        for method in (0,8):
+            body=bytearray(package(marker,method=method));end=body.rfind(b'PK\x05\x06')
+            struct.pack_into('<H',body,end+20,len(marker));body+=marker
+            self.assertEqual(self.read(body)[0],[marker])
 
     def test_actual_remaining_total_and_ratio_budgets_bound_decompression(self):
         # Declarations deliberately lie, while actual bytes cross total/ratio.

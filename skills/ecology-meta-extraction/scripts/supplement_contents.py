@@ -15,6 +15,8 @@ def main():
     sub = parser.add_subparsers(dest='command', required=True)
     command = sub.add_parser('inventory')
     command.add_argument('registry', type=Path)
+    command.add_argument('--content-version', choices=('1.0', '1.1'), default='1.0',
+                         help='1.0 preserves historical replay; explicit 1.1 is recommended for strict ZIP parent integrity')
     command.add_argument('--out', type=Path, required=True)
     for key, default in DEFAULT_LIMITS.items():
         command.add_argument('--'+key.replace('_', '-'), type=int, default=default)
@@ -32,7 +34,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.command == 'inventory':
-            path = inventory(args.registry, args.out, **{key: getattr(args, key) for key in DEFAULT_LIMITS})
+            path = inventory(args.registry, args.out, content_version=args.content_version, **{key: getattr(args, key) for key in DEFAULT_LIMITS})
             data = validate(path)
             print(str(path)+': '+str(len(data['nodes']))+' verified inventory nodes; documents remain unread.')
         elif args.command == 'read':

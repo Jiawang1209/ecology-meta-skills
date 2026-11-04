@@ -22,6 +22,7 @@ import zlib
 
 from extraction import digest, load
 import supplement_registry
+from bounded_zip import StrictZipReader
 
 
 DEFAULT_LIMITS = dict(max_member_bytes=32*1024*1024, max_total_bytes=128*1024*1024,
@@ -29,6 +30,15 @@ DEFAULT_LIMITS = dict(max_member_bytes=32*1024*1024, max_total_bytes=128*1024*10
 # Limits may be explicitly raised, but manifests cannot request unbounded replay.
 HARD_LIMITS = dict(max_member_bytes=128*1024*1024, max_total_bytes=512*1024*1024,
                    max_files=10000, max_depth=16, max_ratio=10000)
+
+
+INTEGRITY_BACKEND = 'zip-stream@1.0'
+
+
+def _version(value):
+    if not isinstance(value, str) or value not in ('1.0', '1.1'):
+        raise ValueError('content_version must be 1.0 or 1.1')
+    return value
 
 
 def _limits(overrides):
@@ -131,6 +141,16 @@ def _read_member(archive, entry, budget):
     return body
 
 
+def _strict_member(reader, entry, budget):
+    # Each archive owns this limits copy. Nested reads and other root archives
+    # share budget, so refresh the actual remaining total before every inflate.
+    reader.limits['max_total_bytes'] = reader.bytes_checked + budget.limits['max_total_bytes'] - budget.bytes_checked
+    reader.limits['max_files'] = reader.files_checked + budget.limits['max_files'] - budget.files_checked
+    body = reader.read_member(entry)
+    budget.charge(len(body))
+    return body
+
+
 def _format(body, name):
     if body.startswith(b'%PDF-'):
         return 'pdf'
@@ -150,7 +170,7 @@ def _format(body, name):
     return 'unsupported'
 
 
-def _tree(data, registry_path, limits, materialize=None, verify_base=None):
+def _tree(data, registry_path, limits, materialize=None, verify_base=None, content_version='1.0'):
     """Build deterministic expected nodes from actual registered archive bytes."""
     nodes, records = [], []
     budget = _Budget(limits)
@@ -182,10 +202,12 @@ def _tree(data, registry_path, limits, materialize=None, verify_base=None):
                     raise ValueError('Materialized node bytes differ from actual source member: '+node_id)
         if kind in ('zip', 'docx', 'xlsx'):
             with zipfile.ZipFile(io.BytesIO(body)) as archive:
-                for entry in _entries(archive, limits):
+                entries = _entries(archive, limits)
+                reader = StrictZipReader(archive, entries, dict(limits)) if content_version == '1.1' else None
+                for entry in entries:
                     if kind == 'zip' and depth + 1 > limits['max_depth']:
                         raise ValueError('Archive member exceeds max_depth')
-                    child = _read_member(archive, entry, budget)
+                    child = _strict_member(reader, entry, budget) if reader is not None else _read_member(archive, entry, budget)
                     if kind == 'zip':
                         visit(child, record_id, asset_id, node_id, entry.filename, depth+1,
                               directory=entry.is_dir())
@@ -247,13 +269,14 @@ def _publish(folder, out):
         raise OSError(code, os.strerror(code), str(out))
 
 
-def inventory(registry, out, **overrides):
+def inventory(registry, out, *, content_version='1.0', **overrides):
     """Create a new portable inventory directory; no partial output on failure.
 
     Limits count root containers, recursively expanded members, directories and
     Office internal entries. Each byte is charged every time it is inspected;
     metadata/source snapshot copies are preserved separately, without parsing.
     """
+    version = _version(content_version)
     out = Path(out).absolute()
     if os.path.lexists(out):
         raise ValueError('Output directory already exists')
@@ -272,13 +295,15 @@ def inventory(registry, out, **overrides):
             shutil.copyfile(_file(registry_path.parent, asset['path']), target)
         # Validate copied sources as well, so a changed source cannot be published.
         copied, copied_data = _registry(sources/'supplements.json')
-        nodes, records, usage = _replay(copied_data, copied, limits, materialize=folder)
-        document = dict(content_version='1.0', registry=dict(path='sources/registry/supplements.json',
+        nodes, records, usage = _replay(copied_data, copied, limits, materialize=folder, content_version=version)
+        document = dict(content_version=version, registry=dict(path='sources/registry/supplements.json',
                         sha256=digest(copied), bytes=copied.stat().st_size), paper=data['paper'],
                         limits=limits, usage=usage, nodes=nodes, records=records,
                         inventory_status='complete', scientific_contents_parsed=False,
                         scope='All verified downloaded records; unread/unsupported documents are not scientific extraction. '
                               'Non-downloaded records are explicitly skipped. Unsafe/corrupt/over-limit input fails the entire run.')
+        if version == '1.1':
+            document['integrity_backend'] = INTEGRITY_BACKEND
         (folder/'contents.json').write_text(json.dumps(document, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
         validate(folder/'contents.json')
         _publish(folder, out)
@@ -295,8 +320,13 @@ def validate(path):
     """
     path = _input(path)
     document = load(path)
-    if not isinstance(document, dict) or document.get('content_version') != '1.0':
-        raise ValueError('content_version must be 1.0')
+    if not isinstance(document, dict):
+        raise ValueError('Inventory must be an object')
+    version = _version(document.get('content_version'))
+    if version == '1.0' and 'integrity_backend' in document:
+        raise ValueError('content 1.0 cannot contain integrity_backend')
+    if version == '1.1' and document.get('integrity_backend') != INTEGRITY_BACKEND:
+        raise ValueError('content 1.1 requires integrity_backend '+INTEGRITY_BACKEND)
     source = document.get('registry')
     if not isinstance(source, dict) or source.get('path') != 'sources/registry/supplements.json':
         raise ValueError('Inventory requires its portable source registry')
@@ -308,7 +338,7 @@ def validate(path):
     if not isinstance(limits, dict) or set(limits) != set(DEFAULT_LIMITS):
         raise ValueError('Inventory requires explicit limits')
     limits = _limits(limits)
-    nodes, records, usage = _replay(data, registry_path, limits, verify_base=path.parent)
+    nodes, records, usage = _replay(data, registry_path, limits, verify_base=path.parent, content_version=version)
     # Exact tree comparison proves roots, ancestry, member coverage, association,
     # original member names and byte/hash declarations match the real archives.
     for key, expected in (('nodes', nodes), ('records', records), ('usage', usage), ('paper', data['paper']),

@@ -179,3 +179,15 @@
 - D0/D1实际git archive四份旧1.0/1.1快照重放通过，旧默认1.0字节一致；原923历史文件未变。core UTF8限制、未知样式、未读customXML/图表等边界明确，合成日期/公式/隐藏/合并不冒称真实文件都有。
 - 证据d2-strict-freeze-sha256.json、d2-root-strict-full.log、d2-root-strict-verification.json、d2-spec-review-incremental.md、d2-quality-review.md/initial及各版真实报告。旧288项运行不能代替最终296项严格版证据。
 - 本批主题 feat: read typed XLSX cells with strict bounded ZIP integrity；附D2.5必要父链版本计划后直接实施，再回D3/D4/B，连续goal保持active。
+
+## 2026-11-04 D2.5：版本化父归档完整流校验
+
+- 基线5bf3741；d25_implementer隔离owner。content_version1.1显式固定zip-stream@1.0，CLI --content-version1.1；旧1.0默认、limits、成员helper与合法输出不变，不把旧登记认证成strict1.1。
+- 复用StrictZipReader覆盖普通ZIP/Office全部成员（含opaque未解析部分）；按每次inflate前的全局剩余限制root/sibling/recursive累计budget，reader只改自己limits副本。任何格式/预算/结构失败原子拒绝，不发布半成品。
+- 7新content tests RED→GREEN。规格额外抓到archive-level ZIP64 EOCD漏拒，补共享helper尾结构锚定门禁与1项回归，payload/comment含相同字节的正例保留；不全局扫签名。旧freeze/303项初轮留史，最终6文件绑定新freeze。
+- d25_spec_review及独立d25_quality_review PASS；8helper/7content focused、双根/嵌套Office/目录/兄弟的实际remaining计数与max_files/bytes边界通过。owner304 tests OK68.691s；根304 tests OK70.867s。
+- 六真实case：五篇精确取V3.1 b4-trials/v3-final包内原registry，加PLOS原registry；原limits重建新strict1.1，nodes/objects/records/usage与旧一致，git archive5bf3741旧1.0与当前default整目录字节一致。最终新helper再生成与v001同字节，真move后禁网络/拒读原树重放inventory及reading1.1全通过。
+- 根独立复验六个strict inventory+六个reading通过，共12节点；923历史文件SHA未变，6code/test文件匹配freeze。旧D2 v003 reading SHA9174523e…和整个原树不变/新helper重放成功。
+- source node仅是物理来源/读取，unknown ±/n及原科学状态不改。严格ZIP64/压缩方法等范围不支持就拒绝，科学H仍pending。
+- 证据d25-freeze-zip64-sha256.json、d25-full-zip64-final.log、d25-root-full.log、d25-root-verification.json、d25-real-final-v002、双审报告。inventory SHA b1be843c…，shared helper最终1311a764…。
+- 本批主题 feat: add explicit strict integrity version for source archives；随后直接D3候选1.1/复核接入、D4真实格式交付，再B0–B5，原生goal保持active。

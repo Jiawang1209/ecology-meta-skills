@@ -15,10 +15,10 @@ D2质量审查实证：ZipExtFile按申报file_size截断，能让实际2152B成
 
 ## 实施门槛
 
-- [ ] 独占worktree/owner；metadata伪报prefix/CRC/size、stored/deflated、nested/Office hidden、多个根/嵌套累计预算、截断/extra stream/local不一致、version/backend/source篡改先RED。
-- [ ] 实现显式版本/CLI/重放分发；严格失败不发布半成品，新out不可覆盖；valid descriptor正例通过。
-- [ ] 实际git archive旧1.0默认输出/历史artifact重放一致；新1.1 source tree可移根离线重建。
-- [ ] 原五篇V3.1真实登记及新PLOS登记，各用原limits建立新content1.1，核nodes/objects/usage及source原SHA；失败明确记录不改旧snapshot。新B2读取和迁移也验。
-- [ ] focused/根全量、规格→质量独立审查、开发日志及本地commit，然后回D3、D4及B，不关闭整个goal。
+- [x] 独占worktree/owner；metadata伪报prefix/CRC/size、stored/deflated、nested/Office hidden、多个根/嵌套累计预算、截断/extra stream/local不一致、version/backend/source篡改先RED。
+- [x] 实现显式版本/CLI/重放分发；严格失败不发布半成品，新out不可覆盖；valid descriptor正例通过。
+- [x] 实际git archive旧1.0默认输出/历史artifact重放一致；新1.1 source tree可移根离线重建。
+- [x] 原五篇V3.1真实登记及新PLOS登记，各用原limits建立新content1.1，核nodes/objects/usage及source原SHA；失败明确记录不改旧snapshot。新B2读取和迁移也验。
+- [x] focused/根全量、规格→质量独立审查、开发日志及本地commit，然后回D3、D4及B，不关闭整个goal。
 
 完整故障/修复证据保留work/v3-finish-20261104/d2-quality-*、d2-strict-*；旧漏洞版报告明确superseded，不能混用其288项通过作为最终296项严格版证据。
