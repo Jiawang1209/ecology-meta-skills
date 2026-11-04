@@ -1,0 +1,141 @@
+{
+  "schema_version": "v3.4-b2-engineering-summary/1",
+  "date": "2026-11-04",
+  "software_commits": [
+    "bb5ee14",
+    "0697d42",
+    "f073b8f"
+  ],
+  "B2_engineering_status": "passed",
+  "V3_engineering_status": "active_B3_B4_B5_pending",
+  "actual_demo": {
+    "papers": 4,
+    "jobs": 4,
+    "source_pins": 10,
+    "host_subagents": 3,
+    "source_context": "fresh fork_turns none, own payload only",
+    "serial_narrow_tasks": 1,
+    "execution_model_version": "unknown",
+    "states": [
+      {
+        "attempts": 1,
+        "job_id": "b0-panel-dev01-v1",
+        "status": "partial"
+      },
+      {
+        "attempts": 1,
+        "job_id": "b0-panel-dev04-v1",
+        "status": "partial"
+      },
+      {
+        "attempts": 1,
+        "job_id": "b0-panel-dev03-v1",
+        "status": "needs_input"
+      },
+      {
+        "attempts": 1,
+        "job_id": "b2-dev02-reading-demo-v1",
+        "status": "succeeded"
+      }
+    ],
+    "ai_unreviewed_notes": 70,
+    "original_extraction_successes": 0,
+    "narrow_reader_successes": 1,
+    "new_human_confirmed_records": 0,
+    "new_statistical_synthesis": false
+  },
+  "portable": {
+    "files": 245,
+    "bytes": 193142658,
+    "true_move": true,
+    "first_drafts_unchanged": true,
+    "durable_copy_before_after_pin_arrays_equal": true,
+    "guarded_validator_children": 4,
+    "scope": "same supplied runtime dependencies; instrumented trusted code/data-read/network guards including validator children; not OS sandbox"
+  },
+  "dev_reader_calibration": {
+    "paper": "panel-dev03",
+    "original_run_modified": false,
+    "source_bytes_unchanged": true,
+    "new_linked_run_required": true,
+    "next_delimiter": ";",
+    "dialect_cases": [
+      {
+        "cell_count": 364,
+        "complete": true,
+        "delimiter": ",",
+        "first_record_cells": 1,
+        "record_count": 101,
+        "status": "read",
+        "width_mismatch_count": 70
+      },
+      {
+        "cell_count": 909,
+        "complete": true,
+        "delimiter": ";",
+        "first_record_cells": 9,
+        "record_count": 101,
+        "status": "read",
+        "width_mismatch_count": 0
+      }
+    ],
+    "decimal_comma_lexemes_preserved": 263,
+    "numeric_conversion": false,
+    "numeric_rules_changed": false
+  },
+  "synthetic_recovery": {
+    "synthetic": true,
+    "actual_paper": false,
+    "jobs": 2,
+    "toy_papers": 1,
+    "retained_files": 162,
+    "second_job_attempt_states": [
+      "failed",
+      "succeeded"
+    ],
+    "failure_kind": "explicit injected interruption/recovery; not real source/process failure",
+    "counted_in_actual_corpus": false
+  },
+  "software_validation": {
+    "root_full": {
+      "tests": 396,
+      "seconds": 123.973,
+      "status": "passed"
+    },
+    "root_performance_no_site_increment": {
+      "tests": 4,
+      "seconds": 0.346,
+      "status": "passed"
+    },
+    "independent_reviews": "passed",
+    "actual_evidence_review": "passed"
+  },
+  "protection": {
+    "historical_entries": 923,
+    "frozen_entries": 33,
+    "preparation_source_entries": 145,
+    "differences": 0,
+    "counts_may_overlap": true
+  },
+  "scientific": {
+    "human_reference": "absent",
+    "scientific_accuracy": "not_evaluable",
+    "publication_completeness": "unknown",
+    "experiment_family_review": "pending",
+    "human_gold": false,
+    "analysis_ready": false
+  },
+  "not_completed_in_this_demo": [
+    "core ten-job corpus and B3 collection",
+    "B4 evaluator and actual human references",
+    "B5 final V3 engineering acceptance"
+  ],
+  "private_evidence_root": "work/v3-finish-20261104",
+  "evidence_sha256": {
+    "b2-real-demo-v001/first-draft-seal.json": "a1c67d9b20e9a7d1306940b6cb0f1d30f17a482751160382b0b6227a727083cd",
+    "b2-real-demo-v001/controller-events.jsonl": "7044f27adf58a6e8e76a31bb64201f3548ff901bf45da4ed1e56deb8b5196ad0",
+    "b2-real-demo-v001/move-copy-before-pins.json": "5acaa52693d85c5cf1cf9a058258a812d078777da82c223890ec2e9dfc7b894c",
+    "b2-real-demo-v001/move-copy-after-pins.json": "866f144b429584011ca852e6eb4901869cba4c2ea1cf5559e744fc73fc8cbb85",
+    "b2-actual-evidence-review.json": "56dd525c4f22952efa8024f0d8ea37609246d204400d0c1f498e5e550b334ee5"
+  }
+}

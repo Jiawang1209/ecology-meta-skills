@@ -259,3 +259,13 @@
 - 合成bounded CSV同输入owner16k索引7.135s变0.0327s；root复测4k/8k/16k/136524格约0.0034/0.0067/0.0292/0.5672s，最大档parse另0.5135s。这是source-channel索引和空notes校验，不是实际论文/AI端到端或科学准确率。
 - Reader SHA6c2d407fa0ce682ac6ef9708ca74a21c668020e3909afb19554632949560806d；test8e12ee6c…；freeze e60e16aa910f8fd9f8655ab07055e5d49c69c2303a6d9abe4a28935d531f0029。root b2-root-performance-*、b2-perf-spec/quality-review及owner notes-performance目录保留RED/旧慢版/差分/脚本/机器报告，未读取真实paper值。
 - 本批主题 perf: index physical note channels without quadratic deduplication；实际三paper host加独立串行窄任务随后执行，B2/连续goal尚未关闭，H与全部后续门槛不提升。
+
+## 2026-11-04 B2实际：三宿主worker与串行窄任务
+
+- 基线f073b8f，未改生产算法。实际spawn_agent三个fork_none握手后claim、再followup各自独占payload，live list曾同时三running；主控另对dev02窄XML/XLSX任务串行read/finalize/record，其余三仍running时登记success。真实agent identity按工具返回，model exact unknown，非Python伪并行。
+- dev01/dev04/dev03原目标分别封存38/15/17条AI未审notes，共70字段/声明而非样本；来源10项/四篇。全DAG/source/runtime重放后登记partial/partial/needs_input，窄任务succeeded。原请求candidates未完成，0原extraction success；source spans通过不提升语义、人审、publication或analysis状态。
+- 首稿先pin后main检查，所有worker/raw首稿与accepted快照保持字节；245文件193142658bytes真move，原run消失，四validator子进程也加原数据/socket guard后重放成功。又对字节相同副本持久化245项before/after，move后from/run消失，保留原包被guard封禁，清单和所有SHA完全一致；不冒称OS沙箱/依赖免安装。
+- 实际缺口保留：dev01正文/README常数冲突与secondary/model身份；dev04两actual401材料；dev03分隔符方案不符。DEV诊断comma为101records364cells/70widthwarnings，semicolon为101records909cells/0warnings，263逗号小数lexemes不变；旧源/原稿/数字规则不改，下一newlinkedrun显式配置。一次超大raw查看截断已披露，未声称逐命令bootstrap日志完整。
+- 单列synthetic typed两job恢复闭包162文件：同一toy paper，注入recovery后旧attempt failed/newattempt succeeded，原test临时根删除后可重放；不是实际论文或自然进程崩溃，不混真实corpus计数。来源为既有test_two_job_plan_projection_and_synthetic_interruption_recovery，记录和源副本留work。
+- b2_actual_evidence_review独立PASS：当前245全部SHA、source/首稿、history head5/6/7/8外锚、payload无其他paper、synthetic recovery及923+33+145保护均无差异；审查只核guard记录，不冒称重施guard或科学数值审稿。公开元信息见validation/2026-11-04-v3.4-b2-host-workers.md及v34-b2-20261104/summary.json，原文不提交Git。
+- 私有证据b2-real-demo-v001、b2-synthetic-recovery-v001和b2-actual-evidence-review保留所有版本/诊断；B2工程完成并提交，本批主题 test: validate actual host workers and portable batch returns。核心十篇、B3/B4/B5与H未完成，连续goal保持active，直接继续B3。
