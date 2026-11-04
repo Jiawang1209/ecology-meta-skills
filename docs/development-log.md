@@ -84,3 +84,16 @@
 - 据实测摩擦补完整模拟候选/映射JSON、未分层原计数保留说明；仅有sidecar的新首页明确旧unparsed是V3.0历史快照。旧无sidecar呈现不变，质量增量复核通过；最终review_bundle.py SHA550cc8d133119f7ca9ac2852ac4290f802f97d2e972af368902da357b1e0aadb。
 - skill静态验证、示例JSON/本地链接及Git空白检查通过。公开验收及机器汇总在docs/validation/2026-11-04-v3.1-supplement-content.md、v31-20261104/summary.json；原论文/失败/初稿/各版包均留work。
 - 本批提交主题：`feat: package supplement candidates in portable reviews`。最终提交后将原生goal标complete；后续人工参考集/统计综合不自动继续，不push/部署/全局安装。
+
+## 2026-11-04 P0：V3.2–V3.4规划goal
+
+- 新用户指令：为复核闭环/真实正例、结构化附件、批量及人工参考评价开goal并详细规划。本轮终点是规划，不自动开始生产实现。
+- 干净基线73d2569，规划分支codex/next-development-plan；V3.1历史goal归档到docs/goals/2026-11-04-v3.1-completed.md（仅调整相对链接，原始SHA与Git来源在文件头）。
+- 两个独立只读subagent审计现契约，输出work/planning-20261104/review-plan-audit.md、formats-batch-audit.md；没有读取人工参考或修改论文/现数据。
+- 识别并写入设计：Decimal字符串与V1有限数值差异；review/issues改变target pin；未知±不能靠accept升级；新格式需冻结旧1.0回放；真实Codex工具与Python队列分层。
+- 交付总设计及R/D/B-H三个阶段蓝图，明确模块/API、每批RED-GREEN/审查/commit、真实材料准入与未满足时pending条件。研究者解释不伪装作者reported，软件完成不冒充人工gold。
+- 本次仅文档/规划，196项仅引用V3.1既有验收，不宣称本次运行了实现回归。规划审查、JSON/本地链接/差异范围与提交结论在完成后追加。
+- 独立next_plan_review及最后增量复核PASS；核对8份规划/记录文档、37个本地链接、1个JSON示例；历史goal反向重定位后与73d2569原文/原SHA一致。最终机器检查另存work/planning-20261104/planning-verification.json。
+- 审查后进一步明确：human_confirmed是字段范围，完整快照保留未审状态；只对linked既有观测物化；独立数值参考缺失时保留missing/numeric gate pending，不用自身结果自比造真实正例。
+- 仅8个Markdown文件变化，skills/tests/benchmarks实现与73d2569无差异；原V3.1保护清单197项仍无变化。不运行与本次文档改动无关的196项实现回归，不将规划勾选冒充软件实现。
+- 提交主题：`docs: plan review closure tabular inputs and batch evaluation`。P0规划goal在本批提交后完成，R/D/B/H均未实施；首个执行入口R0–R1。
