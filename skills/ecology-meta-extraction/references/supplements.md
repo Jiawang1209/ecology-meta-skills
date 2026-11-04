@@ -38,6 +38,32 @@ python3 <skill-dir>/scripts/supplements.py discover work/paper.json --out work/s
 不能猜Frontiers CDN或PMC文件路径。确切重复URL合并证据；同文件名的不同URL不直接合并。
 BioProject等仓库入口与附件分开；仅有accession时保留标识和原文，URL保持未知，不猜仓库地址或下载整个测序项目。
 
+### 显式选择来源兼容版本1.1
+
+默认登记仍为`supplement_version: "1.0"`，旧解析、身份规则和离线重放不变。
+如遇主文含独立审稿sub-article DOI或下述已观察的PLOS下载端点，另建新登记目录：
+
+```bash
+python3 <skill-dir>/scripts/supplements.py discover work/paper.json --offline \
+  --supplement-version 1.1 --out work/supplement-discovery-v11
+```
+
+1.1的JATS主文身份只来自`/article/front/article-meta/article-id`中的DOI/PMCID，
+不借sub-article、response等嵌套内容的ID验证主文。原链接提取逻辑继续使用，保留来源与href证据。
+依据[NLM article-meta](https://jats.nlm.nih.gov/archiving/tag-library/1.3/element/article-meta.html)
+及[sub-article](https://jats.nlm.nih.gov/publishing/tag-library/1.4/element/sub-article.html)的独立元数据边界，
+这不是完整JATS语义解析器。
+
+只新增识别实际观察的HTTPS主机`journals.plos.org`与`/plosone/article/file`路径，
+查询参数必须恰为单个`type=supplementary`及单个`id=<已核主DOI>.sNNN`，主DOI为PLOS ONE的
+`10.1371/journal.pone.<数字>`。其他路径、主机、额外/重复参数、片段或不匹配身份不据此升级为附件。
+真实URL不含文件名后缀，`filename`保持null；不能据`.s001`猜XLSX或真实文件名。
+文件格式仍由实际HTTP响应和字节签名核验，发现成功不代表下载成功。
+
+manifest版本控制validate/fetch重放；fetch保留输入版本，不自动升级1.0或接受版本切换参数。
+未知版本拒绝。新来源登记可由content_version1.0清单按原字节pin并离线重放，
+不改旧inventory、reading或candidate数据，也不要求为旧清单补字段。
+
 ### 经核实的Europe PMC备用档案包
 
 若原链接不可取，可在paper.json显式提供archive_service：url及documentation（path/sha256/url）。

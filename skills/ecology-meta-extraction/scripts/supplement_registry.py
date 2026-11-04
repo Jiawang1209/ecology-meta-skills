@@ -11,6 +11,7 @@ from xml.etree import ElementTree as ET
 
 from extraction import digest, load, nonempty, save_new
 from supplement_discovery import doi, http_url, merge, parse
+import supplement_discovery_v11
 from supplement_io import inspect_file, now, request
 
 
@@ -65,7 +66,10 @@ def origin_candidates(data,base,merged=True):
             if origin.get('error'):continue
             raise
         if origin['kind']=='service_documentation':continue
-        items,identities=parse(origin['kind'],text,origin.get('final_url') or origin['url'])
+        source_url=origin.get('final_url') or origin['url']
+        if data['supplement_version']=='1.1':
+            items,identities=supplement_discovery_v11.parse_source(origin['kind'],text,source_url,data['paper']['doi'])
+        else:items,identities=parse(origin['kind'],text,source_url)
         identities=[doi(i) for i in identities]
         if identities and any(i!=data['paper']['doi'] for i in identities):
             if origin.get('error') and origin.get('access')=='network':continue
@@ -73,9 +77,9 @@ def origin_candidates(data,base,merged=True):
         if origin.get('error') and not identities:continue
         verified=bool(identities)
         if origin['kind']=='jats':
-            pmcs=pmc_ids(text)
+            pmcs=supplement_discovery_v11.pmc_ids(text) if data['supplement_version']=='1.1' else pmc_ids(text)
             if pmcs and data['paper']['paper_id'].startswith('PMC'):
-                if data['paper']['paper_id'] not in pmcs:raise ValueError('JATS PMCID does not match paper')
+                if (any(pmc!=data['paper']['paper_id'] for pmc in pmcs) if data['supplement_version']=='1.1' else data['paper']['paper_id'] not in pmcs):raise ValueError('JATS PMCID does not match paper')
                 verified_pmc|=verified
         # Plain text can supply mentions but cannot independently establish paper identity.
         for item in items:
@@ -110,7 +114,7 @@ def memberships(data):
 
 def validate(path):
     path=path.resolve();data=load(path)
-    if not isinstance(data,dict) or data.get('supplement_version')!='1.0':raise ValueError('supplement_version must be 1.0')
+    if not isinstance(data,dict) or data.get('supplement_version') not in ('1.0','1.1'):raise ValueError('supplement_version must be 1.0 or 1.1')
     paper=data.get('paper')
     if not isinstance(paper,dict) or not nonempty(paper.get('paper_id')) or not re.fullmatch(r'10\.[0-9]{4,9}/\S+',paper.get('doi','')):raise ValueError('Paper requires an ID and DOI')
     assets=data.get('assets');origins=data.get('origins');records=data.get('records')
@@ -167,11 +171,12 @@ def validate(path):
     return data
 
 
-def discover(paper_path,out,offline=False):
+def discover(paper_path,out,offline=False,supplement_version='1.0'):
+    if supplement_version not in ('1.0','1.1'):raise ValueError('supplement_version must be 1.0 or 1.1')
     if out.exists():raise ValueError('Output directory already exists')
     config=load(paper_path);article_url=config['article_url']
     if not http_url(article_url):raise ValueError('article_url must be HTTP(S)')
-    data={'supplement_version':'1.0','created_at':now(),'paper':dict(paper_id=config['paper_id'],doi=doi(config['doi']),article_url=article_url,
+    data={'supplement_version':supplement_version,'created_at':now(),'paper':dict(paper_id=config['paper_id'],doi=doi(config['doi']),article_url=article_url,
           title=config.get('title'),license=config.get('license')),
           'assets':[],'origins':[],'records':[],'archive_memberships':[],
           'limits':'Observed links and byte/container checks only. No archive extraction, scientific parsing, automatic data or human review.'}

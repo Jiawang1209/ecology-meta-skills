@@ -157,3 +157,13 @@
 - 真实DEV CSV standalone读取：2202 records、136524cells、宽62、complete=true，0.513s；原SHA1bef835b…未变。它是Zenodo19208180论文引用的二次文献汇编，不伪造V3 registry或当primary统计正例；没有quoted newline，此特征仅synthetic测试覆盖。完整原JSON/实际code SHA在d1-real-csv-run01。
 - d-format-scout与fork_turns=none第二读者封存后比较：10实际重叠定位/50格式字段无差异；原稿措辞修正单列，不能当human gold。两个真实格式的语义正例仍未确立。
 - 本批主题`feat: read delimited supplements with exact byte locators`。随后先处理真实PLOS来源兼容缺口（新版本保留旧登记），再D2 XLSX；连续goal不停止。
+
+## 2026-11-04 D1.5：真实PLOS来源的显式版本修复
+
+- 基线a04ab1c；实际DEV来源试跑发现nested审稿DOI混入主身份、无扩展名PLOS下载端点仅判landing，旧流程0下载/0节点。保留这些真实失败及先前独立GET，不能把独立GET假装registry下载。
+- systematic-debugging定位边界后，d15_source_implementer在隔离树新增小adapter。默认/历史supplement_version1.0及原parser/pmc_ids不改；显式1.1及CLI固定新规则，fetch不升级。1.1主article/front/article-meta DOI/PMCID为主身份，冲突主ID拒绝；strict PLOS ONE已观察端点匹配主DOI后才作附件，不猜filename（null）或扩展名，不泛化普通landing/仓库。
+- 12新增tests先RED（5实际行为断言失败）再GREEN，owner273 full通过；d15_spec_review和独立d15_quality_review均PASS。根273 tests OK78.661s；adapter SHA c95ef189d7c439fa5588c3cf4bcea426b7af0e7bb3d0ef32b73bdc6ff1896f46，完整5文件hash保持一致。
+- 新真实run-v11-001：原JATS+HTML→13records→动态R008→一次正式fresh GET HTTP200、S0004/XLSX27035bytes、SHA ebe2ec94…→B1 N00001 unread。其他12记录未下载/跳过。真正move后CLI与禁网络API重放成功；旧1.0两ledger/空inventory仍通过，原6来源/10旧文件未变。
+- 根独立重放移动后inventory1.0 pin的registry1.1成功，923历史文件SHA未变。source工作成功不表示XLSX单元格读取或科学语义验证；D2从这个实际unread节点继续，不改旧0-node产物。
+- 证据d15-root-full-initial.log、d15-root-verification.json、d15-spec/quality-review.md、d4-publisher-source/run-v11-001；ownerRED/full/hash在worktrees/d15/work/d15-evidence。新plan记录必要增量范围，公开指南同步。
+- 本批主题`fix: version source discovery for nested identities and PLOS files`；提交后直接D2，不关闭连续goal，不增加网络账户/安装配置。
