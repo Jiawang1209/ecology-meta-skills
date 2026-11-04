@@ -167,3 +167,15 @@
 - 根独立重放移动后inventory1.0 pin的registry1.1成功，923历史文件SHA未变。source工作成功不表示XLSX单元格读取或科学语义验证；D2从这个实际unread节点继续，不改旧0-node产物。
 - 证据d15-root-full-initial.log、d15-root-verification.json、d15-spec/quality-review.md、d4-publisher-source/run-v11-001；ownerRED/full/hash在worktrees/d15/work/d15-evidence。新plan记录必要增量范围，公开指南同步。
 - 本批主题`fix: version source discovery for nested identities and PLOS files`；提交后直接D2，不关闭连续goal，不增加网络账户/安装配置。
+
+## 2026-11-04 D2：受限XLSX读取与严格压缩流修复
+
+- 基线e978ec7；d2_implementer独占worktree。新xlsx@1.0按实际sheetId/relationship/part/A1读取稀疏原格、storage/raw lexeme、shared/inline/rich text、formula/cache、date/style、merge和hidden；不填格、不执行公式宏/外联、不换算或汇总原始样本。
+- TDD首轮11组RED；后补共享字符串逐次展开预算、row/col/xfId style保守资格等。真实customXml UTF16最初因过度解析失败（v001保留），后按必要core XML读取、其他member仅完整性/预算/CRC并明确未读scope。
+- 初轮288 tests通过后，独立d2_quality_review抓到P1：ZipExtFile按伪file_size截断并只核前缀CRC；实际2152B可伪报152B绕1000B预算。暂停提交，原BLOCKED/两个before probe及旧spec PASS均保留并标superseded。
+- 严格修复新增bounded_zip.StrictZipReader：限制STORED/DEFLATED与非ZIP64，核local结构/descriptor/overlap、raw stream EOF/无额外stream、真实size/CRC/增量member-total-ratio预算，包括noncore二进制。未改旧inventory1.0 helper；父归档同根因将在显式D2.5 content1.1接入，旧版本不冒称strict。
+- 最终7 helper+16 XLSX新增tests；owner296 tests OK71.853s；根296 tests OK74.766s。增量spec与最终quality均PASS，原攻击/独立19流边界/200000B跨chunk/篡改负例闭环。九文件hash匹配strict manifest；helper c5872099、xlsx ece77819，完整hash留证据。
+- 真实PLOS XLSX v003原生成JSON保持SHA9174523e944b3edad8d411da77284600b9bdb43ba23743edfcb4a5e97c2337b6，严格最终代码只读复验仍通过；3sheets/366实际格、源SHA ebe2ec94…未变。初稿生成与严格复验是不同code hash，不回写原报告。样本仍raw plots/unreviewed，无真实summarycandidate。
+- D0/D1实际git archive四份旧1.0/1.1快照重放通过，旧默认1.0字节一致；原923历史文件未变。core UTF8限制、未知样式、未读customXML/图表等边界明确，合成日期/公式/隐藏/合并不冒称真实文件都有。
+- 证据d2-strict-freeze-sha256.json、d2-root-strict-full.log、d2-root-strict-verification.json、d2-spec-review-incremental.md、d2-quality-review.md/initial及各版真实报告。旧288项运行不能代替最终296项严格版证据。
+- 本批主题 feat: read typed XLSX cells with strict bounded ZIP integrity；附D2.5必要父链版本计划后直接实施，再回D3/D4/B，连续goal保持active。

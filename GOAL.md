@@ -10,7 +10,7 @@
 |---|---|---|
 | R0 | 复核契约、保护基线和初始门槛 | 完成 ecb27cd |
 | V3.2 R1–R4 | 决定ledger、新reviewed版本/导出、真实流程/包、文档 | R1完成068209e；R2完成7ed6cb6；R3/R4工程完成23f7b7f，科学gate pending |
-| V3.3 D0–D4 | 版本化CSV/TSV/XLSX读取、候选locator、真实格式与旧版本兼容 | D0完成baf0a13；D1完成a04ab1c；D1.5来源兼容修复中，随后D2→D4；完成后自动继续B |
+| V3.3 D0–D4 | 版本化CSV/TSV/XLSX读取、候选locator、真实格式与旧版本兼容 | D0完成baf0a13；D1完成a04ab1c；D1.5完成e978ec7；D2严格XLSX已验收随本批提交；D2.5父链校验→D3→D4；完成后自动继续B |
 | V3.4 B0–B5 | jobs/恢复、真实subagent与串行路径、汇总、参考评价工具/材料包 | 待实施 |
 | F | 全流程真实运行、移根离线重建、缺依赖、独立使用/终审、记录与最终commit | 待实施 |
 | H | 实际人工参考和科学准确性 | 外部输入门槛；无标签则pending_human/not_evaluable |
@@ -39,3 +39,5 @@
 [总设计](docs/superpowers/specs/2026-11-04-next-development-design.md)及[日志](docs/development-log.md)继续更新；本次用户指令取代旧“每阶段另开goal/只规划”的停止条件。
 
 真实PLOS试跑触发[D1.5来源兼容修复](docs/superpowers/plans/2026-11-04-d15-source-compatibility.md)：采用显式新登记版本，原1.0失败/landing快照保留且按旧规则重放，不手改ledger凑下载。
+
+D2质量审查触发[D2.5父归档严格校验](docs/superpowers/plans/2026-11-04-d25-strict-source-integrity.md)：D2修叶文档后，新content1.1复用完整流校验覆盖父链；旧content1.0按旧规则保留，不自动升级。

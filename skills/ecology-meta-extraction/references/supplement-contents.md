@@ -34,7 +34,7 @@ PDF依赖已装pdfinfo/pdftotext（Poppler）；封面算物理p1，每页保存
 验证要看validated和逐节点replay_verified。缺工具、读取错误或后端版本变化不能标成validated=true；DOCX独立工作。
 同版本重放核对原文/结构；不同版本的布局差异需要保留旧快照另建新版本，不能改quote只为通过匹配。
 
-### 读取版本与显式选项（V3.3 D0/D1）
+### 读取版本与显式选项（V3.3 D0/D1/D2）
 
 不指定版本的API/CLI保持reading_version=1.0，继续冻结DOCX/PDF及CSV/TSV/XLSX的unsupported记录，旧limits和后端不变。
 新1.1必须显式选择，输出固定每格式format_readers标识及完整reader_options，验证时按记录的reader版本重放；旧unsupported后端不会因后续增加格式读取而改变。
@@ -44,8 +44,8 @@ python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.j
 python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.json --reading-version 1.1 --reader-options '{"csv":{"delimiter":";"}}' --out work/readings-11-semicolon
 ```
 
-D1新建的1.1快照对CSV/TSV选择独立的delimited@1.0；XLSX仍为unimplemented@1.0。D0已存快照的unimplemented@1.0继续精确重放旧unsupported结果，不能把unsupported验证成功当作已读到单元格。
-选项对象只接受csv/tsv/xlsx，CSV默认逗号、TSV默认TAB，UTF-8及可选BOM固定为encoding=utf-8-sig，XLSX选项暂为空对象。
+新建的1.1快照对CSV/TSV选择独立的delimited@1.0、XLSX选择xlsx@1.0。D0已存快照的unimplemented@1.0继续精确重放旧unsupported结果，不能把unsupported验证成功当作已读到单元格。
+选项对象只接受csv/tsv/xlsx，CSV默认逗号、TSV默认TAB，UTF-8及可选BOM固定为encoding=utf-8-sig，XLSX固定encoding=utf-8、formulas=preserve_only、external_relationships=record_only；旧unimplemented@1.0快照仍保留空选项对象。
 其他单字符分隔符必须显式指定并保存；不自动猜测，拒绝换行、NUL、双引号、未知编码/版本/选项。非UTF8、XLS/XLSM和加密格式不升级旧inventory识别，也不执行宏或公式。
 原文件、读者选项和后端共同构成读取条件；不同选项应创建新目录。重放不接受不完整配置或未知reader/backend。
 此阶段candidate1.0仍仅消费reading1.0；尚未增加表格候选locator，不能直接将1.1送入旧候选流程。
@@ -65,6 +65,25 @@ python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.j
 ```
 
 D1只发布JSON读取快照，没有CSV/TSV文本导出，不改写公式样原文本；未来若增加表格导出须独立做公式注入防护。原文件、options、reader_limits、raw_span/text或backend变更均不能沿用旧重放结论。候选与科学语义adapter属于后续D3。
+
+
+### XLSX实际格读取（V3.3 D2）
+
+`xlsx@1.0`只读普通Transitional XLSX的必要UTF-8 XML：包content types/关系、workbook、实际worksheet、sharedStrings及styles。不是完整OOXML或Excel显示引擎，不支持Strict命名空间、XLS、宏工作簿、加密或公式计算。所有ZIP成员均先检查路径/重复/链接/加密/声明大小/压缩比，通过独立bounded_zip reader核本地header与central的name/flags/method/size/CRC一致、header/data/descriptor跨度无重叠；仅支持STORED及raw-DEFLATE，ZIP64/其他压缩或flags明确拒绝。STORED要求压缩/解压大小相等；DEFLATE须实际到stream EOF且没有unused/unconsumed尾部、额外压缩流或声明压缩范围内未读字节。数据descriptor支持有/无签名形式并核size/CRC。本地及实际解压大小/CRC均核验，不依赖ZipExtFile对声明uncompressed size裁切后的前缀。每次输出上限取member/total/ratio/声明size剩余预算的最小值加1以检测越限，实际bytes逐块累计，不先完整解压再判总量。不解包到磁盘、不打开外链。其他部分只检查原字节完整性，以`unread_parts`/`unread_scope`保留；例如UTF-16 customXml不作为格内容解析。核心必要XML仍严格拒绝非UTF8、DTD/entity/NUL、坏引用、未知类型、重复sheet/row/cell/关系身份和越限。一个源文件失败时status=read_error、complete=false、sheets/scope清空，不能把截断结果称完整。
+
+worksheet通过原sheetId、关系ID及实际target part绑定，sheetId不等于列表序号或sheetN文件后缀。`sheets[].sheet_id/name/part/relationship_id/state`保留实际身份；rows只含实际row，cells只含实际A1地址。不存在格不创建；实际`<c/>`与`<v/>`的raw_value分别为null与空串。合并仅保存`{range,anchor}`，不把anchor数字复制到其他格。隐藏/veryHidden sheet、隐藏行及列范围保留，不删除或展开列网格。
+
+每个cell保存`storage_type`（n/s/str/inlineStr/b/e/d）、`raw_value`（v原文）、`raw_numeric`（仅n的完整存储lexeme）、解析`text`、shared_string_index、formula（原文本/属性）、cached_value（原v/类型/解析text）、style和numeric_eligible。shared/inline字符串只串接直接t及r/t，保留空白，不混入rPh注音；s的索引不是数字测量，即使解析text为"12"仍不具数值资格。公式不重算，formula与cache分开保存且numeric_eligible=false；bool/error/date/blank也为false。locator为`{kind:"xlsx_cell",sheet_id:"42",cell:"C5",value_source:"stored_numeric"}`；value_source区分stored_numeric/resolved_text/formula，cache另保留供后续显式cached_value定位，不等于已验证作者值。
+
+workbook.date1904与cell style index/numFmtId/原custom formatCode/xf属性分别保存；不把日期序列转日期，不作百分数、单位、缩放、显示舍入或区域设置推断。已知内建日期格式不具数值资格；所有custom/未知格式保守needs_review=true且numeric_eligible=false。若cell没有显式s但存在适用row s或column style，保留style.context且保守需复核；xfId引用基格式与本地格式不同也不猜继承。重叠列定义属于受限reader不支持范围并拒绝。conditional formatting等非格功能列警告/未读scope，不能从成功物理读取推导显示值或科学单位。数字资格仅为物理存储边界，仍不证明mean、n、独立实验、单位或作者统计身份；不自动汇总原始样本。
+
+后端独立完整预算固定在`reader_limits["xlsx@1.0"]`及document.limits。默认/硬上限为：max_bytes 32/128MiB、max_member_bytes 32/128MiB、max_total_bytes 128/512MiB、max_files 200/10000、max_ratio 200/10000、max_xml_bytes 32/128MiB、max_xml_nodes 1000000/2000000、max_xml_depth 128/512、max_sheets 100/1000、max_rows 100000/1000000、max_cells 250000/1000000、max_strings 250000/1000000、max_string_bytes 1/16MiB、max_total_string_bytes 32/128MiB。XML bytes/nodes计所有必要解析parts累计，depth计每part；rows/cells计所有sheets累计；字符串数/字节计源shared条目、每次shared解析展开、inline/直接字符串、公式文本，防止小shared表经大量引用膨胀。它不是序列化JSON的精确字节上限，固定重复元数据仍受格/XML/包预算约束。预算配置本身须完整可重放、正整数且不得超过硬上限；旧1.0顶层limits、旧1.1 backend limits/空XLSX options不扩展。
+
+```bash
+python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.json --reading-version 1.1 --xlsx-limits '{"max_cells":200000,"max_strings":250000}' --out work/readings-11-xlsx
+```
+
+格式依据于2026-11-04核验的主来源页面：[ECMA-376版本与分Part](https://ecma-international.org/publications-and-standards/standards/ecma-376/)、[Workbook/worksheet关系结构](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/structure-of-a-spreadsheetml-document)、[实际格查询与类型](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet)、[CellValues类型](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cellvalues?view=openxml-3.0.1)、[shared/rich字符串](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-the-shared-string-table)、[公式与缓存](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/working-with-formulas)、[合并range](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.mergecell?view=openxml-3.0.1)、[date1904](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.workbookproperties.date1904?view=openxml-3.0.1)、[number format](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.numberingformat?view=openxml-3.0.1)、[隐藏sheet](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-a-list-of-the-hidden-worksheets-in-a-spreadsheet)、[Row属性](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.row)、[Column属性](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.column?view=openxml-3.0.1)、[Cell属性](https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.spreadsheet.cell)。ZIP依据另核[PKWARE APPNOTE 6.3.10](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)的4.3.7/4.3.9本地header/descriptor，以及[Python zlib](https://docs.python.org/3/library/zlib.html)的eof/unused_data/unconsumed_tail/max_length，核验日期同为2026-11-04；仅实现上述受限压缩范围。ECMA页面仅核版本入口，未声称通读完整标准；SDK元素页面不是实现全部标准的证明。拒绝歧义/越限、保守格式资格及不联网是项目规则。合成fixtures按这些受限规则构造，不能冒充真实附件验收。
 
 
 ## 3. 原文约束候选

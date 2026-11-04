@@ -120,7 +120,7 @@ class DelimitedTests(unittest.TestCase):
 
     def test_historical_d0_unimplemented_snapshot_keeps_old_exact_limits(self):
         from unittest.mock import patch
-        old=dict(readers.FORMAT_READERS_11,csv='unimplemented@1.0',tsv='unimplemented@1.0')
+        old=dict(readers.FORMAT_READERS_11,csv='unimplemented@1.0',tsv='unimplemented@1.0',xlsx='unimplemented@1.0')
         with patch.object(readers,'FORMAT_READERS_11',old):
             path=readers.read_contents(self.contents(),self.root/'d0',reading_version='1.1')
         data=json.loads(path.read_text());self.assertNotIn('reader_limits',data)

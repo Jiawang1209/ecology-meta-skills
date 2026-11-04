@@ -14,6 +14,7 @@ import content_inventory as inventory
 import supplement_candidates as candidates
 import test_attachment_readers as legacy
 import test_content_inventory as fixtures
+import test_xlsx_reader as xlsx_fixtures
 
 
 class ReadingVersionTests(unittest.TestCase):
@@ -26,7 +27,7 @@ class ReadingVersionTests(unittest.TestCase):
             ('table.docx', legacy.docx(legacy.para('exact source'))),
             ('data.csv', b'group,value\nA,001\n'),
             ('data.tsv', b'group\tvalue\nA\t2\n'),
-            ('sheet.xlsx', fixtures.archive([('xl/workbook.xml', b'<workbook/>')])),
+            ('sheet.xlsx', xlsx_fixtures.workbook()),
         ])
         registry = fixtures.ContentInventoryTests.registered(self, payload)
         return inventory.inventory(registry, self.root/'inventory')

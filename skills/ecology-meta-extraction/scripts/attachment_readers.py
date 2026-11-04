@@ -20,6 +20,7 @@ import zlib
 import content_inventory as inventory
 from extraction import digest, load
 import delimited_reader
+import xlsx_reader
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 Q = '{'+W+'}'
@@ -404,14 +405,15 @@ def _snapshot_files(contents_path, contents):
 # New readers must register another identifier, keeping unimplemented@1.0 replayable.
 FORMAT_READERS_11 = dict(docx='docx@1.0', pdf='pdf@1.0',
                          csv='delimited@1.0', tsv='delimited@1.0',
-                         xlsx='unimplemented@1.0')
+                         xlsx='xlsx@1.0')
 SUPPORTED_FORMAT_READERS_11 = {format: frozenset((reader,))
                                for format, reader in FORMAT_READERS_11.items()}
 for _format in ('csv', 'tsv'):
     SUPPORTED_FORMAT_READERS_11[_format] = frozenset(('unimplemented@1.0', 'delimited@1.0'))
+SUPPORTED_FORMAT_READERS_11['xlsx'] = frozenset(('unimplemented@1.0', 'xlsx@1.0'))
 _UNSET = object()
 OPTIONS_11 = dict(csv=dict(encoding='utf-8-sig', delimiter=','),
-                  tsv=dict(encoding='utf-8-sig', delimiter='\t'), xlsx={})
+                  tsv=dict(encoding='utf-8-sig', delimiter='\t'), xlsx=xlsx_reader.DEFAULT_OPTIONS)
 
 
 def _version(value):
@@ -420,7 +422,7 @@ def _version(value):
     return value
 
 
-def _options_11(options, *, snapshot=False):
+def _options_11(options, *, snapshot=False, format_readers=None):
     if options is None and not snapshot:
         options = {}
     if not isinstance(options, dict) or set(options)-set(OPTIONS_11):
@@ -429,13 +431,15 @@ def _options_11(options, *, snapshot=False):
         raise ValueError('Readings require complete reader_options')
     result = {}
     for format, defaults in OPTIONS_11.items():
+        if format == 'xlsx' and format_readers is not None and format_readers['xlsx'] == 'unimplemented@1.0':
+            defaults = {}
         saved = options.get(format, {})
         if not isinstance(saved, dict) or set(saved)-set(defaults):
             raise ValueError('Unknown or invalid reader_options for '+format)
         if snapshot and set(saved) != set(defaults):
             raise ValueError('Readings require explicit reader_options for '+format)
         current = dict(defaults, **saved)
-        if current:
+        if format in ('csv', 'tsv'):
             if current['encoding'] != 'utf-8-sig':
                 raise ValueError('Only UTF-8 with optional BOM is supported')
             delimiter = current['delimiter']
@@ -443,6 +447,8 @@ def _options_11(options, *, snapshot=False):
                 raise ValueError('Delimiter must be one character excluding newline, NUL and quote')
         if format in ('csv', 'tsv'):
             delimited_reader.reader_options(format, current)
+        elif format == 'xlsx' and defaults:
+            xlsx_reader.reader_options(current, snapshot=snapshot)
         result[format] = current
     return result
 
@@ -457,15 +463,17 @@ def _format_readers_11(saved=_UNSET):
     return dict(saved)
 
 
-def _reader_limits_11(format_readers, saved=_UNSET, *, overrides=None):
-    active = 'delimited@1.0' in format_readers.values()
+def _reader_limits_11(format_readers, saved=_UNSET, *, overrides=None, xlsx_overrides=None):
+    backends = {}
+    if 'delimited@1.0' in format_readers.values():
+        backends['delimited@1.0'] = (delimited_reader.reader_limits, overrides)
+    if 'xlsx@1.0' in format_readers.values():
+        backends['xlsx@1.0'] = (xlsx_reader.reader_limits, xlsx_overrides)
     if saved is _UNSET:
-        return {'delimited@1.0': delimited_reader.reader_limits(overrides)} if active else {}
-    if not isinstance(saved, dict) or set(saved) != ({'delimited@1.0'} if active else set()):
+        return {name: reader(config) for name, (reader, config) in backends.items()}
+    if not isinstance(saved, dict) or set(saved) != set(backends):
         raise ValueError('Readings require explicit limits for selected format backends')
-    if active:
-        return {'delimited@1.0': delimited_reader.reader_limits(saved['delimited@1.0'], snapshot=True)}
-    return {}
+    return {name: reader(saved[name], snapshot=True) for name, (reader, _) in backends.items()}
 
 
 def _documents_11(contents, base, limits, format_readers, options, reader_limits):
@@ -482,6 +490,11 @@ def _documents_11(contents, base, limits, format_readers, options, reader_limits
                 data = delimited_reader.read_delimited(inventory._file(base, node['path']),
                     format=format, options=options[format], limits=reader_limits['delimited@1.0'])
                 result[index] = dict(reading_id=document['reading_id'], source=document['source'], **data)
+            elif format_readers[format] == 'xlsx@1.0':
+                node = contents['nodes'][index]
+                data = xlsx_reader.read_xlsx(inventory._file(base, node['path']),
+                    options=options[format], limits=reader_limits['xlsx@1.0'])
+                result[index] = dict(reading_id=document['reading_id'], source=document['source'], **data)
     return result
 
 
@@ -491,16 +504,18 @@ def _documents_versioned(contents, base, limits, version, format_readers, option
     return _documents_11(contents, base, limits, format_readers, options, reader_limits)
 
 
-def read_contents(contents_path, out, *, reading_version='1.0', reader_options=None, delimited_limits=None, **overrides):
+def read_contents(contents_path, out, *, reading_version='1.0', reader_options=None, delimited_limits=None, xlsx_limits=None, **overrides):
     """Create a new self-contained reading tree; never modify or overwrite input."""
     version = _version(reading_version)
     if version == '1.0' and reader_options is not None:
         raise ValueError('reading 1.0 does not accept reader_options')
     if version == '1.0' and delimited_limits is not None:
         raise ValueError('reading 1.0 does not accept delimited_limits')
-    options = _options_11(reader_options) if version == '1.1' else None
+    if version == '1.0' and xlsx_limits is not None:
+        raise ValueError('reading 1.0 does not accept xlsx_limits')
     format_readers = _format_readers_11() if version == '1.1' else None
-    reader_limits = _reader_limits_11(format_readers, overrides=delimited_limits) if version == '1.1' else None
+    options = _options_11(reader_options, format_readers=format_readers) if version == '1.1' else None
+    reader_limits = _reader_limits_11(format_readers, overrides=delimited_limits, xlsx_overrides=xlsx_limits) if version == '1.1' else None
     path = inventory._input(contents_path)
     contents = inventory.validate(path)
     limits = _limits(overrides)
@@ -552,10 +567,10 @@ def validate_readings(path, replay=True):
             raise ValueError('reading 1.0 cannot contain reader configuration')
         options = format_readers = reader_limits = None
     else:
-        options = _options_11(data.get('reader_options'), snapshot=True)
         if 'format_readers' not in data:
             raise ValueError('Readings require explicit format_readers')
         format_readers = _format_readers_11(data['format_readers'])
+        options = _options_11(data.get('reader_options'), snapshot=True, format_readers=format_readers)
         reader_limits = _reader_limits_11(format_readers, data.get('reader_limits', {}))
         if not reader_limits and 'reader_limits' in data:
             raise ValueError('Historical readers cannot contain new reader_limits')
