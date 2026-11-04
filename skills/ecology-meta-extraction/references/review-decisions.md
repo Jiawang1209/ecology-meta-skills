@@ -1,6 +1,6 @@
 # Review decisions 1.0（V3.2 R0契约）
 
-状态：R0契约冻结，R1/R2待实现；不能把本文件当作已存在CLI。依赖V3.1 candidate/reading与target内容指纹。
+状态：R1账本已实现并验收；R2物化仍待实现。依赖V3.1 candidate/reading与target内容指纹。
 
 ## 输入、快照与pins
 
@@ -56,6 +56,7 @@ human需要实际外部研究者确认记录：`confirmation.kind="researcher_re
 `validate_review(path)`校验manifest、事件文件/chain/head及subject，再重放输入。
 结构/事件篡改、错误引用拒绝；输入不可访问/改变/未能重放报告stale与原因，禁止物化，不把旧决定删掉。
 `reduce_decisions(path)`输出逐subject的accepted/rejected/deferred/unreviewed/stale及actor、evidence、decision ID；不修改原数据。
+CLI `init/record/validate/status`已可用；validate/status退出0只表示报告生成，须检查inputs_verified/stale；record在stale时拒绝。R2物化也必须检查该标记，不能只看进程退出码。
 head是相对于保留的pin的完整性依据，不是防止所有文件及pin同时替换的外部真实性签名。
 并发记录只接受调用者期望的head；不支持多个owner向一个输出目录写入。失败/中断保留日志，out不发布伪完整结果。
 

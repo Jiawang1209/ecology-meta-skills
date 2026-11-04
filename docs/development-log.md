@@ -107,3 +107,13 @@
 - 两材料scout分别寻找真实CSV/XLSX/十篇工程面板及两篇typed mean/error正例，来源和失败保留各自目录，不互读答案；人工H仍pending。
 - R0独立契约审查、静态检查及提交结论在门槛完成后续记，下一批R1生产owner在独立worktree执行。
 - R0审查r0_contract_review PASS，JSON fixture/示例与本地链接/空白检查通过。提交主题`docs: start continuous V3 engineering goal and review contract`，提交后直接R1，不停在目标编写阶段。
+
+## 2026-11-04 R1：不可变决定账本
+
+- 基线ecb27cd；owner r1_implementer，独立worktree codex/v3-r1-review-decisions；仅新增review_decisions.py与test_review_decisions.py。
+- RED先覆盖17项缺模块、后补history前缀/路径及未来事件文件碰撞；最终23新增focused GREEN。主流程219 tests OK，66.643s；no-site219 OK，36.782s、46图依赖跳过。
+- r1_spec_review与r1_quality_review分别PASS；补探针检查跨candidate范围、连续模拟human声明、原ledger字节及真实并发发布冲突。不将模拟human当实际确认。
+- manifest带完整candidate/target snapshots、输入fingerprint、不可变events/history/head；field与mapping独立accept/defer/reject/proposal。source或target变更stale，不自动repin，human仅外部声明格式/作用范围验证而非身份认证。
+- 实际PMC12196170未知±作AI defer；init→record→真实移根重放成功，42个原文件hash不变，mean/SE/n仍null、humanfalse、analysisreadyfalse。证据r1-trials/first-pass/summary.json。
+- 本批code SHA d1c7745813c442c8b697e850770c329030deff69bf2bc3afa667af8ebd3eac4e。验证/审查/RED日志在work/v3-finish-20261104/r1-*；原923个保护文件继续保留。
+- 提交主题`feat: record immutable source-bound review decisions`；提交后直接开发R2，不关闭连续goal。R2/API供给validate报告及copy_review_snapshot，必须检查inputs_verified，不只看CLI退出0。
