@@ -10,7 +10,7 @@
 |---|---|---|
 | R0 | 复核契约、保护基线和初始门槛 | 完成 ecb27cd |
 | V3.2 R1–R4 | 决定ledger、新reviewed版本/导出、真实流程/包、文档 | R1完成068209e；R2完成7ed6cb6；R3/R4工程完成23f7b7f，科学gate pending |
-| V3.3 D0–D4 | 版本化CSV/TSV/XLSX读取、候选locator、真实格式与旧版本兼容 | D0版本基础层验收中，随后D1→D4；完成后自动继续B |
+| V3.3 D0–D4 | 版本化CSV/TSV/XLSX读取、候选locator、真实格式与旧版本兼容 | D0完成baf0a13；D1 CSV/TSV验收中，随后D2→D4；完成后自动继续B |
 | V3.4 B0–B5 | jobs/恢复、真实subagent与串行路径、汇总、参考评价工具/材料包 | 待实施 |
 | F | 全流程真实运行、移根离线重建、缺依赖、独立使用/终审、记录与最终commit | 待实施 |
 | H | 实际人工参考和科学准确性 | 外部输入门槛；无标签则pending_human/not_evaluable |

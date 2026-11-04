@@ -147,3 +147,13 @@
 - b4_spec_review与随后b4_quality_review独立PASS。根249 tests OK80.815s；owner基线243 OK87.984s及no-site243 OK54.121s skip46，不将owner基线数量当root全量。reader SHA d6f61182a46d0fddf5e3eb6d489061e6986e4ba2ffa8bbd9f22956d315b37e24。
 - 两篇实际新快照移根重放成功、55原输入未变；根原923保护文件未变、5文件hash与owner/双审一致。CSV/XLSX在本批仍未读取，不推断科学含义。
 - 日志/审查/真实字节对比为work/v3-finish-20261104/d0-*。本批主题`feat: version attachment reading without changing legacy replay`；提交后直接D1实际CSV/TSV读取。
+
+## 2026-11-04 D1：有界CSV/TSV原文读取
+
+- 基线baf0a13；d1_implementer独占worktree。新增delimited_reader.py及12项必要RED→GREEN测试；reader ID delimited@1.0，旧unimplemented ID/1.0输出均保留，actual backend完整limits另存，不扩旧六键limits。
+- byte lexer保留record/cell raw spans、物理行、引号/CRLF/BOM、空串/NA/NaN/0/001；不推断header/类型/科学角色，不使用进程全局csv.field_size_limit。严格损坏引号/编码/预算失败不发布伪完整记录；JSON保留原公式样式字符串，本批不输出电子表格文本。
+- d1_spec_review、随后d1_quality_review均PASS：真实git archive baf0a13历史CLI生成1.0字节一致，D0 1.1无mock重放；spec500随机合法输入、root150随机输入/6564 raw spans及quality针对quote/Unicode/CLI探针通过。
+- 根261 tests OK73.956s，owner261 OK74.305s；六文件SHA同审查/owner，新增模块92bef4ce65751b680176988653628c8a65c350bcb7cd4f68a27a668fc5bc494f。原923保护文件未变。
+- 真实DEV CSV standalone读取：2202 records、136524cells、宽62、complete=true，0.513s；原SHA1bef835b…未变。它是Zenodo19208180论文引用的二次文献汇编，不伪造V3 registry或当primary统计正例；没有quoted newline，此特征仅synthetic测试覆盖。完整原JSON/实际code SHA在d1-real-csv-run01。
+- d-format-scout与fork_turns=none第二读者封存后比较：10实际重叠定位/50格式字段无差异；原稿措辞修正单列，不能当human gold。两个真实格式的语义正例仍未确立。
+- 本批主题`feat: read delimited supplements with exact byte locators`。随后先处理真实PLOS来源兼容缺口（新版本保留旧登记），再D2 XLSX；连续goal不停止。

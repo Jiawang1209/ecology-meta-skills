@@ -19,6 +19,7 @@ import zlib
 
 import content_inventory as inventory
 from extraction import digest, load
+import delimited_reader
 
 W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'
 Q = '{'+W+'}'
@@ -402,10 +403,12 @@ def _snapshot_files(contents_path, contents):
 # reading 1.0 dispatch, DEFAULT_LIMITS and format-reader outputs above are frozen.
 # New readers must register another identifier, keeping unimplemented@1.0 replayable.
 FORMAT_READERS_11 = dict(docx='docx@1.0', pdf='pdf@1.0',
-                         csv='unimplemented@1.0', tsv='unimplemented@1.0',
+                         csv='delimited@1.0', tsv='delimited@1.0',
                          xlsx='unimplemented@1.0')
 SUPPORTED_FORMAT_READERS_11 = {format: frozenset((reader,))
                                for format, reader in FORMAT_READERS_11.items()}
+for _format in ('csv', 'tsv'):
+    SUPPORTED_FORMAT_READERS_11[_format] = frozenset(('unimplemented@1.0', 'delimited@1.0'))
 _UNSET = object()
 OPTIONS_11 = dict(csv=dict(encoding='utf-8-sig', delimiter=','),
                   tsv=dict(encoding='utf-8-sig', delimiter='\t'), xlsx={})
@@ -438,6 +441,8 @@ def _options_11(options, *, snapshot=False):
             delimiter = current['delimiter']
             if not isinstance(delimiter, str) or len(delimiter) != 1 or delimiter in ('\n', '\r', '\x00', '"'):
                 raise ValueError('Delimiter must be one character excluding newline, NUL and quote')
+        if format in ('csv', 'tsv'):
+            delimited_reader.reader_options(format, current)
         result[format] = current
     return result
 
@@ -452,32 +457,50 @@ def _format_readers_11(saved=_UNSET):
     return dict(saved)
 
 
-def _documents_11(contents, base, limits, format_readers, options):
-    # Keep the exact legacy dispatch isolated. Later tabular implementations can
-    # select a new recorded reader ID without changing this unsupported backend.
+def _reader_limits_11(format_readers, saved=_UNSET, *, overrides=None):
+    active = 'delimited@1.0' in format_readers.values()
+    if saved is _UNSET:
+        return {'delimited@1.0': delimited_reader.reader_limits(overrides)} if active else {}
+    if not isinstance(saved, dict) or set(saved) != ({'delimited@1.0'} if active else set()):
+        raise ValueError('Readings require explicit limits for selected format backends')
+    if active:
+        return {'delimited@1.0': delimited_reader.reader_limits(saved['delimited@1.0'], snapshot=True)}
+    return {}
+
+
+def _documents_11(contents, base, limits, format_readers, options, reader_limits):
+    # Old unsupported snapshots still use the exact frozen legacy result.
     result = _documents(contents, base, limits)
-    for document in result:
+    for index, document in enumerate(result):
         format = document['format']
         if format in options:
             document['reader_options'] = dict(options[format])
             if format_readers[format] == 'unimplemented@1.0':
                 document['backend'] = dict(reader='unimplemented', version='1.0')
+            elif format_readers[format] == 'delimited@1.0':
+                node = contents['nodes'][index]
+                data = delimited_reader.read_delimited(inventory._file(base, node['path']),
+                    format=format, options=options[format], limits=reader_limits['delimited@1.0'])
+                result[index] = dict(reading_id=document['reading_id'], source=document['source'], **data)
     return result
 
 
-def _documents_versioned(contents, base, limits, version, format_readers, options):
+def _documents_versioned(contents, base, limits, version, format_readers, options, reader_limits):
     if version == '1.0':
         return _documents(contents, base, limits)
-    return _documents_11(contents, base, limits, format_readers, options)
+    return _documents_11(contents, base, limits, format_readers, options, reader_limits)
 
 
-def read_contents(contents_path, out, *, reading_version='1.0', reader_options=None, **overrides):
+def read_contents(contents_path, out, *, reading_version='1.0', reader_options=None, delimited_limits=None, **overrides):
     """Create a new self-contained reading tree; never modify or overwrite input."""
     version = _version(reading_version)
     if version == '1.0' and reader_options is not None:
         raise ValueError('reading 1.0 does not accept reader_options')
+    if version == '1.0' and delimited_limits is not None:
+        raise ValueError('reading 1.0 does not accept delimited_limits')
     options = _options_11(reader_options) if version == '1.1' else None
     format_readers = _format_readers_11() if version == '1.1' else None
+    reader_limits = _reader_limits_11(format_readers, overrides=delimited_limits) if version == '1.1' else None
     path = inventory._input(contents_path)
     contents = inventory.validate(path)
     limits = _limits(overrides)
@@ -500,9 +523,11 @@ def read_contents(contents_path, out, *, reading_version='1.0', reader_options=N
         data = dict(reading_version=version, contents_path='contents/contents.json',
                     contents_sha256=digest(copied), limits=limits,
                     scientific_classification='not_performed',
-                    documents=_documents_versioned(current, base, limits, version, format_readers, options))
+                    documents=_documents_versioned(current, base, limits, version, format_readers, options, reader_limits))
         if version == '1.1':
             data.update(format_readers=format_readers, reader_options=options)
+            if reader_limits:
+                data['reader_limits'] = reader_limits
         target = folder/'readings.json'
         target.write_text(json.dumps(data, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
         validate_readings(target)
@@ -523,14 +548,17 @@ def validate_readings(path, replay=True):
         raise ValueError('Readings must be an object')
     version = _version(data.get('reading_version'))
     if version == '1.0':
-        if 'reader_options' in data or 'format_readers' in data:
+        if 'reader_options' in data or 'format_readers' in data or 'reader_limits' in data:
             raise ValueError('reading 1.0 cannot contain reader configuration')
-        options = format_readers = None
+        options = format_readers = reader_limits = None
     else:
         options = _options_11(data.get('reader_options'), snapshot=True)
         if 'format_readers' not in data:
             raise ValueError('Readings require explicit format_readers')
         format_readers = _format_readers_11(data['format_readers'])
+        reader_limits = _reader_limits_11(format_readers, data.get('reader_limits', {}))
+        if not reader_limits and 'reader_limits' in data:
+            raise ValueError('Historical readers cannot contain new reader_limits')
     if data.get('contents_path') != 'contents/contents.json':
         raise ValueError('Readings require portable contents/contents.json')
     copied = inventory._file(path.parent, data['contents_path'])
@@ -549,7 +577,7 @@ def validate_readings(path, replay=True):
     report = dict(validated=False, sources_verified=True, replay_performed=bool(replay), documents=[])
     if not replay:
         return report
-    expected = _documents_versioned(contents, copied.parent, limits, version, format_readers, options)
+    expected = _documents_versioned(contents, copied.parent, limits, version, format_readers, options, reader_limits)
     all_verified = True
     for saved, current in zip(actual, expected):
         item = dict(node_id=current['source']['node_id'], status=current['status'], replay_verified=False)
