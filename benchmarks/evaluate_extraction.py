@@ -974,16 +974,50 @@ class _ArgumentParser(argparse.ArgumentParser):
         raise SystemExit(2)
 
 
+@dataclass(frozen=True)
+class AnnotationKitReceipt:
+    """Externally retained own-kit identity, independent of prediction identity."""
+    path: str
+    sha256: str
+    bytes: int
+
+
+@dataclass(frozen=True)
+class AnnotationKitsReceipt:
+    """Outside controller binding a prediction freeze and two reader payloads."""
+    path: str
+    sha256: str
+    bytes: int
+
+
+def build_annotation_kits(receipt,out):
+    """Build two fresh closed reader kits after full trusted freeze validation."""
+    import annotation_kits
+    return annotation_kits.build(receipt,out,sys.modules[__name__])
+
+
+def validate_annotation_kit(receipt):
+    """Validate an independently moved kit with its external own-kit receipt."""
+    import annotation_kits
+    return annotation_kits.validate(receipt,sys.modules[__name__])
+
+
 def main():
     parser=_ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('freeze');p.add_argument('--run',required=True,type=Path);p.add_argument('--out',required=True,type=Path)
     p=sub.add_parser('validate');p.add_argument('--predictions',required=True,type=Path);p.add_argument('--predictions-sha256',required=True)
     p=sub.add_parser('evaluate');p.add_argument('--predictions',required=True,type=Path);p.add_argument('--predictions-sha256',required=True);p.add_argument('--protocol',required=True,type=Path);p.add_argument('--reference',type=Path);p.add_argument('--out',required=True,type=Path)
     p=sub.add_parser('validate-evaluation');p.add_argument('--report',required=True,type=Path);p.add_argument('--report-sha256',required=True)
+    p=sub.add_parser('kits');p.add_argument('--predictions',required=True,type=Path);p.add_argument('--predictions-sha256',required=True);p.add_argument('--out',required=True,type=Path)
+    p=sub.add_parser('validate-kit');p.add_argument('--kit',required=True,type=Path);p.add_argument('--kit-sha256',required=True)
     args=parser.parse_args()
     try:
         if args.command=='freeze':
             receipt=freeze_predictions(args.run,args.out);result=dict(path=receipt.path,sha256=receipt.sha256,bytes=receipt.bytes)
+        elif args.command=='validate-kit':
+            path=args.kit.absolute();result=validate_annotation_kit(AnnotationKitReceipt(str(path),args.kit_sha256,path.stat().st_size))
+        elif args.command=='kits':
+            path=args.predictions.absolute();receipt=build_annotation_kits(PredictionReceipt(str(path),args.predictions_sha256,path.stat().st_size),args.out);result=dict(path=receipt.path,sha256=receipt.sha256,bytes=receipt.bytes)
         elif args.command=='validate-evaluation':
             path=args.report.absolute();result=validate_evaluation(EvaluationReceipt(str(path),args.report_sha256,path.stat().st_size))
         else:
@@ -993,7 +1027,7 @@ def main():
                 result=dict(path=receipt.path,sha256=receipt.sha256,bytes=receipt.bytes)
         print(json.dumps(result,ensure_ascii=False,allow_nan=False));return 0
     except (ValueError,OSError,TypeError,KeyError,ImportError,RuntimeError) as exc:
-        diagnostic=dict(validated=False,stage={'freeze':'prediction_freeze','validate':'prediction_validation','evaluate':'evaluation','validate-evaluation':'evaluation_validation'}[args.command],reason=str(exc))
+        diagnostic=dict(validated=False,stage={'freeze':'prediction_freeze','validate':'prediction_validation','evaluate':'evaluation','validate-evaluation':'evaluation_validation','kits':'annotation_kits','validate-kit':'annotation_kit_validation'}[args.command],reason=str(exc))
         if isinstance(exc,batch.BatchError):diagnostic['detail']=exc.detail
         print(json.dumps(diagnostic,ensure_ascii=False),file=sys.stderr);return 2
 

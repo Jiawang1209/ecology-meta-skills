@@ -52,3 +52,6 @@ P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](.
 
 
 2026-11-05 B4B2：公开raster/categorical-X/linear-Y mean图形评价、严格actual规则/point-bound参考/混合provenance gate及P3帮助完成；root512 PASS369.279s、6-S PASS39.802s，最终规格/质量PASS。实际旧617文件报告兼容、新618文件273570149B报告真move/current10子进程重放、原581预测pins及1112 unique保护通过。先前规格三问题和质量synthetic-run问题已修复，失败窗口保留；actual H正例未运行，不伪造身份/批准/标签。见[验收](validation/2026-11-05-v3.4-b4b2-graph.md)。继续C标注包/B5/F，goal active。
+
+
+2026-11-05 B4C工程验收：public kits/validate-kit、外置controller、两套独立闭合空白材料包、有限元数据/pin防泄漏和B1 split绑定通过。root537 OK404.962s无skip；全量-S537 OK344.835s/46Pillow skips；final005规格/质量及独立实物证据PASS。真实source-first36files4314924B、assisted617files274131725B，分别20原始来源/10协议，真move/currentCLI0+10children0，旧618报告10children0；4722原始+材料包paths哈希不变。保留SPEC两轮/QUALITY pin泄漏失败与修复、审计脚本路径/环境错误；实际H未造，原9partial/1needs_input/815未审notes/0typed不变。新增356有限Git记录+13当前instruction核对通过。见[验收](validation/2026-11-05-v3.4-b4c-kits.md)。接着B5独立使用/F，连续goal active，不push/install/deploy。
