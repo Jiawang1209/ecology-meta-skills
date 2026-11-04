@@ -319,11 +319,16 @@ def _span(value, text, *, empty=False):
 
 def _validate_notes(data, raw):
     require(isinstance(data['records'],list) and isinstance(data['coverage_notes'],list),'Notes/coverage lists required')
-    documents={}
+    documents={};seen_channels={}
     for document in raw['documents']:
         sha=document['source_pin']['sha256'];documents.setdefault(sha,[])
+        seen=seen_channels.setdefault(sha,set())
         for channel in _channels(document['raw_parse']):
-            if channel not in documents[sha]:documents[sha].append(channel)
+            # Trusted physical locators are flat scalar mappings. Keep the full
+            # locator AND text in the key; distinct text must remain ambiguous.
+            key=(frozenset(channel[0].items()),channel[1])
+            if key not in seen:
+                seen.add(key);documents[sha].append(channel)
     require(len(data['coverage_notes'])==len(documents) and {c.get('source_sha256') for c in data['coverage_notes'] if isinstance(c,dict)}==set(documents),'Every own source requires exactly one coverage note')
     ids={};unknown={'unknown','not_applicable'}
     required={'note_id','context','field','origin','value_status','lexical','evidence','role','unit','n','questions','review','analysis_ready'}

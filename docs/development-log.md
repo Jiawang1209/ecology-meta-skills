@@ -250,3 +250,12 @@
 - 实际DEV panel-dev02窄XML+XLSX读取完成read/finalize/record，无notes/原extraction未完成；实体修复版93文件真move、原路径消失/哈希不变，拦原数据和网（含2个validator子进程）重放通过。初次测试用function替换socket类打坏SSL，三case定位后仅改test harness为subclass；失败留史，未改生产，instrumentation不是OS隔离。证据b2-real-smoke-v002/move-offline-report.json。
 - 实际四任务/host演示和十篇corpus仍待执行。本批仅提交软件基础：notes定位去重4000/8000/16000格实测约0.293/1.185/5.098秒，存在列表查重二次增长热点；真实136524格处理前另批优化，证据b2-notes-scaling-probe-initial.json。性能补丁及真实host完成后才勾B2，不把小fixture通过当大表验收。
 - 本批主题 feat: add source-bound local file worker tools；连续goal active，随后性能/真实worker、B3汇总、B4评价、B5最终验收。科学H另列，未push/安装/部署/统计综合。
+
+## 2026-11-04 B2性能：去除通道去重的二次增长
+
+- 基线0697d42；同owner隔离树仅交reader/tests两文件delta，其他四基础文件逐byte等于该基线。每source SHA辅助set按完整locator/text去重，原列表仍按首见顺序；同locator不同text不吞并，重复字节source及不同note context保持，schema/数值/未知/出处规则未变。
+- 计数式RED为1024独特channels产生523776次locator equality，超过8192工作量上界；改后0次。新增四项覆盖工作量、重复源、首见顺序和歧义；当前六种格式实际tiny parse确认locator值扁平可hash，不为未来格式扩通用框架。
+- Owner39 focused/39 no-site通过；独立spec39与五差分、quality39与八差分PASS，核同六SHA/仅两文件变。Root396 tests OK123.973s，no-site四新增测试OK0.346s；完整35项基础no-site在前批已验。
+- 合成bounded CSV同输入owner16k索引7.135s变0.0327s；root复测4k/8k/16k/136524格约0.0034/0.0067/0.0292/0.5672s，最大档parse另0.5135s。这是source-channel索引和空notes校验，不是实际论文/AI端到端或科学准确率。
+- Reader SHA6c2d407fa0ce682ac6ef9708ca74a21c668020e3909afb19554632949560806d；test8e12ee6c…；freeze e60e16aa910f8fd9f8655ab07055e5d49c69c2303a6d9abe4a28935d531f0029。root b2-root-performance-*、b2-perf-spec/quality-review及owner notes-performance目录保留RED/旧慢版/差分/脚本/机器报告，未读取真实paper值。
+- 本批主题 perf: index physical note channels without quadratic deduplication；实际三paper host加独立串行窄任务随后执行，B2/连续goal尚未关闭，H与全部后续门槛不提升。

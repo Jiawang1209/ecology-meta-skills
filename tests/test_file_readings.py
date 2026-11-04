@@ -418,6 +418,54 @@ class FileReadingsTests(unittest.TestCase):
         with self.assertRaisesRegex(batch.BatchError,'requires a new linked run'):self.claim()
         self.assertEqual(before,batch._pins(self.run));self.assertEqual(head,batch.summarize_run(self.run)['head'])
 
+    def test_notes_unique_channel_dedup_has_bounded_equality_work(self):
+        self.assertIsNotNone(readings, 'B2 reader missing')
+        class CountedLocator(dict):
+            comparisons=0
+            def __eq__(self, other):
+                type(self).comparisons+=1
+                return super().__eq__(other)
+        count=1024;sha='a'*64
+        cells=[dict(locator=CountedLocator(kind='delimited_cell',record=i+1,physical_cell=1),text='0') for i in range(count)]
+        raw=dict(binding={'paper_id':'paper'},documents=[dict(source_pin={'sha256':sha},raw_parse=dict(format='csv',records=[dict(cells=cells)]))])
+        data=dict(records=[],coverage_notes=[dict(source_sha256=sha,searched_locators=[],target_scope='SYNTHETIC index workload only',gaps=[],questions=[])])
+        readings._validate_notes(data,raw)
+        self.assertLess(CountedLocator.comparisons,8*count,'Unique channels must not linearly search all previously seen locator dictionaries')
+
+    def test_notes_duplicate_identical_sources_merge_without_ambiguous_evidence(self):
+        body=b'\xef\xbb\xbfSynthetic -1.20e-3\r\n\rblank\n'
+        self.prepare({'a.txt':body,'b.txt':body});raw=self.raw()
+        note=self.note(raw);coverage=self.coverage(raw)[:1]
+        notes=readings.write_semantic_notes(raw,[note],coverage,self.worker/'output/semantic-notes.json')
+        report=readings.validate_semantic_notes(notes)
+        self.assertTrue(report['notes_source_spans_verified']);self.assertFalse(report['notes_semantics_verified'])
+
+    def test_notes_channel_dedup_preserves_first_seen_resolution_order(self):
+        body=b'\xef\xbb\xbfSynthetic -1.20e-3\r\n\rblank\n'
+        self.prepare({'a.txt':body,'b.txt':body});raw_path=self.raw();raw=batch.load(raw_path);calls=[]
+        class ObservedLocator(dict):
+            def __eq__(self, other):
+                calls.append(self['line']);return super().__eq__(other)
+        for document in raw['documents']:
+            for line in document['raw_parse']['lines']:line['locator']=ObservedLocator(line['locator'])
+        coverage=self.coverage(raw_path)[:1];coverage[0]['searched_locators']=[]
+        readings._validate_notes(dict(records=[self.note(raw_path)],coverage_notes=coverage),raw)
+        self.assertEqual(calls,[1,2,3])
+
+    def test_notes_same_locator_different_text_remains_ambiguous(self):
+        self.assertIsNotNone(readings, 'B2 reader missing')
+        body=b'Synthetic -1.20e-3;other,tail\n'
+        job=self.manifest['jobs'][0];job['task_kind']='file_reading'
+        for name in ('a.csv','b.csv'):(self.inputs/'inputs'/name).write_bytes(body)
+        job['source_pins']=[pin(self.inputs,'inputs/'+name,source_role='article',source_version='synthetic-v1') for name in ('a.csv','b.csv')]
+        plan=readings.reader_plan(job['source_pins']);plan[1]['options']['delimiter']=';'
+        self.init(runtime={'reader_options':{'file_readings':{'one':plan}}});c=self.claim();worker=self.run/c['worker_directory'];raw=host.run_payload(worker/'payload.json')
+        data=batch.load(raw);first=data['documents'][0]['raw_parse']['records'][0]['cells'][0];text=first['text'];a=text.index('-1.20e-3')
+        note=dict(note_id='N1',context=dict(paper_id='paper',study=None,group=None,timepoint=None,outcome=None,stratum=None),field='SYNTHETIC unclassified lexical',origin='unknown',value_status='source_lexical',lexical='-1.20e-3',evidence=dict(source_sha256=job['source_pins'][0]['sha256'],locator=first['locator'],quote=text,quote_span=[0,len(text)],token_span=[a,a+8]),role=dict(value=None,status='unknown'),unit=dict(value=None,status='unknown'),n=dict(lexical=None,counting_unit=None,tier='unknown',status='unknown',evidence_note_id=None),questions=['SYNTHETIC ambiguity'],review=dict(status='ai_unreviewed',human_reviewed=False),analysis_ready=False)
+        coverage=[dict(source_sha256=job['source_pins'][0]['sha256'],searched_locators=[],target_scope='SYNTHETIC same bytes with different frozen CSV delimiters',gaps=['Ambiguous physical locator'],questions=[])]
+        with self.assertRaisesRegex(ValueError,'does not resolve uniquely'):
+            readings.write_semantic_notes(raw,[note],coverage,worker/'output/semantic-notes.json')
+
     def test_main_rejects_result_read_state_human_analysis_and_cross_job_claim(self):
         self.prepare();raw=self.raw();result=self.finish(raw)
         for mutation in (lambda r:r['source_coverage'][0].update(target_data_presence='present'),lambda r:r.update(analysis_ready=True),lambda r:r.update(scientific_status='approved'),lambda r:r.update(dependency_fingerprint='0'*64)):
