@@ -1,0 +1,41 @@
+{
+  "schema_version": "v34-b3-engineering-validation/1",
+  "date": "2026-11-04",
+  "software_status": "passed",
+  "root_full_tests": {
+    "count": 413,
+    "seconds": 137.746,
+    "result": "OK"
+  },
+  "root_no_site_focused_tests": {
+    "count": 17,
+    "seconds": 16.61,
+    "result": "OK"
+  },
+  "spec_review": "PASS",
+  "quality_review": "PASS",
+  "actual_smoke": {
+    "synthetic": false,
+    "source": "retained B2 four-job run",
+    "current_jobs": 4,
+    "index_records": 95,
+    "ai_unreviewed_notes": 70,
+    "observations": 0,
+    "review_queue_items": 96,
+    "duplicate_hints": 0,
+    "collection_files": 281,
+    "true_move_pins_unchanged": true,
+    "offline_frozen_toolchain_replay": true,
+    "guarded_python_children": 4,
+    "guard_is_os_sandbox": false,
+    "external_runtime_required": true
+  },
+  "core_ten_job_corpus": "pending",
+  "correction_full_lifecycle": "pending_supplemental_batch",
+  "human_reference": "absent",
+  "scientific_status": "pending_human",
+  "scientific_numeric_accuracy": null,
+  "analysis_ready": false,
+  "continuous_goal": "active",
+  "actual_evidence_review": "PASS"
+}

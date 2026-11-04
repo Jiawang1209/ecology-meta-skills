@@ -269,3 +269,13 @@
 - 单列synthetic typed两job恢复闭包162文件：同一toy paper，注入recovery后旧attempt failed/newattempt succeeded，原test临时根删除后可重放；不是实际论文或自然进程崩溃，不混真实corpus计数。来源为既有test_two_job_plan_projection_and_synthetic_interruption_recovery，记录和源副本留work。
 - b2_actual_evidence_review独立PASS：当前245全部SHA、source/首稿、history head5/6/7/8外锚、payload无其他paper、synthetic recovery及923+33+145保护均无差异；审查只核guard记录，不冒称重施guard或科学数值审稿。公开元信息见validation/2026-11-04-v3.4-b2-host-workers.md及v34-b2-20261104/summary.json，原文不提交Git。
 - 私有证据b2-real-demo-v001、b2-synthetic-recovery-v001和b2-actual-evidence-review保留所有版本/诊断；B2工程完成并提交，本批主题 test: validate actual host workers and portable batch returns。核心十篇、B3/B4/B5与H未完成，连续goal保持active，直接继续B3。
+
+## 2026-11-04 V3.4 B3：汇总软件和四任务迁移
+
+- 独占owner隔离worktree，新增batch_collection.py及17项必要测试；五文件冻结与root集成一致。可逆namespace/当前历史分离/七类typed adapters、重复仅提示、未知family/身份/未审状态保留，无数值汇总或科学放行。
+- reviewed_dataset合法相对来源与review-root路径在B1通用path猜测下被误拒；保存RED后改为显式manifest/ledger闭包，仍冻结validator重放并核own sources。绝对/逃逸/链接/别paper负例及新旧reviewed正例通过。
+- owner413全量通过；root fresh413 OK137.746s、17 no-site OK16.610s。独立规格17项+四组探针、质量17项+五组探针PASS；此前失败/中间尝试保留。
+- 实际取B2原四任务，无重写首稿：95索引记录含70 AI未审notes、0 observation，96复核队列、0 duplicate hints。281文件真move，before/after全SHA一致；冻结outer toolchain -B -S -I重放通过，原B2/source/prep/frozen路径及socket受guard，四个validator子进程均受同guard且0退出。不是OS沙箱/免依赖分发，不是十篇已完成。
+- root历史923、冻结33、准备来源145、B3准备六项均0差异，计数交叠不合计。实际证据与双审、日志、初稿留私有work，公开只提交代码和去内容摘要。
+- R/D完成度审计发现旧correction仅验证延期/不覆盖，无新值版本完整接受导出。保留旧报告并复开原R2合并项，新增显式review1.1补项设计，先完成后再绑定十篇实际runtime；人审H和独立数值gate仍pending。
+- 本批主题 feat: collect immutable batch outputs with portable review indexes；核心十篇、B4评价工具、B5/F未完成，连续goal active，不push/安装/统计综合。

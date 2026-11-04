@@ -9,9 +9,9 @@
 | 阶段 | 交付 | 当前状态 |
 |---|---|---|
 | R0 | 复核契约、保护基线和初始门槛 | 完成 ecb27cd |
-| V3.2 R1–R4 | 决定ledger、新reviewed版本/导出、真实流程/包、文档 | R1完成068209e；R2完成7ed6cb6；R3/R4工程完成23f7b7f，科学gate pending |
+| V3.2 R1–R4 | 决定ledger、新reviewed版本/导出、真实流程/包、文档 | R1完成068209e；R2完成7ed6cb6；R3/R4交付23f7b7f；审计新增更正完整闭环补项待关闭，科学gate pending |
 | V3.3 D0–D4 | 版本化CSV/TSV/XLSX读取、候选locator、真实格式与旧版本兼容 | D0–D4工程完成（含D1.5/D2.5）；D3 2bb53ef；D4完成94c6772 |
-| V3.4 B0–B5 | jobs/恢复、真实subagent与串行路径、汇总、参考评价工具/材料包 | B0/B1/B2工程完成（含0697d42、f073b8f及实际四任务）；继续B3汇总/十篇run |
+| V3.4 B0–B5 | jobs/恢复、真实subagent与串行路径、汇总、参考评价工具/材料包 | B0/B1/B2工程完成（含0697d42、f073b8f及实际四任务）；B3汇总软件/四任务移根通过；更正补项、十篇run及B4/B5继续 |
 | F | 全流程真实运行、移根离线重建、缺依赖、独立使用/终审、记录与最终commit | 待实施 |
 | H | 实际人工参考和科学准确性 | 外部输入门槛；无标签则pending_human/not_evaluable |
 
@@ -41,3 +41,7 @@
 真实PLOS试跑触发[D1.5来源兼容修复](docs/superpowers/plans/2026-11-04-d15-source-compatibility.md)：采用显式新登记版本，原1.0失败/landing快照保留且按旧规则重放，不手改ledger凑下载。
 
 D2质量审查触发[D2.5父归档严格校验](docs/superpowers/plans/2026-11-04-d25-strict-source-integrity.md)：D2修叶文档后，新content1.1复用完整流校验覆盖父链；旧content1.0按旧规则保留，不自动升级。
+
+完成度审计补项：[更正闭环](docs/superpowers/plans/2026-11-04-r-correction-completion.md)。原更正测试只验证提议延期/不覆盖；未完成新候选数值→新accept显式引用旧决定→新物化/导出，不当作原R要求已完全验收。
+
+B3软件验收见[汇总报告](docs/validation/2026-11-04-v3.4-b3-collection.md)：413全量、17 no-site及双审；实际四任务281文件真move/离线重放通过，核心十篇仍pending。

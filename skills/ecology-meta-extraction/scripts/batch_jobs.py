@@ -664,7 +664,29 @@ def _typed_replay(root, artifact, job, run):
             elif isinstance(value,list):
                 for item in value:walk(item)
         walk(data)
-    graph(artifact['path'])
+    if artifact['artifact_type']=='reviewed_dataset':
+        # Review events/history and derived lineage carry pins relative to the
+        # ledger root, not to each JSON file. Enumerate the schema's explicit
+        # snapshot closure; never reinterpret arbitrary semantic path fields.
+        target=_safe(root,artifact['path']);data=load(target)
+        reachable.add(artifact['path'])
+        for name in data['files']:
+            p=_safe(target.parent,name);reachable.add(p.relative_to(root).as_posix())
+        review_path=_safe(target.parent,data['review']['path']);ledger=load(review_path)
+        reachable.add(review_path.relative_to(root).as_posix())
+        pins=list(ledger['inputs']['files'])+list(ledger['events'])+list(ledger['history'])
+        for pin in ledger['events']:
+            event=load(_safe(review_path.parent,pin['path']))
+            if event['actor']['kind']=='human':pins.append(event['confirmation'])
+        for pin in pins:
+            p=_safe(review_path.parent,pin['path']);reachable.add(p.relative_to(root).as_posix())
+        for name in sorted(reachable):
+            p=_safe(root,name)
+            if p.suffix=='.json':
+                value=load(p)
+                if isinstance(value,dict) and 'supplement_version' in value:
+                    _registry_shape(value);registries.append(value)
+    else:graph(artifact['path'])
     if not registries:fail('Typed artifact requires replayable source registry lineage')
     for registry in registries:
         paper=registry.get('paper',{})
