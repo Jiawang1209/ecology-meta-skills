@@ -95,3 +95,10 @@ human_confirmed只保留字段及相应mapping都有researcher_record声明的�
 机器证明的是源/pins/事件链和派生值重放，不证明统计含义、独立性或真人身份。
 新两篇工程case已完成mean/SE或SD的来源录入和AI建议版本；上下文未完整，独立数值参考及人工H缺失，比较保持incomparable/pending。
 真实科学验收需研究者按原文实际核查；不能用由同一candidate物化的值自比来生成独立准确率。
+
+
+## 表格候选1.1（V3.3 D3）
+
+R1/R2可直接消费显式candidate1.1的strict content1.1→reading1.1链；原1.0 artifact仍按旧规则重放。表格reported numeric必须先通过完整格token、物理type与local角色校验，并显式声明canonical value_origin；无origin的新候选不能借用legacy_B3 author_direct缺省。原R2版本与派生规则未变，不需重写旧dataset。
+
+CSV/TSV的record/physical_cell及XLSX实际sheet_id/cell/value_source经generic v1_evidence原样写入locator，只有PDF引用才带page。研究者解释/图估计保持sidecar。真实附件只有raw plot时，可accept其central来源转录并记录excluded/unresolved mapping，物化正确输出0 applied；这不是缺少实现，也不代表paper科学排除。没有真正人工确认时human字段仍为空。

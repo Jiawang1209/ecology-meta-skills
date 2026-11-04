@@ -116,7 +116,7 @@ def package_content(item, folder, stage):
     validate_candidates(copied)
     documents = [dict(node_id=d['source']['node_id'], reading_id=d['reading_id'], format=d['format'],
                       status=d['status'], scope=d['scope'], warnings=d['warnings']) for d in readings['documents']]
-    return dict(status='source_replayed_semantics_unreviewed', analysis_ready=False,
+    result = dict(status='source_replayed_semantics_unreviewed', analysis_ready=False,
                 semantic_validation='not_performed; role/context/visual assertions require review',
                 candidate_artifact=dict(path=str(copied.relative_to(stage)), sha256=digest(copied)),
                 association=copy.deepcopy(item['entry']['candidate_association']),
@@ -125,6 +125,11 @@ def package_content(item, folder, stage):
                 coverage=copy.deepcopy(data['coverage']), reading_documents=documents,
                 candidate_count=len(data['candidates']), mapping_count=len(data['mappings']),
                 unknown_plus_minus_count=sum(c['dispersion_kind']=='unknown' and c['fields']['plus_minus']['value'] is not None for c in data['candidates']))
+    if data['candidate_version'] == '1.1':
+        result.update(candidate_version='1.1', reading_version=readings['reading_version'],
+                      source_integrity='content1.1/zip-stream@1.0',
+                      candidate_roles=[dict(candidate_id=c['candidate_id'], role=c['role'], review=c['review']) for c in data['candidates']])
+    return result
 
 
 def crosscheck(summaries, linkage, stage):
@@ -156,6 +161,9 @@ def markdown(summaries):
                       '- [Candidates]('+content['candidate_artifact']['path']+'); [readings]('+content['readings']['path']+'); [contents]('+content['contents']['path']+')',
                       '- Candidates: '+str(content['candidate_count'])+'; unknown ±: '+str(content['unknown_plus_minus_count'])+'; unlinked/excluded: '+str(len(content['unlinked']))+'.',
                       '- [Recomputed comparison report]('+content['crosscheck']['path']+'); [comparison CSV]('+content['crosscheck_csv']['path']+').'])
+        if content.get('candidate_version') == '1.1':
+            lines.append('- Candidate 1.1 / reading 1.1 / strict content 1.1; formulas/styles remain uninterpreted; no automatic aggregation.')
+            lines.extend('- Role '+c['candidate_id']+' ['+c['role']+']; review: '+c['review']['status'] for c in content['candidate_roles'])
         lines.extend('- Coverage '+c['node_id']+' ['+c['status']+']: '+c['reason'] for c in content['coverage'])
         for document in content['reading_documents']:
             lines.append('- Reading '+document['node_id']+' ['+document['status']+']; scope: '+str(document['scope'])+'; warnings: '+str(document['warnings']))

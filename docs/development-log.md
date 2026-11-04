@@ -191,3 +191,16 @@
 - source node仅是物理来源/读取，unknown ±/n及原科学状态不改。严格ZIP64/压缩方法等范围不支持就拒绝，科学H仍pending。
 - 证据d25-freeze-zip64-sha256.json、d25-full-zip64-final.log、d25-root-full.log、d25-root-verification.json、d25-real-final-v002、双审报告。inventory SHA b1be843c…，shared helper最终1311a764…。
 - 本批主题 feat: add explicit strict integrity version for source archives；随后直接D3候选1.1/复核接入、D4真实格式交付，再B0–B5，原生goal保持active。
+
+## 2026-11-04 D3：显式表格candidate1.1与来源复核链
+
+- 基线202d815；d3_implementer唯一生产owner、隔离worktree。新增candidate_locations.py与test_tabular_candidates.py；候选显式1.1/CLI分发、strict content1.1父链门禁，旧candidate1.0默认/位置/token保留。
+- resolver按真实record/cell及sheet_id/A1/value_source返回完整物理上下文与numeric资格；公式/缓存/日期/未知style/非n存储/merge非anchor/CSV NA及公式样文本不可numeric，不填格、不做显示/单位/数字转换。新表格scalar不裁lexeme、不跨格或重复slice拼数；local限定同document/worksheet。
+- 新reported numeric必须显式canonical value_origin；mean/SD/SE与analysed_n/n要求group_summary和独立local role evidence。raw/model行不提升分析n，不自动汇总。R1/R2既有adapter已能保留表格locator且不伪造page；新版本验证先阻断legacy origin缺省，R2派生版本未改。
+- 初始304 tests通过；9项新RED及追加cross-worksheet/包版本、同格重复slice RED保留；最终16 focused通过，最终全量见d3-evidence/full-v002.txt。新增边界含cache/internalflags、options/limits/version重pin、field origin侧车、跨格与完整lexeme。
+- finite workflows三case：明确synthetic CSV/XLSX mean/SD/n走AI field+mapping独立accept→R2/export→真move及bundle移根重建；真实DEV PMC10550152 sheet3/C2=8.9仅raw_observation central转录，excluded mapping，实际0 applied。全部human字段0/analysis_ready=false，原始保护差异0；实际source/失败登记保留，无heldout读取。
+- 证据d3-workflows-v001/report.json、d3-evidence/RED/focused/full/no-site及freeze SHA；[验收边界](validation/2026-11-04-v3.3-d3-tabular-candidates.md)。独立spec→quality→root集成另由主流程核freeze记录，本owner不commit/install/push。
+- 真实typed summary gate及人工H pending，不把raw或合成工程正例称真实科学精度。D3集成后继续D4/B，连续goal不关闭。
+- 主流程D3集成验收：d3_spec_review PASS（84 focused/R/legacy、18 probes、旧1.0报告/default字节及三case移根重建）；随后d3_quality_review PASS（16 focused/13 targeted probes），绑定同9文件freeze。
+- 根fresh320 tests OK76.227s；6份三case dataset/移动export独立重放通过，真实PLOS仍0 applied/H0，原923文件SHA不变。owner320/74.512s与root320分开记录；根证据d3-root-full.log、d3-root-verification.json，code/test与freeze匹配，随后仅追加本段集成日志。
+- 本批提交主题 feat: validate versioned tabular candidates through review exports；D4真实格式/skill使用验收后直接B，不关闭连续goal。

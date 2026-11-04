@@ -17,6 +17,7 @@ import shutil
 import tempfile
 
 import attachment_readers as readers
+from candidate_locations import resolve_location
 import content_inventory as inventory
 from extraction import digest, load, nonempty
 import linkage
@@ -95,20 +96,33 @@ def _paper(reading_path, reading):
     return registry['paper'], asset
 
 
-def _reading(path):
+def validate_candidate_version(version):
+    """Validate explicit artifact/API dispatch without upgrading old versions."""
+    if version not in ("1.0", "1.1"):
+        raise ValueError("candidate_version must be 1.0 or 1.1")
+    return version
+
+
+def _reading(path, candidate_version="1.0"):
+    validate_candidate_version(candidate_version)
     report = readers.validate_readings(path)
     if not report['validated']:
         raise ValueError('B2 source/text/backend replay is not validated')
     data = load(path)
-    if data.get('reading_version') != '1.0':
-        raise ValueError('candidate 1.0 requires reading 1.0; new readings need a versioned candidate adapter')
+    if data.get('reading_version') != candidate_version:
+        raise ValueError('candidate '+candidate_version+' requires reading '+candidate_version+'; explicit version selection required')
+    if candidate_version == '1.1':
+        contents_path = inventory._file(path.parent, data['contents_path'])
+        contents = load(contents_path)
+        if contents.get('content_version') != '1.1' or contents.get('integrity_backend') != 'zip-stream@1.0':
+            raise ValueError('candidate 1.1 requires strict content 1.1 parent chain; rebuild a new snapshot from original sources')
     return data, report
 
 
-def init_candidates(readings_path, out):
+def init_candidates(readings_path, out, candidate_version="1.0"):
     """Copy only the verified B2 allowlist into a new self-contained sidecar."""
     path = inventory._input(readings_path)
-    data, _ = _reading(path)
+    data, _ = _reading(path, candidate_version)
     paper, article = _paper(path, data)
     out = Path(out).absolute()
     if os.path.lexists(out):
@@ -126,7 +140,7 @@ def init_candidates(readings_path, out):
         copied = folder/'readings/readings.json'
         if digest(path) != digest(copied):
             raise ValueError('Readings changed during copy')
-        result = dict(candidate_version='1.0', readings=dict(path='readings/readings.json', sha256=digest(copied)),
+        result = dict(candidate_version=candidate_version, readings=dict(path='readings/readings.json', sha256=digest(copied)),
                       paper_id=paper['paper_id'], article_sha256=article['sha256'], doi=paper.get('doi'),
                       coverage=[dict(node_id=d['source']['node_id'], status='pending', reason='Coverage has not been assessed.', review=dict(status='unreviewed')) for d in data['documents']],
                       candidates=[], mappings=[])
@@ -166,7 +180,7 @@ def _position(document, ref):
     raise ValueError('Evidence physical position does not exist or has wrong format')
 
 
-def _evidence(entries, documents, owner=None):
+def _evidence(entries, documents, owner=None, candidate_version="1.0"):
     evidence = {}
     for item in _list(entries, 'evidence'):
         _object(item, 'evidence entry')
@@ -183,7 +197,8 @@ def _evidence(entries, documents, owner=None):
         if owner is not None and item['scope'] == 'local' and item['node_id'] != owner['node_id']:
             raise ValueError('Local evidence must belong to the candidate document')
         quote = _text(item.get('quote'), 'evidence.quote')
-        physical = _position(document, item.get('ref'))
+        resolved = resolve_location('1.1', document, item.get('ref')) if candidate_version == '1.1' else None
+        physical = resolved['text'] if resolved is not None else _position(document, item.get('ref'))
         offsets, start = [], 0
         while True:
             found = physical.find(quote, start)
@@ -201,10 +216,20 @@ def _evidence(entries, documents, owner=None):
         # metadata. Numeric boundaries use the full physical source, not quote.
         evidence[eid] = dict(item, _physical_text=physical, _quote_offsets=offsets,
                              _position_key=(item['node_id'], item['reading_id'], json.dumps(item['ref'], sort_keys=True)))
+        if resolved is not None:
+            evidence[eid].update(_numeric_eligible=resolved['numeric_eligible'],
+                                 _source_kind=resolved['source_kind'], _tabular=resolved['tabular'],
+                                 _worksheet=resolved.get('worksheet'),
+                                 _physical_context=resolved['physical_context'])
+    if candidate_version == '1.1' and owner is not None:
+        worksheets = {entry['_worksheet'] for entry in evidence.values()
+                      if entry['scope'] == 'local' and entry['_worksheet'] is not None}
+        if len(worksheets) > 1:
+            raise ValueError('Local evidence must belong to one worksheet; declare other worksheet context cross_object')
     return evidence
 
 
-def _token(field, evidence):
+def _token(field, evidence, candidate_version="1.0"):
     token = _object(field.get('token'), 'reported numeric token')
     text = _text(token.get('text'), 'token.text')
     fragments = _list(token.get('fragments'), 'token.fragments')
@@ -223,6 +248,8 @@ def _token(field, evidence):
         if type(start) is not int or type(end) is not int or not 0 <= start < end <= len(quote):
             raise ValueError('Token fragment character range invalid')
         verified = evidence[eid]
+        if candidate_version == '1.1' and not verified['_numeric_eligible']:
+            raise ValueError('Numeric token requires a numeric-eligible actual physical cell/storage type')
         offsets = verified.get('_quote_offsets')
         if not isinstance(offsets, list) or len(offsets) != 1:
             raise ValueError('Numeric quote location is ambiguous; supply explicit quote_start')
@@ -250,6 +277,14 @@ def _token(field, evidence):
                     covered = b
             if covered < stop:
                 raise ValueError('Token fragments crop a numeric lexeme in the actual physical source')
+    if candidate_version == '1.1' and any(evidence[f['evidence_id']]['_tabular'] for f in fragments):
+        if len(selections) != 1:
+            raise ValueError('A tabular scalar cannot join different physical cells')
+        group = next(iter(selections.values()))
+        if len(list(PRINTED_NUMBER.finditer(group['source']))) != 1:
+            raise ValueError('A tabular scalar cannot join different numeric lexemes')
+        if text != group['source']:
+            raise ValueError('A tabular scalar must retain the exact complete physical numeric lexeme')
     if ''.join(pieces) != text:
         raise ValueError('Token differs from exact literal fragment concatenation')
     if len(fragments) > 1:
@@ -265,7 +300,7 @@ def _token(field, evidence):
     return _decimal(field['value'])
 
 
-def _candidate(candidate, documents):
+def _candidate(candidate, documents, candidate_version="1.0"):
     _object(candidate, 'candidate')
     _text(candidate.get('candidate_id'), 'candidate_id')
     document = documents.get(_text(candidate.get('node_id'), 'candidate.node_id'))
@@ -275,7 +310,7 @@ def _candidate(candidate, documents):
         raise ValueError('Invalid candidate statistical role declaration')
     _text(candidate.get('raw_text'), 'raw_text')
     linkage.checked_review(candidate.get('review'), 'candidate')
-    evidence = _evidence(candidate.get('evidence'), documents, candidate)
+    evidence = _evidence(candidate.get('evidence'), documents, candidate, candidate_version)
     if not evidence:
         raise ValueError('Candidate requires source evidence')
     fields = _object(candidate.get('fields'), 'candidate.fields')
@@ -294,7 +329,11 @@ def _candidate(candidate, documents):
         if key in CONTEXT_FIELDS:
             _text(field.get('value'), key+'.value')
             continue
-        value = _token(field, evidence)
+        if candidate_version == '1.1':
+            origins = [owner['value_origin'] for owner in (candidate, field) if 'value_origin' in owner]
+            if not origins or any(origin not in ('author_direct', 'digitized_estimate', 'researcher_interpretation') for origin in origins) or len(set(origins)) != 1:
+                raise ValueError('candidate 1.1 reported numeric requires explicit consistent canonical value_origin')
+        value = _token(field, evidence, candidate_version)
         if key in COUNT_FIELDS:
             if value <= 0 or value != value.to_integral_value():
                 raise ValueError('Counts require positive integers')
@@ -310,6 +349,14 @@ def _candidate(candidate, documents):
             refs = _refs(field.get('role_evidence'), evidence, key+'.role_evidence')
             if not any(evidence[e]['scope'] == 'local' and re.search(ROLE_WORDS[key], evidence[e]['quote'], re.I) for e in refs):
                 raise ValueError('Typed statistic needs direct local explicit role words; declaration still needs review')
+        if candidate_version == '1.1' and key in ('mean', 'sd', 'se', 'analysed_n', 'n'):
+            if candidate['role'] != 'group_summary':
+                raise ValueError('Group summary statistics/counts require declared group_summary role')
+            refs = _refs(field.get('role_evidence'), evidence, key+'.role_evidence')
+            pattern = ROLE_WORDS.get(key, r'\banalys(?:ed|is)\s*(?:n|sample|replicat)|\bn\b|\bsample size\b')
+            numeric_sheets = {evidence[f['evidence_id']].get('_worksheet') for f in field['token']['fragments']}
+            if not any(evidence[e]['scope'] == 'local' and evidence[e].get('_worksheet') in numeric_sheets and re.search(pattern, evidence[e]['quote'], re.I) for e in refs):
+                raise ValueError('Typed statistic/count needs direct local role evidence on the same worksheet')
     if candidate['role'] == 'central_unknown' and candidate['summary_kind'] != 'unknown':
         raise ValueError('central_unknown cannot claim a mean identity')
     for typed, printed in (('mean', 'central'), ('sd', 'plus_minus'), ('se', 'plus_minus')):
@@ -330,15 +377,15 @@ def validate_candidates(path):
     path = inventory._input(path)
     data = load(path)
     _object(data, 'candidate artifact')
-    if data.get('candidate_version') != '1.0':
-        raise ValueError('candidate_version must be 1.0')
+    version = data.get('candidate_version')
+    validate_candidate_version(version)
     pin = _object(data.get('readings'), 'readings')
     if pin.get('path') != 'readings/readings.json':
         raise ValueError('Candidates require portable readings/readings.json')
     reading_path = inventory._file(path.parent, pin['path'])
     if pin.get('sha256') != digest(reading_path):
         raise ValueError('Readings SHA-256 mismatch')
-    reading, reading_report = _reading(reading_path)
+    reading, reading_report = _reading(reading_path, version)
     paper, article = _paper(reading_path, reading)
     if data.get('paper_id') != paper['paper_id'] or data.get('article_sha256') != article['sha256'] or data.get('doi') != paper.get('doi'):
         raise ValueError('Candidate paper/article SHA/DOI differs from source registry')
@@ -354,12 +401,12 @@ def validate_candidates(path):
         _text(item.get('reason'), 'coverage reason')
         linkage.checked_review(item.get('review'), 'coverage')
         if 'evidence' in item:
-            _evidence(item['evidence'], documents)
+            _evidence(item['evidence'], documents, candidate_version=version)
     if seen != set(documents):
         raise ValueError('Missing B2 node coverage')
     by_id, evidence_by_id = {}, {}
     for candidate in _list(data.get('candidates'), 'candidates'):
-        evidence = _candidate(candidate, documents)
+        evidence = _candidate(candidate, documents, version)
         cid = candidate['candidate_id']
         if cid in by_id:
             raise ValueError('Duplicate candidate_id')
@@ -386,8 +433,18 @@ def validate_candidates(path):
             for key in ('observation_id', 'expected_group_id', 'source_id', 'target_content_sha256'):
                 _text(mapping.get(key), 'linked mapping.'+key)
             _object(mapping.get('context'), 'linked mapping.context')
-    return dict(validated=True, analysis_ready=False, data=data, readings_report=reading_report,
-                semantic_validation='not_performed; role/context/visual assertions require review')
+    result = dict(validated=True, analysis_ready=False, data=data, readings_report=reading_report,
+                  semantic_validation='not_performed; role/context/visual assertions require review')
+    if version == '1.1':
+        result.update(candidate_version=version, reading_version=reading['reading_version'],
+                      source_integrity='content1.1/zip-stream@1.0',
+                      reading_scope=[dict(node_id=node, format=d['format'], status=d['status'],
+                                          scope=d['scope'], warnings=d['warnings']) for node,d in documents.items()],
+                      candidate_roles=[dict(candidate_id=c['candidate_id'], role=c['role'],
+                                            summary_kind=c['summary_kind'], dispersion_kind=c['dispersion_kind'],
+                                            review=c['review']) for c in data['candidates']],
+                      remaining_review='Formula/cache/styles are not interpreted; roles, headers, units, counts and applicability require source review. No automatic aggregation.')
+    return result
 
 
 def _alias(mapping, key, evidence):
@@ -553,13 +610,13 @@ def compare_candidates(path, linkage_path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
-    init = sub.add_parser('init');init.add_argument('readings');init.add_argument('--out', required=True)
+    init = sub.add_parser('init');init.add_argument('readings');init.add_argument('--out', required=True);init.add_argument('--candidate-version', choices=('1.0','1.1'), default='1.0')
     validate = sub.add_parser('validate');validate.add_argument('artifact')
     compare = sub.add_parser('compare');compare.add_argument('artifact');compare.add_argument('--linkage', required=True);compare.add_argument('--out', required=True)
     args = parser.parse_args()
     try:
         if args.command == 'init':
-            print(init_candidates(args.readings, args.out))
+            print(init_candidates(args.readings, args.out, candidate_version=args.candidate_version))
         elif args.command == 'validate':
             report = validate_candidates(args.artifact)
             print(json.dumps({k:v for k,v in report.items() if k != 'data'}, indent=2))

@@ -62,7 +62,7 @@ python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.j
 选项对象只接受csv/tsv/xlsx，CSV默认逗号、TSV默认TAB，UTF-8及可选BOM固定为encoding=utf-8-sig，XLSX固定encoding=utf-8、formulas=preserve_only、external_relationships=record_only；旧unimplemented@1.0快照仍保留空选项对象。
 其他单字符分隔符必须显式指定并保存；不自动猜测，拒绝换行、NUL、双引号、未知编码/版本/选项。非UTF8、XLS/XLSM和加密格式不升级旧inventory识别，也不执行宏或公式。
 原文件、读者选项和后端共同构成读取条件；不同选项应创建新目录。重放不接受不完整配置或未知reader/backend。
-此阶段candidate1.0仍仅消费reading1.0；尚未增加表格候选locator，不能直接将1.1送入旧候选流程。
+candidate1.0仍仅消费reading1.0；D3新增显式candidate1.1 adapter，不能直接将1.1送入旧候选流程。
 
 ### CSV/TSV原文字节定位（V3.3 D1）
 
@@ -146,6 +146,32 @@ target_content_sha256由模块同名函数计算，仅去除extraction.sources[]
 不确定候选用unresolved/excluded及null observation_id；未填mapping也会派生未处理记录，不自动连接。
 图形对照必须指定现有已绑定同一观测的figure_id/group，图值保持estimated，误差逐侧比较；未知单位/误差角色不当作SD/SE。
 crosscheck为派生equal/different/missing/incomparable，保留双方值及理由，不覆盖/平均/转换。equal只是精确数值相等，不是科学一致或独立性证明。
+
+### Candidate 1.1：表格locator与显式来源
+
+默认 `init_candidates(readings, out)` / CLI 继续candidate1.0；历史artifact、hash、DOCX/PDF位置及token规则不变。使用表格必须显式选择新版本：
+
+```bash
+python3 <skill-dir>/scripts/supplement_candidates.py init work/readings-11/readings.json --candidate-version 1.1 --out work/candidates-11
+python3 <skill-dir>/scripts/supplement_candidates.py validate work/candidates-11/candidates.json
+```
+
+candidate1.1只接受reading1.1且父content必须为1.1、`integrity_backend=zip-stream@1.0`。旧reading1.1/content1.0不能获得严格父归档保证；从原登记另建content/reading/candidate目录，保留历史，不自动repin。`validate_candidate_version(version)`检查显式1.0/1.1 dispatch，`validate_candidates(path)`按artifact声明分发并完整重放来源。
+
+`candidate_locations.resolve_location(reading_version, document, ref)`在已重放document上返回exact `text`、`physical_context`、`numeric_eligible`、`source_kind`。它本身不读源文件，调用者不能用可编辑document替代来源重放。新ref为：
+
+- CSV/TSV：`{"kind":"delimited_cell","record":2,"physical_cell":3}`，两个坐标必须是1-based整数，实际物理record/cell，不填缺格或把quoted newline作新record。context保留完整cell、原record文本及原字节span。
+- XLSX：`{"kind":"xlsx_cell","sheet_id":"42","cell":"C5","value_source":"stored_numeric"}`。sheet_id是实际字符串身份，不能用序号或sheet名替代；实际A1格必须存在。source必须匹配实际格；shared string索引不作为测量数。`resolved_text`可引用标签，`formula`引用公式原文本，`cached_value`仅显式引用存在的缓存；三者都不可作为reported numeric。context保留实际sheet名/part、完整cell和merge范围。
+
+CSV/TSV仅完整ASCII标量数字lexeme具有数值资格；NA/NaN/空/标签/公式样字符串不自动推断成值。XLSX只有无公式、无日期/未知style警告的n型实际存储数值可用；bool/error/date/blank、字符串即使text是数字、formula/cache及merge覆盖非anchor的已存储格均不可作为数值。不存在格和merge扩展格拒绝。百分数/单位/区域显示不转换，数值资格不证明科学含义。
+
+reported numeric的token必须保留实际物理格的完整lexeme；不能裁10为1、丢符号/指数/Unicode负号，也不能把不同格/不同数值lexeme串成新数。新表格scalar还必须与一个完整格的原numeric文本完全相同，重复同一slice也不能生成新值；visual join声明不能越过此边界。同一组mean与SD在不同列时各字段独立引用其完整格。旧DOCX/PDF的人工跨行join规则按1.0保留。
+
+local证据必须来自同一document，XLSX还须来自同一worksheet；其他sheet的说明可标为cross_object保留，不能充当local numeric或typed角色证据。mean/SD/SE继续要求group_summary及local明确role words；1.1的analysed_n/n也要求group_summary和独立local计数角色证据，不能把raw/model行数作为组摘要分析n。header、unit与值分别引用实际格，不从列顺序猜测单位；未知单位/含义保留null及reason。role是读者声明，字符串匹配不证明统计身份或独立性。
+
+每个reported numeric必须在candidate或该field显式声明canonical `value_origin`：`author_direct`、`digitized_estimate`、`researcher_interpretation`。两层同时声明须一致；不接受旧alias作新版本缺省，不触发R2的legacy author_direct兜底。后两种origin仍留sidecar，不进入V1 reported。numeric、role、worksheet及physical内部flags均由resolver覆盖，不信任可编辑evidence的`_internal`键。
+
+validate输出reading_scope、warnings、candidate_roles及待审说明；包首页显示版本、scope、角色与未审状态。R1/init/record/reduce及R2/materialize/export复用新候选的实际source链；V1 evidence保留JSON locator，CSV/XLSX不伪造PDF page。字段与mapping双accept、Decimal保值、n别名、AI/human及移根重放规则不变。无实际人审时human_confirmed字段视图为空；raw_observation可保留central转录和excluded/unresolved处置，但不能链接为组摘要或自动汇总。
 
 ## 4. 接入已有附件绑定
 
