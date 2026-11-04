@@ -15,8 +15,8 @@
 | V3.0 | 公开附件发现、下载登记与包接入 | `e52eea3` | [验收](validation/2026-11-03-v3-supplements.md)，120项历史测试；5份ZIP只读目录 |
 | V3.1 | 附件实际读取、定位候选、显式核对及可移动包 | B0–B4逐批完成，提交见日志/Git | [验收](validation/2026-11-04-v3.1-supplement-content.md)，196项测试；18候选/6身份未知，非人工金标准 |
 | V3.2 | 不可变复核决定、新数据版本、两篇真实流程case | R0–R4工程完成，科学门槛pending | [验收](validation/2026-11-04-v3.2-review-closure.md)；两篇不同指标/临时目标，不充当同目标科学正例 |
-| V3.3（执行） | CSV/TSV、受限XLSX与候选新版本 | D0 baf0a13；D1 a04ab1c；D1.5 e978ec7；D2 5bf3741；D2.5 202d815；D3候选1.1验收；随后D4 | [执行蓝图](superpowers/plans/2026-11-04-v3.3-tabular-attachments.md)；冻结旧1.0重放 |
-| V3.4（规划） | 批量job/恢复/worker、重复研究提示、评价工具 | 未实施 | [执行蓝图](superpowers/plans/2026-11-04-v3.4-batch-evaluation.md)；人工H gate另列 |
+| V3.3 | CSV/TSV、受限XLSX与候选新版本 | D0–D4逐批完成，提交见日志/Git | [验收](validation/2026-11-04-v3.3-tabular-attachments.md)；331项/真实格式，科学primary summary待核 |
+| V3.4（执行） | 批量job/恢复/worker、重复研究提示、评价工具 | B0开始 | [执行蓝图](superpowers/plans/2026-11-04-v3.4-batch-evaluation.md)；人工H gate另列 |
 
 截至基线的5包共有19条观测、21个open问题、6个blocking问题及10组原引文未决，全部analysis_ready=false。
 “后续V2/V3”等旧文档语句描述当时阶段，不是当前尚未做过这些功能。

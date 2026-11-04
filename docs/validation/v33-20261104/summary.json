@@ -1,0 +1,129 @@
+{
+  "report_type": "compact_V3.3_engineering_validation",
+  "analysis_ready": false,
+  "gates": {
+    "raw_format_replay": "passed",
+    "real_csv_xlsx_format_workflow": "passed",
+    "primary_typed_summary": "pending",
+    "H": "pending_human"
+  },
+  "source_authentication": false,
+  "strict_b2_self_contained": false,
+  "real_format_bundle": {
+    "sha256": "92517668bf118536ab2af06fd464de789a0a5f05663635433b842f4ab1db57cf",
+    "root_replay": {
+      "validated": true,
+      "scope": "raw_format",
+      "source_authentication": false,
+      "strict_b2_self_contained": false,
+      "external_anchor_verified": true,
+      "bundle_sha256": "92517668bf118536ab2af06fd464de789a0a5f05663635433b842f4ab1db57cf",
+      "cases": 2,
+      "analysis_ready": false
+    }
+  },
+  "cases": [
+    {
+      "id": "DEV01-exact-cited-csv",
+      "format": "csv",
+      "classification": "real_format",
+      "declared_paper_doi": "10.1111/ele.70386",
+      "source": {
+        "path": "sources/DEV01-exact-cited-csv.csv",
+        "sha256": "1bef835bae646ff7bc3f839e03badbb255d64905ffbdb5e8846dd25c10c70d32",
+        "bytes": 882993
+      },
+      "record_count": 2202,
+      "cell_count": 136524,
+      "first_record_cells": 62,
+      "quoted_multiline_records": 0,
+      "quoted_delimiter_cells": 2215
+    },
+    {
+      "id": "DEV02-plos-xlsx",
+      "format": "xlsx",
+      "classification": "real_format",
+      "declared_paper_doi": "10.1371/journal.pone.0290843",
+      "source": {
+        "path": "sources/DEV02-plos-xlsx.xlsx",
+        "sha256": "ebe2ec9480ba8498585a1b8527ab92ad0db1b4bbb2f85ba27a2e61b705412e10",
+        "bytes": 27035
+      },
+      "cell_count": 366,
+      "sheet_count": 3,
+      "sheet_identities": [
+        {
+          "sheet_id": "2",
+          "name": "README",
+          "part": "xl/worksheets/sheet1.xml",
+          "relationship_id": "rId1",
+          "state": "visible"
+        },
+        {
+          "sheet_id": "3",
+          "name": "DATA",
+          "part": "xl/worksheets/sheet2.xml",
+          "relationship_id": "rId2",
+          "state": "visible"
+        },
+        {
+          "sheet_id": "1",
+          "name": "Sheet1",
+          "part": "xl/worksheets/sheet3.xml",
+          "relationship_id": "rId3",
+          "state": "visible"
+        }
+      ],
+      "formula_count": 0,
+      "date_formatted_cells": 0,
+      "merge_count": 0,
+      "hidden_sheet_count": 0
+    }
+  ],
+  "tests": {
+    "full": {
+      "tests": 331,
+      "seconds": 88.682,
+      "skipped": 0,
+      "result": "OK"
+    },
+    "no_site": {
+      "tests": 331,
+      "seconds": 67.055,
+      "skipped": 46,
+      "result": "OK"
+    }
+  },
+  "code_sha256": {
+    "benchmarks/validate_tabular_attachments.py": "c60d69f2106f24a4d90194fb2c48b9ea960ddd7368409834f0fb878b19a1dee9",
+    "tests/test_tabular_validation.py": "706497a5cce1c5d6160d0846b66eed0843d031d8832eff1dae1e765ee39e4552",
+    "skills/ecology-meta-extraction/references/tabular-validation.md": "7281c4e193007ad09907abc0d8119b1d4001e73603d453a7f69c69873ae26b60"
+  },
+  "preservation": {
+    "baseline_files": 923,
+    "changed": [],
+    "D4_prepared_originals_unchanged": 24,
+    "D4_safe_copies_unchanged": 14
+  },
+  "independent_use": {
+    "case": "PMC10550152",
+    "applied": 0,
+    "blocked": 4,
+    "proposed": 13,
+    "human_fields": 0,
+    "moved_files": 201,
+    "moved_bytes": 11391308,
+    "replays": 8,
+    "source_files_unchanged": 8,
+    "functional_result": "passed_limited",
+    "operational_log_completeness": "partial_disclosed"
+  },
+  "ai_format_crosscheck": {
+    "overlapping_locators": 10,
+    "field_comparisons": 50,
+    "differences": 0,
+    "human_gold": false
+  },
+  "science_metrics": null,
+  "evidence_root": "work/v3-finish-20261104"
+}

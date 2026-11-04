@@ -204,3 +204,14 @@
 - 主流程D3集成验收：d3_spec_review PASS（84 focused/R/legacy、18 probes、旧1.0报告/default字节及三case移根重建）；随后d3_quality_review PASS（16 focused/13 targeted probes），绑定同9文件freeze。
 - 根fresh320 tests OK76.227s；6份三case dataset/移动export独立重放通过，真实PLOS仍0 applied/H0，原923文件SHA不变。owner320/74.512s与root320分开记录；根证据d3-root-full.log、d3-root-verification.json，code/test与freeze匹配，随后仅追加本段集成日志。
 - 本批提交主题 feat: validate versioned tabular candidates through review exports；D4真实格式/skill使用验收后直接B，不关闭连续goal。
+
+## 2026-11-04 D4：真实格式重放包与V3.3工程交付
+
+- 基线2bb53ef；d4_implementer独占worktree，新增benchmark/test/reference三文件。严格raw_format manifest、完整reader config/source pins、实际格targets；全量reader及summary从copied bytes重算，canonical JSON保类型，外部aggregate SHA可锚定特定包。
+- 真实CSV/XLSX两case与此前完整reader输出一致；CSV为Zenodo19208180二次汇编，XLSX为PLOS raw plots，不造CSV V3登记或primary summary。安全14副本/24原源SHA不变；21文件raw-format包真move后禁socket/拒原数据路径重放，repo/runtime代码明确依赖。私有strict B2另验，不假装safe包含完整HTTP来源链或人类金标准。
+- 规格抓absence locator越Excel grid，RED后复用原xlsx地址上限；质量/root抓发布前exists+Path.rename竞态会替换空目标目录，暂停提交，RED后复用no-replace _publish。原grid/329/330报告、CHANGES_REQUIRED及before探针全留史；原空目录inode保持/拒绝发布/stage0通过独立复验。
+- 最终11 focused/owner331 tests OK85.179s；d4_spec_review增量及d4_quality_review最终PASS。根331 tests OK88.682s；no-site331 OK67.055s skip46（实际执行285）；不拿旧freeze330当最终。
+- 最终CLI SHA c60d69f2106f24a4d90194fb2c48b9ea960ddd7368409834f0fb878b19a1dee9，test706497a5…、ref7281c4e1…；根三SHA匹配并再次对actual moved包核外部anchor92517668bf118536ab2af06fd464de789a0a5f05663635433b842f4ab1db57cf，原923历史文件未变。
+- 独立d4_skill_forward只看skill/本篇原树，选择DATA真实sheet_id3、part sheet2.xml/G8原始forb richness，5项AI决定后0applied/4blocked/13proposed、human0；201文件/11391308bytes真move，8离线重放通过，源8文件不变。V1 audit5exact/4not_found/3source_unreadable如实保留；bootstrap/child操作日志有披露缺口，不称完整留痕或gold。
+- 文档增量独立PASS，68本地链接/机器JSON合法；“sheet3”歧义已明确为sheet_id3而非第三sheet/part。公开V3.3验收/summary只保留元信息/计数/hash，原论文及失败/各版包在work。raw-format工程passed，primary typed summary/H/scientific accuracy pending。
+- 本批主题 feat: deliver reproducible tabular format validation；V3.3工程完成后直接V3.4 B0–B5，连续goal active，不push/部署/全局安装/统计综合。
