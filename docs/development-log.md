@@ -309,3 +309,12 @@
 - v001库publish后root包装未asdict导致serialize TypeError，空receipt/包/失败保留，不补造旧anchor；独立v002 corrected asdict freeze+validate成功。actual证据审查90PASS/2248unique streamSHA+原statement pointer一致，未重施guard/CLI，也不认证科学数据。
 - 发现继承B1普通child-output和B3..alias selfcopy，安全probe恢复源且无publish；后B4B0边界与已审历史profile兼容单独修复。当前normal actualcore/source/package均hash不变。B4B1还需可公开API验证的source-bound canonical-context overlay(不能只造matcher内部字典)，及评价/后B4C kits/B5F。
 - 本批主题 feat: freeze replayable batch predictions with source-bound field views；目标持续active/Hpending，不push/部署/全局安装/统计模型。
+
+## 2026-11-05 — B4B0 trusted compatibility and collector containment
+
+- Shared pre-mutation raw-path/physical identity guards close B1/B3 self-staging aliases; B3 head and pin types remain strict.
+- Four finite whole-inventory legacy profiles from A0/final008 Git anchors, deliberate allowed tuples, current trusted child dispatch and current instruction bootstrap preserve old bytes without executing supplied code for self-authentication.
+- Root474 PASS250.855s;39 no-site PASS88.926s; owner474 PASS252.930s. Final spec13-S and quality9 targeted PASS;139 Git entries and13 instruction pins independently match.
+- Actual581 prediction/592 collection files remain identical after current replay;20 current-trusted guarded children returned0. Original923/33/145/6/5 seals unchanged (1112 unique). Guard is Python instrumentation, not OS isolation.
+- Preserve window002 malformed-runtime failures and classified baseline/harness attempts;003 restores preflight. Quality records P2 prediction-flat B3 producer safe rejection, to be fixed FIRST in B4B1 before final acceptance. No source migration, actual human reference or scientific accuracy claim. [Validation](validation/2026-11-05-v3.4-b4b0-compatibility.md).
+- Next: P2/context/reference evaluator, two annotation kits, independent forward/final gates; continuous goal active. No push/install/deploy.

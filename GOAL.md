@@ -11,7 +11,7 @@
 | R0 | 复核契约、保护基线和初始门槛 | 完成 ecb27cd |
 | V3.2 R1–R4 | 决定ledger、新reviewed版本/导出、真实流程/包、文档 | R1完成068209e；R2完成7ed6cb6；R3/R4交付23f7b7f；更正补项review1.1闭环工程通过，科学gate pending |
 | V3.3 D0–D4 | 版本化CSV/TSV/XLSX读取、候选locator、真实格式与旧版本兼容 | D0–D4工程完成（含D1.5/D2.5）；D3 2bb53ef；D4完成94c6772 |
-| V3.4 B0–B5 | jobs/恢复、真实subagent与串行路径、汇总、参考评价工具/材料包 | B0/B1/B2工程完成（含0697d42、f073b8f及实际四任务）；B3十篇实际run/592文件迁移、更正补项通过；B4A冻结/实际十篇重放通过；B4B0兼容边界、B4B1评价/B4C材料包及B5继续 |
+| V3.4 B0–B5 | jobs/恢复、真实subagent与串行路径、汇总、参考评价工具/材料包 | B0/B1/B2工程完成（含0697d42、f073b8f及实际四任务）；B3十篇实际run/592文件迁移、更正补项通过；B4A冻结/实际十篇重放通过；B4B0主要路径兼容验收通过（跨工具P2列入下一批首项）；B4B1评价/B4C材料包及B5继续 |
 | F | 全流程真实运行、移根离线重建、缺依赖、独立使用/终审、记录与最终commit | 待实施 |
 | H | 实际人工参考和科学准确性 | 外部输入门槛；无标签则pending_human/not_evaluable |
 
@@ -49,3 +49,5 @@ B3软件验收见[汇总报告](docs/validation/2026-11-04-v3.4-b3-collection.md
 十篇实际工程验收：[报告](docs/validation/2026-11-05-v3.4-b3-core-ten.md)。10个真实host job、9partial/1needs_input、815未审notes、0typed candidate/0canonical observation；不是科学提取全成功。592文件真move/offline及123项独立证据核查通过，H仍pending；继续B4A/B/C与B5/F直到工程完成。
 
 B4A验收：[预测冻结](docs/validation/2026-11-05-v3.4-b4a-freeze.md)。462全量/27 no-site及最终双审、实际815 claims/581文件移根与独立90项证据核查通过。B4A仅archive API，不计算科学指标；B4B0修已确认旧collector包含边界并加入明确历史工具链兼容，后B4B1 context/evaluator、B4C材料包和B5/F；goal仍active。
+
+B4B0主要路径验收：[兼容报告](docs/validation/2026-11-05-v3.4-b4b0-compatibility.md)。root474全量/39 no-site、最终双审及实际581/592旧产物current-trusted重放通过，20子进程和原pins不变。安全拒绝的prediction-flat→B3生产入口P2需B4B1首项修复后才能最终验收；context/evaluator、kits、B5/F继续，goal active。

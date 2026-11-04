@@ -63,6 +63,29 @@ def digest(path):
     return h.hexdigest()
 
 
+def _external_path(raw):
+    """Check raw external spelling before lexical normalization; never resolve links."""
+    if not isinstance(raw,(str,Path)) or '\0' in str(raw):fail('Invalid filesystem path')
+    path=Path(raw)
+    if not path.is_absolute():path=Path.cwd()/path
+    if any(p.is_symlink() for p in (path,*path.parents)):fail('Symlink path forbidden')
+    # POSIX permits exactly two leading slashes; use a single local root so
+    # lexical aliases cannot evade containment on Darwin or other local hosts.
+    return Path('/'+os.path.normpath(str(path)).lstrip('/'))
+
+
+def _collector_paths(run, out):
+    run=_external_path(run);out=_external_path(out)
+    if not run.is_dir():fail('Source run must be an existing directory')
+    overlap=run==out or run in out.parents or out in run.parents
+    # Compare identities in both directions for case-insensitive aliases and
+    # existing mount aliases. No destination is created by this check.
+    overlap=overlap or any(p.exists() and p.samefile(run) for p in (out,*out.parents))
+    if out.exists():overlap=overlap or any(p.exists() and p.samefile(out) for p in (run,*run.parents))
+    if overlap:fail('Collection output must be outside source run; paths must not overlap')
+    return run,out
+
+
 def _pairs(items):
     result={}
     for key,value in items:
@@ -626,7 +649,7 @@ def _file_replay(root, artifact, job, run, claim):
     # Compute expected binding using main-owned job/claim, never worker echoes.
     target=protocol.get('target_canonical_json_sha256') or fingerprint(protocol.get('target'))
     binding=dict(job_id=job['job_id'],revision=job['revision'],attempt_id=claim['attempt_id'],paper_id=job['paper_id'],paper_doi=job.get('paper_doi'),protocol_pin=job['protocol_pin'],target_canonical_json_sha256=target,source_pins=sorted(job['source_pins'],key=lambda p:p['path']),dependency_fingerprint=claim['dependency_fingerprint'])
-    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(run)/'runtime/skill/scripts'),str(Path(root)/artifact['path'])],input=canonical(dict(expected_binding=binding,expected_runtime=_worker_runtime(claim['runtime'],job['job_id']))).decode(),capture_output=True,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(__file__).resolve().parent),str(Path(root)/artifact['path'])],input=canonical(dict(expected_binding=binding,expected_runtime=_worker_runtime(claim['runtime'],job['job_id']))).decode(),capture_output=True,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
     report=load_json_stdout(process.stdout)
     if process.returncode or report.get('validated') is not True:fail('File artifact trusted replay failed',affected=artifact['path'])
     if report.get('artifact_type')!=artifact['artifact_type']:fail('File artifact type differs from root schema')
@@ -635,7 +658,7 @@ def _file_replay(root, artifact, job, run, claim):
 
 
 def _typed_replay(root, artifact, job, run):
-    """Execute only known validators from the frozen trusted toolchain."""
+    """Execute fixed validators from the current trusted installation."""
     handlers={'readings':('attachment_readers','validate_readings'),'candidates':('supplement_candidates','validate_candidates'),'reviewed_dataset':('reviewed_dataset','validate_reviewed')}
     module,function=handlers[artifact['artifact_type']]
     # Every file in the portable graph is pinned by the result. Root registry
@@ -698,9 +721,11 @@ def _typed_replay(root, artifact, job, run):
         article_hashes={p['sha256'] for p in job['source_pins'] if p.get('source_role')=='article'}
         if article is None or article.get('sha256') not in article_hashes:fail('Artifact article is not an own-job article source')
         if any(a.get('sha256') not in allowed for a in assets):fail('Artifact consumed input outside own-job source pins')
-    script="import sys,json;sys.path.insert(0,sys.argv[1]);m=__import__(sys.argv[2]);r=getattr(m,sys.argv[3])(sys.argv[4]);print(json.dumps({'validated':r.get('validated') is True}))"
-    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(run)/'runtime/skill/scripts'),module,function,str(Path(root)/artifact['path'])],capture_output=True,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
-    if process.returncode or load_json_stdout(process.stdout).get('validated') is not True:fail('Typed artifact replay did not fully validate',affected=artifact['path'])
+    script="import sys,json,shutil;sys.path.insert(0,sys.argv[1]);m=__import__(sys.argv[2]);r=getattr(m,sys.argv[3])(sys.argv[4]);missing=any(d.get('status')=='dependency_missing' for d in r.get('documents',[]));print(json.dumps({'validated':r.get('validated') is True,'dependency_missing':missing,'missing_readers':[n for n in ('pdfinfo','pdftotext') if missing and not shutil.which(n)]}))"
+    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(__file__).resolve().parent),module,function,str(Path(root)/artifact['path'])],capture_output=True,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+    report=load_json_stdout(process.stdout)
+    if report.get('dependency_missing'):fail('Replay dependency unavailable: '+', '.join(report.get('missing_readers') or ['PDF reader']),affected=artifact['path'])
+    if process.returncode or report.get('validated') is not True:fail('Typed artifact replay did not fully validate',affected=artifact['path'])
     return reachable
 
 
@@ -802,6 +827,8 @@ def record_attempt(run, result, out, *, expected_head):
 
 def _validated_state(run):
     state=_read_state(run);_check_runtime(run,state['runtime'])
+    import trusted_artifact_profiles as profiles
+    state['runtime_profile_id']=profiles.match_runtime_profile(run,state['runtime'],scripts=Path(__file__).resolve().parent)
     for name in ('split_pin','numeric_rules_pin'):_verify(run,state['manifest'][name])
     _bind_split([item['job'] for item in state['jobs'].values()],load(_verify(run,state['manifest']['split_pin'])))
     numeric_rules=load(_verify(run,state['manifest']['numeric_rules_pin']))
@@ -890,7 +917,7 @@ def revise_job(run, job_id, job, expected_head, *, input_root, reason, audit_map
 
 def collect_run(run, out):
     """B1 engineering snapshot only. Scientific B3 collection is separate."""
-    run=Path(run).absolute();summary=summarize_run(run)
+    run,out=_collector_paths(run,out);summary=summarize_run(run)
     with _new_output(out) as stage:
         shutil.copytree(run,stage/'run',ignore=shutil.ignore_patterns('.writer.lock'))
         validate_run(stage/'run')

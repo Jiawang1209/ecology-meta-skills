@@ -203,9 +203,11 @@ class BatchJobsTests(unittest.TestCase):
         fake=self.root/'trusted-skill';shutil.copytree(Path(batch.__file__).parent.parent,fake,ignore=shutil.ignore_patterns('__pycache__'))
         with patch.object(batch,'__file__',str(fake/'scripts/batch_jobs.py')):
             batch.init_jobs(self.manifest_path,self.root/'tool-a')
+            first_key=batch.summarize_run(self.root/'tool-a')['jobs'][0]['dependency_fingerprint']
             (fake/'scripts/attachment_readers.py').write_text((fake/'scripts/attachment_readers.py').read_text()+'\n# synthetic module change\n')
             batch.init_jobs(self.manifest_path,self.root/'tool-b')
-            self.assertNotEqual(batch.summarize_run(self.root/'tool-a')['jobs'][0]['dependency_fingerprint'],batch.summarize_run(self.root/'tool-b')['jobs'][0]['dependency_fingerprint'])
+            self.assertNotEqual(first_key,batch.summarize_run(self.root/'tool-b')['jobs'][0]['dependency_fingerprint'])
+            with self.assertRaisesRegex(ValueError,'Untrusted/incompatible frozen runtime profile'):batch.summarize_run(self.root/'tool-a')
             with self.assertRaises(ValueError):batch.claim_job(self.root/'tool-a','one',batch.summarize_run(self.root/'tool-a')['head'])
 
     def test_known_readings_replay_requires_own_source_lineage_and_rejects_forgery(self):

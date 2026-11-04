@@ -1,0 +1,95 @@
+{
+  "schema_version": "v34-b4b0-validation/1",
+  "engineering_status": "primary_scope_passed",
+  "owner_window": "003",
+  "base_commit": "59aff8348e5d534a01ea388bd7fb2269c74e93a0",
+  "root_full": {
+    "tests": 474,
+    "seconds": 250.855,
+    "result": "OK"
+  },
+  "root_no_site": {
+    "tests": 39,
+    "seconds": 88.926,
+    "skipped": 0,
+    "result": "OK"
+  },
+  "owner_full": {
+    "tests": 474,
+    "seconds": 252.93,
+    "result": "OK"
+  },
+  "independent_spec": {
+    "result": "PASS",
+    "tests": 13,
+    "seconds": 22.673,
+    "no_site": true
+  },
+  "independent_quality": {
+    "result": "PASS_for_primary_paths",
+    "tests": 9,
+    "seconds": 16.557,
+    "deferred_findings": 1
+  },
+  "legacy_profiles": {
+    "runtime_file_counts": [
+      41,
+      41
+    ],
+    "outer_file_counts": [
+      29,
+      28
+    ],
+    "git_entries_independently_matched": 139,
+    "current_instruction_pins": 13,
+    "current_runtime_files": 42,
+    "current_prediction_tools": 30
+  },
+  "actual_legacy_replay": {
+    "actual": true,
+    "synthetic": false,
+    "prediction_files": 581,
+    "collection_files": 592,
+    "pins_unchanged": true,
+    "current_trusted_child_imports": 20,
+    "all_children_returned_zero": true,
+    "original_data_paths_denied": true,
+    "network_instrumented": true,
+    "instrumentation_not_os_sandbox": true,
+    "external_compatible_runtime_required": true,
+    "runtime_profile": "legacy-a0-runtime",
+    "archive_profiles": [
+      "legacy-b4a008-predictions",
+      "legacy-a0-collection"
+    ],
+    "original_receipt_unchanged": true
+  },
+  "preservation": {
+    "sealed_counts": [
+      923,
+      33,
+      145,
+      6,
+      5
+    ],
+    "counts_overlap": true,
+    "unique_files": 1112,
+    "differences": 0
+  },
+  "retained_failures": [
+    "mixed_source_baseline_classified_contaminated",
+    "archive_baseline_missing_git_metadata_failed_method_rerun_passed",
+    "window002_full_7_malformed_runtime_subcases_fixed_in003",
+    "root_window002_full_explicitly_terminated_after_known_failure"
+  ],
+  "remaining_engineering": [
+    "B4B1_first_fix_cross_flat_B3_producer_selection",
+    "B4B1_source_bound_context_and_reference_evaluator",
+    "B4C_annotation_kits",
+    "B5_F_forward_and_final_acceptance"
+  ],
+  "human_reference": "absent",
+  "scientific_accuracy": "not_evaluable",
+  "analysis_ready": false,
+  "goal": "active"
+}

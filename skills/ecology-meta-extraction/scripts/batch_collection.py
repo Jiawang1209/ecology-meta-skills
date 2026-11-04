@@ -14,6 +14,7 @@ import shutil
 import sys
 
 import batch_jobs as batch
+import trusted_artifact_profiles as profiles
 
 VERSION = 'batch-collection/1'
 LIMITATIONS = [
@@ -196,25 +197,29 @@ def _tools():
 
 def _validate(root, state=None, expected=None):
     root=Path(root).absolute();manifest=batch.load(batch._safe(root,'collection.json'))
-    if set(manifest)!={'schema_version','head','run_id','files','derived_files','tool_pins','limitations','analysis_ready'} or manifest['schema_version']!=VERSION or manifest['analysis_ready'] is not False or manifest['limitations']!=LIMITATIONS:raise ValueError('Invalid collection manifest')
+    if set(manifest)!={'schema_version','head','run_id','files','derived_files','tool_pins','limitations','analysis_ready'} or manifest['schema_version']!=VERSION or manifest['analysis_ready'] is not False:raise ValueError('Invalid collection manifest')
+    head=manifest['head']
+    if not isinstance(head,dict) or set(head)!={'generation','event_sha256'} or type(head['generation']) is not int or head['generation']<0 or not isinstance(head['event_sha256'],str) or not batch.SHA.fullmatch(head['event_sha256']):raise ValueError('Invalid collection head')
     names=[p['path'] for p in manifest['files']]
     if len(names)!=len(set(names)) or set(batch._files(root))!=set(names)|{'collection.json'}:raise ValueError('Collection file closure differs')
     for p in manifest['files']:batch._verify(root,p)
-    tools=[dict(batch._pin(root,'toolchain/'+p.name)) for p in _tools()]
-    if batch.canonical(tools)!=batch.canonical(manifest['tool_pins']):raise ValueError('Collection toolchain differs')
-    # Compare to this trusted implementation, not a repinned replacement.
-    if any(batch.digest(root/p['path'])!=batch.digest(Path(__file__).resolve().parent/Path(p['path']).name) for p in tools):raise ValueError('Untrusted collection code')
+    archive_id=profiles.match_archive_profile(root,manifest['tool_pins'],'collection',scripts=Path(__file__).resolve().parent)
+    contract=profiles.archive_contract(archive_id,'collection')
+    if manifest['limitations']!=contract['LIMITATIONS'] or manifest['schema_version']!=contract['VERSION']:raise ValueError('Invalid archived collection contract')
+    tools=manifest['tool_pins']
     run=root/'run'
+    runtime_id=profiles.match_runtime_profile(run,batch.load(batch._safe(run,'runtime.json')),scripts=Path(__file__).resolve().parent)
+    profiles.admit_pair(runtime_id,archive_id,VERSION,profiles.COLLECTION_DERIVATION)
     if (run/'.writer.lock').exists():raise ValueError('Writer lock prevents closed collection')
     state=state or batch._validated_state(run)
     if any(i['active'] for i in state['jobs'].values()):raise ValueError('Active producer prevents closed collection')
     expected=expected if expected is not None else _derive(run,state)
-    if manifest['head']!=state['head'] or manifest['run_id']!=state['manifest']['run_id'] or manifest['derived_files']!=sorted(expected):raise ValueError('Collection binding/derived closure differs')
+    if batch.canonical(manifest['head'])!=batch.canonical(state['head']) or manifest['run_id']!=state['manifest']['run_id'] or manifest['derived_files']!=sorted(expected):raise ValueError('Collection binding/derived closure differs')
     expected_names={'run/'+p for p in batch._files(run)}|set(expected)|{p['path'] for p in tools}
     if set(names)!=expected_names:raise ValueError('Collection has unowned files')
     for name,value in expected.items():
         if batch.canonical(batch.load(batch._safe(root,name)))!=batch.canonical(value):raise ValueError('Derived content differs from trusted replay: '+name)
-    return dict(validated=True,schema_version=VERSION,head=state['head'],run_id=state['manifest']['run_id'],analysis_ready=False)
+    return dict(validated=True,schema_version=VERSION,runtime_profile_id=runtime_id,archive_profile_id=archive_id,derivation_contract_id=profiles.COLLECTION_DERIVATION,replay_mode='current_trusted_frozen_artifact_replay',head=state['head'],run_id=state['manifest']['run_id'],analysis_ready=False)
 
 
 def validate_collection(path):
@@ -224,8 +229,7 @@ def validate_collection(path):
 
 def collect_jobs(run, out):
     """Publish an atomic no-replace snapshot while holding the single-writer lock."""
-    run=Path(run).absolute();out=Path(out).absolute()
-    if out==run or run in out.parents:raise ValueError('Collection must be outside source run')
+    run,out=batch._collector_paths(run,out)
     with batch._writer(run):
         state=batch._validated_state(run)
         if any(i['active'] for i in state['jobs'].values()):raise ValueError('Active producer prevents closed collection')

@@ -9,7 +9,6 @@ from dataclasses import dataclass
 import copy
 import json
 import math
-import os
 from pathlib import Path
 import shutil
 import sys
@@ -19,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE if (HERE/'batch_jobs.py').is_file() else HERE.parent/'skills/ecology-meta-extraction/scripts'
 sys.path.insert(0, str(SCRIPTS))
 import batch_jobs as batch
+import trusted_artifact_profiles as profiles
 
 VERSION = 'predictions/1'
 FIELD_VERSION = 'prediction-fields/1'
@@ -54,12 +54,7 @@ def _strict_load(path):
 
 
 def _plain_path(path):
-    if not isinstance(path,(str,Path)):raise ValueError('Run/output/receipt must be a filesystem path')
-    path=Path(path).absolute()
-    if any(p.is_symlink() for p in (path,*path.parents)):raise ValueError('Symlink path forbidden')
-    # Check the spelling first: resolving before this check could hide a
-    # symlink followed by '..'. Normalize only after every ancestor is safe.
-    return Path(os.path.normpath(path))
+    return batch._external_path(path)
 
 
 def _path_set(names):
@@ -89,21 +84,7 @@ def _trusted_run(run):
     code from the supplied bundle to decide whether that same bundle is valid.
     """
     runtime=batch.load(batch._safe(run,'runtime.json'))
-    if not isinstance(runtime,dict):raise ValueError('Invalid frozen runtime object')
-    for owner,key in (('skill','module_pins'),('tool','pins'),('reader','pins')):
-        section=runtime.get(owner)
-        if not isinstance(section,dict) or not isinstance(section.get(key),list):
-            raise ValueError('Invalid frozen runtime '+owner+'.'+key)
-        # Pin shape/path validation must precede suffix checks or execution.
-        for pin in section[key]:batch._check_pin(pin)
-    pins=runtime['skill']['module_pins']
-    scripts=[p for p in pins if p['path'].endswith('.py')]
-    expected={'runtime/skill/scripts/'+p.name:batch.digest(p) for p in SCRIPTS.glob('*.py') if p.name!='evaluate_extraction.py'}
-    if len({p['path'] for p in scripts})!=len(scripts) or {p['path']:p['sha256'] for p in scripts}!=expected:
-        raise ValueError('Untrusted/incompatible frozen B1 validator version')
-    for p in scripts:batch._verify(run,p)
-    for owner,key in ((runtime['tool'],'pins'),(runtime['reader'],'pins')):
-        if batch.canonical(owner[key])!=batch.canonical(scripts):raise ValueError('Frozen runtime tool/reader pins differ')
+    profiles.match_runtime_profile(run,runtime,scripts=SCRIPTS)
     try:
         state=batch._validated_state(run)
         # B1 replays every attempt. Also explicitly verify never-executed
@@ -562,7 +543,7 @@ def _validate(receipt, *, state=None, derived=None):
     if not isinstance(receipt.sha256,str) or not batch.SHA.fullmatch(receipt.sha256) or type(receipt.bytes) is not int or receipt.bytes<0:raise ValueError('Invalid prediction receipt')
     if not path.is_file() or path.stat().st_size!=receipt.bytes or batch.digest(path)!=receipt.sha256:raise ValueError('Prediction receipt SHA/bytes mismatch')
     manifest=_strict_load(path)
-    if not isinstance(manifest,dict) or set(manifest)!=ROOT_KEYS or manifest['schema_version']!=VERSION or manifest['prediction_policy']!=POLICY or manifest['limitations']!=LIMITATIONS or manifest['scientific_status']!='pending_human' or manifest['analysis_ready'] is not False:raise ValueError('Unknown/invalid prediction manifest schema')
+    if not isinstance(manifest,dict) or set(manifest)!=profiles.CONTRACTS['predictions']['ROOT_KEYS'] or manifest['schema_version']!=profiles.CONTRACTS['predictions']['VERSION'] or manifest['prediction_policy']!=profiles.CONTRACTS['predictions']['POLICY'] or manifest['scientific_status']!='pending_human' or manifest['analysis_ready'] is not False:raise ValueError('Unknown/invalid prediction manifest schema')
     head=manifest['head']
     if not isinstance(head,dict) or set(head)!={'generation','event_sha256'} or type(head['generation']) is not int or head['generation']<0 or not isinstance(head['event_sha256'],str) or not batch.SHA.fullmatch(head['event_sha256']):
         raise ValueError('Invalid B4 head schema')
@@ -578,11 +559,13 @@ def _validate(receipt, *, state=None, derived=None):
     if 'predictions.json' in expected_paths:raise ValueError('Self pin forbidden')
     if _path_set(batch._files(root))!=expected_paths|{'predictions.json'}:raise ValueError('Prediction file closure differs')
     for pin in manifest['files']:batch._verify(root,pin)
-    tools=_tools();toolpins=[batch._pin(root,'toolchain/'+name) for name in tools]
-    if batch.canonical(toolpins)!=batch.canonical(manifest['tool_pins']):raise ValueError('B4 toolchain pins differ')
-    for pin in toolpins:
-        if pin['sha256']!=batch.digest(tools[Path(pin['path']).name]):raise ValueError('Untrusted B4 toolchain')
+    archive_id=profiles.match_archive_profile(root,manifest['tool_pins'],'predictions',scripts=SCRIPTS,evaluator=Path(__file__).resolve())
+    contract=profiles.archive_contract(archive_id,'predictions')
+    if manifest['limitations']!=contract['LIMITATIONS'] or manifest['schema_version']!=contract['VERSION'] or manifest['prediction_policy']!=contract['POLICY'] or set(manifest)!=contract['ROOT_KEYS']:raise ValueError('Invalid archived prediction contract')
+    toolpins=manifest['tool_pins'];tools=[Path(p['path']).name for p in toolpins]
     run=root/'run'
+    runtime_id=profiles.match_runtime_profile(run,batch.load(batch._safe(run,'runtime.json')),scripts=SCRIPTS)
+    profiles.admit_pair(runtime_id,archive_id,manifest['prediction_policy'],profiles.DERIVATION)
     if (run/'.writer.lock').exists():raise ValueError('Writer lock prevents closed freeze')
     state=state or _trusted_run(run)
     if any(item['active'] for item in state['jobs'].values()):raise ValueError('Active producer prevents closed freeze')
@@ -597,6 +580,10 @@ def _validate(receipt, *, state=None, derived=None):
         validated=True,
         schema_version=VERSION,
         prediction_policy=POLICY,
+        runtime_profile_id=runtime_id,
+        archive_profile_id=archive_id,
+        derivation_contract_id=profiles.DERIVATION,
+        replay_mode='current_trusted_frozen_artifact_replay',
         receipt=dict(path=str(path),sha256=receipt.sha256,bytes=receipt.bytes),
         run_id=state['manifest']['run_id'],
         head=state['head'],
@@ -617,11 +604,7 @@ def validate_predictions(receipt):
 
 def freeze_predictions(validated_b1_run,out):
     """Validate a B1 path ourselves; publish the complete closed run atomically."""
-    run=_plain_path(validated_b1_run);out=_plain_path(out)
-    inside_source=out==run or run in out.parents
-    if run.exists():
-        inside_source=inside_source or any(parent.exists() and parent.samefile(run) for parent in (out,*out.parents))
-    if inside_source:raise ValueError('Prediction output must be outside source run')
+    run,out=batch._collector_paths(validated_b1_run,out)
     with batch._writer(run):
         state=_trusted_run(run)
         if any(item['active'] for item in state['jobs'].values()):raise ValueError('Active producer prevents closed freeze')
