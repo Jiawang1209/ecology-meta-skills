@@ -7,6 +7,10 @@ description: Use when extracting ecological study context and statistics, auditi
 
 Turn supplied papers into research-guided data whose values can be checked against their sources. Text/table extraction uses schema 1.1 (1.0 remains supported). V2 figure digitization produces a separate estimate ledger; never store those values as author-reported facts. Neither mode calculates missing statistics or effect sizes.
 
+## Batch and supplied local files (V3.4)
+
+For multiple papers, isolated workers, resumable jobs, or direct supplied XML/TXT/CSV/TSV/XLSX/DOCX files, start with [batch workflow](references/batch-workflow.md). The controller freezes each source/protocol and complete reader plan before B1 `init/claim`. Use actual host subagents with `fork_turns=none` (at most three), or honestly labeled serial execution. A worker reads only its own payload/protocol/inputs and trusted scripts; `batch_hostworker.py read` creates replayable physical readings, then the AI seals separate source-bound unreviewed notes. The controller uses `finalize_return` and B1 `record_attempt` to replay and accept the complete graph. Python does not perform the AI interpretation or create agents. Raw readings/notes cannot complete an extraction job requesting candidates, prove publication completeness, or supply human approval. Preserve the first notes before cross-check/reference access.
+
 ## Supplement tasks (V3.0)
 
 Read [supplement discovery and registration](references/supplements.md). Use `scripts/supplements.py discover/fetch/validate` with a pinned original article and actual JATS/HTML/text sources. Preserve observed links, access failures, repository accessions and unparsed content states. Do not guess file URLs or treat HTTP200 HTML as an attachment. A documented archive service may use verified paper IDs; directory-name matches are metadata, not extracted data. Use `review_bundle.py add-supplements` to bind the ledger to explicit article/study identities and build a portable package. Never promote attachment bytes into reported statistics, human review, or resolved scientific issues without reading and verifying their contents.

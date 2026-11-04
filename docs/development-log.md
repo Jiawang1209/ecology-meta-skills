@@ -238,3 +238,15 @@
 - actual10仅hash/copy初始化，20来源SHA不变、48 declared_unacquired与2实际401保留、10queued/0claims；root新包真实move后禁socket/拒原source与冻结目录读取重放成功。heldout正文/数值仍未解释，publication unknown、family/H pending、analysis_ready=false。923历史文件、33冻结文件及145准备/来源保护记录均0diff，三类计数不当作去重总数。
 - 明确synthetic三job中断恢复保留failed recovery与旧字节，状态succeeded/needs_input/succeeded、attempts1/1/2；它是工程恢复证据，不伪装真实论文提取或人工参考。证据work/v3-finish-20261104/b1-*和owner work/v34-b1-evidence-002至005均留存，初轮BLOCKED/CHANGES_REQUIRED不覆盖。
 - 本批主题 feat: add immutable batch jobs and explicit recovery；直接继续B2真实宿主worker/串行路径与本地原文件读取，再B3/B4/B5及最终验收。连续goal保持active，不push/部署/安装/统计综合。
+
+## 2026-11-04 V3.4 B2a：给定本地文件读取与worker工具基础
+
+- 基线bb5ee14；v34_b2_implementer隔离owner。新增file_readings.py、batch_hostworker.py及35项测试，接入B1与skill短路由。直接本地文件使用source/protocol/job/runtime绑定，不伪造HTTP registry；既有registered reading/candidate/reviewed链保留。
+- CSV/TSV/XLSX复用既有算法；DOCX全部member严格流校验后用旧parser；TXT byte/line、JATS有界physical channels。外DOCTYPE不解析/联网，内部subset及未知实体拒绝。初轮spec发现属性未知实体静默丢失，保留端到端错误成功证据后按真实start-tag byte范围修复，合法引用/comments/CDATA/PI/DOCTYPE literal保留。
+- raw package不变，未审notes独立根pin完整raw图；quote/locator/完整数值lexeme和unknown状态核查不证明语义。窄file_reading可成功；原extraction默认candidates不能由raw/notes满足。错误图可重放而all_sources_read=false/needs_input，H pending、analysis_ready=false。
+- worker仅自身计划/可信脚本，完整main runtime与其他job不外发。主控finalize/record，不虚构Python agent API。active output剪枝防并发写入假orphan，accept/终态仍严格查extra/source/runtime。quality发现不兼容frozen reader plan仍可revision/claim，修为发布前reader_plan门禁/new linked run；旧B1、compatible B2 revision及历史只读保持。
+- 最终六文件freeze SHA e1f18bf5190a6de03045d5c11630538a54aab1e23dcd63c2c0dacfef86089020。owner392 tests OK143.409s；root392 OK137.492s、no-site35 OK46.451s，quick_validate/diff通过；增量spec与quality最终PASS。旧385/388/BLOCKED、首稿/各版hash及日志在work/v3-finish-20261104/b2-*和owner三个evidence目录保留，不拿旧通过代替最终版。
+- 旧skill独立synthetic基线能AI转录摘要，raw CSV仅原文件/笔记；入口未指向已存在B1 queue，原绝对“无queue”措辞已追加澄清。118原产物+5输入未变，没有人类参考。新路由引导实际worker工具，详细API留reference。
+- 实际DEV panel-dev02窄XML+XLSX读取完成read/finalize/record，无notes/原extraction未完成；实体修复版93文件真move、原路径消失/哈希不变，拦原数据和网（含2个validator子进程）重放通过。初次测试用function替换socket类打坏SSL，三case定位后仅改test harness为subclass；失败留史，未改生产，instrumentation不是OS隔离。证据b2-real-smoke-v002/move-offline-report.json。
+- 实际四任务/host演示和十篇corpus仍待执行。本批仅提交软件基础：notes定位去重4000/8000/16000格实测约0.293/1.185/5.098秒，存在列表查重二次增长热点；真实136524格处理前另批优化，证据b2-notes-scaling-probe-initial.json。性能补丁及真实host完成后才勾B2，不把小fixture通过当大表验收。
+- 本批主题 feat: add source-bound local file worker tools；连续goal active，随后性能/真实worker、B3汇总、B4评价、B5最终验收。科学H另列，未push/安装/部署/统计综合。

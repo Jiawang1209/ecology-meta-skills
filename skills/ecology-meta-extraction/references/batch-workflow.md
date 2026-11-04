@@ -1,6 +1,6 @@
 # Batch jobs contract (batch-job/1)
 
-This records the frozen B0 contract and the implemented B1 queue. B2 host extraction, B3 scientific collection and B4 evaluation remain later work; no scientific approval is implied. The [execution plan](../../../docs/superpowers/plans/2026-11-04-v3.4-batch-evaluation.md) remains the implementation checklist; [reference-contract](../../../benchmarks/reference-contract.md) defines evaluation. B0 can freeze engineering targets, source/protocol/split bytes and the default numeric rules. Runtime binding, claims and immutable queue records are implemented by `scripts/batch_jobs.py`; actual extraction, scientific collection and evaluation require their later implementations and evidence. `analysis_ready=false` throughout this scope.
+This records the frozen B0 contract, implemented B1 queue and B2 local-file/host-worker helpers. Actual host execution needs recorded host evidence; Python supplies no agent API. B3 scientific collection and B4 evaluation remain later work; no scientific approval is implied. The [execution plan](../../../docs/superpowers/plans/2026-11-04-v3.4-batch-evaluation.md) remains the implementation checklist; [reference-contract](../../../benchmarks/reference-contract.md) defines evaluation. B0 freezes engineering targets, source/protocol/split bytes and numeric rules. `batch_jobs.py` binds runtime, claims and immutable queue records; `file_readings.py` and `batch_hostworker.py` bind direct local reads, AI notes and trusted replay. `analysis_ready=false` throughout this scope.
 
 ## Frozen inputs and worker projection
 
@@ -74,9 +74,92 @@ A `dependency_fingerprint` is SHA-256 of canonical JSON (UTF-8, sorted object ke
 
 Unknown model version is not a stable model signature. Distinguish `frozen_artifact_replay` (the same recorded attempt and every saved output plus dependency/lineage replay verified) from `cross_run_predictive_cache` (new execution equivalence). Only complete results whose entire artifact graph replays may be reused. Missing output or any dependency change disallows reuse. Frozen replay can verify bytes even when original model version was unavailable, with that limitation retained; it cannot establish model reproducibility. Predictive reuse requires an explicit complete known runtime equivalence contract and all dependencies equal; any unknown identity blocks it. A matching key is a candidate, never a bypass for replay or proof of source/scientific truth. Partial/failed/needs_input attempts remain visible and cannot be represented as a complete cached success.
 
-## B2 host execution and B3 collection
+## B2 direct local files and host execution
 
 Python prepares payloads and validates/collects returns; it does not implement or pretend to invoke `spawn_codex_agent()` or another fictitious API. The host main workflow calls its actual `collaboration.spawn_agent` tool, with at most three child agents active (and one production code owner), and records actual agent/model/tool identity as exposed. If that tool is unavailable, execute the identical payload serially and label `execution_mode: "serial"`. Parallel mode is `host_subagent`; unavailable exact model version is `unknown`. Never label serial work parallel. Do not dispatch heldout from B0. The second reader is independently given source/protocol, never the first draft/reference. Cross-check only after original predictions are sealed.
+
+Direct local files use a dedicated `file-readings/1` artifact. Do not fabricate an HTTP supplement registry for a supplied local file. Existing reading/candidate/reviewed-dataset registry contracts and defaults remain unchanged. Each direct-file package binds own logical input path, exact SHA/bytes/role/version, protocol, paper/DOI, projected target hash, job/revision/attempt, full claim dependency fingerprint and actual worker runtime projection. It physically copies source/protocol bytes and enumerates its complete subordinate files; symlinks, extra drafts, missing files, foreign sources and altered parse/config are rejected. It can be moved and replayed without the original source location or network, using its run's frozen trusted runtime.
+
+Freeze the complete per-source plan **before init/claim**, under `runtime.reader_options.file_readings[job_id]`. Generate it with `file_readings.reader_plan(job['source_pins'])`; each entry contains the complete `source_pin`, `format`, `format_reader`, `options` and `limits`. Never key plans only by basename. B1 keeps the entire actual runtime in the main claim but projects B2 worker options to exactly `{'file_readings': {own_job_id: own_plan}}`, excluding other jobs and unused main-only keys, then rehashes projected options. Legacy B1 runs without a file_readings map retain their original option contract. The controller verifies that exact projection at finalization. Model/agent identity comes from actual host output, never a Python-generated identity; an unavailable exact model version stays `unknown` and cannot support predictive cache equivalence.
+
+B2 plans include exact source pins. Any change to a source's bytes/path/role/version or expanded reader plan/options requires a **new run with a declared `parent_run` link**; do not update the old runtime/options or publish an incompatible same-run revision. `revise_job` checks the replacement against its existing frozen plan before creating a revision directory/history event, and `claim_job` checks before allocating an attempt. A mismatch raises structured `BatchError` at `reader_plan`, explicitly requiring a new linked run, with old head/files unchanged. Same-run revisions remain available for compatible changes that preserve the frozen plan; legacy B1 jobs without file plans retain their original source-only revision behavior. Existing historical runs can still be inspected/read/replayed; an already-published incompatible queued revision cannot be newly claimed.
+
+Reader scope is physical evidence, with no scientific type inference:
+
+| Format | Reader | Physical scope and limits |
+| --- | --- | --- |
+| CSV/TSV | Existing `delimited@1.0` | Complete explicit delimiter/UTF-8 options and record/cell/field/source budgets; original byte spans and actual decoded cells. |
+| XLSX | Existing `xlsx@1.0` | Complete existing options/limits, actual sheets/cells/storage/formula/cache metadata and locators. No formula evaluation or numeric/date/percent conversion. |
+| DOCX | `docx-strict-wrapper@1` then unchanged `docx@1.0` | Every ZIP member, including opaque parts, must pass `StrictZipReader` actual EOF/CRC/size/all-member budgets before the old reader is called. The old direct physical body scope/warnings remain; partial scope cannot complete a narrow read. |
+| TXT | `utf8-lines@1` | Strict UTF-8 with optional BOM; physical LF/CRLF/CR lines, zero-based end-exclusive **original byte** spans, verbatim text; no synthetic final empty line. Explicit source/line/line-byte limits. |
+| JATS XML | `jats-physical@1`, stdlib Expat | Strict UTF-8 article root; stable element paths for paragraph/cell/title/label/caption descendant-text channels. XML-normalized decoded characters, **not raw XML byte spans**. External-only SYSTEM/PUBLIC DOCTYPE is recorded without resolution. Internal subsets/custom entities and unresolved named entities are rejected; predefined escapes/numeric references remain XML syntax. Whole document node/depth/attribute/text/event budgets apply, including repeated exported text. `max_events` counts start/end events plus decoded text characters, independent of callback chunking. XInclude is inert. |
+| Other | `unsupported@1` | Source stays pinned; unsupported error is retained. No new PDF parser or author-code execution. |
+
+`validate_file_readings` returns `validated=true` only after the full graph and deterministic trusted parse replay, including an exactly replayed reader error. This is engineering integrity. Inspect **`all_sources_read`**: unsupported/read_error/partial scope yields false, and main coverage becomes unsupported/failed/unread rather than read. No-replay validation returns false. Standalone replay reports `binding_verified_against_claim=false`; only main-supplied expected binding proves association with an actual accepted claim. Reader failure needs a reason or missing material/reader request; do not retry blindly.
+
+The optional `semantic-notes/1` root is a separate immutable draft above the raw package, for example `output/semantic-notes.json` -> `output/raw/file-readings.json`. It pins the original raw root plus every subordinate file. Creating notes never rewrites the accepted raw manifest. The notes root itself preserves the original AI records and questions; do not leave `return.json`, template, log or unattached draft files in output. Main constructs the B1 result outside the worker directory from this typed root; workers answer the artifact path to the host.
+
+Every note has exactly `note_id`, `context` (paper_id/study/group/timepoint/outcome/stratum), `field`, `origin`, `value_status`, `lexical`, `evidence`, `role`, `unit`, `n`, `questions`, `review`, `analysis_ready`. Origins are `source_reported/raw_observation/secondary_meta/unknown/not_applicable`. Value statuses are `source_lexical/ambiguous/not_reported/unreadable/not_applicable`. Role/unit are `{value, status}`, status `ai_claimed/unknown/not_applicable`; n is `{lexical, counting_unit, tier, status, evidence_note_id}`, tier `design_n/sampled_n/analysed_n/unknown`. Unknown assertions retain null values and unresolved questions. A non-null n lexical needs a matching source-bound count note ID; row counts never become n automatically.
+
+Evidence has exactly `source_sha256`, `locator`, `quote`, `quote_span`, `token_span`. Locator is an actual channel locator from the recomputed raw parse. Quote and token spans are zero-based end-exclusive **decoded-character** spans in that one channel, with token inside quote; TXT additionally retains independent original byte spans in the raw line. Non-null lexical must be its exact substring. The existing complete printed-number guard rejects cropped sign/decimal/exponent even when the quote itself is cropped; no cross-cell/line joins or float conversion. Nonreported lexical/token spans stay null with a supporting quote. The validator proves schema/own-source/physical location/exact spans, and always reports `notes_semantics_verified=false`. It does not confirm AI context/statistical role/unit/n meanings or promote raw/secondary values into typed mean/SD/n. Every notes/root record stays `ai_unreviewed`, `human_reviewed=false`, `analysis_ready=false`.
+
+`coverage_notes` records source SHA, `searched_locators`, `target_scope`, `gaps`, `questions` for every own source (exactly one entry per unique source SHA). These are AI coverage assertions validated against actual physical locators, never proof of publication completeness or target absence. `ai_claimed` role/unit requires a non-null value; unknown/not-applicable values stay null. Claimed n requires a non-null lexical and matching count-note reference; unknown/not-applicable n keeps null lexical/counting unit/reference and unknown tier. A claimed n whose counting unit or tier remains unknown still needs an unresolved question. None of these schema checks approves the claim's meaning. Inspect the fixed protocol and relevant own source channels before drafting notes; preserve selected records and unresolved scientific gaps. Honest partial work is accepted as partial/needs_input.
+
+Controller example (Python orchestration, not an agent call):
+
+```python
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(SKILL_DIR) / 'scripts'))
+import batch_jobs as batch
+import file_readings
+import batch_hostworker as host
+
+# Before init: source_pins come from the exact approved frozen jobs.
+options = {'file_readings': {
+    j['job_id']: file_readings.reader_plan(j['source_pins']) for j in manifest['jobs']
+}}
+batch.init_jobs(manifest_path, run, input_root=input_root,
+                runtime={'reader_options': options, 'execution_mode': 'serial',
+                         'provider': 'unknown', 'model_version': 'unknown'})
+# Host creates actual child first when host_subagent is available. If identity is
+# available only after spawn, do an input-free handshake, then claim for that child.
+claim = batch.claim_job(run, job_id, batch.summarize_run(run)['head'],
+                        runtime_identity=actual_host_identity)
+# Deliver only run/claim['worker_directory']/payload.json to that actual child.
+# Serial fallback runs the identical commands itself and keeps mode='serial'.
+```
+
+Worker commands use **their own frozen scripts**, no reference/global manifest:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B /absolute/worker/runtime/skill/scripts/batch_hostworker.py validate-payload /absolute/worker/payload.json
+PYTHONDONTWRITEBYTECODE=1 python3 -B /absolute/worker/runtime/skill/scripts/batch_hostworker.py read /absolute/worker/payload.json
+```
+
+`read` returns `/absolute/worker/output/raw/file-readings.json`. Inspect that raw parse and own protocol, then use `file_readings.write_semantic_notes(raw_path, records, coverage_notes, worker/'output/semantic-notes.json')` from the frozen worker module to seal the AI draft. The optional CLI `file_readings.py notes RAW DRAFT --out NOTES` accepts `{records, coverage_notes}` but the transient draft must not remain as an unreferenced output/context file. Prefer an in-memory model draft; the immutable notes root is the preserved prediction. The `validate` CLI selects the strict raw/notes validator by schema. Do not add/read sibling claim.json, main runtime or another worker's files.
+
+Main alone finalizes and mutates B1:
+
+```python
+result = host.finalize_return(run, job_id, worker_artifact_path)
+# Optional honest job_status='partial'/'needs_input', failures=[specific reasons].
+# Function replays with main-owned full actual claim/dependencies and derives
+# coverage; no worker self-reported success/coverage/human flag is trusted.
+batch.record_attempt(run, result, Path(run) / claim['result_directory'],
+                     expected_head=batch.summarize_run(run)['head'])
+assert batch.validate_run(run)['validated']
+```
+
+The helper records `started_at` as the B1 claim/attempt allocation time and `finished_at` as the controller's finalization observation time. This interval includes waiting and orchestration; it is not measured model/reader execution time. Host evidence may separately record observed reader/model timing without inventing unavailable timestamps.
+
+State reconstruction prunes only the active attempts' untrusted `worker/output` subtrees, so normal asynchronous output publication cannot become a false orphan-file error. Inputs/protocol/runtime remain pinned and checked during work. Stop the producer before finalization, acceptance or explicit recovery: those operations enumerate the complete output graph. Once an attempt is accepted or recovered, every output byte is pinned and extra/mutated files are rejected as before.
+
+A new explicit `task_kind=file_reading` defaults to required `file_readings`; it may succeed only when every supplied source completes its declared supported physical scope. It is a separate narrow engineering task. Existing extraction defaults to required candidates and the original ten job protocols/targets remain frozen: raw plus notes yields partial/needs_input until the actual requested candidate contract is met. Publication completeness remains unknown, human H pending, analysis false. Main accepts read-error graphs as honest needs_input, and rejects false coverage, scientific/human approval, foreign claim binding and extra output. Actual process failures use B1's failed-process contract rather than being invented by the reader helper.
+
+Keep actual host execution logs/IDs and sealed predictions in main-owned evidence, outside worker output. Record actual multi-paper success and partial/needs_input separately from explicitly synthetic interruption recovery. On real interruption use B1 `recover_job` with an actual reason, then a new claim; a terminal partial requires explicit retry/revision and reason. Never rewrite an old attempt. Input/protocol/runtime/other-job/reference hashes must stay protected, and original predictions must be sealed before cross-check/reference access. These are workflow boundaries, not an OS sandbox claim.
+
+## B3 collection (later implementation)
 
 Collection keeps every paper/job and all succeeded, partial, failed, needs_input and excluded attempts, missing materials, roles/n/units questions and review states. Namespace paper/study/group/observation/candidate/decision IDs with run/job/paper/revision while preserving `original_id` and lineage. DOI equality, byte hash equality or similar metadata are only duplicate/version hints; they do not merge experiments or establish shared controls. Only an evidenced reviewed decision may resolve same-study/shared-control links; retain unresolved links and every original version. No automatic averaging, raw-sample aggregation, SD/SE or unit conversion, effect sizes or meta-analysis. Preserve the original historical observations. A portable collection includes pinned per-paper packages, run index and review queue and revalidates offline after relocation; ten jobs require ten traceable results or explicit failures, not ten successes.
 

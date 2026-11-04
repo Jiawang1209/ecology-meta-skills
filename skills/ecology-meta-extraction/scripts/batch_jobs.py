@@ -132,17 +132,25 @@ def _verify(root, pin):
     return p
 
 
-def _files(root):
-    root=Path(root);result=[];folded=set()
+def _files(root, *, exclude_subtrees=()):
+    root=Path(root);result=[];folded=set();excluded=set(exclude_subtrees)
+    for name in excluded:_relative(name)
     if root.is_symlink():fail('Symlink directory forbidden')
-    for p in sorted(root.rglob('*')):
-        if p.is_symlink():fail('Symlink forbidden',affected=str(p))
-        if p.is_file():
-            name=p.relative_to(root).as_posix()
-            if name.casefold() in folded:fail('Case-colliding files',affected=name)
-            folded.add(name.casefold());result.append(name)
-        elif not p.is_dir():fail('Nonregular filesystem entry',affected=str(p))
-    return result
+    def walk(directory):
+        with os.scandir(directory) as stream:entries=sorted(stream,key=lambda e:e.name)
+        for entry in entries:
+            p=Path(entry.path);name=p.relative_to(root).as_posix()
+            # Prune before stat/iteration. Active worker outputs may be created,
+            # renamed or deleted while main reconstructs immutable queue state.
+            if name in excluded:continue
+            if entry.is_symlink():fail('Symlink forbidden',affected=str(p))
+            if entry.is_file(follow_symlinks=False):
+                if name.casefold() in folded:fail('Case-colliding files',affected=name)
+                folded.add(name.casefold());result.append(name)
+            elif entry.is_dir(follow_symlinks=False):walk(p)
+            else:fail('Nonregular filesystem entry',affected=str(p))
+    walk(root)
+    return sorted(result)
 
 
 def _pins(root):
@@ -221,9 +229,10 @@ def _job_schema(job):
     if job['split'] not in ('dev','heldout'):fail('Invalid paper split')
     if job['analysis_ready'] is not False or job.get('scientific_status','pending_human')!='pending_human':fail('Scientific release prohibited')
     if not isinstance(job['task_scope'],str) or not job['task_scope'].strip():fail('Task scope required')
-    if job.get('task_kind','extraction') not in ('extraction','metadata_inventory'):fail('Unknown task kind')
-    requested=job.get('requested_artifact_types',['coverage'] if job.get('task_kind')=='metadata_inventory' else ['candidates'])
-    if not isinstance(requested,list) or not requested or len(requested)!=len(set(requested)) or any(v not in ('coverage','readings','candidates','reviewed_dataset') for v in requested):fail('Invalid requested artifact types')
+    if job.get('task_kind','extraction') not in ('extraction','metadata_inventory','file_reading'):fail('Unknown task kind')
+    requested=_requested(job)
+    if not isinstance(requested,list) or not requested or len(requested)!=len(set(requested)) or any(v not in ('coverage','readings','candidates','reviewed_dataset','file_readings','semantic_notes') for v in requested):fail('Invalid requested artifact types')
+    if job.get('task_kind')=='file_reading' and 'file_readings' not in requested:fail('File reading task requires file_readings')
     _check_pin(job['protocol_pin'])
     if not isinstance(job['source_pins'],list) or not job['source_pins']:fail('Source pins required')
     for p in job['source_pins']:_check_pin(p)
@@ -379,6 +388,17 @@ def init_jobs(manifest, out, *, input_root=None, audit_map=None, runtime=None):
     names=[]
     for job in m['jobs']:_job_schema(job);names.append(job['job_id'].casefold())
     if len(names)!=len(set(names)):fail('Duplicate/case-colliding job IDs')
+    # Local-file plans are fully expanded before any runtime/claim is frozen.
+    if runtime is not None and not isinstance(runtime,dict):fail('Runtime override must be an object')
+    supplied_options=(runtime or {}).get('reader_options',{})
+    if not isinstance(supplied_options,dict):fail('Runtime reader options must be an object')
+    plans=supplied_options.get('file_readings',{})
+    if not isinstance(plans,dict) or set(plans)-{j['job_id'] for j in m['jobs']}:fail('Reader plans must be keyed only by own run jobs')
+    for job in m['jobs']:
+        if job['job_id'] in plans:
+            import file_readings
+            file_readings.validate_plan(plans[job['job_id']],job['source_pins'])
+        elif job.get('task_kind')=='file_reading':fail('File reading job needs explicit reader plan before init/claim')
     input_root=Path(input_root).absolute() if input_root is not None else source.parent
     audit=load(audit_map) if audit_map else None
     if audit is not None and (not isinstance(audit,dict) or audit.get('schema_version')!='batch-audit-map/1' or audit.get('main_process_only') is not True):fail('Invalid main-only audit map')
@@ -450,15 +470,11 @@ def _read_state(run):
         elif kind!='rejected':fail('Unknown history transition')
     if parent!=head['event_sha256']:fail('Head SHA mismatch')
     expected.update({'head.json','.writer.lock'})
-    # All immutable paths are event-pinned. An unfinished worker's outputs are
-    # visible but not trusted. Private crash/orphan paths are explicit errors.
-    for item in jobs.values():
-        for attempt in item['attempts']:
-            worker=run/attempt['claim']['worker_directory']
-            for name in _files(worker):
-                relative=(worker/name).relative_to(run).as_posix()
-                if attempt['result'] is None and 'recovery' not in attempt and name.startswith('output/'):expected.add(relative)
-    extras=set(_files(run))-expected
+    # Active output is untrusted and asynchronous; never traverse/snapshot it
+    # during state reconstruction. Finalize/record/recovery enumerate and pin it
+    # after the host stops the producer. Closed attempts remain fully checked.
+    active_outputs={item['active']['worker_directory']+'/output' for item in jobs.values() if item['active'] is not None}
+    extras=set(_files(run,exclude_subtrees=active_outputs))-expected
     if extras:fail('Unpublished/orphan/extra run files',affected=sorted(extras))
     return dict(head=head,manifest=manifest,runtime=runtime,jobs=jobs,events=events)
 
@@ -495,13 +511,41 @@ def _cas(state, expected_head):
     if canonical(state['head'])!=canonical(expected_head):fail('Stale expected_head','compare_and_swap')
 
 
-def _worker_runtime(runtime):
+def _requested(job):
+    return job.get('requested_artifact_types',{'metadata_inventory':['coverage'],'file_reading':['file_readings']}.get(job.get('task_kind'),['candidates']))
+
+
+def _validate_frozen_plan(job, runtime):
+    """Reject incompatible B2 work before publishing a revision or claim.
+
+    The exact source pins are part of frozen reader options. Preserve read-only
+    inspection of old runs; changing that plan requires a fresh linked run.
+    Legacy B1 jobs without a file plan keep their source-revision contract.
+    """
+    plans=runtime['options']['value'].get('file_readings',{})
+    plan=plans.get(job['job_id'])
+    if plan is None and job.get('task_kind')!='file_reading':return
+    try:
+        import file_readings
+        file_readings.validate_plan(plan,job['source_pins'])
+    except ValueError as exc:
+        fail('Frozen B2 reader options/plan changed; requires a new linked run: '+str(exc),'reader_plan',job['job_id'])
+
+
+def _worker_runtime(runtime, job_id=None):
     """Only trusted scripts, never cross-paper reference/example context."""
     result=copy.deepcopy(runtime)
     scripts=[p for p in runtime['skill']['module_pins'] if p['path'].startswith('runtime/skill/scripts/') and p['path'].endswith('.py')]
     result['tool']['pins']=copy.deepcopy(scripts)
     result['reader']['pins']=copy.deepcopy(scripts)
     result['skill']['module_pins']=copy.deepcopy(scripts)
+    # Reader plans from other papers are main-only. The controller retains the
+    # full options fingerprint in the actual claim; this is a strict projection.
+    options=result['options']['value']
+    if 'file_readings' in options:
+        own={job_id:options['file_readings'][job_id]} if job_id in options['file_readings'] else {}
+        result['options']['value']={'file_readings':own}
+        result['options']['sha256']=fingerprint(result['options']['value'])
     result['worker_projection']='trusted_scripts_only'
     return result
 
@@ -513,6 +557,7 @@ def claim_job(run, job_id, expected_head, *, owner='controller', runtime_identit
         if job_id not in state['jobs']:fail('Unknown job')
         item=state['jobs'][job_id];job=item['job']
         if item['status']!='queued' or item['active'] is not None:fail('Job is not queued')
+        _validate_frozen_plan(job,state['runtime'])
         actual_runtime=copy.deepcopy(state['runtime'])
         identity=runtime_identity or {}
         if not isinstance(identity,dict) or set(identity)-{'execution_mode','agent_id','provider','model_version'}:fail('Invalid actual claim runtime identity')
@@ -529,9 +574,9 @@ def claim_job(run, job_id, expected_head, *, owner='controller', runtime_identit
             root=_job_root(run,job)
             for p in job['source_pins']+job['candidate_input']['pins']+job['decision_input']['pins']+[job['protocol_pin']]:_copy_pin(root,p,worker)
             # Trusted code is copied, not linked to a shared/source tree.
-            projected_runtime=_worker_runtime(actual_runtime)
+            projected_runtime=_worker_runtime(actual_runtime,job_id)
             for p in projected_runtime['skill']['module_pins']:_copy_pin(run,p,worker)
-            payload=dict(schema_version='batch-worker/1',job_id=job_id,revision=job['revision'],paper_id=job['paper_id'],protocol_pin=job['protocol_pin'],input_allowlist=job['source_pins']+job['candidate_input']['pins']+job['decision_input']['pins'],task_scope=job['task_scope'],runtime=projected_runtime,output_directory='output',claim_identity=claim['claim_identity'],attempt_id=attempt,dependency_fingerprint=claim['dependency_fingerprint'])
+            payload=dict(schema_version='batch-worker/1',job_id=job_id,revision=job['revision'],paper_id=job['paper_id'],protocol_pin=job['protocol_pin'],source_pins=job['source_pins'],input_allowlist=job['source_pins']+job['candidate_input']['pins']+job['decision_input']['pins'],task_scope=job['task_scope'],task_kind=job.get('task_kind','extraction'),requested_artifact_types=_requested(job),runtime=projected_runtime,output_directory='output',claim_identity=claim['claim_identity'],attempt_id=attempt,dependency_fingerprint=claim['dependency_fingerprint'])
             _write(worker/'payload.json',payload);_write(stage/'claim.json',claim)
         pins=[dict(p,path=base+'/'+p['path']) for p in _pins(run/base)]
         _append(run,state,'claim',job_id=job_id,data=dict(claim_path=base+'/claim.json'),pins=pins)
@@ -572,6 +617,21 @@ def _registry_shape(registry):
         seen.add(asset['asset_id'])
         if not isinstance(asset['role'],str) or not asset['role']:fail('Malformed typed registry asset role',stage='artifact_shape')
         _check_pin({k:asset[k] for k in ('path','sha256','bytes')})
+
+
+def _file_replay(root, artifact, job, run, claim):
+    """Main-only full claim supplies the binding to frozen trusted code."""
+    protocol=load(_verify(_job_root(run,job),job['protocol_pin']))
+    script="import sys,json;sys.path.insert(0,sys.argv[1]);import batch_hostworker as h;r=h.replay_artifact(sys.argv[2],**json.load(sys.stdin));print(json.dumps(r))"
+    # Compute expected binding using main-owned job/claim, never worker echoes.
+    target=protocol.get('target_canonical_json_sha256') or fingerprint(protocol.get('target'))
+    binding=dict(job_id=job['job_id'],revision=job['revision'],attempt_id=claim['attempt_id'],paper_id=job['paper_id'],paper_doi=job.get('paper_doi'),protocol_pin=job['protocol_pin'],target_canonical_json_sha256=target,source_pins=sorted(job['source_pins'],key=lambda p:p['path']),dependency_fingerprint=claim['dependency_fingerprint'])
+    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(run)/'runtime/skill/scripts'),str(Path(root)/artifact['path'])],input=canonical(dict(expected_binding=binding,expected_runtime=_worker_runtime(claim['runtime'],job['job_id']))).decode(),capture_output=True,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+    report=load_json_stdout(process.stdout)
+    if process.returncode or report.get('validated') is not True:fail('File artifact trusted replay failed',affected=artifact['path'])
+    if report.get('artifact_type')!=artifact['artifact_type']:fail('File artifact type differs from root schema')
+    report['reachable_files']={(PurePosixPath(artifact['path']).parent/name).as_posix() for name in report['reachable_files']}
+    return report
 
 
 def _typed_replay(root, artifact, job, run):
@@ -654,7 +714,7 @@ def _result_check(run, result, claim, job, artifact_root, *, replay=True):
         _check_pin(artifact);name=artifact['path']
         if not name.startswith('output/'):fail('Artifact outside exclusive output')
         kind=artifact.get('artifact_type')
-        if kind not in {'coverage','readings','candidates','reviewed_dataset','supporting_file'}:fail('Unknown/opaque artifact type')
+        if kind not in {'coverage','readings','candidates','reviewed_dataset','file_readings','semantic_notes','supporting_file'}:fail('Unknown/opaque artifact type')
         if name.casefold() in names:fail('Duplicate/case-colliding artifacts')
         names.append(name.casefold());_verify(artifact_root,artifact)
         if kind=='coverage':_coverage(Path(artifact_root)/name,job,result)
@@ -665,13 +725,21 @@ def _result_check(run, result, claim, job, artifact_root, *, replay=True):
     if result['process_status']=='succeeded' and not artifacts:fail('Successful process requires validated artifacts')
     if result['job_status']=='succeeded':
         if result['failures']:fail('Successful result cannot carry execution failures')
-        requested=job.get('requested_artifact_types',['coverage'] if job.get('task_kind')=='metadata_inventory' else ['candidates'])
-        if not set(requested)<={a['artifact_type'] for a in artifacts}:fail('Requested artifact contract is incomplete')
+        requested=_requested(job)
+        kinds={a['artifact_type'] for a in artifacts}
+        if 'semantic_notes' in kinds:kinds.add('file_readings')  # Strict notes DAG always replays its raw root.
+        if not set(requested)<=kinds:fail('Requested artifact contract is incomplete')
         if job.get('task_kind','extraction')!='metadata_inventory' and not typed:fail('Metadata-only output cannot complete extraction')
         if job.get('task_kind','extraction')!='metadata_inventory' and any(c['read_status']!='read' for c in result['source_coverage']):fail('Success requires all supplied source processing')
     if replay and typed:
         reachable=set()
-        for artifact in typed:reachable.update(_typed_replay(artifact_root,artifact,job,run))
+        for artifact in typed:
+            if artifact['artifact_type'] in ('file_readings','semantic_notes'):
+                report=_file_replay(artifact_root,artifact,job,run,claim)
+                if report['source_coverage']!=result['source_coverage']:fail('Result source coverage differs from physical replay')
+                if result['job_status']=='succeeded' and not report['all_sources_read']:fail('Reader errors/partial scope cannot complete job')
+                reachable.update(report['reachable_files'])
+            else:reachable.update(_typed_replay(artifact_root,artifact,job,run))
         if any(a['path'] not in reachable for a in artifacts if a['artifact_type']=='supporting_file'):fail('Unreferenced supporting file is outside typed lineage graph')
     return True
 
@@ -784,6 +852,7 @@ def revise_job(run, job_id, job, expected_head, *, input_root, reason, audit_map
         if job_id not in state['jobs']:fail('Unknown job')
         old=state['jobs'][job_id]
         if old['active'] is not None or job['job_id']!=job_id or job['revision']!=old['job']['revision']+1:fail('Revision must increment exactly with no active claim')
+        _validate_frozen_plan(job,state['runtime'])
         mapping=None
         if audit_map:
             audit=load(audit_map)
