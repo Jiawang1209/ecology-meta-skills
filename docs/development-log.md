@@ -226,3 +226,15 @@
 - b0_spec_review及b0_quality_review独立静态PASS；3内容SHA、投影/目标/5相对链接/JSON均核。原94c实现脚本/单元测试无变化，本批不运行331实现tests冒充B1完成，仅作合同静态检查。
 - 材料在work/v3-finish-20261104/b0-frozen-v002，旧b0-frozen保留；队列/runtime/派发由B1实际绑定，当前not_dispatched/attemptnull/metricsnull。B0第一项experiment-family科学部分未勾选，工程冻结部分完成。
 - 本批主题 docs: freeze batch contracts and isolated worker protocols；随后直接B1生产队列，连续goal active，不算科学H通过。
+
+## 2026-11-04 V3.4 B1：不可变批量队列与显式恢复
+
+- 基线73a3288；v34_b1_implementer隔离worktree独占实现batch_jobs.py及26项必要RED→GREEN测试。init/claim/record/status/validate/resume/retry/recover/revise与工程snapshot collect均有标准库API/CLI；没有Python假subagent调用，B2实际提取尚未派发。
+- 单写者锁、expected head CAS、原子no-replace发布、不可变history/attempt/result/revision；跨job head前进不夺取合法claim。失败进程可保留零有效artifact和部分字节诊断；拒收写独立审计，不伪造有效failed result。resume只读；重试/中断恢复/修订均需显式原因，不无限重跑。陈旧writer lock需检查，未做自动抢锁。
+- actual source/protocol/split/rules、候选/决定present或absent、代码/reader/options/skill闭包及实际claim执行身份均进fingerprint；unknown模型禁止跨run预测缓存。只有完整typed graph全重放的原attempt可作为frozen artifact replay，不把pin当真实性/科学证明。logical panel ID与旧PMCID通过同DOI+原article SHA桥接，不改旧registry。
+- Root发现整skill references复制给worker会带跨论文验收示例，先RED后改为仅stage可信Python脚本；payload runtime也只投影script pins，完整实际代码/指令closure留main，controller回填完整claim runtime。输入/协议实体副本，输出独占，拒绝跨job/链接/extra/半写及终态后新增文件。
+- 初轮spec发现DOI、job投影target hash未绑定及协议顶层可夹带global examples；质量再发现split/groups、材料/缺项/family/publication/数值规则重复声明冲突、畸形typed registry裸异常漏拒收审计。均保留初轮报告/350或353旧测试与探针，最小修复后新freeze复审通过；不把旧绿色测试当最终验收。recognized groups核每job paper ID/DOI/split，minimal无groups仅byte pin，不签发科学分组证书。
+- 最终脚本SHA2ba8e0f69cd9d6d1e32ded22dc938da3d148af8b6bdff9fd9cd85d1b3c4f62a6；test5469ac07…、ref0fc1e8da…。owner357 tests OK111.741s；root fresh357 OK100.493s、no-site focused26 OK7.830s；spec增量26/10.519s及quality26/7.438s+16独立探针PASS，均绑定相同freeze。
+- actual10仅hash/copy初始化，20来源SHA不变、48 declared_unacquired与2实际401保留、10queued/0claims；root新包真实move后禁socket/拒原source与冻结目录读取重放成功。heldout正文/数值仍未解释，publication unknown、family/H pending、analysis_ready=false。923历史文件、33冻结文件及145准备/来源保护记录均0diff，三类计数不当作去重总数。
+- 明确synthetic三job中断恢复保留failed recovery与旧字节，状态succeeded/needs_input/succeeded、attempts1/1/2；它是工程恢复证据，不伪装真实论文提取或人工参考。证据work/v3-finish-20261104/b1-*和owner work/v34-b1-evidence-002至005均留存，初轮BLOCKED/CHANGES_REQUIRED不覆盖。
+- 本批主题 feat: add immutable batch jobs and explicit recovery；直接继续B2真实宿主worker/串行路径与本地原文件读取，再B3/B4/B5及最终验收。连续goal保持active，不push/部署/安装/统计综合。
