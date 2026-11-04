@@ -58,3 +58,6 @@ P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](.
 
 
 2026-11-05 B4C.1：真实独立合成forward首轮19+15未审notes/B3/freeze/None-eval通过，kits因B1有效pending别名不兼容失败；原部分结果/804移根文件/848完整树未改。新增严格四字段pending/absence兼容，拒绝审批/任意JSON升级；新增C423 whole113/47blob、old356不变=469、13当前指令及12显式tuple。root542 OK407.226s0skip，542-S OK347.149s/46Pillow skips；规格/质量/最终源码P2复审PASS。原200文件freeze直接生成12/212双包并真move/guardedcurrentCLI0+2children0；5852保护paths不变。见[验收](validation/2026-11-05-v3.4-b4c1-pending-gates.md)。继续版本化独立B5续跑/F最终证据，不冒充首轮即全通过/科学H通过；goal active。
+
+
+2026-11-05 B4C.2：v002双材料包12/212交付通过，原V1评价报告因creator-local current名称变legacyC423而重放失败；两轮部分结果/848+255树/首稿原样保留。新增完整已注册创建者+物理文件闭包+对应输入身份授权的有限V1别名，未知/混合/错误创建者拒绝，普通无别名inert历史语义/V2不变；onlyvalidate_evaluation AST变，8guards不变。F7whole113/47blob、old469不变=582/13当前pin/14显式tuple核验。root552 OK473.693s0skip；552-S OK414.121s46Pillow skip，SPEC/QUALITY/最终源码PASS。原同SHA238文件报告当前guardedCLI2children通过；旧581/592/617/618最终代码重放及6154保护paths不变。见[验收](validation/2026-11-05-v3.4-b4c2-v1-replay.md)。继续v003只读独立验收及F最终证据/记录/提交；goal active/Hpending，不改首稿/报告骗过测试，不push/install/deploy。

@@ -76,6 +76,9 @@ class C423CompatibilityTests(unittest.TestCase):
             for runtime,archive in (('current-runtime','legacy-c423-'+kind),('legacy-c423-runtime','legacy-b4b2-'+kind)):
                 with self.assertRaises(ValueError):profiles.admit_pair(runtime,archive,policy,contract)
         actual={p for p in profiles.ALLOWED_PAIRS if 'legacy-c423-runtime' in p or any(isinstance(v,str) and v.startswith('legacy-c423-') for v in p)}
+        # The independently registered F7 outer producer can archive C423 runs.
+        for kind in ('collection','predictions'):
+            expected.add(('legacy-c423-runtime','legacy-f7-'+kind,profiles.POLICY if kind=='predictions' else 'batch-collection/1',profiles.DERIVATION if kind=='predictions' else profiles.COLLECTION_DERIVATION))
         self.assertEqual(actual,expected)
 
     def test_C423_original_runtime_collection_freeze_report_and_new_kit_replay(self):

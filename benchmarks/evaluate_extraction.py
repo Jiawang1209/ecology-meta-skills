@@ -935,13 +935,10 @@ def validate_evaluation(receipt):
             text(saved['version'],'historical graph decoder version')
         elif saved['available'] is not None or saved['version'] is not None:raise ValueError('Unrequested graph decoder must not assert a measurement')
     expected_validation=_freeze_validation(validated,root/'prediction',graph_mode)
-    # Immutable B4B1 reports recorded these exact creator-local profile names.
-    # Current replay recognizes their complete Git-pinned inventories as legacy;
-    # permit only those two explicit historical names, never rewrite the report.
     if not isinstance(report['freeze_validation'],dict):raise ValueError('Invalid freeze replay evidence')
     if not graph_mode:
-        for key,legacy,created in (('runtime_profile_id','legacy-b4b1-runtime','current-runtime'),('archive_profile_id','legacy-b4b1-predictions','current-predictions')):
-            if expected_validation[key]==legacy and report['freeze_validation'].get(key)==created:expected_validation[key]=created
+        expected_validation=profiles.v1_creator_local_validation(expected_validation,report['freeze_validation'],implementation,
+            ['implementation/'+name for name in batch._files(root/'implementation')])
     if batch.canonical(report['freeze_validation'])!=batch.canonical(expected_validation):raise ValueError('Freeze replay evidence mismatch')
     if batch.canonical(view)!=batch.canonical(_strict_load(root/report['context_view_pin']['path'])):raise ValueError('Evaluation context differs from trusted rederivation')
     options=_strict_load(root/report['options_pin']['path'])
