@@ -117,3 +117,14 @@
 - 实际PMC12196170未知±作AI defer；init→record→真实移根重放成功，42个原文件hash不变，mean/SE/n仍null、humanfalse、analysisreadyfalse。证据r1-trials/first-pass/summary.json。
 - 本批code SHA d1c7745813c442c8b697e850770c329030deff69bf2bc3afa667af8ebd3eac4e。验证/审查/RED日志在work/v3-finish-20261104/r1-*；原923个保护文件继续保留。
 - 提交主题`feat: record immutable source-bound review decisions`；提交后直接开发R2，不关闭连续goal。R2/API供给validate报告及copy_review_snapshot，必须检查inputs_verified，不只看CLI退出0。
+
+## 2026-11-04 R2：新数据版本与独立导出
+
+- 基线068209e；owner r2_implementer、独立worktree codex/v3-r2-reviewed-dataset；只新增reviewed_dataset.py/test_reviewed_dataset.py。
+- 首轮10 focused RED→GREEN，后补Decimal长token、1.0/1.1 n、JSON数值类型与PDF page投影等。最终17新增tests；主流程236 tests OK77.478s；no-site236 OK55.057s，46图依赖跳过。r2-integration-final*.log为最终hash证据。
+- r2_spec_review最终PASS。质量发现schema1.0兼容n可绕过analysed_n的研究者解释origin，暂停提交，12组合source-backed RED→GREEN修复，r2_quality_review原probe复验PASS；原BLOCKED报告保留。
+- 最终code ed8da604e51cd36adc356cef6c6c26883d958e915d76ef63a845b6f9f9420bee；input review完整复制并重放，派生值/类型/来源/lineage由源决定重算，不信自填sidecar hash。
+- provisional仅应用明确linked且field+mapping双accept的直接作者统计建议；未知context和未审状态保留。解释/图估计不写V1 reported，Decimal不可保值则blocked，旧schema n不迁移；human视图只有字段级声明，不给整obs人审/放行。
+- 两真实case6候选应用12字段，24条新PDF证据page逐条匹配B3ref.page；原token精度单独保存、base stats原null不改、60比较incomparable，human0/analysisfalse。
+- positive-curation/r2-demo-v1/run-002由90c97版生成；最终ed8da604只读复验20份JSON/CSV/移动副本全部valid，2643受保护文件未改。明确记录生成/复验不同hash，旧f6产物缺page失败保留，不改旧版本伪造通过。
+- 提交主题`feat: materialize versioned reviewed datasets and field exports`；随后R3/R4工程交付与科学pending分开记录，再直接V3.3，不关闭连续goal。

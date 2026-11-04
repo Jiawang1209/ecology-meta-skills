@@ -1,6 +1,6 @@
 # Review decisions 1.0（V3.2 R0契约）
 
-状态：R1账本已实现并验收；R2物化仍待实现。依赖V3.1 candidate/reading与target内容指纹。
+状态：R1账本和R2数据版本/导出已实现并完成工程复核。依赖V3.1 candidate/reading与target内容指纹；真实人审及科学gate不自动完成。
 
 ## 输入、快照与pins
 
@@ -71,3 +71,7 @@ candidate Decimal串保留原token。写V1数值时要求有限且Decimal(str(co
 接受字段不自动解决issue，不自动重算旧mapping pin，不提升完整观测review，不允许analysis_ready=true。
 
 所有新版本保留原source/candidate/target/decision head。目标review/issues更新后需要显式新target关联；旧决定仍引用原输入，不自证新版审批。
+
+R2 CLI为`reviewed_dataset.py materialize REVIEW --out NEWDIR`、`validate NEWDIR/reviewed.json`和`export REVIEWED --format json|csv --mode provisional|human_confirmed --out NEWDIR`。
+human模式的fields只含有声明记录的字段；coverage仍报告全部候选，不能把其中applied总数当成人审数。无实际human时字段视图为空而资料/待核清单保留。
+n兼容别名同时受自身与analysed_n的来源分类约束，不能把研究者解释/图估计经旧schema1.0 n写成作者reported；旧1.0 n未被新的计数审批覆盖时按原样保留。
