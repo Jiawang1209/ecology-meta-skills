@@ -1,0 +1,59 @@
+{
+  "schema_version": "v34-b4a-validation/1",
+  "local_date": "2026-11-05",
+  "software_scope": "freeze_validate_protocol_index_current_field_view",
+  "engineering_status": "passed",
+  "new_tests": 27,
+  "root_full": {
+    "count": 462,
+    "seconds": 217.86,
+    "result": "OK"
+  },
+  "root_no_site": {
+    "count": 27,
+    "seconds": 52.659,
+    "skipped": 0,
+    "result": "OK"
+  },
+  "owner_full": {
+    "count": 462,
+    "seconds": 207.074,
+    "result": "OK"
+  },
+  "spec_final": "PASS",
+  "quality_final": "PASS",
+  "old_failed_windows_preserved": true,
+  "actual_freeze": {
+    "synthetic": false,
+    "current_jobs": 10,
+    "current_claims": 815,
+    "protocol_source_pins": 20,
+    "note_evidence_distinct_source_sha256": 19,
+    "source_run_files": 549,
+    "source_run_unchanged": true,
+    "frozen_files": 581,
+    "frozen_bytes": 269692262,
+    "true_move_pins_unchanged": true,
+    "external_receipt_sha_and_bytes_unchanged": true,
+    "guarded_public_validator_api": true,
+    "guarded_python_children_returned_zero": 10,
+    "guard_is_os_sandbox": false,
+    "compatible_external_runtime_required": true,
+    "independent_evidence_review": "PASS",
+    "independent_metadata_checks": 90,
+    "independently_hashed_unique_files": 2248,
+    "additional_actual_argparse_cli": {
+      "result": "PASS",
+      "seconds": 19.143,
+      "separate_guard": false,
+      "observed_after_independent_review": true
+    }
+  },
+  "actual_controller_v001_serialization_failure_preserved": true,
+  "evaluator_and_annotation_kits": "pending_B4B_B4C",
+  "legacy_collector_containment_compatibility_fix": "pending_next_batch",
+  "human_reference": "absent",
+  "scientific_numeric_accuracy": null,
+  "analysis_ready": false,
+  "continuous_goal": "active"
+}

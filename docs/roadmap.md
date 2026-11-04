@@ -43,3 +43,5 @@ P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](.
 更正补项后续验收：review1.1同对象新候选→显式旧决定引用→新accept/mapping→物化/导出闭环工程通过；435全量/22 no-site及独立增量双审通过，原quality两缺陷和失败保留。见[验收](validation/2026-11-04-r-correction-lifecycle.md)。继续十篇实际run、B4、B5/F，不关闭连续goal。
 
 2026-11-05十篇实际run工程验收通过：[报告](validation/2026-11-05-v3.4-b3-core-ten.md)。9partial/1needs_input，815 AI未审notes、typed candidate/观测0；19来源物理完整+1 DOCX scope partial。592文件真move/offline与独立证据核查通过。继续B4A预测冻结、B4B评价器、B4C材料包及B5/F，不当作科学H通过。
+
+2026-11-05 B4A预测冻结/验证、异质协议索引与lossless当前断言视图工程通过：462全量/27-S、规格质量最终复审及实际581文件迁移通过，见[报告](validation/2026-11-05-v3.4-b4a-freeze.md)。B4B0继承collector/兼容、B4B1 context+评价、B4C人工包、B5/F继续，不把archive当科学评分。

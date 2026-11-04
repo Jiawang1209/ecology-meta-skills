@@ -298,3 +298,14 @@
 - collection592files/271113089B；全包真move、durable592before/afterSHA一致，原run存在但guard拒读。Frozenoutertoolchain-B-S-I验证，十已知Python validator子进程guard+return0；非OSsandbox/外部runtime仍需兼容。根原run549pins采集前后不变。
 - 独立actual证据审查123/123PASS，2283唯一文件流hash、20原source mapping、923/33/145/6/5保护集、28py Gita0d7eef外锚及首稿链核查通过。仅metadata/hash/静态harness，未重复guard/435，未认证平台身份/科学语义；root并发声明与可核范围分开。
 - 本批无生产算法变化，沿用435软件基线+已有B3/R规格质量审查，实际流程/移根及独立证据为新增验证。主题 test: validate ten actual source-first jobs and portable collection；随后B4A/B/C和B5/F，goal active，不push/部署/安装/统计模型。
+
+## 2026-11-05 V3.4 B4A：预测冻结与lossless当前断言视图
+
+- 唯一owner隔离tree basea0d7eef；新增evaluate_extraction.py archive-only API/CLI和27项测试，外部immutable PredictionReceipt保留原manifest身份，完整B1闭包/历史/protocol index/当前claim view复验，native no-replace/锁/active拒/当前槽位不回退旧结果。
+- 当前字段单位保留未接受/unknown/blocked；只精确lineage alias或同content重复引用合表示并保留全部pointers，不把rawcells/base/history当新科学预测；R1.1单mapping scope先于innercandidate展开。source_reported/legacyorigin/labels不变作者直接值/科学身份；此批无评价器/参考加载/人工包。
+- 005/006/007失败和绿色旧窗口保留。spec发现malformed runtime/history非JSON异常和重复notes覆盖pointer；quality发现head/sidepin Python等值bool/float越界、..//与Mac case真实目录alias自复制。008只B4局部结构/canonical、limited legacy error envelope、pointer union、rawsymlink-first+norm+physical samefile containment修复，无B1/B3/R暗改。
+- 最终owner462 OK207.074s/-S27 OK43.273s，root462 OK217.860s/-S27 OK52.659s无skip，69source稳定/6交付SHA匹配/skill和diff检查通过；spec独立27-S46.163及路径/旧probesPASS，quality独立原5probes再次PASS，不伪称重复全量。
+- 实际十篇原549文件不变，815 selected notes(19 distinct evidence SHA vs20protocol source pins)，581files/269692262B真move，externalreceipt SHA/bytes不变；-B-S-I guard命令调用public API，10knownPythonchildren0。另root独立审查后实际CLI validate通过19.143s，未另施guard；scope分开。
+- v001库publish后root包装未asdict导致serialize TypeError，空receipt/包/失败保留，不补造旧anchor；独立v002 corrected asdict freeze+validate成功。actual证据审查90PASS/2248unique streamSHA+原statement pointer一致，未重施guard/CLI，也不认证科学数据。
+- 发现继承B1普通child-output和B3..alias selfcopy，安全probe恢复源且无publish；后B4B0边界与已审历史profile兼容单独修复。当前normal actualcore/source/package均hash不变。B4B1还需可公开API验证的source-bound canonical-context overlay(不能只造matcher内部字典)，及评价/后B4C kits/B5F。
+- 本批主题 feat: freeze replayable batch predictions with source-bound field views；目标持续active/Hpending，不push/部署/全局安装/统计模型。
