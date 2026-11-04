@@ -1,0 +1,114 @@
+{
+  "schema_version": "v34-b4c1-validation/1",
+  "status": "strict_pending_gate_compatibility_passed",
+  "base_commit": "4233c08a96db16dba0177518213a00d910d4aa7e",
+  "source_files": 6,
+  "unchanged_guard_files": 5,
+  "root_full": {
+    "tests": 542,
+    "seconds": 407.226,
+    "skipped": 0,
+    "result": "OK"
+  },
+  "root_full_no_site": {
+    "tests": 542,
+    "seconds": 347.149,
+    "skipped": 46,
+    "reason": "Pillow image functions",
+    "result": "OK"
+  },
+  "full_runs_concurrent": true,
+  "owner_focused_normal": {
+    "tests": 92,
+    "seconds": 238.25,
+    "result": "OK"
+  },
+  "owner_focused_no_site": {
+    "tests": 92,
+    "seconds": 198.955,
+    "result": "OK"
+  },
+  "spec": "PASS",
+  "quality": "PASS",
+  "final_source_review": "PASS_bounded_source_requirements_integration_C1",
+  "metadata_preserved": {
+    "status": "pending_H",
+    "formal_protocol": "not_supplied",
+    "human_reference": "absent",
+    "family_identity": "unknown"
+  },
+  "legacy": {
+    "previous_entries_unchanged": 356,
+    "C423_entries": 113,
+    "C423_unique_blobs": 47,
+    "total_entries": 469,
+    "current_instruction_pins": 13,
+    "deliberate_new_pairs": 12
+  },
+  "original_forward_attempt": {
+    "status": "partial_B4C_contract_gap",
+    "preserved": true,
+    "research_sources": false,
+    "synthetic": true,
+    "notes": 34,
+    "artifact_files": 804,
+    "artifact_bytes": 14492470,
+    "independent_evidence": "PASS_for_completed_partial_first_attempt",
+    "unchanged_complete_tree_files": 848
+  },
+  "root_original_freeze_to_new_kits": {
+    "actual_tool_execution": true,
+    "synthetic": true,
+    "real_research": false,
+    "labels_created": false,
+    "human_reference": "absent",
+    "kit_templates_are_references": false,
+    "kit_counts": {
+      "source-first": {
+        "files": 12,
+        "bytes": 19423,
+        "original_sources": 4,
+        "protocol_revisions": 2
+      },
+      "assisted": {
+        "files": 212,
+        "bytes": 3665036,
+        "original_sources": 4,
+        "protocol_revisions": 2
+      }
+    },
+    "original_prediction_files": 200,
+    "original_prediction_pins_unchanged": true,
+    "all_kit_pins_unchanged": true,
+    "true_move": true,
+    "old_reader_paths_absent": true,
+    "separate_sibling_unavailable": true,
+    "network_and_old_paths_instrumented": true,
+    "instrumentation_not_os_sandbox": true,
+    "external_compatible_runtime_required": true,
+    "build_api_seconds": 1.720486084,
+    "scientific_status": "pending_human",
+    "analysis_ready": false,
+    "observed_at": "2026-11-04T21:14:29.389986+00:00",
+    "guarded_children": {
+      "source-first": 0,
+      "assisted": 2
+    },
+    "all_guarded_children_zero": true
+  },
+  "first_draft_rewritten": false,
+  "reference_labels_created": false,
+  "scientific_status": "pending_human",
+  "analysis_ready": false,
+  "remaining_engineering": [
+    "B5_independent_versioned_continuation",
+    "F_final_evidence_records_commit"
+  ],
+  "goal": "active",
+  "preservation": {
+    "scopes": 30,
+    "unique_paths": 5852,
+    "all_pins_unchanged": true,
+    "counts_are_not_scientific_samples": true
+  }
+}

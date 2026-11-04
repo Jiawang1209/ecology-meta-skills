@@ -63,7 +63,9 @@ def screen_protocol(value):
 MATERIAL_REQUIRED={'material_id','acquisition_status','target_relevance','read_status'}
 MATERIAL_KEYS=MATERIAL_REQUIRED|{'pin','source_urls','failure','attempted','mimetype','source_role','supplement_id','api_digest_metadata','reason','locator','target_relevance_reason','target_relevance_locator'}
 FAMILY_KEYS={'paper_group_id','experiment_family_id','family_id','experiment_family_status','status','family_review_status','cross_split_no_leakage_certified'}
-GATE_VALUES=dict(status='pending_H',formal_protocol_approval='pending_H',numeric_rules_human_approval='pending_H',human_reference='pending_human',family_review='pending',metrics_status='not_evaluable',analysis_ready=False,cross_split_no_leakage_certified=False)
+# Exact pending spellings from the public B1 contract; retain the original
+# keys/values in each new kit, without projecting aliases or granting approval.
+GATE_VALUES=dict(status=('pending_H',),formal_protocol_approval=('pending_H',),numeric_rules_human_approval=('pending_H',),formal_protocol=('not_supplied',),human_reference=('pending_human','absent'),family_identity=('unknown',),family_review=('pending',),metrics_status=('not_evaluable',),analysis_ready=(False,),cross_split_no_leakage_certified=(False,))
 FAILURE_KEYS={'error','error_type','retrieval_started_at','retrieved_at','http_status','attempted_at','requested_url','final_url','url'}
 
 
@@ -74,7 +76,8 @@ def _text_or_none(value,where):
 def _scientific_gates(value):
     screen_protocol(value)
     if not isinstance(value,dict) or not value or set(value)-set(GATE_VALUES):raise ValueError('Unsupported scientific gate metadata')
-    for key,item in value.items():_same(item,GATE_VALUES[key],'Unsupported scientific gate state: '+key)
+    for key,item in value.items():
+        if not any(type(item) is type(expected) and item==expected for expected in GATE_VALUES[key]):raise ValueError('Unsupported scientific gate state: '+key)
 
 
 def _family(value):

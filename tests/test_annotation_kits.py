@@ -309,6 +309,42 @@ finally:case.doCleanups()
                 with self.assertRaises(ValueError):evaluation.validate_annotation_kit(self.repin(blind))
         write(blind/'annotation-protocols.json',original);self.assertTrue(evaluation.validate_annotation_kit(self.repin(blind))['validated'])
 
+    def test_public_pending_alias_gates_roundtrip_without_promoting_reference(self):
+        pending=dict(status='pending_H',formal_protocol='not_supplied',human_reference='absent',family_identity='unknown')
+        self.manifest['scientific_gates']=copy.deepcopy(pending)
+        self.fixture();before=batch._pins(Path(self.receipt.path).parent)
+        self.assertTrue(evaluation.validate_predictions(self.receipt)['validated'])
+        report=evaluation.evaluate_predictions(self.receipt,None,Path(self.receipt.path).parent/'protocols.json',self.root/'no-reference')
+        self.assertTrue(evaluation.validate_evaluation(report)['validated'])
+        self.build()
+        for method in ('source-first','assisted'):
+            kit=self.root/'kits'/method;index=batch.load(kit/'annotation-protocols.json')
+            self.assertEqual(index['scientific_gates'],pending)
+            self.assertEqual(index['review_gates']['scientific_release'],'pending_human')
+            checked=evaluation.validate_annotation_kit(self.own(kit))
+            self.assertFalse(checked['is_reference']);self.assertFalse(checked['analysis_ready'])
+            self.assertEqual(checked['scientific_status'],'pending_human')
+        self.assertEqual(before,batch._pins(Path(self.receipt.path).parent))
+
+    def test_pending_alias_gates_reject_escalation_unknown_nested_and_wrong_types(self):
+        import annotation_kits
+        pending=dict(status='pending_H',formal_protocol='not_supplied',human_reference='absent',family_identity='unknown')
+        for key in pending:
+            for value in ('approved','released','complete','human_ready','escalated',True,False,0,None,[],{},dict(ai_notes='INVENTED')):
+                with self.subTest(key=key,value=value):
+                    data=dict(pending);data[key]=value
+                    with self.assertRaises(ValueError):annotation_kits._scientific_gates(data)
+        for extra in ({'opaque':'pending'},{'nested':{'status':'pending_H'}},{'ai_notes':'INVENTED'}):
+            with self.subTest(extra=extra):
+                with self.assertRaises(ValueError):annotation_kits._scientific_gates(dict(pending,**extra))
+        self.manifest['scientific_gates']=pending;self.fixture();self.build()
+        kit=self.root/'kits/source-first';original=batch.load(kit/'annotation-protocols.json')
+        for key in pending:
+            data=copy.deepcopy(original);data['scientific_gates'][key]='approved';write(kit/'annotation-protocols.json',data)
+            with self.assertRaises(ValueError):evaluation.validate_annotation_kit(self.repin(kit))
+        write(kit/'annotation-protocols.json',original)
+        self.assertTrue(evaluation.validate_annotation_kit(self.repin(kit))['validated'])
+
     def test_supported_material_diagnostics_pending_gates_and_family_roundtrip(self):
         job=self.manifest['jobs'][0];source=copy.deepcopy(job['source_pins'][0]);job['materials']=[]
         for i,(acquisition,relevance,read) in enumerate(zip(('available','declared_unacquired','not_accessible','available'),('unknown','required','relevant','not_required_verified'),('unread','read','unsupported','failed'))):
