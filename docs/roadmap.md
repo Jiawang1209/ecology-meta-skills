@@ -14,7 +14,7 @@
 | V2.2 | 显式正文/图形关联、可移动复核包 | `bd4eb85`、`f4ea26a` | [验收](validation/2026-11-03-v2.2-review-bundle.md)，96项历史测试 |
 | V3.0 | 公开附件发现、下载登记与包接入 | `e52eea3` | [验收](validation/2026-11-03-v3-supplements.md)，120项历史测试；5份ZIP只读目录 |
 | V3.1 | 附件实际读取、定位候选、显式核对及可移动包 | B0–B4逐批完成，提交见日志/Git | [验收](validation/2026-11-04-v3.1-supplement-content.md)，196项测试；18候选/6身份未知，非人工金标准 |
-| V3.2（规划） | 不可变复核决定、新数据版本、两篇同目标真实正例 | 未实施 | [执行蓝图](superpowers/plans/2026-11-04-v3.2-review-closure.md)；AI/人工与作者报告/研究者解释分开 |
+| V3.2（执行） | 不可变复核决定、新数据版本、两篇同目标真实正例 | R0契约进行中 | [执行蓝图](superpowers/plans/2026-11-04-v3.2-review-closure.md)；AI/人工与作者报告/研究者解释分开 |
 | V3.3（规划） | CSV/TSV、受限XLSX与候选新版本 | 未实施 | [执行蓝图](superpowers/plans/2026-11-04-v3.3-tabular-attachments.md)；冻结旧1.0重放 |
 | V3.4（规划） | 批量job/恢复/worker、重复研究提示、评价工具 | 未实施 | [执行蓝图](superpowers/plans/2026-11-04-v3.4-batch-evaluation.md)；人工H gate另列 |
 
@@ -24,7 +24,8 @@
 ## 当前有限范围
 
 V3.1的B0–B4已按每批开发、测试、审查、记录、commit收敛并完成；[旧目标](goals/2026-11-04-v3.1-completed.md)保留。
-本次[GOAL](../GOAL.md)只交付下一轮规划；[总设计](superpowers/specs/2026-11-04-next-development-design.md)规定R→D→B/H依赖及执行门槛，首批从R0–R1开始。
+P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](../GOAL.md)覆盖R→D→B全部工程批次，不在V3.2或V3.3完成时停止。
+[总设计](superpowers/specs/2026-11-04-next-development-design.md)规定依赖/门槛，首批从R0–R1开始，人工H单独记录。
 当前已实现的格式支持由实际5篇材料驱动；
 没有遇到或不支持的格式明确列出，不能声称已全面解析所有Office/PDF。
 并行用于独立论文/文件阅读和审查；共享契约、集成及最终commit由主流程负责。

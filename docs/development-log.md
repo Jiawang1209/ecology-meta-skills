@@ -97,3 +97,13 @@
 - 审查后进一步明确：human_confirmed是字段范围，完整快照保留未审状态；只对linked既有观测物化；独立数值参考缺失时保留missing/numeric gate pending，不用自身结果自比造真实正例。
 - 仅8个Markdown文件变化，skills/tests/benchmarks实现与73d2569无差异；原V3.1保护清单197项仍无变化。不运行与本次文档改动无关的196项实现回归，不将规划勾选冒充软件实现。
 - 提交主题：`docs: plan review closure tabular inputs and batch evaluation`。P0规划goal在本批提交后完成，R/D/B/H均未实施；首个执行入口R0–R1。
+
+## 2026-11-04 G0/R0：启动连续V3工程goal
+
+- 用户明确要求连续V3.2→V3.3→V3.4，各阶段开发/测试/提交后直接继续；新原生goal与GOAL.md覆盖旧“只规划/逐阶段另开goal”的停止条件。
+- 起点64b09a0，分支codex/v3-completion；规划goal另存历史。work/v3-finish-20261104/为本轮工作根，原923个登记/包/候选文件保存SHA保护清单。
+- 根基线实际运行196 tests OK，53.573s；证据baseline-tests.log。本次未安装依赖或修改全局配置。
+- R0新增review-decisions 1.0契约/词汇fixture，明确不可变head/events、field与mapping审批分开、unknown±/human边界和R2物化规则；不提交失败代码测试。
+- 两材料scout分别寻找真实CSV/XLSX/十篇工程面板及两篇typed mean/error正例，来源和失败保留各自目录，不互读答案；人工H仍pending。
+- R0独立契约审查、静态检查及提交结论在门槛完成后续记，下一批R1生产owner在独立worktree执行。
+- R0审查r0_contract_review PASS，JSON fixture/示例与本地链接/空白检查通过。提交主题`docs: start continuous V3 engineering goal and review contract`，提交后直接R1，不停在目标编写阶段。

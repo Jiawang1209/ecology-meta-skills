@@ -1,0 +1,22 @@
+{
+  "review_version": "1.0",
+  "contract_fixture": "synthetic schema vocabulary, not a runnable review",
+  "actions": ["accept", "reject", "defer", "propose_correction"],
+  "actor_kinds": ["ai", "human"],
+  "states": ["accepted", "rejected", "deferred", "unreviewed", "stale"],
+  "subject_forms": [
+    {"candidate_id": "C1", "field": "mean", "mapping_id": null},
+    {"candidate_id": "C1", "field": null, "mapping_id": "M1"}
+  ],
+  "ai_confirmation": {"kind": "agent_source_check", "reference": "actual-check-record"},
+  "human_confirmation": {"kind": "researcher_record", "path": "actual-record.json", "sha256": "actual-record-sha256"},
+  "invariants": [
+    "new-output-only",
+    "source-and-target-pins-replayed",
+    "explicit-supersedes-for-repeat-subject",
+    "no-implicit-human-review",
+    "unknown-plus-minus-stays-unknown",
+    "mapping-and-field-approval-separated",
+    "analysis-ready-false"
+  ]
+}
