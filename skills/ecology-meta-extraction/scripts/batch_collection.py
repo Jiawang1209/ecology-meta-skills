@@ -192,7 +192,8 @@ def _derive(run, state):
 
 
 def _tools():
-    return sorted(Path(__file__).resolve().parent.glob('*.py'))
+    return sorted(p for p in Path(__file__).resolve().parent.glob('*.py')
+                  if p.name != 'evaluate_extraction.py')
 
 
 def _validate(root, state=None, expected=None):

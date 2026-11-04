@@ -463,10 +463,12 @@ CONTRACTS = {'collection': {'LIMITATIONS': ['AI semantics and study-family/share
                                'tool_pins'},
                  'VERSION': 'predictions/1'}}
 
-CURRENT_INSTRUCTION_PINS = [{'bytes': 12882, 'path': 'runtime/skill/SKILL.md', 'sha256': '74139758e01b0898ad4f65980da50e55a6cbf59e9d2ae61741a5ca0c3dfa8834'},
- {'bytes': 47618,
+CURRENT_INSTRUCTION_PINS = [{'bytes': 12882,
+  'path': 'runtime/skill/SKILL.md',
+  'sha256': '74139758e01b0898ad4f65980da50e55a6cbf59e9d2ae61741a5ca0c3dfa8834'},
+ {'bytes': 55216,
   'path': 'runtime/skill/references/batch-workflow.md',
-  'sha256': '0775bf754d64f605a5c1dc4669f6ba836e8df303ecf559a11684adc031248495'},
+  'sha256': '27a7b227906635a86f3c7f43723d168e91f025f5f0ca13fdc62b719f32127125'},
  {'bytes': 6442,
   'path': 'runtime/skill/references/candidate-example.md',
   'sha256': '109f7c46c50e89b4f9a0ed99083137d86bdfd4a754a2cd3dd63b1b6348992875'},

@@ -379,6 +379,25 @@ class PredictionFreezeTests(unittest.TestCase):
         queued=next(row for row in report['protocol_index']['revisions'] if row['job_id']=='queued')
         self.assertEqual(queued['missing_materials'],[gap]);self.assertIsNone(queued['family_grouping'])
 
+    def test_prediction_flat_b3_collection_after_true_move(self):
+        import batch_collection
+        self.init();receipt=self.freeze();frozen=Path(receipt.path).parent
+        moved=self.root/'moved-flat';shutil.move(frozen,moved)
+        shutil.rmtree(self.run);shutil.rmtree(self.inputs)
+        before=batch._pins(moved)
+        out=self.root/'flat-collection'
+        cli=moved/'toolchain/batch_collection.py'
+        result=subprocess.run([sys.executable,'-B','-S',str(cli),'collect',str(moved/'run'),'--out',str(out)],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertTrue(batch_collection.validate_collection(out)['validated'])
+        result=subprocess.run([sys.executable,'-B','-S',str(cli),'validate',str(out)],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertTrue(json.loads(result.stdout)['validated'])
+        tools={p['path'] for p in batch.load(out/'collection.json')['tool_pins']}
+        self.assertNotIn('toolchain/evaluate_extraction.py',tools)
+        self.assertIn('toolchain/evaluate_extraction.py',{p['path'] for p in batch.load(moved/'predictions.json')['tool_pins']})
+        self.assertEqual(before,batch._pins(moved))
+
     def test_cli_argument_rejections_are_json_diagnostics(self):
         result=subprocess.run([sys.executable,'-B',str(ROOT/'benchmarks/evaluate_extraction.py'),'validate','--predictions','/nonexistent/predictions.json'],capture_output=True,text=True)
         self.assertEqual(result.returncode,2)

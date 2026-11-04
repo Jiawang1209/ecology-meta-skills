@@ -47,3 +47,5 @@ P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](.
 2026-11-05 B4A预测冻结/验证、异质协议索引与lossless当前断言视图工程通过：462全量/27-S、规格质量最终复审及实际581文件迁移通过，见[报告](validation/2026-11-05-v3.4-b4a-freeze.md)。B4B0继承collector/兼容、B4B1 context+评价、B4C人工包、B5/F继续，不把archive当科学评分。
 
 - 2026-11-05 B4B0：root474/39-S及双审、两实际旧产物current-trusted重放通过；详见[报告](validation/2026-11-05-v3.4-b4b0-compatibility.md)。跨工具producer P2明确转B4B1首项；工程goal继续。
+
+- 2026-11-05 B4B1字段评价/来源context、P2入口修复通过；root506/31-S及实际617文件报告重放见[验收](validation/2026-11-05-v3.4-b4b1-evaluator.md)。继续B4B2公开图形预测接入/actual规则工程、P3帮助、C/B5/F；科学H未提供。

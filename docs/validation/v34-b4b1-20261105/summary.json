@@ -1,0 +1,119 @@
+{
+  "schema_version": "v34-b4b1-validation/1",
+  "engineering_status": "bounded_field_evaluator_passed",
+  "base_commit": "91cda8327b30422fd51a9c1fc5053f3af625041b",
+  "final_window": "003",
+  "source_files": 11,
+  "root_full": {
+    "tests": 506,
+    "seconds": 298.795,
+    "result": "OK"
+  },
+  "root_no_site": {
+    "tests": 31,
+    "seconds": 72.88,
+    "skipped": 0,
+    "result": "OK"
+  },
+  "owner_full": {
+    "window": "002",
+    "tests": 506,
+    "seconds": 287.778,
+    "production_bytes_identical_to003": true
+  },
+  "owner_affected003": {
+    "public_tests": 16,
+    "public_seconds": 66.276,
+    "no_site_tests": 32,
+    "no_site_seconds": 66.819
+  },
+  "independent_spec": {
+    "result": "PASS",
+    "targeted002_tests": 23,
+    "targeted002_seconds": 36.007,
+    "affected003_tests": 4,
+    "affected003_seconds": 34.114
+  },
+  "independent_quality": {
+    "result": "PASS_for_bounded_scope",
+    "targeted_tests": 20,
+    "seconds": 29.97,
+    "bounded_checks": 28,
+    "functional_findings": 0,
+    "tracked_P3": 1
+  },
+  "public_positive": {
+    "source_backed_docx_11": true,
+    "unaccepted_review": true,
+    "pre_frozen_three_component_context": true,
+    "synthetic_numeric": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "synthetic_precision": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "synthetic_recall": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "real_scientific_values": null,
+    "independent_human_reference": false
+  },
+  "actual_no_reference": {
+    "actual": true,
+    "synthetic": false,
+    "files": 617,
+    "bytes": 273499209,
+    "prediction_files": 581,
+    "prediction_pins_unchanged": true,
+    "true_report_move": true,
+    "report_pins_unchanged": true,
+    "argparse_cli": true,
+    "current_trusted_children": 10,
+    "all_child_returncodes_zero": true,
+    "network_and_old_paths_instrumented": true,
+    "instrumentation_not_os_sandbox": true,
+    "external_compatible_runtime_required": true,
+    "current_jobs": 10,
+    "partial_jobs": 9,
+    "needs_input_jobs": 1,
+    "review_required_claims": 815,
+    "total_claims": 815,
+    "review_fraction_is_engineering_not_accuracy": true,
+    "scientific_metric_objects": 3040,
+    "scientific_values": null,
+    "metrics_status": "not_evaluable",
+    "scientific_status": "pending_human",
+    "reference": "absent",
+    "api_seconds": 42.024748583
+  },
+  "compatibility": {
+    "legacy_Git_entries": 139,
+    "current_instruction_pins": 13,
+    "old_archive_field_derivation_unchanged": true
+  },
+  "preservation": {
+    "counts": [
+      923,
+      33,
+      145,
+      6,
+      5
+    ],
+    "counts_overlap": true,
+    "unique_files": 1112,
+    "differences": 0
+  },
+  "remaining_engineering": [
+    "B4B2_public_raster_linear_y_graph_consumer",
+    "B4B2_strict_actual_rule2_branch_real_H_external",
+    "B4B2_fix_P3_CLI_description",
+    "B4C_separate_annotation_kits",
+    "B5_F_independent_forward_final_acceptance"
+  ],
+  "actual_human_positive_test": "not_run_no_actual_inputs",
+  "analysis_ready": false,
+  "goal": "active"
+}

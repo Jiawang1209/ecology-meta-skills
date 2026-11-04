@@ -318,3 +318,11 @@
 - Actual581 prediction/592 collection files remain identical after current replay;20 current-trusted guarded children returned0. Original923/33/145/6/5 seals unchanged (1112 unique). Guard is Python instrumentation, not OS isolation.
 - Preserve window002 malformed-runtime failures and classified baseline/harness attempts;003 restores preflight. Quality records P2 prediction-flat B3 producer safe rejection, to be fixed FIRST in B4B1 before final acceptance. No source migration, actual human reference or scientific accuracy claim. [Validation](validation/2026-11-05-v3.4-b4b0-compatibility.md).
 - Next: P2/context/reference evaluator, two annotation kits, independent forward/final gates; continuous goal active. No push/install/deploy.
+
+## 2026-11-05 — B4B1 source-bound field evaluator
+
+- Closed copied-input EvaluationReceipt reports, current-trusted rederivation/CLI, strict18-key defaults and pre-reference/None graph/context/rules validation; external reference scope/actors/exposure recorded without fabricating people or labels.
+- Public source-backed DOCX1.1/unaccepted-review/B1/freeze/context/synthetic-reference flow reaches one mean1/1 numeric/P/R software evidence; real science stays null. Field-token source scope, predicted-unknown denominators, partial-role support and explicit countN_A fixes retain their RED/GREEN evidence. Different-byte declared-family overlap is blocking, not automatically independent.
+- Root final003506PASS298.795s;31 no-sitePASS72.880s; owner002506PASS287.778s plus fixture-only00316/32 retests. Final11 SHA stable; spec/quality PASS withP3 helpdefer;139 old Git entries and13 current instructions match.
+- Actual no-reference617file/273499209B report trueMOVE/guarded argparse/current10 children0; original581 freeze and report pins unchanged.9partial/1needs_input,815 review-required assertions,3040 scientific metrics null. Preservation1112unique (923/33/145/6/5 overlapping seals) passes. [Validation](validation/2026-11-05-v3.4-b4b1-evaluator.md).
+- Next B4B2 closes a confirmed ENGINEERING graph-positive public-route gap using existing digitize and a bounded current candidate/supporting-file consumer; actual rule2 branch implemented while authentic H remains external. P3 module CLI description fixed there. ThenC kits/B5/F; continuousgoalactive, no push/install/deploy.
