@@ -1,0 +1,344 @@
+{
+  "schema_version": "batch-contract-fixture/1",
+  "synthetic": true,
+  "purpose": "Non-executable vocabulary/shape example only. Strings and SHA pins describe synthetic literal bytes, not actual files or human review. Production B1 implements and tests this contract.",
+  "human_gold": false,
+  "job_example": {
+    "schema_version": "batch-job/1",
+    "synthetic": true,
+    "job_id": "synthetic-job",
+    "revision": 1,
+    "paper_id": "synthetic-paper",
+    "paper_doi": null,
+    "split": "dev",
+    "protocol_pin": {
+      "path": "protocol.json",
+      "sha256": "a913d427c9dfa8d51adef0f83f9a06f3bacc035b5025ce50ba6c66d35968af28",
+      "bytes": 24,
+      "version": "synthetic-v1",
+      "protocol_id": "synthetic-protocol"
+    },
+    "source_pins": [
+      {
+        "path": "inputs/source01.txt",
+        "sha256": "3b053e2ede7075faf1eaa101a33f0e345c550f21e84f0bd005fe6c087ae9d322",
+        "bytes": 22,
+        "source_role": "article",
+        "source_version": "synthetic-v1",
+        "source_urls": [
+          "https://example.invalid/synthetic-paper"
+        ]
+      }
+    ],
+    "candidate_input": {
+      "status": "absent",
+      "pins": []
+    },
+    "decision_input": {
+      "status": "absent",
+      "pins": []
+    },
+    "task_scope": "Synthetic vocabulary example; no real extraction.",
+    "materials": [
+      {
+        "material_id": "synthetic:available:1",
+        "acquisition_status": "available",
+        "target_relevance": "unknown",
+        "read_status": "unread",
+        "failure": null,
+        "pin": {
+          "path": "inputs/source01.txt",
+          "sha256": "3b053e2ede7075faf1eaa101a33f0e345c550f21e84f0bd005fe6c087ae9d322",
+          "bytes": 22,
+          "source_role": "article",
+          "source_version": "synthetic-v1",
+          "source_urls": [
+            "https://example.invalid/synthetic-paper"
+          ]
+        }
+      },
+      {
+        "material_id": "synthetic:declared:2",
+        "acquisition_status": "declared_unacquired",
+        "target_relevance": "unknown",
+        "read_status": "unread",
+        "failure": null,
+        "pin": null,
+        "attempted": false
+      }
+    ],
+    "publication_completeness": "unknown",
+    "runtime": {
+      "binding_status": "pending_B1",
+      "model_version": "unknown",
+      "provider": "unknown",
+      "tool": {
+        "status": "unknown",
+        "pins": []
+      },
+      "reader": {
+        "status": "unknown",
+        "pins": []
+      },
+      "options": {
+        "status": "unknown",
+        "value": null,
+        "sha256": null
+      },
+      "skill": {
+        "status": "unknown",
+        "module_pins": []
+      },
+      "execution_mode": "not_dispatched",
+      "agent_id": null
+    },
+    "status": "not_dispatched",
+    "attempt": null,
+    "output_directory": null,
+    "dependency_fingerprint": null,
+    "cache_status": "not_eligible_pending_runtime_and_result",
+    "scientific_status": "pending_human",
+    "analysis_ready": false,
+    "missing_materials": [
+      {
+        "material_id": "synthetic:declared:2",
+        "acquisition_status": "declared_unacquired",
+        "target_relevance": "unknown",
+        "read_status": "unread",
+        "failure": null,
+        "pin": null,
+        "attempted": false
+      }
+    ]
+  },
+  "vocabulary": {
+    "run_preparation": [
+      "not_dispatched"
+    ],
+    "job_states": [
+      "queued",
+      "running",
+      "succeeded",
+      "partial",
+      "failed",
+      "needs_input",
+      "excluded"
+    ],
+    "process_states": [
+      "succeeded",
+      "failed"
+    ],
+    "format_states": [
+      "valid",
+      "invalid"
+    ],
+    "acquisition_states": [
+      "available",
+      "declared_unacquired",
+      "not_accessible"
+    ],
+    "target_relevance": [
+      "unknown",
+      "required",
+      "relevant",
+      "not_required_verified"
+    ],
+    "read_states": [
+      "unread",
+      "read",
+      "unsupported",
+      "failed"
+    ],
+    "cache_modes": [
+      "frozen_artifact_replay",
+      "cross_run_predictive_cache"
+    ],
+    "execution_modes": [
+      "not_dispatched",
+      "host_subagent",
+      "serial"
+    ],
+    "reference_kinds": [
+      "absent",
+      "synthetic",
+      "independent_human_reference",
+      "single_reviewer_reference",
+      "assisted_audit_reference"
+    ]
+  },
+  "head_shape": {
+    "generation": 0,
+    "event_sha256": null
+  },
+  "claim_shape": {
+    "job_id": "synthetic-job",
+    "revision": 1,
+    "attempt_id": "synthetic-attempt-001",
+    "owner": "SYNTHETIC_OWNER",
+    "token": "SYNTHETIC_TOKEN_NOT_A_CREDENTIAL",
+    "claimed_at": null,
+    "dependency_fingerprint": null,
+    "status": "shape_only_not_a_real_claim"
+  },
+  "result_shape": {
+    "schema_version": "batch-result/1",
+    "synthetic": true,
+    "job_id": "synthetic-job",
+    "revision": 1,
+    "attempt_id": "synthetic-attempt-001",
+    "claim_identity": {
+      "owner": "SYNTHETIC_OWNER",
+      "token": "SYNTHETIC_TOKEN_NOT_A_CREDENTIAL"
+    },
+    "started_at": null,
+    "finished_at": null,
+    "runtime": {
+      "binding_status": "pending_B1",
+      "model_version": "unknown",
+      "provider": "unknown",
+      "tool": {
+        "status": "unknown",
+        "pins": []
+      },
+      "reader": {
+        "status": "unknown",
+        "pins": []
+      },
+      "options": {
+        "status": "unknown",
+        "value": null,
+        "sha256": null
+      },
+      "skill": {
+        "status": "unknown",
+        "module_pins": []
+      },
+      "execution_mode": "not_dispatched",
+      "agent_id": null
+    },
+    "dependency_pins": {
+      "source_pins": [
+        {
+          "path": "inputs/source01.txt",
+          "sha256": "3b053e2ede7075faf1eaa101a33f0e345c550f21e84f0bd005fe6c087ae9d322",
+          "bytes": 22,
+          "source_role": "article",
+          "source_version": "synthetic-v1",
+          "source_urls": [
+            "https://example.invalid/synthetic-paper"
+          ]
+        }
+      ],
+      "protocol_pin": {
+        "path": "protocol.json",
+        "sha256": "a913d427c9dfa8d51adef0f83f9a06f3bacc035b5025ce50ba6c66d35968af28",
+        "bytes": 24,
+        "version": "synthetic-v1",
+        "protocol_id": "synthetic-protocol"
+      },
+      "candidate_input": {
+        "status": "absent",
+        "pins": []
+      },
+      "decision_input": {
+        "status": "absent",
+        "pins": []
+      },
+      "split_pin": null,
+      "numeric_rules_pin": null
+    },
+    "process_status": "succeeded",
+    "format_status": "valid",
+    "job_status": "needs_input",
+    "artifacts": [
+      {
+        "path": "output/coverage.json",
+        "sha256": "e0c7860a90484b31d1b2e37cc02d1f32ef8aaef7562ed320c0270215555c0f61",
+        "bytes": 37,
+        "artifact_type": "coverage"
+      }
+    ],
+    "source_coverage": [
+      {
+        "path": "inputs/source01.txt",
+        "read_status": "unread",
+        "target_data_presence": "unknown"
+      }
+    ],
+    "missing_materials": [
+      {
+        "material_id": "synthetic:declared:2",
+        "acquisition_status": "declared_unacquired",
+        "target_relevance": "unknown",
+        "read_status": "unread",
+        "failure": null,
+        "pin": null,
+        "attempted": false
+      }
+    ],
+    "publication_completeness": "unknown",
+    "failures": [],
+    "review_queue": [
+      "synthetic unresolved target relevance"
+    ],
+    "scientific_status": "pending_human",
+    "analysis_ready": false,
+    "example_status": "shape_only_not_an_attempt_result"
+  },
+  "absent_reference_report": {
+    "reference_kind": "absent",
+    "human_gold": false,
+    "annotators": [],
+    "actual_human_approval": null,
+    "adjudication": null,
+    "scientific_status": "pending_human",
+    "metrics_status": "not_evaluable",
+    "metrics": {
+      "author_exact_match": {
+        "value": null,
+        "denominator": 0,
+        "status": "not_evaluable",
+        "reason": "no actual human reference"
+      }
+    },
+    "analysis_ready": false
+  },
+  "synthetic_reference_declaration": {
+    "reference_kind": "synthetic",
+    "synthetic": true,
+    "human_gold": false,
+    "annotators": [],
+    "method": "synthetic_fixture",
+    "adjudication": null,
+    "scientific_metrics": null,
+    "counts_toward_real_corpus_or_H": false
+  },
+  "requirements": {
+    "unknown_model_is_runtime_equivalence": false,
+    "empty_missing_materials_means_publication_complete": false,
+    "ai_double_read_is_human_gold": false,
+    "numeric_defaults": {
+      "author_direct": "Decimal_exact",
+      "rounding": null,
+      "aliases": [],
+      "tolerance": null,
+      "unit_conversion": false,
+      "sd_se_conversion": false,
+      "raw_aggregation": false,
+      "graph_tolerance": null,
+      "scientific_approval": "pending_H"
+    },
+    "freeze_before_viewing_heldout_predictions": true,
+    "prediction_freeze_before_reference_access": true,
+    "partial_failed_missing_retained": true,
+    "namespace_original_ids_preserved": true,
+    "doi_hash_auto_merge": false,
+    "worker_target_projection": {
+      "original_target_and_sha": "main_audit_only",
+      "worker_target": "same description, semantic flags and source locations; only audited own-source path relocation permitted",
+      "worker_target_sha": "canonical SHA of projected object",
+      "nested_paths": "protocol.json or exact own inputs/ pin only"
+    },
+    "module_hash_scope": "actual project/tool/skill transitive modules; builtins and stdlib represented by actual interpreter/runtime"
+  }
+}

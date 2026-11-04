@@ -215,3 +215,14 @@
 - 独立d4_skill_forward只看skill/本篇原树，选择DATA真实sheet_id3、part sheet2.xml/G8原始forb richness，5项AI决定后0applied/4blocked/13proposed、human0；201文件/11391308bytes真move，8离线重放通过，源8文件不变。V1 audit5exact/4not_found/3source_unreadable如实保留；bootstrap/child操作日志有披露缺口，不称完整留痕或gold。
 - 文档增量独立PASS，68本地链接/机器JSON合法；“sheet3”歧义已明确为sheet_id3而非第三sheet/part。公开V3.3验收/summary只保留元信息/计数/hash，原论文及失败/各版包在work。raw-format工程passed，primary typed summary/H/scientific accuracy pending。
 - 本批主题 feat: deliver reproducible tabular format validation；V3.3工程完成后直接V3.4 B0–B5，连续goal active，不push/部署/全局安装/统计综合。
+
+## 2026-11-04 V3.4 B0：工程协议、输入投影与job/评价合同
+
+- 基线94c6772；b0_contract_owner独占worktree，仅新增batch-workflow/reference-contract与明确synthetic词汇fixture，B1队列尚未实现。合同约束expected head/单写者/immutable attempt与结果、完整依赖pins/重放缓存、真实host subagent与串行回退、namespace/不自动合并、无human reference指标null。
+- 10篇不同DOI、5dev/5heldout，每篇沿用既有不同工程目标；未读heldout正文/表格/数值或参考。B0正式protocol/数值批准为pending_H，family_unknown不签发独立实验/无泄漏证明。数值规则在prediction前冻结Decimal exact、无舍入/alias/容差/转换/聚合，不能看heldout预测后放宽。
+- 原b0-material-audit五缺口落实：main-only全panel/audit/旧版本/原路径不进worker；真正logical inputs投影，runtime/attempt unknown未派发；missing分48项declared_unacquired与2×401，target relevance未知，publication completeness unknown。
+- 初版v1仍有5dev嵌套target.source_evidence.path旧路径，root/spec发现后保原v1/seal/失败报告，另v2显式映射own inputs/source01.xml。main audit保完整原target/原新hash及可逆path relocation，description/flags/locations不变，递归path检查仅own allowlist。
+- 最终v2实际冻结UTC2026-11-04T10:47:44，33file seal SHA3a4224b02f371d283f57d43117981ebc5d7850708bbf2645af852d85678ec9f9。20source pins、145原准备/source/seal保护0diff；root又核33seal/923历史文件无变化。
+- b0_spec_review及b0_quality_review独立静态PASS；3内容SHA、投影/目标/5相对链接/JSON均核。原94c实现脚本/单元测试无变化，本批不运行331实现tests冒充B1完成，仅作合同静态检查。
+- 材料在work/v3-finish-20261104/b0-frozen-v002，旧b0-frozen保留；队列/runtime/派发由B1实际绑定，当前not_dispatched/attemptnull/metricsnull。B0第一项experiment-family科学部分未勾选，工程冻结部分完成。
+- 本批主题 docs: freeze batch contracts and isolated worker protocols；随后直接B1生产队列，连续goal active，不算科学H通过。
