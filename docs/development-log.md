@@ -279,3 +279,12 @@
 - root历史923、冻结33、准备来源145、B3准备六项均0差异，计数交叠不合计。实际证据与双审、日志、初稿留私有work，公开只提交代码和去内容摘要。
 - R/D完成度审计发现旧correction仅验证延期/不覆盖，无新值版本完整接受导出。保留旧报告并复开原R2合并项，新增显式review1.1补项设计，先完成后再绑定十篇实际runtime；人审H和独立数值gate仍pending。
 - 本批主题 feat: collect immutable batch outputs with portable review indexes；核心十篇、B4评价工具、B5/F未完成，连续goal active，不push/安装/统计综合。
+
+## 2026-11-04 R补项：review1.1更正全生命周期
+
+- B3后完成度审计复开R缺口，隔离owner新增专用review_corrections helper、显式init API/CLI；默认1.0严格形状和输出字节保留。固定前驱闭包/16级预算/同逻辑对象/实际物理变化，新accept显式本地与跨版supersedes，新mapping另接受，1.1人工receipt绑定当前inputfp，不继承批准。
+- R2 correction字段/lineage重派生；更正仅指定mapping，不能借fresh第二mapping改另一观测。metadata/ID改名不算科学revision。B1/B3生产未改，旧源+新源显式own-job pins、仅当前candidate索引及base/provisional视图保留。
+- 合成source→reading→candidate mean10→12，保留old/proposal0/field-only0/new/JSON/CSV/human空视图七产品，root新实现重放并独立核10/12。H0/analysisfalse；未制造真实论文错误或人类批准。
+- 首轮20测试/433全量/spec PASS后，quality独立发现ref额外标签noop bypass与真实第二quote occurrence误拒。保留CHANGES_REQUIRED/原冻结/失败；只helper/test最小修复，用resolver真实键+实际quote offsets，新增反向控制。最终22新增、owner435 OK192.340s；root435 OK192.870s、22-S OK30.477s无skip，skill检查通过。
+- 独立spec fixed22+五新增探针PASS，quality fixed22+两原缺陷+五corner PASS；两次冻结/报告不覆盖。八file在最终验证窗口一致，root仅任务进度文档更新；923历史/33冻结/145原准备来源/六项十篇准备streamSHA无差异。
+- 本批主题 feat: close correction lifecycle with scoped revision provenance；工程R补项关闭，连续goal仍active。接十篇实际source-first jobs，再B4分批预测冻结/评价器/材料包及B5/F；正式H/独立数值参考pending，不push/install/统计综合。

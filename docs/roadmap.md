@@ -39,3 +39,5 @@ P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](.
 - 根据真实需要增加其他格式/数据库连接和安装发布；不默认push、部署或修改全局skill。
 
 2026-11-04当前执行：B3汇总软件413全量/17 no-site及双审通过，四任务汇总281文件真move/offline通过；[验收](validation/2026-11-04-v3.4-b3-collection.md)。R完成度审计发现更正全生命周期缺证据，先补[更正批次](superpowers/plans/2026-11-04-r-correction-completion.md)，再核心十篇、B4评价器和B5最终验收。连续goal active，H pending。
+
+更正补项后续验收：review1.1同对象新候选→显式旧决定引用→新accept/mapping→物化/导出闭环工程通过；435全量/22 no-site及独立增量双审通过，原quality两缺陷和失败保留。见[验收](validation/2026-11-04-r-correction-lifecycle.md)。继续十篇实际run、B4、B5/F，不关闭连续goal。

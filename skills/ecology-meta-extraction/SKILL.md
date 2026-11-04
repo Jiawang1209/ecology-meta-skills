@@ -25,6 +25,8 @@ Use `supplement_candidates.py init/validate/compare` for a separate candidate le
 
 Read [reviewed datasets](references/reviewed-datasets.md) when checking existing candidates, recording acceptance/defer/rejection/corrections, or preparing a new data version. Use `review_decisions.py init/record/validate/status`; accept a field and its mapping independently. AI source checks remain AI declarations. Actual human confirmation needs an actual external researcher record with explicit scope; permission to develop software is not approval of scientific values.
 
+For a source-backed correction of a previously accepted field, use explicit `review_decisions.py init-correction` with the old current decision and new candidate references described in the reviewed-dataset reference. The new ledger starts unreviewed; propose first, then explicitly supersede the old claim in a fresh field accept and separately accept its new mapping. Preserve the complete predecessor graph; human records in review 1.1 must bind the current input fingerprint.
+
 Use `reviewed_dataset.py materialize/validate/export` for self-contained provisional versions and field exports. Preserve stale/unknown context, experimental units and count tiers; never turn approval into a new statistical identity. Check `inputs_verified`, not only process exit status. Inspect field origins, blocked/proposed rows and lineage. A human_confirmed field view may correctly be empty; coverage still includes all provisional candidates. Keep original data/issues/reviews and every prior decision, and require explicit rebind for a changed target. New values remain analysis_ready=false and are not an independent reference for checking themselves.
 
 ## Figure tasks (V2)

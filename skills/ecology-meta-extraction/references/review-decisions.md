@@ -1,4 +1,4 @@
-# Review decisions 1.0（V3.2 R0契约）
+# Review decisions 1.0 / 显式 correction 1.1
 
 状态：R1账本和R2数据版本/导出已实现并完成工程复核。依赖V3.1 candidate/reading与target内容指纹；真实人审及科学gate不自动完成。
 
@@ -75,3 +75,34 @@ candidate Decimal串保留原token。写V1数值时要求有限且Decimal(str(co
 R2 CLI为`reviewed_dataset.py materialize REVIEW --out NEWDIR`、`validate NEWDIR/reviewed.json`和`export REVIEWED --format json|csv --mode provisional|human_confirmed --out NEWDIR`。
 human模式的fields只含有声明记录的字段；coverage仍报告全部候选，不能把其中applied总数当成人审数。无实际human时字段视图为空而资料/待核清单保留。
 n兼容别名同时受自身与analysed_n的来源分类约束，不能把研究者解释/图估计经旧schema1.0 n写成作者reported；旧1.0 n未被新的计数审批覆盖时按原样保留。
+
+
+## 显式数值更正 revision（review 1.1）
+
+默认 `init_review(candidates, linkage, out)` / CLI `init` 继续创建严格1.0账本。1.0的旧proposal仅记录延期，不构成跨候选版本更正。新候选/来源版本需要显式入口：
+
+```bash
+python3 <skill-dir>/scripts/review_decisions.py init-correction NEW_CANDIDATES --linkage NEW_LINKAGE --predecessor OLD_REVIEW --correction SPEC_JSON --out NEW_DIRECTORY
+```
+
+Python入口为 `init_correction_review(candidates, linkage, predecessor_review, correction, out)`；correction可为对象或JSON路径。每个1.1账本只绑定一个逻辑字段。SPEC精确包含：
+
+- `predecessor`：固定 `path="predecessor/review.json"`、旧manifest文件 `sha256`、`head_sha256`、`input_fingerprint`。
+- `old_claim`：当前accepted字段的 `decision_id`、精确 `event_sha256`、三键 `subject`、该字段旧 `mapping_id`。
+- `new_claim`：新字段的三键 `subject` 与新 `mapping_id`。subject的 `field` 非空、`mapping_id=null`，关联ID单独填写。
+
+必须从实际旧账本与事件读取这些值，不填示例占位值。`inputs.correction`保存SPEC；原五项inputs与七项顶层字段不变。完整父manifest、输入、事件、history、researcher records按原字节保留在固定 `predecessor/` 内，全部进入本次 `inputs.files` 与fingerprint。parent可为已验证1.0或1.1；最多16个ancestor，重复fingerprint、超深、软链、路径穿越和不完整/额外parent closure拒绝。record/status/validate按保存版本处理，未知版本拒绝。
+
+两端分别重放候选、来源和linked mapping，并比较paper_id、article SHA、规范DOI、field、绑定study/observation/comparison/timepoint/group，以及candidate/target/mapping明确声明的context/strata值与status。不同candidate ID可以指向同一逻辑字段；同名ID不能证明身份。必须是不同候选artifact SHA，且该字段value/token/所用evidence/source至少一项实际变化；只改description或review状态不能充当revision。仅重命名evidence/reading/source label也不算变化；证据按物理来源SHA、实际locator/quote及token span比较。目标可显式换版，但不刷新旧pin、不继承批准。
+
+新账本所有subjects均unreviewed，旧events只作provenance。更正字段的首事件必须为 `propose_correction`，本地 `supersedes_decision_id=null`；proposal精确三键：
+
+- `description`：实际更正说明。
+- `old_decision`：完整 `{predecessor, old_claim}`，逐项等于保存SPEC。
+- `new_candidate`：`{candidate_sha256, input_fingerprint, new_claim}`，绑定本次候选pin与完整新主张。
+
+proposal仍为deferred、0 applied。新accept必须显式 `supersedes_decision_id` 指向同subject当前proposal/defer/reject，并携带 `supersedes_decision_ref={predecessor,old_claim}`。经历defer/reject后仍须存在本地有效同subject proposal历史。缺引用、错误旧head/input/event SHA、新candidate pin、绕过proposal、跨subject/跨版本借用ref均拒绝。其他subjects不能携带此跨版本ref。
+
+新mapping必须另行fresh accept；旧mapping状态、actor与human确认不继承。更正字段仅可对new_claim指定mapping应用；其他mapping即使fresh accepted也不能借用这次更正accept。其他非更正字段按原流程处理。1.1所有human外部record除原actor_id/subject/action/reason外必须精确绑定本次input_fingerprint；旧receipt不能批准同名candidate的新值。记录仍只验证声明，不能认证真人身份；synthetic测试不能当真人确认。
+
+父来源或新来源过期时整条新review stale，record/materialize/export拒绝；恢复确切原字节可恢复重放，不改变任何pin/head。完整移动整个包可离线重放，不需原路径。

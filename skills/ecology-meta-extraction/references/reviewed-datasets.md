@@ -102,3 +102,14 @@ human_confirmed只保留字段及相应mapping都有researcher_record声明的�
 R1/R2可直接消费显式candidate1.1的strict content1.1→reading1.1链；原1.0 artifact仍按旧规则重放。表格reported numeric必须先通过完整格token、物理type与local角色校验，并显式声明canonical value_origin；无origin的新候选不能借用legacy_B3 author_direct缺省。原R2版本与派生规则未变，不需重写旧dataset。
 
 CSV/TSV的record/physical_cell及XLSX实际sheet_id/cell/value_source经generic v1_evidence原样写入locator，只有PDF引用才带page。研究者解释/图估计保持sidecar。真实附件只有raw plot时，可accept其central来源转录并记录excluded/unresolved mapping，物化正确输出0 applied；这不是缺少实现，也不代表paper科学排除。没有真正人工确认时human字段仍为空。
+
+
+## 已有字段的真实新值更正（review 1.1）
+
+用[显式更正契约](review-decisions.md#显式数值更正-revisionreview-11)的 `init-correction` 建立新账本；不要改旧snapshot、把新fingerprint塞回旧账本，或把description-only proposal当作完成更正。
+
+按新来源录入候选，再引用旧current accepted字段事件和新候选pin：`propose_correction` → fresh字段accept（带本地supersedes与完整旧ref）→ fresh mapping accept → `materialize` → `export`。proposal或仅字段accept仍0 applied；新数字仅取本次candidate，并继续经过author_direct、角色、保值转换及双accept gates。跨版本ref只绑定指定逻辑字段和mapping；其他mapping的fresh accept不能扩大更正范围。
+
+1.1的对应field row与lineage包含 `correction={accept_decision_id,supersedes_decision_ref,new_candidate}`，记录实际新accept ID、完整旧ref和当前候选SHA/input fingerprint/new_claim。未accept时accept_decision_id为null；这些元数据本身不会批准字段。validator从保留review重新派生，不能靠重写sidecar及自hash伪造。1.0输出不添加这些字段；reviewed_version仍1.0，由保存的review_version区分决定语义。
+
+完整parent graph随review复制到物化/导出包。B1 typed reviewed接收时，own-job source_pins必须显式包含新旧所有consumed sources；遗漏旧asset、只pin新asset或借用别job来源均拒绝。B3只索引当前候选；父候选保留为history，不增加观测。base/provisional仍是两个视图，不代表两个独立实验；correction ref随字段与lineage保留，human/identity/analysis资格不升级。

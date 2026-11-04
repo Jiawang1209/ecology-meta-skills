@@ -151,6 +151,12 @@ def _derive(review_path):
                          context_assurance='literal_declared_only_not_scientifically_validated',comparison=copy.deepcopy(match),
                          status='proposed',blocked_reasons=[],applied_value=None,human_confirmed=False,
                          identity_assurance='declared_only_not_authenticated',analysis_ready=False)
+                correction_scope=ledger['review_version']=='1.1' and fs['subject']==ledger['inputs']['correction']['new_claim']['subject']
+                correction_mapping=ledger['inputs']['correction']['new_claim']['mapping_id'] if correction_scope else None
+                if correction_scope and mid==correction_mapping:
+                    import review_corrections
+                    row['correction']=dict(accept_decision_id=fs['decision_id'] if fs['state']=='accepted' else None,
+                                           supersedes_decision_ref=review_corrections.old_ref(ledger['inputs']['correction']),new_candidate=review_corrections.new_ref(ledger))
                 if name in candidates.COUNT_FIELDS:
                     row.update(count_unit=field.get('count_unit'),scope=field.get('scope'))
                 if origin_dependency is not None:
@@ -159,6 +165,7 @@ def _derive(review_path):
                     row['blocked_reasons']=['Field decision is '+fs['state']]
                 else:
                     reasons=row['blocked_reasons']
+                    if correction_scope and mid!=correction_mapping:reasons.append('Correction field acceptance is limited to its explicitly bound mapping')
                     if not obs:reasons.append('Requires explicitly linked existing observation')
                     if not ms or ms['state']!='accepted':reasons.append('Corresponding mapping is not accepted')
                     if name not in ('mean','sd','se','analysed_n','n'):reasons.append('Field retained in sidecar; V1 application unsupported')
@@ -231,6 +238,8 @@ def _derive(review_path):
                  new_target_content_sha256=candidates.target_content_sha256(provisional),
                  rebind_required=True,rebind_policy='Explicit new target/review revision; original mapping and decisions remain pinned to parent',
                  analysis_ready=False,changes=[copy.deepcopy(r) for r in rows if r['status']=='applied'])
+    if ledger['review_version']=='1.1':
+        lineage['correction']=copy.deepcopy(next(r['correction'] for r in rows if 'correction' in r))
     return dict(fields=rows,base=base,provisional=provisional,lineage=lineage)
 
 

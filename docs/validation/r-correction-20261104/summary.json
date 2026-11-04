@@ -1,0 +1,52 @@
+{
+  "schema_version": "r-correction-validation/1",
+  "date": "2026-11-04",
+  "engineering_status": "passed",
+  "review_version": "1.1_explicit_correction",
+  "default_review_version": "1.0_unchanged",
+  "new_synthetic_tests": 22,
+  "root_full": {
+    "count": 435,
+    "seconds": 192.87,
+    "result": "OK"
+  },
+  "root_no_site_focused": {
+    "count": 22,
+    "seconds": 30.477,
+    "skipped": 0,
+    "result": "OK"
+  },
+  "owner_full": {
+    "count": 435,
+    "seconds": 192.34,
+    "result": "OK"
+  },
+  "spec_review": "PASS",
+  "quality_review": "PASS",
+  "quality_findings_resolved": [
+    "Q1_metadata_only_ref_change",
+    "Q2_real_quote_occurrence_change"
+  ],
+  "prior_failed_evidence_preserved": true,
+  "synthetic_lifecycle": {
+    "old_value": 10,
+    "new_value": 12,
+    "products_replayed": 7,
+    "proposal_applied_fields": 0,
+    "field_only_applied_fields": 0,
+    "human_published_fields": 0,
+    "scientific_validation": false
+  },
+  "scope": {
+    "same_article_sha256": true,
+    "corrected_field_count_per_ledger": 1,
+    "maximum_predecessor_depth": 16,
+    "mapping_scoped": true,
+    "old_approval_inherited": false
+  },
+  "human_reference": "absent",
+  "scientific_numeric_accuracy": null,
+  "scientific_status": "pending_human",
+  "analysis_ready": false,
+  "continuous_goal": "active"
+}
