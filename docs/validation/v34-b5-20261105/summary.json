@@ -1,0 +1,218 @@
+{
+  "schema_version": "v34-b5-final-validation/1",
+  "engineering_status": "end_to_end_engineering_passed",
+  "implementation_commit": "cdddfe21c00578f16eb7ea22e34f825e8841effa",
+  "inputs": {
+    "synthetic": true,
+    "real_research": false,
+    "invented_papers": 2,
+    "fixed_raw_protocol_files": 11,
+    "trusted_tool_files_per_version": 47,
+    "expected_answers_supplied": false,
+    "human_reference_supplied": false
+  },
+  "execution": {
+    "mode": "serial",
+    "agent_id": "/root/b5_forward_reader",
+    "native_readers": 1,
+    "spawned_agents": 0,
+    "provider": "unknown",
+    "model_version": "unknown",
+    "interpreter": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "python_version": "3.9.6 (default, Jan  9 2026, 11:03:41) \n[Clang 17.0.0 (clang-1700.6.4.2)]"
+  },
+  "first_valid_notes": {
+    "alpha": 19,
+    "beta": 15,
+    "total": 34,
+    "AI_unreviewed": true,
+    "immutable": true,
+    "physical_quote_spans_checked": 34,
+    "source_alignment_is_not_numeric_gold": true
+  },
+  "attempts": [
+    {
+      "version": "v001",
+      "status": "partial_B4C_contract_gap",
+      "preserved": true
+    },
+    {
+      "version": "v002",
+      "status": "partial_EvaluationReceipt_replay_gap",
+      "preserved": true
+    },
+    {
+      "version": "v003",
+      "status": "end_to_end_engineering_passed",
+      "new_extraction_report_or_kits": false,
+      "new_move_event": false
+    }
+  ],
+  "validations": {
+    "b1": {
+      "public_cli": [
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-tools-v003/skills/ecology-meta-extraction/scripts/batch_jobs.py",
+        "validate",
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-run-v001/relocated/artifacts/b1-run"
+      ],
+      "validated": true,
+      "exit_code": 0,
+      "schema_version": null,
+      "elapsed_seconds": 0.738778083,
+      "known_python_children": 2,
+      "analysis_ready": false
+    },
+    "b3": {
+      "public_cli": [
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-tools-v003/skills/ecology-meta-extraction/scripts/batch_collection.py",
+        "validate",
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-run-v001/relocated/artifacts/b3-collection"
+      ],
+      "validated": true,
+      "exit_code": 0,
+      "schema_version": "batch-collection/1",
+      "elapsed_seconds": 1.46621875,
+      "known_python_children": 2,
+      "analysis_ready": false
+    },
+    "prediction": {
+      "public_cli": [
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-tools-v003/benchmarks/evaluate_extraction.py",
+        "validate",
+        "--predictions",
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-run-v001/relocated/artifacts/prediction/predictions.json",
+        "--predictions-sha256",
+        "d9d5786598620d823e10fc2c891656d47256d3c57b2f0412f1fc911e1814e3c2"
+      ],
+      "validated": true,
+      "exit_code": 0,
+      "schema_version": "predictions/1",
+      "elapsed_seconds": 0.970332417,
+      "known_python_children": 2,
+      "analysis_ready": false
+    },
+    "evaluation": {
+      "public_cli": [
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-tools-v003/benchmarks/evaluate_extraction.py",
+        "validate-evaluation",
+        "--report",
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-run-v001/relocated/artifacts/evaluation/evaluation.json",
+        "--report-sha256",
+        "27f776ac2d593c8f3b5fffadce311f595de70ca8bc133a6a90a0307f3600a0e5"
+      ],
+      "validated": true,
+      "exit_code": 0,
+      "schema_version": "extraction-evaluation/1",
+      "elapsed_seconds": 1.196135417,
+      "known_python_children": 2,
+      "analysis_ready": false
+    },
+    "source-first": {
+      "public_cli": [
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-tools-v003/benchmarks/evaluate_extraction.py",
+        "validate-kit",
+        "--kit",
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-continuation-v002/reader-delivery/source-first/kit.json",
+        "--kit-sha256",
+        "b544b7684937ff377b0a7979c177899742f944351a40ad5122bb8ca804449197"
+      ],
+      "validated": true,
+      "exit_code": 0,
+      "schema_version": "annotation-kit/1",
+      "elapsed_seconds": 0.23781525000000003,
+      "known_python_children": 0,
+      "analysis_ready": false
+    },
+    "assisted": {
+      "public_cli": [
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-tools-v003/benchmarks/evaluate_extraction.py",
+        "validate-kit",
+        "--kit",
+        "/Users/liuyue/Desktop/Github_repos/meta-skills/work/v3-finish-20261104/b5-forward-continuation-v002/reader-delivery/assisted/kit.json",
+        "--kit-sha256",
+        "b32373395e3fd41f6b459de8dc1ab894df1525ac1c27db0e11da6e3a100ba097"
+      ],
+      "validated": true,
+      "exit_code": 0,
+      "schema_version": "annotation-kit/1",
+      "elapsed_seconds": 1.0112597499999998,
+      "known_python_children": 2,
+      "analysis_ready": false
+    }
+  },
+  "known_current_trusted_children": 10,
+  "all_calls_and_known_children_guarded": true,
+  "guard_scope": "Each call permits its own closed old subtree after explicit receipt preload; other old source/tool data paths denied; Python socket and known child instrumentation; not an OS sandbox or independent native transcript attestation.",
+  "original_evaluation": {
+    "sha256": "27f776ac2d593c8f3b5fffadce311f595de70ca8bc133a6a90a0307f3600a0e5",
+    "bytes": 120988,
+    "files": 238,
+    "unchanged": true
+  },
+  "existing_moved_kits": {
+    "source-first": {
+      "files": 12,
+      "bytes": 19423,
+      "unchanged_from_first_move": true,
+      "old_creation_path_absent": true,
+      "new_move_performed_v003": false
+    },
+    "assisted": {
+      "files": 212,
+      "bytes": 3665036,
+      "unchanged_from_first_move": true,
+      "old_creation_path_absent": true,
+      "new_move_performed_v003": false
+    }
+  },
+  "original_artifact_move": {
+    "files": 804,
+    "bytes": 14492470,
+    "old_root_absent": true
+  },
+  "preserved_roots": {
+    "v001": {
+      "files": 848,
+      "bytes": 15754633,
+      "unchanged": true
+    },
+    "v002": {
+      "files": 255,
+      "bytes": 5160430,
+      "unchanged": true
+    },
+    "fixed11": {
+      "files": 11,
+      "bytes": 20478,
+      "unchanged": true
+    },
+    "tools_v001": {
+      "files": 47,
+      "bytes": 928231,
+      "unchanged": true
+    },
+    "tools_v002": {
+      "files": 47,
+      "bytes": 950148,
+      "unchanged": true
+    },
+    "tools_v003": {
+      "files": 47,
+      "bytes": 974271,
+      "unchanged": true
+    }
+  },
+  "original_scientific_metric_objects": 180,
+  "scientific_values": null,
+  "metrics_status": "not_evaluable",
+  "scientific_status": "pending_human",
+  "analysis_ready": false,
+  "completed_human_reference_created": false,
+  "independent_overall_evidence": "PASS_engineering_implementation_runtime_evidence",
+  "limitations": [
+    "Synthetic forward use is engineering/usability evidence, not real-paper scientific accuracy.",
+    "Two alpha absence locators point to headers rather than individual blank analysed_n cells; explicit design_n lexemes remain conservative structured unknowns. First drafts were not rewritten.",
+    "An original mistyped nonexistent path search returned no data and is retained; perfect path-attempt isolation is not claimed.",
+    "Compatible interpreters/readers remain external; saved payload code is never replay authority."
+  ]
+}

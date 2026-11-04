@@ -338,3 +338,6 @@
 
 
 2026-11-05 B4C.2：v002双材料包12/212交付通过，原V1评价报告因creator-local current名称变legacyC423而重放失败；两轮部分结果/848+255树/首稿原样保留。新增完整已注册创建者+物理文件闭包+对应输入身份授权的有限V1别名，未知/混合/错误创建者拒绝，普通无别名inert历史语义/V2不变；onlyvalidate_evaluation AST变，8guards不变。F7whole113/47blob、old469不变=582/13当前pin/14显式tuple核验。root552 OK473.693s0skip；552-S OK414.121s46Pillow skip，SPEC/QUALITY/最终源码PASS。原同SHA238文件报告当前guardedCLI2children通过；旧581/592/617/618最终代码重放及6154保护paths不变。见[验收](validation/2026-11-05-v3.4-b4c2-v1-replay.md)。继续v003只读独立验收及F最终证据/记录/提交；goal active/Hpending，不改首稿/报告骗过测试，不push/install/deploy。
+
+
+2026-11-05 V3工程终验完成：实现cdddfe21，R0–R4/review1.1、D0–D4/D1.5/D2.5、B0–B5及F全部工程证据通过。552全量OK473.693s0skip；552-S OK414.121s46Pillow skips；最终独立SOURCE/EVIDENCE PASS，无已知源码/运行缺口。B5v003六条当前CLI/10可信子进程通过，原238文件报告同SHA/120988B、两轮部分结果/首稿/12+212空白kits未改；34scopes6219paths保护零差异。真实十篇9partial/1needs_input/815未审notes/0typed/0canonical/Hpending保留，软件通过不升级科学准确性。见[最终验收](validation/2026-11-05-v3-final-engineering.md)及[B5](validation/2026-11-05-v3.4-b5-independent-use.md)。最终记录本地提交后关闭native工程goal；不push/install/deploy/外部发送/统计综合。

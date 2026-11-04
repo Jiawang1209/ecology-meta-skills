@@ -1,0 +1,108 @@
+{
+  "schema_version": "v3-final-engineering-validation/1",
+  "engineering_status": "complete",
+  "implementation_commit": "cdddfe21c00578f16eb7ea22e34f825e8841effa",
+  "records_commit": "See Git history of this final report; runtime code is unchanged by the records commit.",
+  "goal_scope": [
+    "V3.2_R0_R4_and_review1.1_correction",
+    "V3.3_D0_D4_with_D1.5_D2.5",
+    "V3.4_B0_B5_with_B4A_B4B0_B4B1_B4B2_B4C_C1_C2",
+    "F_final_engineering_evidence"
+  ],
+  "full_regression": {
+    "tests": 552,
+    "seconds": 473.693,
+    "skipped": 0,
+    "result": "OK"
+  },
+  "full_no_site": {
+    "tests": 552,
+    "seconds": 414.121,
+    "skipped": 46,
+    "skip_reason": "Pillow image functionality",
+    "result": "OK"
+  },
+  "runs_concurrent_not_controlled_performance_benchmark": true,
+  "source_review": "PASS_bounded_source_requirements_integration_C2",
+  "final_independent_evidence": "PASS_engineering_implementation_runtime_evidence",
+  "requirements_audited": 24,
+  "original_named_tests_retained": 61,
+  "C1_new_tests_retained": 5,
+  "C2_new_tests_retained": 10,
+  "historical_git_inventory_entries": 582,
+  "current_instruction_pins": 13,
+  "current_known_legacy_replays": {
+    "prediction_files": 581,
+    "collection_files": 592,
+    "old_B1_report_files": 617,
+    "old_B2_report_files": 618,
+    "original_synthetic_B5_report_files": 238,
+    "trusted_current_CLI": true,
+    "all_original_pins_unchanged": true
+  },
+  "actual_corpus": {
+    "real_paper_jobs": 10,
+    "declared_dev": 5,
+    "declared_heldout": 5,
+    "traceable_current_results": 10,
+    "partial_jobs": 9,
+    "needs_input_jobs": 1,
+    "AI_unreviewed_notes": 815,
+    "typed_candidates": 0,
+    "canonical_observations": 0,
+    "source_pins": 20,
+    "physical_complete": 19,
+    "physical_scope_partial_DOCX": 1,
+    "declared_unacquired_materials": 48,
+    "historical_inaccessible_materials": 2,
+    "material_completeness": "unknown",
+    "independence_certified": false,
+    "scientific_accuracy_validated": false
+  },
+  "actual_ten_paper_kits": {
+    "source_first_files": 36,
+    "assisted_files": 617,
+    "source_pins_each": 20,
+    "protocol_revisions_each": 10,
+    "blank_not_references": true,
+    "truly_moved": true
+  },
+  "independent_forward": {
+    "synthetic_papers": 2,
+    "serial_native_readers": 1,
+    "first_draft_AI_unreviewed_notes": 34,
+    "v001_v002_partial_records_preserved": true,
+    "v003_six_current_CLI_calls_passed": true,
+    "v003_known_current_children": 10,
+    "original_evaluation_unchanged": true,
+    "kits_files": [
+      12,
+      212
+    ],
+    "no_new_output_replacement_or_move_claim_v003": true
+  },
+  "final_preservation": {
+    "scopes": 34,
+    "unique_paths_stream_hashed": 6219,
+    "differences": 0,
+    "counts_overlap_and_are_not_scientific_samples": true
+  },
+  "scientific_status": "pending_human_not_evaluable",
+  "analysis_ready": false,
+  "actual_human_positive_test": "not_run_no_authentic_external_inputs",
+  "external_pending": [
+    "formal_researcher_protocol_and_scope_approval",
+    "source_bound_actual_human_reference_annotation_and_adjudication",
+    "compatible_R3_same_target_independent_numeric_reference",
+    "experiment_family_and_sampling_unit_review",
+    "actual_primary_summary_and_graph_scientific_validation",
+    "missing_material_acquisition_or_explicit_researcher_scope_decision"
+  ],
+  "out_of_scope": [
+    "automatic_effect_size_or_variance_conversion",
+    "statistical_meta_analysis_models",
+    "push_release_deploy_global_install_external_sending"
+  ],
+  "reference_labels_or_approvals_fabricated": false,
+  "original_data_first_drafts_failures_rewritten": false
+}
