@@ -34,6 +34,22 @@ PDF依赖已装pdfinfo/pdftotext（Poppler）；封面算物理p1，每页保存
 验证要看validated和逐节点replay_verified。缺工具、读取错误或后端版本变化不能标成validated=true；DOCX独立工作。
 同版本重放核对原文/结构；不同版本的布局差异需要保留旧快照另建新版本，不能改quote只为通过匹配。
 
+### 读取版本与显式选项（V3.3 D0）
+
+不指定版本的API/CLI保持reading_version=1.0，继续冻结DOCX/PDF及CSV/TSV/XLSX的unsupported记录，旧limits和后端不变。
+新1.1必须显式选择，输出固定每格式format_readers标识及完整reader_options，验证时按记录的reader版本重放；旧unsupported后端不会因后续增加格式读取而改变。
+
+```bash
+python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.json --reading-version 1.1 --out work/readings-11
+python3 <skill-dir>/scripts/supplement_contents.py read work/contents/contents.json --reading-version 1.1 --reader-options '{"csv":{"delimiter":";"}}' --out work/readings-11-semicolon
+```
+
+D0只建立版本分发：1.1的CSV/TSV/XLSX仍固定unimplemented@1.0，不能把unsupported验证成功当作已读到单元格；实际CSV/XLSX读取在后续D1/D2实现。
+选项对象只接受csv/tsv/xlsx，CSV默认逗号、TSV默认TAB，UTF-8及可选BOM固定为encoding=utf-8-sig，XLSX选项暂为空对象。
+其他单字符分隔符必须显式指定并保存；不自动猜测，拒绝换行、NUL、双引号、未知编码/版本/选项。非UTF8、XLS/XLSM和加密格式不升级旧inventory识别，也不执行宏或公式。
+原文件、读者选项和后端共同构成读取条件；不同选项应创建新目录。重放不接受不完整配置或未知reader/backend。
+此阶段candidate1.0仍仅消费reading1.0；尚未增加表格候选locator，不能直接将1.1送入旧候选流程。
+
 ## 3. 原文约束候选
 
 ```bash

@@ -2,6 +2,7 @@
 """Offline supplement member inventory and source-replay verification."""
 
 import argparse
+import json
 from pathlib import Path
 import sys
 
@@ -22,6 +23,8 @@ def main():
     command = sub.add_parser('read')
     command.add_argument('contents', type=Path)
     command.add_argument('--out', type=Path, required=True)
+    command.add_argument('--reading-version', choices=('1.0', '1.1'), default='1.0')
+    command.add_argument('--reader-options', type=json.loads, help='Explicit JSON object, reading 1.1 only')
     command = sub.add_parser('validate-readings')
     command.add_argument('readings', type=Path)
     args = parser.parse_args()
@@ -31,7 +34,7 @@ def main():
             data = validate(path)
             print(str(path)+': '+str(len(data['nodes']))+' verified inventory nodes; documents remain unread.')
         elif args.command == 'read':
-            path = read_contents(args.contents, args.out)
+            path = read_contents(args.contents, args.out, reading_version=args.reading_version, reader_options=args.reader_options)
             print(str(path)+': portable physical attachment readings; scientific classification not performed.')
         elif args.command == 'validate-readings':
             report = validate_readings(args.readings)

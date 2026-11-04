@@ -138,3 +138,12 @@
 - 保留首轮record缺parent_head失败；指南补显式当前head，准确列record仅自动补ID/时间/input fingerprint/空supersedes。无真人记录、无自动分析放行。
 - 完成SKILL、指南、README、路线、公开验收与仅元信息/计数/hash的summary；原923保护文件SHA未变。完整原文/失败/初稿留work，不把第三方论文内容提交公开仓库。
 - 本批提交主题`feat: validate and document portable review closure`；V3.2工程完成后直接V3.3 D0，不关闭连续goal。人工科学H/独立数值not_evaluable单独保留。
+
+## 2026-11-04 D0：冻结旧读取与显式新版本
+
+- 根基线23f7b7f；d0_implementer隔离树从7ed6cb6实现5文件，root仅集成指定文件。默认API/CLI仍reading1.0；旧dispatch、六键limits和DOCX/PDF backend原样，真实两篇重新生成与原快照逐字节一致。
+- 显式reading1.1保存每格式backend ID及完整reader options；D0 CSV/TSV/XLSX固定unimplemented@1.0。后续新增实际reader ID，不改变已生成的unsupported快照；新预算也按backend记录，不扩旧完整limits。
+- 7新增tests含版本/options/缓存变更/移根/CLI等RED→GREEN。发现candidate1.0会因底层扩大支持而静默消费1.1，补先失败测试和显式版本guard；D3才实现candidate1.1。
+- b4_spec_review与随后b4_quality_review独立PASS。根249 tests OK80.815s；owner基线243 OK87.984s及no-site243 OK54.121s skip46，不将owner基线数量当root全量。reader SHA d6f61182a46d0fddf5e3eb6d489061e6986e4ba2ffa8bbd9f22956d315b37e24。
+- 两篇实际新快照移根重放成功、55原输入未变；根原923保护文件未变、5文件hash与owner/双审一致。CSV/XLSX在本批仍未读取，不推断科学含义。
+- 日志/审查/真实字节对比为work/v3-finish-20261104/d0-*。本批主题`feat: version attachment reading without changing legacy replay`；提交后直接D1实际CSV/TSV读取。

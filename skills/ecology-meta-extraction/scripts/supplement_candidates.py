@@ -100,6 +100,8 @@ def _reading(path):
     if not report['validated']:
         raise ValueError('B2 source/text/backend replay is not validated')
     data = load(path)
+    if data.get('reading_version') != '1.0':
+        raise ValueError('candidate 1.0 requires reading 1.0; new readings need a versioned candidate adapter')
     return data, report
 
 
