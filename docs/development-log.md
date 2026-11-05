@@ -443,3 +443,14 @@ L0b收尾：初稿三SHA在SPEC/QUALITY/最终full窗口相同，无源码修复
 L0b已以57c6c9c本地提交、698全量/双审验收后，root提升K0 draft002为[正式计划](superpowers/plans/2026-11-05-local-library-compatibility.md)。独立planreview001提前发现ignored外置基线依赖、C423测试scope及F7历史14被新边污染；修正为可信固定Git producer自包含单测、registry+三tests四文件、历史projection与新16分开，review002 READY。原582/54/4与新增113/16/1、13instruction、TaskA先捕获原始V1、TaskD四条真迁根/currentchild/原件保护等门保留。
 
 矩阵为一次正常full、受影响compatibility/bundle的-S及四条guarded-S；生产若超literal-only须按实际风险扩验。K0尚未生成前置报告或修改core，先TaskA再放行owner。此批只更新6份计划/索引/记录，代码保持57c6c9c测试版本，不重复698慢测。首个root计划提升helper在执行前因stdin编码SyntaxError失败，工作树仍clean；失败另存l0b-evidence/root-plan-promotion-failure-001.log，改ASCII helper及apply_patch后成功，不改已提交代码。提交主题`docs: hand off reviewed whole-profile compatibility plan`；整体goal active，不push。
+
+
+## 2026-11-05 K0：有限完整前驱兼容实施
+
+- 起点30063d4，上一goal turn为有效开发/提交进展。root先执行TaskA：完整46runtime+evaluator对80347原字节核验后，当前受信fixture实际生成239文件合成V1，外置receipt SHA5653cc06639cbe707b833189034ecfa4871b9dd82272d4d9551f023cd239f997/114124B。清理原case后currentCLI0/1typedchild，原包与source不变；没有事后重造“变更前”基线。
+- 单一owner只改registry literal及三tests；582/54/4逐值保留，新增113/16/1成695/70/5，13instructions、其余32script、evaluator及所有imports/functions AST不变。root掌握shared docs/实物harness/提交，独立审查不改源。
+- 首RED的owned fixture目录冲突、有效RED后新增negative误用F7 registry组成合法完整F7的失败均保留；改为真实C423混合，未改生产。中间v006跨修正窗口exit99不当最终证据。最终v009 normal8 PASS35.743s、v010-S compatibility33 PASS120.443s、v011-S bundle7 PASS，均0skip/exit0/final4SHA一致，冻结v012/汇总v013。
+- root四条实物路线均ownedcopy→真正move：617真实V1/592collection/238原始合成V1/239preK0，当前CLI -B-S-I与每child-S，10/10/2/1共23个当前W验证child，网与旧源Pythonguard启用。原六source scopes/receipts完整pins前后一致；581/618只保护不称单独重放，原labels/SHA/bytes不重写。真实十篇科学状态不变。
+- 独立SPEC从Git/literal重导出、whole registry AST移除且仅移除本批metadata后与80347完整相同、15个有限行为probe、实物证据/最终4SHA均PASS。fresh QUALITY独立980组合/15完整库存负例、unknown inert端到端、23child与六原root/五外置receipt live pins全部PASS；探针自身失败版本不覆盖。root最终706全量525.310s/0skip通过，最终四SHA一致。验收：[K0记录](validation/2026-11-05-local-library-compatibility.md)。全部原始/首稿/失败保留，整体goal active，无push/安装/改网络配置。
+
+K0收尾：README/GOAL/路线/计划/验收同步，只stage唯一registry生产文件、三tests及root文档。本地提交主题`fix: preserve pre-local-reader whole artifact profiles`。L1a独立静态准备已指出旧unsupported PDF reader-plan兼容、固定二进制实际执行绑定及累积预算、新flat helper的bundle白名单、K0 parent同行冻结等约束；尚未执行PDF或reader改动。L1b本地ZIP与L2实际typed候选/复核仍必做，不把本批兼容成功提升为科学提取完成。

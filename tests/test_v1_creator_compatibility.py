@@ -16,7 +16,7 @@ import test_reference_evaluation as fixtures
 
 batch,evaluation=fixtures.batch,fixtures.evaluation
 ROOT=fixtures.archive.ROOT
-COMMITS={'b4b1':'1c67d33','b4b2':'623cfc4','c423':'4233c08a96db16dba0177518213a00d910d4aa7e','f7':'f7a426b912063b6203fd41a3322cbb2a085c23ce'}
+COMMITS={'b4b1':'1c67d33','b4b2':'623cfc4','c423':'4233c08a96db16dba0177518213a00d910d4aa7e','f7':'f7a426b912063b6203fd41a3322cbb2a085c23ce','k0-pre':'80347b920f494b78f829538af5b4a1f2658b9269'}
 
 
 def git_bytes(commit,path):
@@ -89,7 +89,7 @@ finally:case.doCleanups()
 
     def test_F7_inventories_preserve_all_prior_entries_and_match_immutable_git(self):
         import trusted_artifact_profiles as profiles
-        self.assertEqual(profiles.V1_CREATOR_PROFILES,tuple(('legacy-'+c+'-runtime','legacy-'+c+'-predictions') for c in ('b4b1','b4b2','c423','f7')))
+        self.assertEqual(profiles.V1_CREATOR_PROFILES,tuple(('legacy-'+c+'-runtime','legacy-'+c+'-predictions') for c in ('b4b1','b4b2','c423','f7','k0-pre')))
         old={}
         for node in ast.parse(git_bytes(COMMITS['f7'],'skills/ecology-meta-extraction/scripts/trusted_artifact_profiles.py')).body:
             if not isinstance(node,ast.Assign):continue
@@ -108,15 +108,21 @@ finally:case.doCleanups()
                 path=('skills/ecology-meta-extraction/'+pin['path'].removeprefix('runtime/skill/')) if kind=='runtime' else ('benchmarks/evaluate_extraction.py' if pin['path']=='toolchain/evaluate_extraction.py' else 'skills/ecology-meta-extraction/scripts/'+Path(pin['path']).name)
                 raw=git_bytes(COMMITS['f7'],path);self.assertEqual((pin['sha256'],pin['bytes']),(hashlib.sha256(raw).hexdigest(),len(raw)));unique.add(pin['sha256'])
         self.assertEqual(len(unique),47)
-        self.assertEqual(sum(len(p['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for p in group.values()),582)
+        self.assertEqual(sum(len(p['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for p in group.values()),695)
+        from test_k0_compatibility import profile_snapshot
+        baseline=profile_snapshot(COMMITS['k0-pre'])
+        self.assertEqual(sum(len(p['pins']) for group in ('LEGACY_RUNTIMES','LEGACY_ARCHIVES') for p in baseline[group].values()),582)
+        for group in ('LEGACY_RUNTIMES','LEGACY_ARCHIVES'):
+            for name,entry in baseline[group].items():self.assertEqual(entry,getattr(profiles,group)[name])
 
     def test_F7_pairs_derive_only_from_F7_supported_current_outer_mappings(self):
         import trusted_artifact_profiles as profiles
-        old={};exec(compile(git_bytes(COMMITS['f7'],'skills/ecology-meta-extraction/scripts/trusted_artifact_profiles.py'),'<immutable-f7-profiles>','exec'),old)
+        from test_k0_compatibility import profile_snapshot
+        old=profile_snapshot(COMMITS['f7'])
         expected={(('legacy-f7-runtime' if r=='current-runtime' else r),a.replace('current-','legacy-f7-'),p,c) for r,a,p,c in old['ALLOWED_PAIRS'] if a.startswith('current-')}
         for kind in ('collection','predictions'):
             expected.add(('legacy-f7-runtime','current-'+kind,profiles.POLICY if kind=='predictions' else 'batch-collection/1',profiles.DERIVATION if kind=='predictions' else profiles.COLLECTION_DERIVATION))
-        actual={p for p in profiles.ALLOWED_PAIRS if any(isinstance(v,str) and v.startswith('legacy-f7-') for v in p)}
+        actual={p for p in profiles.ALLOWED_PAIRS if p[1] in {'legacy-f7-collection','legacy-f7-predictions'} or (p[0]=='legacy-f7-runtime' and p[1] in {'current-collection','current-predictions'})}
         self.assertEqual(len(expected),14);self.assertEqual(actual,expected)
         for kind in ('collection','predictions'):
             policy=profiles.POLICY if kind=='predictions' else 'batch-collection/1';contract=profiles.DERIVATION if kind=='predictions' else profiles.COLLECTION_DERIVATION

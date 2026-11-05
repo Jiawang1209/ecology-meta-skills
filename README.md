@@ -26,6 +26,7 @@ GitHub Description：
 | S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；API已由S1a补齐，RIS/检索skill注册仍待S1b |
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
 | 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | L0a清点及L0b配对已验收；L0b为33专项/698全量与独立双审；PDF批任务/本地候选闭环仍待后续 |
+| K0 | 完整历史运行时/归档/创建者兼容登记 | 已验收：706全量、独立双审与四条实际迁根通过；尚未增加PDF读取器 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
@@ -329,7 +330,7 @@ A 完整发布包/CI 已完成；当前先推进本地清点/配对与 PDF/候�
 1000 条检索记录、1000 篇纳入论文和 1000 个独立实验分别统计。规模先做明确合成压测和小流量实际运行，人工科学门槛独立保留。
 见[新总计划](docs/superpowers/plans/2026-11-05-research-scale.md)、[设计](docs/superpowers/specs/2026-11-05-research-scale-design.md)和[当前 GOAL](GOAL.md)。
 
-用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a与L0a/L0b已验收，接着按[K0兼容计划](docs/superpowers/plans/2026-11-05-local-library-compatibility.md)登记完整旧版本，再PDF接入；搜索不是本地取数前置。
+用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a、L0a/L0b及K0已验收，见[K0结果](docs/validation/2026-11-05-local-library-compatibility.md)。接着L1a direct PDF、L1b本地ZIP/附件父子链、L2实际候选复核；搜索不是本地取数前置。
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
 当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。

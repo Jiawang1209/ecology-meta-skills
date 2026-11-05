@@ -1,6 +1,6 @@
 # K0 finite whole-profile compatibility Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Root promoted this independently reviewed plan after accepted L0b commit 57c6c9c438e1b9b4e7b73c616b43a22d116e569c. K0 is not yet implemented. Root assigns one source/test owner, then independent SPEC → QUALITY review. Root owns shared docs and commit. The L0b commit and plan-promotion gates are satisfied. Root must complete Task A before the owner changes registry code.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Root promoted this independently reviewed plan after accepted L0b commit 57c6c9c438e1b9b4e7b73c616b43a22d116e569c. K0 implementation has passed acceptance; see the completion record below. Root assigns one source/test owner, then independent SPEC → QUALITY review. Root owns shared docs and commit. The L0b commit and plan-promotion gates are satisfied. Root must complete Task A before the owner changes registry code.
 
 **Goal:** 在修改旧核心前，将已知80347b9完整实现登记为有限历史runtime/archive/creator身份，保住全部已有582历史条目、13instruction及原始V1标签，拒绝未知/混合授权。
 
@@ -10,7 +10,9 @@
 
 ---
 
-L0b acceptance: [validation](../../validation/2026-11-05-local-library-mapping.md), commit `57c6c9c438e1b9b4e7b73c616b43a22d116e569c`. Draft002 and independent review002 are READY; draft001/review001 remain preserved. K0 baseline capture, implementation and runtime acceptance are still pending.
+L0b acceptance: [validation](../../validation/2026-11-05-local-library-mapping.md), commit `57c6c9c438e1b9b4e7b73c616b43a22d116e569c`. Draft002 and independent review002 are READY; draft001/review001 remain preserved. K0 baseline capture, implementation and runtime acceptance have passed; original planning gates below are retained as the execution record.
+
+实施收尾：K0已通过8项normal、33项-S compatibility、7项-S bundle、706全量（525.310s/0skip）、独立SPEC/QUALITY和四条实物迁根/23当前child，见[验收](../../validation/2026-11-05-local-library-compatibility.md)。上方及下方待办语句保留编写时规划状态，执行事实以本收尾、验收和开发日志为准；下一L1a/L1b/L2尚未实施。
 
 ## 1. 前置、权限与确切边界
 

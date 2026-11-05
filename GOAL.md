@@ -12,7 +12,8 @@
 | S1b | 后续：受限RIS/独立检索SKILL注册/发布接入，在本地优先批次后继续 |
 | L0a | 工程完成：只读清点/预算/来源核验与迁根；43专项/665全量/双审通过；不是全文解析 |
 | L0b | 工程完成：显式配对/缺件冲突/独立包迁根，33专项/698全量及独立双审通过；1000独立合成文件只验证清点配对 |
-| K0/L1/L2 | 优先待实施：按[K0计划](docs/superpowers/plans/2026-11-05-local-library-compatibility.md)先完整历史兼容，再direct PDF/本地附件链、真实本地候选和复核导出 |
+| K0 | 工程完成：完整前驱登记及原件保护，8+33-S+7-S专项/706全量、独立双审、四实物迁根/23当前child通过；未新增reader |
+| L1a/L1b/L2 | 优先待实施：direct PDF、本地ZIP/附件父子链、真实本地候选和复核导出；PDF不等于全部L1完成 |
 | S2 | 待实施：非破坏重复候选、独立筛选决定/计数、到现有提取输入的显式桥接 |
 | Q0–Q2 | 待实施：项目/有界批次、持久队列/预算/积压/恢复/封存复核，1000 合成规模与有界实际 host 演示 |
 | B/C | 待实施：精简入口/按需加载、完整示例与历史兼容、可重复行为评测 |
@@ -23,7 +24,7 @@
 
 最新优先场景：**本地已有正文和附件文件夹**无需在线检索/DOI/下载历史即可进入只读清点、配对、解析、提取和复核；未知来源字段不伪造。S1a 收尾后优先 L0→K0→L1→L2，见[本地库设计](docs/superpowers/specs/2026-11-05-local-library-design.md)。保持当前 active goal，不重置已完成进度。
 
-S0 结果：[验收](docs/validation/2026-11-05-search-records.md)，583全量通过；S1a结果：[验收](docs/validation/2026-11-05-epmc-search.md)，622全量通过468.577s/0skip及实际1+30条metadata；旧失败/首稿保留。L0a结果：[验收](docs/validation/2026-11-05-local-library-inventory.md)，43专项/665全量476.552s/0skip与独立双审、4个真实PDF副本只读/迁根核验通过。L0b结果：[验收](docs/validation/2026-11-05-local-library-mapping.md)，33专项/698全量479.625s/0skip及独立双审、四文件迁根与缺件CLI/1000独立合成来源核验通过。接着K0兼容登记，再接PDF/本地typed闭环；整体goal active。
+S0 结果：[验收](docs/validation/2026-11-05-search-records.md)，583全量通过；S1a结果：[验收](docs/validation/2026-11-05-epmc-search.md)，622全量通过468.577s/0skip及实际1+30条metadata；旧失败/首稿保留。L0a结果：[验收](docs/validation/2026-11-05-local-library-inventory.md)，43专项/665全量476.552s/0skip与独立双审、4个真实PDF副本只读/迁根核验通过。L0b结果：[验收](docs/validation/2026-11-05-local-library-mapping.md)，33专项/698全量479.625s/0skip及独立双审、四文件迁根与缺件CLI/1000独立合成来源核验通过。K0结果：[验收](docs/validation/2026-11-05-local-library-compatibility.md)，706全量525.310s/0skip、8+33-S+7-S专项、独立双审及四条实物迁根/23当前child通过。接着L1a PDF、L1b本地ZIP父子链及L2实际typed闭环；整体goal active。
 
 规则：最多三个实际子 agent、独占目录/干净上下文、主端单写者；来源/协议固定，首稿封存后核对，assisted 与 source-first 独立读取分开。AI 不变成人工；无工具则诚实串行。保存检索失败、截断、未读、partial/needs_input 及全部旧产物。每批 RED→GREEN→SPEC→QUALITY→记录→本地 commit；不 push、Release、全局安装、改账号/网络配置或删除原研究资料。
 
