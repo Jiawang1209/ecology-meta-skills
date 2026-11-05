@@ -22,11 +22,12 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
-| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a与L0a/L0b已完成，继续兼容/PDF/候选及规模等批次；不声称已支持千篇真实提取 |
+| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a、L0a/L0b及K0已完成，L1a最终验收中；继续ZIP/候选及规模等批次 |
 | S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；API已由S1a补齐，RIS/检索skill注册仍待S1b |
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
-| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | L0a清点及L0b配对已验收；L0b为33专项/698全量与独立双审；PDF批任务/本地候选闭环仍待后续 |
+| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | L0a清点及L0b配对已验收；L1a物理PDF批任务最终验收中，ZIP和本地typed候选闭环继续 |
 | K0 | 完整历史运行时/归档/创建者兼容登记 | 已验收：706全量、独立双审与四条实际迁根通过；尚未增加PDF读取器 |
+| L1a | 本地正文/附件 PDF 的物理页与行读取、工具身份和预算绑定 | 工程验收通过：750普通全量/750无site全量（46可选Pillow skip）、新版实际迁根及独立SPEC/QUALITY PASS；见验收记录 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
@@ -54,18 +55,18 @@ V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版�
 ```
 
 V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
-内置 CLI 只管理、校验、导出提取记录，不是 PDF 解析器，也不是自动 meta 分析引擎。
+`extraction.py` 管理、校验、导出提取记录；direct-file 批任务的 PDF 文本读取由 L1a 接入 Poppler，保留物理页/行与原文证据。
 如果全文不可读，必须说明读到的范围。
 
 本地库目标流程：**只读清点 → 确认正文/附件关系 → 逐篇解析 → 目标取数 → 封存复核 → 新版本导出**。
 原目录保持不变，结果写到独立工作目录；无 DOI/检索历史时保留未知字段，不伪造来源 URL、HTTP 状态或下载时间。
-现有 V1 可借实际 PDF/视觉工具读取正文，附件 PDF 也有既有读取路径；但 direct-file 批量 worker 目前尚不支持 PDF。
-因此“大目录配对、PDF 批任务、本地来源候选闭环”依[本地库设计](docs/superpowers/specs/2026-11-05-local-library-design.md)优先开发，不能宣称已完成自动批处理。
+现有 V1 可借实际 PDF/视觉工具读取正文，附件 PDF 也有既有读取路径；L1a direct-file PDF worker已通过新版真实接入、最终两full和独立双审。
+本地路径依[本地库设计](docs/superpowers/specs/2026-11-05-local-library-design.md)继续接入ZIP父子链和typed候选复核导出；当前不声称已完成千篇真实自动取数。
 
 PDF底层优先复用成熟引擎：当前Poppler作为轻量文本通道，Docling/MinerU作为版面、表格和OCR后端的优先评测候选，
 GROBID可补论文结构/书目信息，pdfplumber可补文本型表格复核。项目自己的skill负责研究协议、来源定位、统计字段与复核。
 已核对的官方仓库和现成PDF skills、版本约束及比较标准见[解析后端评估](docs/research/2026-11-05-pdf-backends.md)；已完成5份本地文件/47页、25次主模式运行和2次强制OCR诊断，见[E0工程评测](docs/validation/2026-11-05-pdf-backend-evaluation.md)。
-默认完整模式仍可能错分复杂表格；Table S4中MinerU强制OCR恢复了分组，而Docling强制OCR未解决拼行。采用文本预读→结构检查→有理由升级OCR→复核的接入方向，尚未实现生产自动路由或direct PDF worker。
+默认完整模式仍可能错分复杂表格；Table S4中MinerU强制OCR恢复了分组，而Docling强制OCR未解决拼行。采用文本预读→结构检查→有理由升级OCR→复核的接入方向，尚未实现生产自动路由；L1a仅接入文本物理读取，见[当前验收记录](docs/validation/2026-11-05-local-library-pdf.md)。
 
 ### 本地目录只读清点（L0a）
 
@@ -335,7 +336,7 @@ A 完整发布包/CI 已完成；当前先推进本地清点/配对与 PDF/候�
 1000 条检索记录、1000 篇纳入论文和 1000 个独立实验分别统计。规模先做明确合成压测和小流量实际运行，人工科学门槛独立保留。
 见[新总计划](docs/superpowers/plans/2026-11-05-research-scale.md)、[设计](docs/superpowers/specs/2026-11-05-research-scale-design.md)和[当前 GOAL](GOAL.md)。
 
-用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a、L0a/L0b及K0已验收，见[K0结果](docs/validation/2026-11-05-local-library-compatibility.md)。接着L1a direct PDF、L1b本地ZIP/附件父子链、L2实际候选复核；搜索不是本地取数前置。
+用户补充的本地库入口优先执行 L0→K0→L1→L2：S1a、L0a/L0b及K0已验收，L1a见[PDF验收](docs/validation/2026-11-05-local-library-pdf.md)。随后L1b本地ZIP/附件父子链、L2实际候选复核；搜索不是本地取数前置。
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
 当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。

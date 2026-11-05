@@ -49,6 +49,145 @@ class FileReadingsTests(unittest.TestCase):
     def finish(self, artifact, **kw):
         return host.finalize_return(self.run,'one',artifact,**kw)
 
+    def test_pdf_default_and_exact_legacy_unsupported_remain_distinct(self):
+        source=self.inputs/'inputs/source.pdf';source.write_bytes(b'%PDF synthetic')
+        p=pin(self.inputs,'inputs/source.pdf');entry=readings.reader_plan([p])[0]
+        self.assertEqual(entry['format_reader'],'pdf-layout-lines@1')
+        old=dict(source_pin=p,format='unsupported',format_reader='unsupported@1',options={},limits=dict(max_bytes=33554432))
+        self.assertEqual(readings.validate_plan([old],[p]),[old])
+        self.assertEqual(readings.parse_file(source,old),dict(format='unsupported',status='unsupported',complete=False,scope=[],error=dict(code='unsupported_format',message='No trusted reader for source extension')))
+        import direct_pdf_reader
+        with self.assertRaises(direct_pdf_reader.PdfBindingError):readings.parse_file(source,entry,runtime={'worker_projection':'trusted_scripts_only'})
+        for mutate in (lambda x:x.update(format_reader='pdf-layout-lines@1'),lambda x:x['limits'].update(max_lines=1),lambda x:x['options'].update(encoding='UTF-8')):
+            x=copy.deepcopy(old);mutate(x)
+            with self.assertRaises(ValueError):readings.validate_plan([x],[p])
+
+    def prepare_fake_pdf(self, *, textful=False):
+        import os
+        import test_direct_pdf_reader as fake
+        directory=self.root/'pdf-bin';directory.mkdir()
+        fake.DirectPdfReaderTests.tools(None,directory,pages=['Cover i\n','Café -1.20e-3 printed 7\n','end\n'] if textful else None)
+        env=patch.dict(os.environ,PATH=str(directory));env.start();self.addCleanup(env.stop)
+        fake.controlled_versions(self,directory)
+        self.prepare({'source.pdf':b'%PDF synthetic'})
+
+    def pdf_note(self, raw):
+        data=batch.load(raw);page=data['documents'][0]['raw_parse']['pages'][1];text=page['lines'][0]['text'];a=text.index('-1.20e-3')
+        return dict(note_id='N1',context=dict(paper_id='paper',study=None,group=None,timepoint=None,outcome=None,stratum=None),field='unclassified printed value',origin='raw_observation',value_status='source_lexical',lexical='-1.20e-3',evidence=dict(source_sha256=data['binding']['source_pins'][0]['sha256'],locator=dict(kind='pdf_page_line',physical_page=2,line_number=1),quote=text,quote_span=[0,len(text)],token_span=[a,a+8]),role=dict(value=None,status='unknown'),unit=dict(value=None,status='unknown'),n=dict(lexical=None,counting_unit=None,tier='unknown',status='unknown',evidence_note_id=None),questions=['Statistical meaning unknown'],review=dict(status='ai_unreviewed',human_reviewed=False),analysis_ready=False)
+
+    def test_pdf_raw_notes_flat_spans_partial_coverage_and_runtime_binding(self):
+        self.prepare_fake_pdf();raw=self.raw();data=batch.load(raw)
+        self.assertEqual(data['runtime']['direct_pdf_execution'],self.c['runtime']['direct_pdf_execution'])
+        report=readings.validate_file_readings(raw);self.assertFalse(report['all_sources_read'])
+        note=self.pdf_note(raw);notes=readings.write_semantic_notes(raw,[note],self.coverage(raw),self.worker/'output/semantic-notes.json')
+        self.assertTrue(readings.validate_semantic_notes(notes)['notes_source_spans_verified'])
+        original=notes.read_bytes();value=batch.load(notes)
+        for change in (dict(physical_page=7),dict(physical_page=-1),dict(line_number=999),dict(extra={'nested':'text'})):
+            changed=copy.deepcopy(value);changed['records'][0]['evidence']['locator'].update(change);notes.write_bytes(batch.canonical(changed))
+            with self.assertRaises(ValueError):readings.validate_semantic_notes(notes)
+        notes.write_bytes(original);result=self.finish(notes)
+        self.assertEqual(result['job_status'],'needs_input');self.assertEqual(result['source_coverage'][0]['read_status'],'unread');self.record(self.c,result)
+        self.assertTrue(batch.validate_run(self.run)['validated'])
+
+    def test_pdf_textful_read_can_succeed_for_raw_and_critical_replay_never_publishes(self):
+        import direct_pdf_reader as pdf
+        self.prepare_fake_pdf(textful=True)
+        with patch.object(pdf,'read_pdf',side_effect=pdf.PdfCleanupError()),self.assertRaises(pdf.PdfCleanupError):self.raw()
+        self.assertFalse((self.worker/'output/raw').exists())
+        original=pdf.read_pdf;calls=[]
+        def fail_replay(*args,**kw):
+            calls.append(1)
+            if len(calls)==2:raise pdf.PdfCleanupError()
+            return original(*args,**kw)
+        with patch.object(pdf,'read_pdf',side_effect=fail_replay),self.assertRaises(pdf.PdfCleanupError):self.raw()
+        self.assertEqual(len(calls),2);self.assertFalse((self.worker/'output/raw').exists())
+        raw=self.raw();before=raw.read_bytes()
+        with patch.object(pdf,'read_pdf',side_effect=pdf.PdfCleanupError()),self.assertRaises(pdf.PdfCleanupError):readings.validate_file_readings(raw)
+        self.assertEqual(raw.read_bytes(),before);self.assertEqual(self.finish(raw)['job_status'],'succeeded')
+
+    def test_pdf_job_count_bytes_and_wall_preflight(self):
+        p=dict(path='inputs/source.pdf',sha256='0'*64,bytes=1)
+        for pins in ([dict(p,path='inputs/'+str(i)+'.pdf') for i in range(33)],[dict(p,path='inputs/'+str(i)+'.pdf',bytes=134217728) for i in range(5)]):
+            with self.assertRaises(ValueError):readings.validate_plan(readings.reader_plan(pins),pins)
+        pins=[dict(p,path='inputs/'+str(i)+'.pdf') for i in range(7)];plan=readings.reader_plan(pins)
+        for e in plan:e['limits']['wall_timeout_ms']=600000
+        with self.assertRaises(ValueError):readings.validate_plan(plan,pins)
+
+    def _typed_pdf_notes_fixture(self, *, mixed=False):
+        import os
+        import test_direct_pdf_reader as fake
+        directory=self.root/'typed-pdf-bin';directory.mkdir()
+        fake.DirectPdfReaderTests.tools(None,directory,pages=['Café -1.20e-3\n'],info='Pages: 1\n')
+        env=patch.dict(os.environ,PATH=str(directory));env.start();self.addCleanup(env.stop)
+        fake.controlled_versions(self,directory)
+        body=b'Shared -1.20e-3\n'
+        self.prepare({'a.pdf':body,'b.txt':body} if mixed else {'a.pdf':body},limits={'max_pages':1} if not mixed else None)
+        raw=self.raw();data=batch.load(raw)
+        document=next(d for d in data['documents'] if d['raw_parse']['format']=='pdf')
+        text=document['raw_parse']['pages'][0]['lines'][0]['text'];a=text.index('-1.20e-3')
+        note=dict(note_id='N1',context=dict(paper_id=data['binding']['paper_id'],study=None,group=None,timepoint=None,outcome=None,stratum=None),field='unclassified printed value',origin='raw_observation',value_status='source_lexical',lexical='-1.20e-3',evidence=dict(source_sha256=document['source_pin']['sha256'],locator=dict(kind='pdf_page_line',physical_page=1,line_number=1),quote=text,quote_span=[0,len(text)],token_span=[a,a+8]),role=dict(value=None,status='unknown'),unit=dict(value=None,status='unknown'),n=dict(lexical=None,counting_unit=None,tier='unknown',status='unknown',evidence_note_id=None),questions=['Statistical meaning unknown'],review=dict(status='ai_unreviewed',human_reviewed=False),analysis_ready=False)
+        coverage=[]
+        for sha in dict.fromkeys(d['source_pin']['sha256'] for d in data['documents']):
+            locators=[loc for d in data['documents'] if d['source_pin']['sha256']==sha for loc,text in readings._channels(d['raw_parse'])]
+            coverage.append(dict(source_sha256=sha,searched_locators=locators,target_scope='Owned synthetic physical channels',gaps=['Human classification pending'],questions=['Role unresolved']))
+        notes=readings.write_semantic_notes(raw,[note],coverage,self.worker/'output/semantic-notes.json')
+        self.assertTrue(readings.validate_file_readings(raw)['raw_parse_verified'])
+        self.assertTrue(readings.validate_semantic_notes(notes)['notes_source_spans_verified'])
+        return raw,notes
+
+    def test_pdf_raw_replay_rejects_json_numeric_and_boolean_aliases(self):
+        raw,notes=self._typed_pdf_notes_fixture();original=batch._pins(notes.parent)
+        paths=[(('physical_page_count',),1.0),(('physical_page_count',),True),(('pages',0,'physical_page'),1.0),(('pages',0,'physical_page'),True),(('pages',0,'lines',0,'line_number'),1.0),(('pages',0,'lines',0,'line_number'),True),(('complete',),1),(('complete',),1.0),(('review','human_reviewed'),0),(('review','human_reviewed'),0.0)]
+        parsed=batch.load(raw)['documents'][0]['raw_parse']
+        paths += [(('limits',key),float(value)) for key,value in parsed['limits'].items()]
+        paths.append((('limits','max_pages'),True))
+        for index,(keys,value) in enumerate(paths):
+            with self.subTest(field=keys,type=type(value).__name__):
+                copy_root=self.root/('typed-raw-'+str(index));shutil.copytree(raw.parent,copy_root)
+                path=copy_root/raw.name;data=batch.load(path);target=data['documents'][0]['raw_parse']
+                for key in keys[:-1]:target=target[key]
+                target[keys[-1]]=value;write(path,data)
+                with self.assertRaisesRegex(ValueError,'^Raw parse differs from trusted replay$'):readings.validate_file_readings(path)
+        self.assertEqual(original,batch._pins(notes.parent))
+        self.assertTrue(readings.validate_semantic_notes(notes)['notes_source_spans_verified'])
+
+    def test_pdf_note_and_coverage_locators_reject_float_and_bool_aliases(self):
+        raw,notes=self._typed_pdf_notes_fixture();original=batch._pins(notes.parent)
+        for index,(section,key,value) in enumerate((section,key,value) for section in ('evidence','coverage') for key in ('physical_page','line_number') for value in (1.0,True)):
+            with self.subTest(section=section,key=key,type=type(value).__name__):
+                copy_root=self.root/('typed-note-'+str(index));shutil.copytree(notes.parent,copy_root)
+                path=copy_root/notes.name;data=batch.load(path)
+                locator=data['records'][0]['evidence']['locator'] if section=='evidence' else data['coverage_notes'][0]['searched_locators'][0]
+                locator[key]=value;write(path,data)
+                message='^Note locator does not resolve uniquely$' if section=='evidence' else '^Coverage locator differs$'
+                with self.assertRaisesRegex(ValueError,message):readings.validate_semantic_notes(path)
+        self.assertEqual(original,batch._pins(notes.parent))
+        self.assertTrue(readings.validate_semantic_notes(notes)['notes_source_spans_verified'])
+
+    def test_same_sha_pdf_and_txt_locators_follow_trusted_channel_kind(self):
+        raw,notes=self._typed_pdf_notes_fixture(mixed=True);data=batch.load(raw)
+        self.assertEqual(len({d['source_pin']['sha256'] for d in data['documents']}),1)
+        original=batch._pins(notes.parent);copy_root=self.root/'typed-mixed';shutil.copytree(notes.parent,copy_root)
+        path=copy_root/notes.name;value=batch.load(path)
+        txt=next(d for d in data['documents'] if d['raw_parse']['format']=='txt')['raw_parse']['lines'][0]
+        text=txt['text'];a=text.index('-1.20e-3')
+        value['records'][0]['evidence'].update(locator=dict(kind='txt_line',line=1.0),quote=text,quote_span=[0,len(text)],token_span=[a,a+8])
+        for loc in value['coverage_notes'][0]['searched_locators']:
+            if loc['kind']=='txt_line':loc['line']=float(loc['line'])
+        write(path,value)
+        # This delta preserves the pre-existing TXT comparison contract even
+        # when the same source SHA also has a separately typed PDF channel.
+        self.assertTrue(readings.validate_semantic_notes(path)['notes_source_spans_verified'])
+        for section in ('evidence','coverage'):
+            with self.subTest(section=section):
+                changed=copy.deepcopy(batch.load(notes))
+                if section=='evidence':changed['records'][0]['evidence']['locator']['physical_page']=1.0
+                else:changed['coverage_notes'][0]['searched_locators'][0]['physical_page']=1.0
+                write(path,changed)
+                message='^Note locator does not resolve uniquely$' if section=='evidence' else '^Coverage locator differs$'
+                with self.assertRaisesRegex(ValueError,message):readings.validate_semantic_notes(path)
+        self.assertEqual(original,batch._pins(notes.parent))
+
     def test_direct_files_no_registry_complete_replay_and_claim_acceptance(self):
         self.prepare();raw=self.raw();data=batch.load(raw)
         self.assertEqual(data['schema_version'],'file-readings/1')
@@ -113,7 +252,7 @@ class FileReadingsTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.record(self.c,result)
 
     def test_error_replay_is_integrity_valid_but_never_read_or_success(self):
-        self.prepare({'invalid.txt':b'\xff','unknown.pdf':b'%PDF-synthetic'})
+        self.prepare({'invalid.txt':b'\xff','unknown.zzz':b'%PDF-synthetic'})
         raw=self.raw();report=readings.validate_file_readings(raw)
         self.assertTrue(report['validated']);self.assertFalse(report['all_sources_read'])
         result=self.finish(raw);self.assertEqual(result['job_status'],'needs_input')

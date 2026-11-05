@@ -58,6 +58,55 @@ class BatchJobsTests(unittest.TestCase):
     def record(self, claim, result):
         return batch.record_attempt(self.run,result,self.run/claim['result_directory'],expected_head=batch.summarize_run(self.run)['head'])
 
+    def prepare_pdf(self, *, mixed=False, initialize=True):
+        import os
+        import direct_pdf_reader as pdf
+        import file_readings
+        import test_direct_pdf_reader as fake
+        directory=self.root/'pdf-bin';directory.mkdir();fake.DirectPdfReaderTests.tools(None,directory)
+        env=patch.dict(os.environ,PATH=str(directory));env.start();self.addCleanup(env.stop)
+        fake.controlled_versions(self,directory)
+        source=self.inputs/'inputs/source.pdf';source.write_bytes(b'%PDF synthetic')
+        job=self.manifest['jobs'][0];job['task_kind']='file_reading';job['source_pins']=[pin(self.inputs,'inputs/source.pdf')]
+        if mixed:
+            other=copy.deepcopy(job);other['job_id']='two';other['task_kind']='metadata_inventory';other['source_pins']=[pin(self.inputs,'inputs/source.txt')];self.manifest['jobs'].append(other)
+        plan=file_readings.reader_plan(job['source_pins'])
+        if initialize:self.init(runtime={'reader_options':{'file_readings':{'one':plan}}})
+        return directory
+
+    def test_new_pdf_binding_worker_projection_identity_claim_and_no_transition(self):
+        import direct_pdf_reader as pdf
+        directory=self.prepare_pdf(mixed=True);runtime=batch.load(self.run/'runtime.json')
+        self.assertIn('direct_pdf_execution',runtime)
+        c=self.claim('two');self.assertEqual(c['runtime']['direct_pdf_execution'],runtime['direct_pdf_execution'])
+        self.record(c,self.result(c))
+        before=batch._pins(self.run);head=batch.summarize_run(self.run)['head']
+        path=directory/'pdfinfo';path.write_text(path.read_text()+'# changed\n')
+        with self.assertRaises(pdf.PdfBindingError):self.claim('one')
+        self.assertEqual(batch._pins(self.run),before);self.assertEqual(batch.summarize_run(self.run)['head'],head)
+
+    def test_main_pdf_missing_binding_repin_cannot_downgrade_before_claim(self):
+        import direct_pdf_reader as pdf
+        self.prepare_pdf(mixed=True);runtime=batch.load(self.run/'runtime.json');runtime.pop('direct_pdf_execution');write(self.run/'runtime.json',runtime)
+        event=batch.load(self.run/'history/00000000.json')
+        event['pins']=[pin(self.run,p['path']) if p['path']=='runtime.json' else p for p in event['pins']];write(self.run/'history/00000000.json',event)
+        head=batch.load(self.run/'head.json');head['event_sha256']=batch.digest(self.run/'history/00000000.json');write(self.run/'head.json',head)
+        before=batch._pins(self.run)
+        with patch.object(pdf,'_run',side_effect=AssertionError('missing binding must run no binary')),self.assertRaises(pdf.PdfBindingError) as err:self.claim('two')
+        self.assertEqual(err.exception.code,'binding_schema');self.assertEqual(batch._pins(self.run),before)
+
+    def test_pdf_capture_and_claim_critical_errors_do_not_publish_or_advance(self):
+        import direct_pdf_reader as pdf
+        import file_readings
+        self.prepare_pdf(initialize=False)
+        job=self.manifest['jobs'][0]
+        options={'file_readings':{'one':file_readings.reader_plan(job['source_pins'])}}
+        with patch.object(pdf,'capture_execution',side_effect=pdf.PdfCleanupError()),self.assertRaises(pdf.PdfCleanupError):self.init(runtime={'reader_options':options})
+        self.assertFalse(self.run.exists())
+        self.init(runtime={'reader_options':options});before=batch._pins(self.run)
+        with patch.object(pdf,'verify_execution',side_effect=pdf.PdfCleanupError()),self.assertRaises(pdf.PdfCleanupError):self.claim()
+        self.assertEqual(batch._pins(self.run),before)
+
     def test_init_claim_result_replay_and_unknown_model_cache_boundary(self):
         self.init(); summary=batch.summarize_run(self.run)
         self.assertEqual(summary['jobs'][0]['status'],'queued')

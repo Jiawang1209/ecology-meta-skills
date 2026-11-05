@@ -516,12 +516,16 @@ def _derive(run,state):
 
 def _runtime_requirements(runtime):
     current_sha=batch.digest(Path(sys.executable).resolve())
-    readers=[]
-    for frozen in runtime['external_readers']:
-        executable=shutil.which(frozen['name'])
-        actual=batch.digest(Path(executable).resolve()) if executable else None
-        readers.append(dict(name=frozen['name'],available=executable is not None,
-                            sha256=actual,matches_frozen_pin=actual==frozen['sha256']))
+    if 'direct_pdf_execution' in runtime:
+        import direct_pdf_reader
+        readers=direct_pdf_reader.current_requirements(runtime['direct_pdf_execution'])
+    else:
+        readers=[]
+        for frozen in runtime['external_readers']:
+            executable=shutil.which(frozen['name'])
+            actual=batch.digest(Path(executable).resolve()) if executable else None
+            readers.append(dict(name=frozen['name'],available=executable is not None,
+                                sha256=actual,matches_frozen_pin=actual==frozen['sha256']))
     return dict(interpreter=copy.deepcopy(runtime['interpreter']),
                 external_readers=copy.deepcopy(runtime['external_readers']),
                 current_interpreter=dict(available=True,version=sys.version,sha256=current_sha,

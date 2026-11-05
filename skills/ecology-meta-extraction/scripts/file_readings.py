@@ -18,6 +18,7 @@ import batch_jobs as batch
 import bounded_zip
 import content_inventory as inventory
 import attachment_readers
+import direct_pdf_reader
 import delimited_reader
 import xlsx_reader
 from supplement_candidates import PRINTED_NUMBER
@@ -31,7 +32,7 @@ XML_OPTIONS = dict(encoding='utf-8-sig', external_doctype='record_only_no_resolu
 XML_LIMITS = dict(max_bytes=33554432, max_nodes=200000, max_depth=128, max_attributes=1000000, max_text_bytes=33554432, max_events=1000000)
 XML_HARD = dict(max_bytes=134217728, max_nodes=2000000, max_depth=512, max_attributes=4000000, max_text_bytes=134217728, max_events=5000000)
 DOCX_OPTIONS = dict(external_relationships='record_only', word_pages='not_rendered', scope='legacy_direct_physical_body')
-READERS = dict(csv='delimited@1.0', tsv='delimited@1.0', xlsx='xlsx@1.0', docx='docx-strict-wrapper@1', txt='utf8-lines@1', xml='jats-physical@1', unsupported='unsupported@1')
+READERS = dict(pdf='pdf-layout-lines@1', csv='delimited@1.0', tsv='delimited@1.0', xlsx='xlsx@1.0', docx='docx-strict-wrapper@1', txt='utf8-lines@1', xml='jats-physical@1', unsupported='unsupported@1')
 BINDING_KEYS = {'job_id','revision','attempt_id','paper_id','paper_doi','protocol_pin','target_canonical_json_sha256','source_pins','dependency_fingerprint'}
 RAW_KEYS = {'schema_version','binding','runtime','reader_plan','documents','files','scientific_classification','review','analysis_ready'}
 NOTES_KEYS = {'schema_version','binding','raw_package_pin','files','records','coverage_notes','review','analysis_ready'}
@@ -59,7 +60,8 @@ def reader_plan(source_pins):
         fmt=Path(pin['path']).suffix.lower().lstrip('.')
         if fmt not in READERS:fmt='unsupported'
         options={};limits=dict(max_bytes=33554432)
-        if fmt in ('csv','tsv'):options=delimited_reader.reader_options(fmt);limits=delimited_reader.reader_limits()
+        if fmt=='pdf':options=direct_pdf_reader.reader_options();limits=direct_pdf_reader.reader_limits()
+        elif fmt in ('csv','tsv'):options=delimited_reader.reader_options(fmt);limits=delimited_reader.reader_limits()
         elif fmt=='xlsx':options=xlsx_reader.reader_options();limits=xlsx_reader.reader_limits()
         elif fmt=='txt':options=dict(TXT_OPTIONS);limits=dict(TXT_LIMITS)
         elif fmt=='xml':options=dict(XML_OPTIONS);limits=dict(XML_LIMITS)
@@ -75,9 +77,15 @@ def validate_plan(plan, source_pins):
     require([p.get('source_pin') for p in plan]==sorted(source_pins,key=lambda p:p['path']),'Plan source pins/order differ')
     for entry,base in zip(plan,reader_plan(source_pins)):
         require(isinstance(entry,dict) and set(entry)==set(base),'Reader plan schema differs')
+        legacy_pdf=(Path(entry['source_pin']['path']).suffix.lower()=='.pdf' and (entry['format'],entry['format_reader'])==('unsupported','unsupported@1'))
+        if legacy_pdf:
+            require(entry['source_pin']==base['source_pin'] and entry['options']=={},'Legacy PDF identity/options differ')
+            _limits(entry['limits'],{'max_bytes':33554432},{'max_bytes':134217728})
+            continue
         for key in ('source_pin','format','format_reader'):require(entry[key]==base[key],'Reader identity/source differs')
         fmt=entry['format'];opts=entry['options'];limits=entry['limits']
-        if fmt in ('csv','tsv'):
+        if fmt=='pdf':direct_pdf_reader.reader_options(opts,snapshot=True);direct_pdf_reader.reader_limits(limits,snapshot=True)
+        elif fmt in ('csv','tsv'):
             require(opts==delimited_reader.reader_options(fmt,opts),'Delimited options incomplete');delimited_reader.reader_limits(limits,snapshot=True)
         elif fmt=='xlsx':xlsx_reader.reader_options(opts,snapshot=True);xlsx_reader.reader_limits(limits,snapshot=True)
         elif fmt=='docx':
@@ -89,6 +97,8 @@ def validate_plan(plan, source_pins):
             require(opts==base['options'],'Reader options differ')
             defaults,hard=(TXT_LIMITS,TXT_HARD) if fmt=='txt' else (XML_LIMITS,XML_HARD) if fmt=='xml' else ({'max_bytes':33554432},{'max_bytes':134217728})
             _limits(limits,defaults,hard)
+    pdfs=[entry for entry in plan if entry['format_reader']=='pdf-layout-lines@1']
+    require(len(pdfs)<=32 and sum(e['source_pin']['bytes'] for e in pdfs)<=536870912 and sum(e['limits']['wall_timeout_ms'] for e in pdfs)<=3600000,'New PDF job budget exceeds hard bounds')
     return plan
 
 
@@ -209,9 +219,12 @@ def _xml(body, limits):
     return dict(channels=channels,doctype=doctype,usage=counts,backend=dict(reader='stdlib.expat',version=expat.EXPAT_VERSION),scope=['safety-parse all XML; physical paragraph/cell/title/label/caption descendant text; XML-normalized decoded characters, not raw XML byte spans'])
 
 
-def parse_file(path, entry):
+def parse_file(path, entry, *, runtime=None):
     """Only trusted bounded readers. Deterministic errors retain no partial text."""
     validate_plan([entry],[entry['source_pin']]);fmt=entry['format'];limits=entry['limits']
+    if fmt=='pdf':
+        execution=direct_pdf_reader.validate_runtime(runtime)
+        return direct_pdf_reader.read_pdf(path,entry['options'],limits,execution,entry['source_pin'])
     try:
         if fmt in ('csv','tsv'):return delimited_reader.read_delimited(path,entry['options'],limits,format=fmt)
         if fmt=='xlsx':return xlsx_reader.read_xlsx(path,entry['options'],limits)
@@ -257,7 +270,7 @@ def read_files(payload_path, out):
         for entry in plan:
             pin=entry['source_pin'];name='sources/'+Path(pin['path']).name
             batch._copy_pin(base,pin,stage,name)
-            documents.append(dict(source_pin=pin,copied_source_path=name,raw_parse=parse_file(stage/name,entry)))
+            documents.append(dict(source_pin=pin,copied_source_path=name,raw_parse=parse_file(stage/name,entry,runtime=payload['runtime'])))
         data=dict(schema_version='file-readings/1',binding=binding(payload,protocol),runtime=payload['runtime'],reader_plan=plan,documents=documents,files=_file_map(stage,set()),scientific_classification='not_performed',review=dict(REVIEW),analysis_ready=False)
         batch._write(stage/'file-readings.json',data)
         validate_file_readings(stage/'file-readings.json')
@@ -285,7 +298,11 @@ def validate_file_readings(path, *, replay=True, expected_binding=None, expected
         name='sources/'+Path(entry['source_pin']['path']).name
         require(document['copied_source_path']==name,'Source copy path differs');expected_files.add(name)
         source=batch._verify(root,dict(entry['source_pin'],path=name))
-        if replay:require(document['raw_parse']==parse_file(source,entry),'Raw parse differs from trusted replay')
+        if replay:
+            trusted=parse_file(source,entry,runtime=runtime)
+            same=(batch.canonical(document['raw_parse'])==batch.canonical(trusted)
+                  if entry['format_reader']=='pdf-layout-lines@1' else document['raw_parse']==trusted)
+            require(same,'Raw parse differs from trusted replay')
     require(set(data['files'])==expected_files,'Unreferenced raw package files')
     return dict(validated=bool(replay),sources_verified=True,binding_verified_against_claim=expected_binding is not None,replay_performed=bool(replay),raw_parse_verified=bool(replay),all_sources_read=all(d['raw_parse'].get('status')=='read' and d['raw_parse'].get('complete') is True for d in data['documents']),notes_schema_verified=False,notes_source_spans_verified=False,notes_semantics_verified=False,analysis_ready=False,documents=data['documents'],binding=data['binding'],runtime=runtime,reachable_files=[path.name]+sorted(data['files']))
 
@@ -293,7 +310,9 @@ def validate_file_readings(path, *, replay=True, expected_binding=None, expected
 def _channels(parsed):
     """Explicit trusted physical channels only, never arbitrary recursive text."""
     result=[];fmt=parsed['format']
-    if fmt=='txt':result=[(v['locator'],v['text']) for v in parsed.get('lines',[])]
+    if fmt=='pdf' and parsed.get('status') in ('read','partial'):
+        result=[(dict(kind='pdf_page_line',physical_page=page['physical_page'],line_number=line['line_number']),line['text']) for page in parsed['pages'] for line in page['lines']]
+    elif fmt=='txt':result=[(v['locator'],v['text']) for v in parsed.get('lines',[])]
     elif fmt=='xml':result=[(v['locator'],v['text']) for v in parsed.get('channels',[])]
     elif fmt in ('csv','tsv'):result=[(c['locator'],c['text']) for r in parsed.get('records',[]) for c in r['cells']]
     elif fmt=='xlsx':
@@ -318,6 +337,13 @@ def _span(value, text, *, empty=False):
 
 
 def _validate_notes(data, raw):
+    def locator_matches(trusted, candidate):
+        if trusted.get('kind')=='pdf_page_line':
+            return (isinstance(candidate,dict) and set(candidate)=={'kind','physical_page','line_number'}
+                    and candidate['kind']=='pdf_page_line'
+                    and all(type(candidate[key]) is int and candidate[key]>0 for key in ('physical_page','line_number'))
+                    and trusted==candidate)
+        return trusted==candidate
     require(isinstance(data['records'],list) and isinstance(data['coverage_notes'],list),'Notes/coverage lists required')
     documents={};seen_channels={}
     for document in raw['documents']:
@@ -354,7 +380,7 @@ def _validate_notes(data, raw):
         if any(note[k]['status']=='unknown' for k in ('role','unit','n')) or note['origin']=='unknown' or note['value_status'] in ('ambiguous','not_reported','unreadable') or any(v is None for v in context.values()) or (count['status']=='ai_claimed' and (count['counting_unit'] is None or count['tier']=='unknown')):require(bool(note['questions']),'Unknown claims require unresolved questions')
         e=note['evidence'];require(isinstance(e,dict) and set(e)=={'source_sha256','locator','quote','quote_span','token_span'},'Invalid note evidence')
         require(e['source_sha256'] in documents,'Note source outside own source pins')
-        matches=[text for locator,text in documents[e['source_sha256']] if locator==e['locator']]
+        matches=[text for locator,text in documents[e['source_sha256']] if locator_matches(locator,e['locator'])]
         require(len(matches)==1,'Note locator does not resolve uniquely');physical=matches[0]
         require(_span(e['quote_span'],physical)==e['quote'],'Note quote differs from physical source')
         lexical=note['lexical']
@@ -377,7 +403,7 @@ def _validate_notes(data, raw):
         require(isinstance(coverage,dict) and set(coverage)=={'source_sha256','searched_locators','target_scope','gaps','questions'},'Invalid coverage-note schema')
         require(coverage['source_sha256'] in documents,'Coverage outside own sources');_text(coverage['target_scope'])
         available=[loc for loc,text in documents[coverage['source_sha256']]]
-        require(isinstance(coverage['searched_locators'],list) and all(loc in available for loc in coverage['searched_locators']),'Coverage locator differs')
+        require(isinstance(coverage['searched_locators'],list) and all(any(locator_matches(trusted,loc) for trusted in available) for loc in coverage['searched_locators']),'Coverage locator differs')
         for key in ('gaps','questions'):
             require(isinstance(coverage[key],list),'Coverage questions/gaps must be lists')
             for value in coverage[key]:_text(value)

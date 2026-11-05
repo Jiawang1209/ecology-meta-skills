@@ -15,6 +15,7 @@ from unittest.mock import patch
 import test_v1_creator_compatibility as v1
 
 batch, evaluation, ROOT = v1.batch, v1.evaluation, v1.ROOT
+K0_COMMIT = 'f4b04365905b79454e320b96ad3d0dde55d940fb'
 PRE_K0_COMMIT = '80347b920f494b78f829538af5b4a1f2658b9269'
 REGISTRY = 'skills/ecology-meta-extraction/scripts/trusted_artifact_profiles.py'
 SOURCE_ROOTS = ('skills/ecology-meta-extraction', 'benchmarks/evaluate_extraction.py', 'tests')
@@ -204,8 +205,12 @@ class K0CompatibilityTests(unittest.TestCase):
             self.assertEqual(entry['pins'], expected[kind])
             unique.update(p['sha256'] for p in entry['pins'])
         self.assertEqual(len(unique), 47)
-        self.assertEqual(sum(len(e['pins']) for g in (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES) for e in g.values()), 695)
-        self.assertEqual(profiles.V1_CREATOR_PROFILES, old['V1_CREATOR_PROFILES'] + (('legacy-k0-pre-runtime', 'legacy-k0-pre-predictions'),))
+        snapshot=profile_snapshot(K0_COMMIT)
+        self.assertEqual(sum(len(e['pins']) for g in ('LEGACY_RUNTIMES','LEGACY_ARCHIVES') for e in snapshot[g].values()),695)
+        for group in ('LEGACY_RUNTIMES','LEGACY_ARCHIVES'):
+            self.assertEqual({name:getattr(profiles,group)[name] for name in snapshot[group]},snapshot[group])
+        self.assertEqual(snapshot['V1_CREATOR_PROFILES'], old['V1_CREATOR_PROFILES'] + (('legacy-k0-pre-runtime', 'legacy-k0-pre-predictions'),))
+        self.assertEqual(profiles.V1_CREATOR_PROFILES[:len(snapshot['V1_CREATOR_PROFILES'])],snapshot['V1_CREATOR_PROFILES'])
         for name in ('CONTRACTS', 'POLICY', 'DERIVATION', 'COLLECTION_DERIVATION'):
             self.assertEqual(getattr(profiles, name), old[name])
 
@@ -216,8 +221,10 @@ class K0CompatibilityTests(unittest.TestCase):
         expected |= {('legacy-k0-pre-runtime', 'current-collection', 'batch-collection/1', 'b3-replay-index/1'), ('legacy-k0-pre-runtime', 'current-predictions', profiles.POLICY, profiles.DERIVATION)}
         self.assertEqual(len(old), 54)
         self.assertEqual(len(expected), 16)
-        self.assertEqual(profiles.ALLOWED_PAIRS, old | expected)
-        self.assertEqual(len(profiles.ALLOWED_PAIRS), 70)
+        snapshot=profile_snapshot(K0_COMMIT)['ALLOWED_PAIRS']
+        self.assertEqual(snapshot,old|expected);self.assertEqual(len(snapshot),70)
+        runtime_ids={p[0] for p in snapshot};archive_ids={p[1] for p in snapshot}
+        self.assertEqual({p for p in profiles.ALLOWED_PAIRS if p[0] in runtime_ids and p[1] in archive_ids},snapshot)
         for pair in old | expected:
             profiles.admit_pair(*pair)
         for kind in ('collection', 'predictions'):
@@ -271,11 +278,13 @@ class K0CompatibilityTests(unittest.TestCase):
         import trusted_artifact_profiles as profiles
         expected = [p for p in git_inventories(immutable_sources())['runtime'] if not p['path'].endswith('.py')]
         self.assertEqual(len(expected), 13)
-        self.assertEqual(profiles.CURRENT_INSTRUCTION_PINS, expected)
+        self.assertEqual(profile_snapshot(K0_COMMIT)['CURRENT_INSTRUCTION_PINS'],expected)
+        parent_nonpy=[p for p in profiles.LEGACY_RUNTIMES['legacy-l1-pre-runtime']['pins'] if not p['path'].endswith('.py')]
+        self.assertEqual(parent_nonpy,expected)
         self.assertEqual(profile_snapshot(PRE_K0_COMMIT)['CURRENT_INSTRUCTION_PINS'], expected)
         for pin in expected:
             path = ROOT / 'skills/ecology-meta-extraction' / pin['path'].removeprefix('runtime/skill/')
-            raw = path.read_bytes()
+            raw = v1.git_bytes(K0_COMMIT,path.relative_to(ROOT).as_posix())
             self.assertEqual(raw, v1.git_bytes(PRE_K0_COMMIT, path.relative_to(ROOT).as_posix()))
             self.assertEqual((hashlib.sha256(raw).hexdigest(), len(raw)), (pin['sha256'], pin['bytes']))
 

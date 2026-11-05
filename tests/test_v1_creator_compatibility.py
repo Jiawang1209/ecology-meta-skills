@@ -16,7 +16,7 @@ import test_reference_evaluation as fixtures
 
 batch,evaluation=fixtures.batch,fixtures.evaluation
 ROOT=fixtures.archive.ROOT
-COMMITS={'b4b1':'1c67d33','b4b2':'623cfc4','c423':'4233c08a96db16dba0177518213a00d910d4aa7e','f7':'f7a426b912063b6203fd41a3322cbb2a085c23ce','k0-pre':'80347b920f494b78f829538af5b4a1f2658b9269'}
+COMMITS={'l1-pre':'f4b04365905b79454e320b96ad3d0dde55d940fb','b4b1':'1c67d33','b4b2':'623cfc4','c423':'4233c08a96db16dba0177518213a00d910d4aa7e','f7':'f7a426b912063b6203fd41a3322cbb2a085c23ce','k0-pre':'80347b920f494b78f829538af5b4a1f2658b9269'}
 
 
 def git_bytes(commit,path):
@@ -89,7 +89,7 @@ finally:case.doCleanups()
 
     def test_F7_inventories_preserve_all_prior_entries_and_match_immutable_git(self):
         import trusted_artifact_profiles as profiles
-        self.assertEqual(profiles.V1_CREATOR_PROFILES,tuple(('legacy-'+c+'-runtime','legacy-'+c+'-predictions') for c in ('b4b1','b4b2','c423','f7','k0-pre')))
+        self.assertEqual(profiles.V1_CREATOR_PROFILES,tuple(('legacy-'+c+'-runtime','legacy-'+c+'-predictions') for c in ('b4b1','b4b2','c423','f7','k0-pre','l1-pre')))
         old={}
         for node in ast.parse(git_bytes(COMMITS['f7'],'skills/ecology-meta-extraction/scripts/trusted_artifact_profiles.py')).body:
             if not isinstance(node,ast.Assign):continue
@@ -108,7 +108,7 @@ finally:case.doCleanups()
                 path=('skills/ecology-meta-extraction/'+pin['path'].removeprefix('runtime/skill/')) if kind=='runtime' else ('benchmarks/evaluate_extraction.py' if pin['path']=='toolchain/evaluate_extraction.py' else 'skills/ecology-meta-extraction/scripts/'+Path(pin['path']).name)
                 raw=git_bytes(COMMITS['f7'],path);self.assertEqual((pin['sha256'],pin['bytes']),(hashlib.sha256(raw).hexdigest(),len(raw)));unique.add(pin['sha256'])
         self.assertEqual(len(unique),47)
-        self.assertEqual(sum(len(p['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for p in group.values()),695)
+        self.assertEqual(sum(len(p['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for p in group.values()),808)
         from test_k0_compatibility import profile_snapshot
         baseline=profile_snapshot(COMMITS['k0-pre'])
         self.assertEqual(sum(len(p['pins']) for group in ('LEGACY_RUNTIMES','LEGACY_ARCHIVES') for p in baseline[group].values()),582)

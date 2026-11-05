@@ -36,6 +36,7 @@ SKILL_RESOURCES = (
     'scripts/content_inventory.py',
     'scripts/delimited_reader.py',
     'scripts/digitize.py',
+    'scripts/direct_pdf_reader.py',
     'scripts/evaluation_context.py',
     'scripts/evaluation_graph.py',
     'scripts/evaluation_reference.py',
@@ -79,6 +80,8 @@ record, batch and evaluation commands use the standard library. Image operations
 require optional Pillow; PDF reading/rendering requires installed Poppler tools
 such as pdftotext, pdfinfo and pdftoppm. Missing optional readers remain explicit
 limitations; this bundle does not install packages or invoke models.
+New direct PDF runs require the actual matching interpreter and fixed-resolver
+Poppler binary paths, bytes, hashes and versions; movement does not rebind them.
 
 From the bundle directory, for example:
 

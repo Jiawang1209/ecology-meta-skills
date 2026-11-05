@@ -285,4 +285,21 @@ class CollectionTests(unittest.TestCase):
         self.assertTrue(source['documents'][0]['raw_parse']['channels'])
         self.assertEqual(self.read('index.json')['observations'],[])
 
+    def test_new_pdf_notes_collection_pointer_and_true_move_replay(self):
+        import test_file_readings as f
+        import batch_hostworker as host
+        # Explicitly reuse fixture methods without broadening the collection adapter.
+        self.prepare=f.FileReadingsTests.prepare.__get__(self)
+        f.FileReadingsTests.prepare_fake_pdf(self)
+        raw=f.FileReadingsTests.raw(self)
+        note=f.FileReadingsTests.pdf_note(self,raw);coverage=f.FileReadingsTests.coverage(self,raw)
+        notes=f.readings.write_semantic_notes(raw,[note],coverage,self.worker/'output/semantic-notes.json')
+        result=host.finalize_return(self.run,'one',notes);self.record(self.c,result);self.collect()
+        index=self.read('index.json');doc=next(x for x in index['records'] if x['entity_type']=='physical_document')
+        self.assertNotIn('pages',doc['record']['raw_parse']);self.assertEqual(doc['record']['raw_parse']['physical_page_count'],3)
+        self.assertEqual(doc['record']['raw_parse']['status'],'partial');self.assertEqual(index['observations'],[])
+        artifact=self.root/'collection'/doc['lineage']['artifact_path'];self.assertEqual(batch.load(artifact)['documents'][0]['raw_parse']['pages'][1]['physical_page'],2)
+        before=batch._pins(self.root/'collection');moved=self.root/'moved';shutil.move(str(self.root/'collection'),moved);shutil.rmtree(self.run);shutil.rmtree(self.inputs)
+        self.assertTrue(collection.validate_collection(moved)['validated']);self.assertEqual(before,batch._pins(moved))
+
 if __name__=='__main__':unittest.main()

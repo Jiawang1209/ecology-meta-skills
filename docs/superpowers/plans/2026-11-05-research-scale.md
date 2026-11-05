@@ -25,7 +25,7 @@
 - [x] L0a：本地明确根只读清点/预算/格式线索与来源核验/迁根，43专项/665全量及独立双审通过，见[验收](../../validation/2026-11-05-local-library-inventory.md)。
 - [x] L0b：显式文件/paper/角色配对，保留未分配/缺件/冲突，原文件不改；33专项/698全量、独立双审/迁根/缺件CLI与1000合成来源配对通过，见[验收](../../validation/2026-11-05-local-library-mapping.md)。
 - [x] K0：完整runtime/creator/archive兼容登记，原582/54/4保留，新增113/16/1；8+33-S+7-S、706全量、独立双审和四条实际迁根通过，见[验收](../../validation/2026-11-05-local-library-compatibility.md)。
-- [ ] L1a：direct PDF dispatch与页/行channels、Poppler/空页/partial/累计限额；新产物通过严格B1/B3/源绑定/移根才标批处理支持。
+- [x] L1a：最终normal750/-S750（46可选skip）、新actual/旧路线/完整包迁根及独立SPEC/QUALITY PASS；Q1/Q2关闭，按本批本地提交交付，见[验收](../../validation/2026-11-05-local-library-pdf.md)。
 - [ ] L1b：本地ZIP/附件父子链不伪装HTTP下载；PDF首批完成也不提前勾此项。
 - [ ] L2：本地候选provenance/严格数字与统计身份/映射/复核/新数据版/导出；必须有实际typed闭环，notes不能改名冒充候选，人工H独立待完成。
 - [ ] S2：重复分组只输出候选与冲突，不删源；独立题摘/全文决定/更正/计数；显式选定 report+来源文件到 B1 的桥接，不自动按题目归并 study。

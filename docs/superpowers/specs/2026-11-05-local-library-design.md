@@ -13,7 +13,7 @@
 
 ## 当前源码事实
 
-- direct file_readings 支持 TXT/XML/CSV/TSV/XLSX/DOCX，READERS 和语义 channels 未包含 PDF；本地 PDF 目前不能直接当已支持的 B1 物理读取结果。
+- direct file_readings 的 L1a 已实现 PDF 物理页/布局行、工具身份与累计预算，并贯通真实正文/附件的 B1/B3 迁根；750正常/750-S（46可选Pillow skip）及独立双审已通过。TXT/XML/CSV/TSV/XLSX/DOCX 原有读取路径保持；PDF text-read 不证明表格结构或科学含义正确。
 - V1 可使用实际 PDF/视觉工具记录正文；attachment_readers.read_pdf 可保留 Poppler 物理页/布局行，但不做 OCR/科学表格推断，也不保留页面图片。每个外部命令 timeout 不等于累计整篇 deadline。
 - 旧附件候选依赖真实 V3 registry；本地来源不能被塞成伪造的网络下载。需要本地 provenance/候选类型和已知 B1/B3/复核验证接入，索引或外层 PDF 原型不等于完整取数能力。
 
@@ -53,4 +53,4 @@
 
 L0测试：平铺/子目录/映射、扩展名与内容不符、相同SHA不合研究、重名/未分配/缺件、软链/特殊文件、文件/字节/深度/时间触限、扫描中变化、原目录不变和重定位验证。L1/L2测试：真实可读PDF/扫描空页/缺Poppler/本地ZIP、局部错误与覆盖、全文+附件关系、实际候选→复核→新版本→导出，以及完整旧版重放。1000合成文件/任务仅验证规模工程，不冒充真实科学效果。
 
-依据为用户最新需求及源码只读审计 `work/research-scale-20261105/local-library-audit.md`。L0a只读清点、L0b显式配对与K0兼容已验收，见[清点](../../validation/2026-11-05-local-library-inventory.md)/[配对](../../validation/2026-11-05-local-library-mapping.md)/[兼容](../../validation/2026-11-05-local-library-compatibility.md)；L1a PDF、L1b本地ZIP父子链及L2实际候选/复核仍待实施。
+依据为用户最新需求及源码只读审计 `work/research-scale-20261105/local-library-audit.md`。L0a只读清点、L0b显式配对与K0兼容已验收，见[清点](../../validation/2026-11-05-local-library-inventory.md)/[配对](../../validation/2026-11-05-local-library-mapping.md)/[兼容](../../validation/2026-11-05-local-library-compatibility.md)；L1a PDF已[工程验收](../../validation/2026-11-05-local-library-pdf.md)，L1b本地ZIP父子链及L2实际候选/复核仍待实施。

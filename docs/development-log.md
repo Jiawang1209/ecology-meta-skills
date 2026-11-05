@@ -471,3 +471,26 @@ Root使用pdf skill做独立本机预检：stdlib生成1481B真实合成PDF，SH
 所有首次失败与修正保留：jieba wheel-only条件、root多进程入口、MinerU停滞下载转HTTP、校验器错误要求非选定元数据；重试不换版本/省略依赖/伪造marker，均受原阶段预算限制。耗时采用time -l命令real，RSS不是独立聚合进程树/GPU内存，原harness预算扫描开销不当解析速度。逻辑路径字节约6.48GiB，原Python3.12全局环境仍未安装Docling/MinerU/Torch。详见[E0验收](validation/2026-11-05-pdf-backend-evaluation.md)。
 
 生产代码对f4b0436无差异，不重复706慢测；独立SPEC/fresh QUALITY均PASS，审查报告及pins见验收。91本地链接、空白、原始数据/失败保全与57已终止attempt核对通过；阶段累计1153.658秒，不把其当命令性能。L1a固定工具/预算/定位适配、L1b本地ZIP、L2候选闭环及完整goal继续；提交主题`docs: record same-cohort PDF backend evaluation`，不push。
+
+## 2026-11-05 L1a：有界 direct PDF 工程验收
+
+最终状态为freeze006/normal750/750-S（46可选Pillow skip）与独立SPEC004/QUALITY005 PASS；以下为按阶段保留的过程记录，最后收尾记录见本节末。
+
+E0 文档提交 c3f05f4 后，独立计划审查 001/002 通过，提升[实施计划](superpowers/plans/2026-11-05-local-library-pdf.md)。任何入口/生产修改前，root 已从固定前驱 f4b0436 的 91 个 Git blob 封存 113 项/47 唯一 SHA 和完整旧权限表，并实际生成旧 unsupported PDF 的 108 文件 run、147 文件 collection 及 239 文件 V1。原 producer 移至保留目录；后续只运行当前受信验证器。七条旧路线的副本与真迁根准备完成，原件和 receipts 未变。
+
+唯一 source/test owner 负责 stdlib 薄适配、固定 resolver/版本身份、累计预算/进程组清理、旧 PDF unsupported 原字节兼容及 bundle 闭包；root 负责入口、共享文档和真实 A/B 接入。专项测试记录保留在 l1a-pdf-implementation-001；偶发版本探测超时仍在定位，尚未冻结最终源码。EPERM 或未证实进程组终止必须 critical 阻断封存，不降级成已接受文档错误。真实接入、最终 normal/full-S、独立 SPEC→fresh QUALITY 及本地 commit 尚待完成，不能将开发中记为验收通过。L1b/L2/检索/规模/行为等总目标保持 active。
+
+后续进展：owner 完成 121 项 no-site 专项并冻结 source/tests；root 实际 A002 受控 3 页 PDF 保持 7/10/1 行、Unicode 和空页 partial，B001 真实 SOIL 正文/附件 16/9 页文本 read，未审原文 note 与 B1 partial/needs_input 保留科学缺口。两者贯通 B1/B3 真迁根，七旧路线 26 当前 child、完整 53 文件包重放新 A/B 的 4 child，共 34 child 实际记录和全闭包核验通过。root owner 标识与 guard 换行脚本首失败保留后修正，不重造已封存首稿；原 PDF 和旧 receipts 不变。
+
+normal full 为 738/567.232s/0skip/exit0，109 项输入前后一致；随后 full-S 为 738/562.100s/46 Pillow skip/1 ERROR/exit1，同样输入未变。唯一 ERROR 是 file_readings PDF 消费测试初始化时 pdfinfo tool_probe_failed，缺底层 runner 首因，不能沿用早期 dyld 诊断。root 保持生产/测试冻结，恢复 owner 只做外置有界诊断；不放宽预算、不盲重跑、不将错误跳过。独立 SPEC 已核 Git/AST/闭包和实际证据，仍因最终矩阵失败保持 PENDING，QUALITY/commit 未开始。详见[当前验收记录](validation/2026-11-05-local-library-pdf.md)。入口通过 host skill-creator 基础校验，五份索引/计划/验收的 91 个本地链接通过；这不是行为或科学准确率证明。
+
+并行只读准备下一批 L1b：readiness 与 draft001 已保留，独立计划审查指出真实 central-record 预检、同 SHA 根 occurrence、独立账本/输出上限、B3 精确投影及真实 PDF 实物门五项阻断；作者另写 draft002，尚未实施。A+B1 非 PDF 只是 partial checkpoint，B2 claim 前明确选定 PDF 并绑定 L1a 是整项 L1b 必做。实际 parent commit 须在 L1a 双审及本地提交后固定，不预造；原生 goal 范围保持 active。
+
+继续收尾：测试分层方案v002经独立review002 READY后，只改3份授权tests，8生产/入口pins保持；首轮test-delta预审另发现真实timeout/父已退出分支缺口，补强后的helper25正常/-S均PASS，消费者90的函数AST和双模式证据不变。freeze003、coverage003及handoff另存，preflight002 READY，root复核151项pin后以独占TMPDIR并行启动最终normal002/nosite002；均在运行，尚未主SPEC终判、QUALITY或commit。并行回归不作性能比较。L1b draft003已修清metadata error envelope边界并获有条件结构READY，仍等待实际L1a前驱提交，不提前实施。
+
+
+L1a最终收尾：保留cold启动、EPERM与全部首失败，分别修复固定capture整数literal、Q1八字段UTF8稳定拒绝、Q2新PDF raw/evidence/coverage类型别名；旧格式/unsupported及mixed同SHA TXT路径保持。最新file_readings SHA110c36e85cac4f8433684945128ea4a1c011c39f21aee7e3b05e97f51dc490d3/33508B，helper SHA958bfb3cfa5dd0d15ae309a22cc60707da68155a69e51b158b510e86c3fb6c09/21165B，runtime/collection/prediction47/34/35、48unique，原695/70/5保留成808/88/6；13指令与保护生产文件不变。
+
+最终full005 normal750/570.106s/0skip/exit0，no-site750/512.239s/46可选Pillow skip/exit0；109 full输入各before/after/current相同，owner151记录独立匹配（去重109但路径集合不同，union113）。真实新A005/B004原页/行/quote/span及partial/needs_input保持，七oldroute004与53文件bundle004真迁根重放共34current child匹配182Popen，原PDF/旧报告/外置receipts前后不变。SPEC004与fresh QUALITY005最终PASS，先前所有NEEDS_REVISION/PENDING原字节保留；无剩余本批工程阻断。见[最终验收](validation/2026-11-05-local-library-pdf.md)。
+
+root同步8份共享文档、两入口和源码/测试，在独立终判后按本批唯一提交主题 feat: integrate bounded direct PDF physical readings 本地交付；HEAD、Git tree与tested-source字节对应在外置receipt记录，不push。后续L1b draft003仅结构READY，须以本批实际已提交parent补齐来源/TaskA0再promote；L2、检索/规模/精简/行为与H pending仍保留，原生goal active。

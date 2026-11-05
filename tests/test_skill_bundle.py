@@ -79,8 +79,8 @@ class SkillBundleTests(unittest.TestCase):
         originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
                      for p in (ROOT / SKILL).rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(len(originals), 47)
-        self.assertEqual(sum(p.endswith('.py') for p in originals), 33)
+        self.assertEqual(len(originals), 48)
+        self.assertEqual(sum(p.endswith('.py') for p in originals), 34)
         originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
         for name in OPERATIONAL_REFERENCES:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
@@ -129,7 +129,7 @@ class SkillBundleTests(unittest.TestCase):
 
     def test_missing_mandatory_sources_leave_no_output(self):
         root = self.source_copy()
-        for index, name in enumerate((SKILL / 'scripts/batch_jobs.py', SKILL / 'SKILL.md',
+        for index, name in enumerate((SKILL / 'scripts/batch_jobs.py', SKILL / 'scripts/direct_pdf_reader.py', SKILL / 'SKILL.md',
                      SKILL / 'references/data-contract.md',
                      SKILL / 'agents/openai.yaml', EVALUATOR,
                      *OPERATIONAL_REFERENCES)):
@@ -174,7 +174,14 @@ class SkillBundleTests(unittest.TestCase):
         out = self.build(self.base / 'bundle', root=root)
         self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
                              for data in payload(out).values()))
-        self.assertEqual(len(payload(out)), 52)
+        self.assertEqual(len(payload(out)), 53)
+
+    def test_moved_bundle_pdf_helper_is_stdlib_only_and_uses_frozen_absence(self):
+        built=self.build(self.base/'pdf-bundle');moved=self.base/'moved-pdf';shutil.move(str(built),moved)
+        script=moved/SKILL/'scripts/direct_pdf_reader.py'
+        code='import sys,json;sys.path.insert(0,sys.argv[1]);import direct_pdf_reader as p;b=p.capture_execution();assert all(t["status"]=="absent" for t in b["tools"].values());print(json.dumps(p.current_requirements(b)))'
+        result=subprocess.run([sys.executable,'-B','-S','-E','-s','-c',code,str(script.parent)],cwd=self.cwd,env=self.env,capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr);self.assertTrue(all(x['matches_frozen_pin'] for x in json.loads(result.stdout)))
 
     def test_moved_bundle_runs_extraction_evaluator_and_synthetic_b1(self):
         built = self.build(self.base / 'initial-location')
@@ -236,7 +243,7 @@ class SkillBundleTests(unittest.TestCase):
                             if p['path'].startswith(SKILL.as_posix() + '/')
                             and Path(p['path']).suffix in ('.py', '.md', '.json')]
         self.assertEqual(runtime['skill']['module_pins'], runtime_expected)
-        self.assertEqual(len(runtime_expected), 46)
+        self.assertEqual(len(runtime_expected), 47)
         profile_check = self.cwd / 'check-profile.py'
         profile_check.write_text(
             'import json, pathlib, sys\n'

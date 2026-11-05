@@ -348,10 +348,16 @@ def _runtime(stage, override):
         source=skill/name;target=stage/'runtime/skill'/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
     executable=Path(sys.executable).resolve()
     interpreter=dict(implementation=platform.python_implementation(),version=sys.version,cache_tag=sys.implementation.cache_tag,executable_sha256=digest(executable),platform=platform.platform(),stdlib='actual_interpreter_runtime')
+    import direct_pdf_reader
+    options=override.get('reader_options',{})
+    pdf_binding=direct_pdf_reader.capture_execution() if direct_pdf_reader.has_pdf(options) else None
     external=[]
     for name in ('pdftotext','pdfinfo'):
-        path=shutil.which(name)
-        external.append(dict(name=name,status='available' if path else 'absent',sha256=digest(Path(path).resolve()) if path else None))
+        if pdf_binding is not None:
+            tool=pdf_binding['tools'][name];external.append(dict(name=name,status=tool['status'],sha256=tool['sha256']))
+        else:
+            path=shutil.which(name)
+            external.append(dict(name=name,status='available' if path else 'absent',sha256=digest(Path(path).resolve()) if path else None))
     pins=_pins(stage/'runtime')
     pins=[dict(p,path='runtime/'+p['path']) for p in pins]
     options=override.get('reader_options',{})
@@ -361,6 +367,7 @@ def _runtime(stage, override):
     for name in ('model_version','provider'):
         if name in override and (not isinstance(override[name],str) or not override[name]):fail('Runtime identity must be text or unknown')
     value=dict(schema_version=VERSION,binding_status='bound',model_version=override.get('model_version','unknown'),provider=override.get('provider','unknown'),execution_mode=mode,agent_id=override.get('agent_id'),interpreter=interpreter,external_readers=external,tool=dict(status='bound',pins=[p for p in pins if p['path'].endswith('.py')]),reader=dict(status='bound',pins=[p for p in pins if p['path'].endswith('.py')]),options=dict(status='bound',value=options,sha256=fingerprint(options)),skill=dict(status='bound',module_pins=pins),predictive_equivalence_contract=None)
+    if pdf_binding is not None:value['direct_pdf_execution']=pdf_binding
     _write(stage/'runtime.json',value)
     return value
 
@@ -510,6 +517,11 @@ def _check_runtime(run, runtime, *, current=False):
     if runtime.get('schema_version')!=VERSION or runtime.get('binding_status')!='bound':fail('Unbound runtime')
     for p in runtime['skill']['module_pins']:_verify(run,p)
     if fingerprint(runtime['options']['value'])!=runtime['options']['sha256']:fail('Runtime options changed')
+    import direct_pdf_reader
+    new_pdf=direct_pdf_reader.has_pdf(runtime['options']['value'])
+    if new_pdf or 'direct_pdf_execution' in runtime:
+        binding=direct_pdf_reader.validate_runtime(runtime)
+        if current:direct_pdf_reader.verify_execution(binding,budget=direct_pdf_reader.Budget(direct_pdf_reader.CAPTURE_LIMITS))
     if current:
         skill=Path(__file__).resolve().parent.parent
         actual_names={'runtime/skill/'+p.relative_to(skill).as_posix() for p in skill.rglob('*') if p.is_file() and p.suffix in ('.py','.md','.json') and '__pycache__' not in p.parts}
@@ -518,7 +530,7 @@ def _check_runtime(run, runtime, *, current=False):
             logical=p['path'].removeprefix('runtime/skill/')
             _verify(skill,dict(p,path=logical))
         if digest(Path(sys.executable).resolve())!=runtime['interpreter']['executable_sha256']:fail('Actual interpreter changed')
-        for ext in runtime['external_readers']:
+        for ext in ([] if 'direct_pdf_execution' in runtime else runtime['external_readers']):
             path=shutil.which(ext['name'])
             actual=digest(Path(path).resolve()) if path else None
             if actual!=ext['sha256']:fail('External reader changed')
