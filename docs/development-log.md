@@ -380,3 +380,5 @@ P0 审查收尾：初次 SPEC 发现 S0 严格协议漏概念/同义词、日期
 - 原始RED/失败/GREEN/完整回归/双审/探针位于 work/research-scale-20261105/s0-evidence，实例s0-example-001、baseline行为behavior-baseline-001；均保留。旧extraction skill/evaluator/trusted profiles和真实研究历史无变动。
 - 本批工程不含API/RIS/筛选/千篇调度，正式研究者/H门槛pending。S1a有界API计划已准备并经独立只读方法审查，明确拒绝自动重定向、跨所有attempt预算和状态优先级，后续再测试实现。无push/Release/安装/网络配置改动。
 - 验收：[S0](validation/2026-11-05-search-records.md)。本地提交主题：`feat: freeze search protocols and replay canonical bibliography imports`；整体原生goal保持active，直接继续S1a。
+
+S0提交收尾修正：59853f7 中合成CSV采用CRLF，暂存检查输出4处行尾空白，但同一shell继续执行commit，检查没有阻止提交。保留该提交/首版输入和s0-example-001/原baseline；只把合成示例行尾改LF，另开s0-example-002重放/移根通过（3条/物理行2、3、4–5/日期unknown仍然成立），新capture SHA86aa65c9fb84ff356e6e03f8f19155ae5d32f8c71ca545f4ee47c52718be2dbe。生产代码无改，不重复583慢测；后续检查单独确认exit后commit。补正提交主题：`fix: normalize synthetic search example line endings`。

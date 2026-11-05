@@ -26,6 +26,8 @@ CLI freeze-protocol/import-csv/validate；严格 search-protocol/1 包含概念/
 
 新检索 skill 注册前，独立无 SKILL baseline agent 在只给原始协议/CSV/可用工具的情况下完成登记，保留原输入并核验产物。它正确报告3条与1000声明未对齐、日期未知和未完成检索/筛选；没有观察到该 baseline 场景失败，不能声称后续 SKILL 对此场景带来已测改进。记录在 `behavior-baseline-001/`，只能作为已见 dev 证据，不冒充 held-out 或科学准确率。
 
+提交收尾修正：首个合成 CSV 使用 CRLF，暂存后的 `git diff --cached --check` 将其识别成行尾空白；同一 shell 后续命令仍提交了 `59853f7`，检查未作为成功门槛拦住提交。该提交和首版 CRLF 输入/包/原 baseline 保留，不重写历史。示例随后仅将行尾 CRLF 改 LF（BOM/引用内换行/三条字段值不变），当前 LF 版新建 `s0-example-002/` 重放/移根通过，capture SHA `86aa65c9fb84ff356e6e03f8f19155ae5d32f8c71ca545f4ee47c52718be2dbe` /1739B。原 CSV SHA `5c13123551bae4fb8945a408136c37581a81e19bc8019f8027f226554fab4184`、新 SHA `3f39768346701ba7021ceb5c959c7c7f78f9100f675796fd51c13c8bcd8b9cad`；新旧版本均可从各自包核验。没有改生产代码，CRLF 功能仍由专项测试覆盖；后续提交检查单独确认退出码后才执行 commit。
+
 ## 未交付与保留边界
 
 S0 尚无 Europe PMC client、RIS、自动检索/筛选、SKILL.md 注册或千篇调度，也未更新 A bundle 白名单来包含实验模块。下一批 S1a 做有界 Europe PMC 分页，S1b 再做导入/入口/发布，S2/Q/B/C/D 按总台账继续。
