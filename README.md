@@ -19,6 +19,7 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
+| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal 已开启；分批计划已写，首批从检索协议/离线记录开始；不声称已支持千篇真实提取 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
@@ -221,6 +222,11 @@ CI 定义见[GitHub Actions 工作流](.github/workflows/ci.yml)：覆盖 Linux/
 入口按任务路由、相关参考按需读取，符合 [OpenAI 渐进加载说明](https://learn.chatgpt.com/docs/build-skills)；
 行为评测设计参考 [OpenAI 技能评测方法](https://developers.openai.com/blog/eval-skills)。
 具体范围和验收见[后续设计](docs/superpowers/specs/2026-11-05-v35-delivery-design.md)。
+
+2026-11-05 补充授权：将**科研检索和百篇/千篇处理**纳入持续工程目标，先建立检索协议、原始分页/导入、非破坏去重和筛选审计，再建设有界分批、持久队列及封存复核；B/C/D 继续保留。
+检索记录须保留原样查询、数据库/平台、时间、报告数/实际取得数、原始字节/哈希、分页/截断/错误；导入时间不能代替未知的检索时间。
+1000 条检索记录、1000 篇纳入论文和 1000 个独立实验分别统计。规模先做明确合成压测和小流量实际运行，人工科学门槛独立保留。
+见[新总计划](docs/superpowers/plans/2026-11-05-research-scale.md)、[设计](docs/superpowers/specs/2026-11-05-research-scale-design.md)和[当前 GOAL](GOAL.md)。
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
 当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。

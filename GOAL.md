@@ -1,23 +1,22 @@
-# /goal：V3工程收尾完成
+# /goal：可追溯文献检索与大规模提取复核
 
-日期：2026-11-05。状态：**complete（工程范围）**；科学H仍为pending_human/not_evaluable，analysis_ready=false。实现提交：`cdddfe21c00578f16eb7ea22e34f825e8841effa`；本批最终记录提交封存验收结果。
+日期：2026-11-05。原生 goal：**active**。起点 `80347b9`；当前隔离分支 `codex/research-scale`。用户授权最近几轮方案合并规划并开始实施，按批开发、测试、独立审查和本地 commit，同步 README。
 
-用户授权连续完成V3.2→V3.3→V3.4，每批开发、测试、独立审查、记录、本地commit；这一工程目标现已验收完成。
+目标：从冻结研究/检索协议、保存原始分页/导入、文献去重与筛选审计，到有界批次提取、首稿封存/复核、恢复和工程规模/行为验证。1000 条合成任务用来验证工程，实际研究规模和科学质量另列证据。
 
-| 阶段 | 工程状态 |
+| 批次 | 状态与出口 |
 |---|---|
-| V3.2 R0–R4及review1.1更正 | 完成；决定账本、新reviewed版本/导出、真实流程及更正全生命周期。 |
-| V3.3 D0–D4及D1.5/D2.5 | 完成；版本化CSV/TSV/XLSX/严格archive读取、locator、真实格式与旧版本兼容。 |
-| V3.4 B0–B3 | 完成；冻结jobs、真实host/串行编排、恢复、汇总索引及十篇可追溯结果/明确缺口。 |
-| B4A/B4B0/B4B1/B4B2 | 完成；预测冻结、可信历史重放、字段及受限图形评价。 |
-| B4C/C.1/C.2 | 完成；独立双空白材料包、有限元数据/来源/拆分验证及历史V1创建者兼容。 |
-| B5/F | 完成；独立首次使用、两轮真实部分失败保留、v003六项当前CLI只读续跑、最终源码/证据/保护检查及本地记录。 |
-| H | 外部输入待完成；正式研究方案、真实人工参考/裁决、实验家族及科学准确性。 |
+| P0 | 完成：设计、总计划、S0 具体计划、当前 GOAL/README/路线/日志；旧目标原字节归档，独立 SPEC/QUALITY PASS |
+| S0 | 实施中：严格检索协议冻结、规范 CSV 导入、来源定位与可移动离线核验；先 RED 后实现，尚待最终审查/验收 |
+| S1 | 待实施：Europe PMC 有界真实分页、错误/截断登记、受限 RIS、独立检索 skill |
+| S2 | 待实施：非破坏重复候选、独立筛选决定/计数、到现有提取输入的显式桥接 |
+| Q0–Q2 | 待实施：项目/有界批次、持久队列/预算/积压/恢复/封存复核，1000 合成规模与有界实际 host 演示 |
+| B/C | 待实施：精简入口/按需加载、完整示例与历史兼容、可重复行为评测 |
+| D/F | 待实施：真实 typed 候选/复核导出工程示例、最终回归/独立审查/本地记录 |
+| H | 外部科学门槛：实际研究者方案/检索策略确认、人工参考/裁决和实验独立性；pending，不造标签或准确率 |
 
-最终全量552项通过（473.693s，无skip）；全量-S552项通过（414.121s，46项Pillow依赖skip）。原始数据、首稿和失败记录未改；34 scopes/6219 unique paths保护零差异。
+[总设计](docs/superpowers/specs/2026-11-05-research-scale-design.md) · [实施台账](docs/superpowers/plans/2026-11-05-research-scale.md) · [首批 S0](docs/superpowers/plans/2026-11-05-search-records.md) · [开发日志](docs/development-log.md)。
 
-[最终工程验收](docs/validation/2026-11-05-v3-final-engineering.md) · [B5独立使用](docs/validation/2026-11-05-v3.4-b5-independent-use.md) · [开发记录](docs/development-log.md)。
+规则：最多三个实际子 agent、独占目录/干净上下文、主端单写者；来源/协议固定，首稿封存后核对，assisted 与 source-first 独立读取分开。AI 不变成人工；无工具则诚实串行。保存检索失败、截断、未读、partial/needs_input 及全部旧产物。每批 RED→GREEN→SPEC→QUALITY→记录→本地 commit；不 push、Release、全局安装、改账号/网络配置或删除原研究资料。
 
-真实十篇结果仍为9partial/1needs_input、815条AI未审notes、0typed candidate/0canonical observation。没有独立实际人工参考时不报告科学准确率，不自造标签/批准，不把合成测试当真实科学验证；缺材料、正式protocol及家族独立性继续明确保留。效应量/统计模型不在本goal内。
-
-全部工作保留本地分支codex/v3-completion；未push、部署、全局安装或外部发送。旧目标及完成前状态保留：[V3.1](docs/goals/2026-11-04-v3.1-completed.md)、[规划goal](docs/goals/2026-11-04-v3.2-v3.4-planning-completed.md)、[本工程goal完成前快照](docs/goals/2026-11-05-v3-engineering-active-before-completion.md)。
+旧 V3 工程目标已完成，见[原字节归档](docs/goals/2026-11-05-v3-engineering-completed.md)和[工程终验](docs/validation/2026-11-05-v3-final-engineering.md)。该快照的原样相对链接以仓库根为基准，当前索引在本 GOAL 中提供。A 发布批次已完成，见[交付验收](docs/validation/2026-11-05-v35-delivery.md)。这些历史结果不因新 goal 重开。原真实十篇仍为9partial/1needs_input/815 AI notes/0typed/0canonical/Hpending；本阶段不得把旧结果重新标成已完成的科学提取。

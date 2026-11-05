@@ -355,3 +355,16 @@
 - README 更新 V3.4 工程终验、真实十篇限制、完整包和研究者用法：提取→封存→复核可跨论文并行；assisted 与 source-first 独立二次提取分开，原稿独占，主端单写者，AI 不提升为实际人工身份。本批没有自动复核调度器，也未精简原 skill 入口或新增行为 harness；B/C/D 计划单列。
 - 现有 skills、benchmarks、tests/fixtures 对起点无改动，旧真实工作产物不在本批写入范围；9partial/1needs_input/815 AI notes/0typed/0canonical/Hpending 不变。没有 push、Release、全局安装或人工标签。验收：[A 交付](validation/2026-11-05-v35-delivery.md)。
 - 本批本地提交主题：`feat: add portable skill bundle and CI with current usage docs`；主工作目录以同一提交快进，保留隔离工作区和证据。实际提交哈希以 Git 为准。
+
+
+## 2026-11-05 新持续目标 P0：检索与大规模提取复核
+
+- 起点 `80347b9`，当前原生 goal 初查为空后按用户明确 `/goal` 请求新建 active。新隔离分支 `codex/research-scale`，工作区在 ignored `work/research-scale-20261105/worktree`；旧 V3 完成目标原字节归档，不篡改其完成证据。
+- 用户要求合并近期关于发布/渐进加载/行为评测/真实候选、百篇千篇调度、提取封存后复核及科研检索的讨论，写 plan 后直接实施。设计与总台账、S0 可执行计划已写，README/路线/GOAL 同步。
+- 两个独立只读 agent 分别做检索规范/API 与旧 B1/B3 规模架构审查。检索侧依据 PRISMA-S/Europe PMC 官方资料，区分报告充分与检索充分、末页游标与预算截断；调度侧核实旧状态/领取/接收会全图重放、B3 不支持 active 生产者，建议外层 20/50 有界批次而非直接放宽旧核验。
+- 读取性访问保留证据：PMC 正文入口遇验证页，改用原论文出版社开放页；Europe PMC 当前 REST 指南在不同访问端可能403，文档/团队公告用于契约，实际行为仍须 S1 小流量验证。不把索引条数或单一公开来源当作生态学检索召回保证。
+- 基线包 7 项通过 3.865s；前批完整 559 项结果保留为历史基线，本 P0 仅改文档，不重复全量慢测。S0 之后按相关代码变化运行回归。
+- 全阶段单一生产 owner，独立 SPEC→QUALITY 后本地提交；真实论文/附件、首稿和失败记录保留，正式研究者/H 门槛 pending。原 9partial/1needs_input/815未审notes/0typed/0canonical 不升级。不 push/install/deploy/改账号或网络配置。
+- 本 P0 提交主题：`docs: plan reproducible search and thousand-paper workflow goal`。原生 goal 持续 active，接着 S0 先测试 RED 后实现。
+
+P0 审查收尾：初次 SPEC 发现 S0 严格协议漏概念/同义词、日期角色、限制理由和冻结资源预算字段；在生产实现前补齐具体 schema、低预算约束和非空正反例。原 FAIL 与最终 SPEC PASS、独立 QUALITY PASS 分别保存，87 个文档链接与归档原字节核验通过。P0 只暂存八份文档，S0 owner 的未完成代码不混入。单次公开 API 形状探针已保存原始 11111B 响应/请求：PRISMA-S DOI 查询 HTTP200/1记录/无 nextCursorMark，仅证明该小请求行为，不当作 S1 客户端验收或正式生态学检索。
