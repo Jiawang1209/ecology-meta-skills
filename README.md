@@ -329,7 +329,7 @@ A 完整发布包/CI 已完成；当前先推进本地清点/配对与 PDF/候�
 1000 条检索记录、1000 篇纳入论文和 1000 个独立实验分别统计。规模先做明确合成压测和小流量实际运行，人工科学门槛独立保留。
 见[新总计划](docs/superpowers/plans/2026-11-05-research-scale.md)、[设计](docs/superpowers/specs/2026-11-05-research-scale-design.md)和[当前 GOAL](GOAL.md)。
 
-用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a与L0a/L0b已验收，接着兼容登记和PDF接入；搜索不是本地取数前置。
+用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a与L0a/L0b已验收，接着按[K0兼容计划](docs/superpowers/plans/2026-11-05-local-library-compatibility.md)登记完整旧版本，再PDF接入；搜索不是本地取数前置。
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
 当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。

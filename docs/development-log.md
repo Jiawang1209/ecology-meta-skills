@@ -436,3 +436,10 @@ L0a收尾：最终runtime004三文件副本无Git/PYTHONPATH/-E -s -S -B/无外�
 - 当前验收记录：[L0b](validation/2026-11-05-local-library-mapping.md)。不push/安装/改配置；PDF/实际typed候选/复核闭环仍待K0/L1/L2，整体goal不缩围。
 
 L0b收尾：初稿三SHA在SPEC/QUALITY/最终full窗口相同，无源码修复后重跑；55独立SPEC checks+256关系组合、14独立QUALITY故障/资源探针通过。普通33/-S33与最终698全量479.625s/0skip通过；四文件例子、独立五py运行时迁根、三文件缺件CLI和1000独立合成小文件工程试跑通过。L0a原四文件、旧skill/evaluator/fixtures/builder不变。README/GOAL/路线/计划/验收同步；本地提交主题`feat: freeze explicit local paper and supplement mappings`。整体goal active，K0草稿002已独立READY但须等本L0b提交后正式登记，不提前改core；无push/安装/远程CI/配置修改，科学H仍pending。
+
+
+## 2026-11-05 K0 计划正式交接
+
+L0b已以57c6c9c本地提交、698全量/双审验收后，root提升K0 draft002为[正式计划](superpowers/plans/2026-11-05-local-library-compatibility.md)。独立planreview001提前发现ignored外置基线依赖、C423测试scope及F7历史14被新边污染；修正为可信固定Git producer自包含单测、registry+三tests四文件、历史projection与新16分开，review002 READY。原582/54/4与新增113/16/1、13instruction、TaskA先捕获原始V1、TaskD四条真迁根/currentchild/原件保护等门保留。
+
+矩阵为一次正常full、受影响compatibility/bundle的-S及四条guarded-S；生产若超literal-only须按实际风险扩验。K0尚未生成前置报告或修改core，先TaskA再放行owner。此批只更新6份计划/索引/记录，代码保持57c6c9c测试版本，不重复698慢测。首个root计划提升helper在执行前因stdin编码SyntaxError失败，工作树仍clean；失败另存l0b-evidence/root-plan-promotion-failure-001.log，改ASCII helper及apply_patch后成功，不改已提交代码。提交主题`docs: hand off reviewed whole-profile compatibility plan`；整体goal active，不push。
