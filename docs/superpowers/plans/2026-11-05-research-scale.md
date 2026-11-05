@@ -20,7 +20,8 @@
 
 - [x] P0：旧 GOAL 原字节归档，新 GOAL/README/路线/开发记录、设计及计划；基线 80347b9，独立检索/规模只读审查，新工作区已有 7 项包基线通过。S0 契约漏项经独立规格审查修复并复审，P0 SPEC/QUALITY PASS；整体 goal active。
 - [x] S0：严格协议/CSV 导入/原始字节与字段定位/可移动完整核验；未知检索日期/报告数不猜，保存完整 occurrence。583全量/24专项、独立SPEC/QUALITY与3条合成示例移根通过，详见[S0验收](../../validation/2026-11-05-search-records.md)。
-- [ ] S1：先写分页/错误/预算测试，再 Europe PMC client +受限 RIS；独立检索 skill 的 baseline→forward 行为试跑、真实 <=3 页/<=30 条小查询和单末页验证；证据离线复验。
+- [x] S1a：有界Europe PMC/失败与原始页面、预算/共享replay，39专项/622全量/独立双审、两轮真实1+30条metadata与移动重放通过。详见[S1a验收](../../validation/2026-11-05-epmc-search.md)。
+- [ ] S1b：受限RIS、独立检索skill/forward验证、完整发布包接入；在本地优先批次后继续。
 - [ ] L0：本地明确根目录只读清点/预算/格式线索，平铺/论文子目录/显式映射；保留未分配/缺件/冲突，filename hint不当绑定，原文件不改不移。
 - [ ] K0：前移B中的当前完整runtime/creator/archive兼容登记，保留旧inventories/报告，只授权已知完整闭包和有限组合，不执行保存代码。
 - [ ] L1：direct PDF dispatch与页/行channels、Poppler/扫描/partial/累计限额；本地ZIP/附件链不伪装HTTP下载。新产物通过严格B1/B3/源绑定/移根才标批处理支持。

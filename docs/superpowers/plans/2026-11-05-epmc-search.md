@@ -33,6 +33,10 @@ urllib 的默认重定向须关闭；3xx 保留响应体并视为不可重试失
 
 总字节预算累计所有 attempts，包括429/5xx/部分响应和 sentinel；每次请求/重试前扣除已观察字节。max_pages 是逻辑页上限，重试不推进页号；max_attempts 按该页计，min_interval 对所有实际请求（含重试）生效。剩余字节为0就不再请求，前缀触限后立即停止，所以总 sentinel 超支最多1字节，必须显式报告。
 
+QUALITY 实测补项：长检索式在每次请求参数中重复，会在 raw budget 合法时令 attempts.json 超过 replay 的32MiB限额。writer/replay 必须使用同一个固定32MiB元数据限额，在下一请求前预留实际逻辑/wire参数和有界固定字段/JSON数组开销；容不下则 bounded/attempt_metadata_budget，不发新请求、不截查询或游标。允许白名单响应头最多捕获4096字符前缀，超长须显式标明截断/原范围，不能把前缀当完整 Retry-After；保留实际 body/HTTP主状态和次要限额诊断。正常未截断 attempt 保持原有形状，既有小live包继续可重放。最终封存前的实际序列化大小还须核对，不能只扩大reader上限来掩盖writer无界增长。两个限额为本工具工程限制，不是provider官方限制。
+
+所有生成JSON都采用相同canonical格式的流式有界写出/重放限额：attempts32MiB、records256MiB、search-run4MiB，避免先构造GB字符串再检查。若丰富provider元数据无法在当前adapter的衍生格式上限内表示，保留已取得原件和有界JSON前缀，写显式incomplete.output_limit（path/limit/written/body_scope），退出2且不返回成功receipt；validator拒绝此未封存结果。此适配器表示能力限额与九项检索策略预算分开，不能假装是科学排除或完整检索。正常HTTP/分页/策略预算失败仍输出可验证的闭合失败/有界包，不能借此改成静默丢数据。未截断普通包保持字节格式兼容。
+
 输出至少含 `protocol.json`、`attempts.json`、`raw/attempt-000001.bin` 等响应体、`records.json`、`search-run.json`。run 严格 schema `search-run/1`，绑定 query_id、adapter版本/固定配置与 endpoint、协议/attempts/records pins、排序完整文件 inventory、开始/结束 UTC、尝试数、成功页数、报告 hitCounts、原始返回条数/规范化 occurrence 数/唯一 provider identity 数/未消费范围、终止原因、错误和状态。`human_reviewed=false/analysis_ready=false/coverage_assessment=pending_human_review` 固定保留。
 
 所有 response（含 HTTP 失败/HTML/无效 JSON）先记原始字节，再决定解析。传输异常无 body 时也有明确尝试记录和空响应 pin。保存白名单 Content-Type/Retry-After/限速类头；不保存鉴权、Cookie 或全量未经筛选 headers。每次尝试含 UTC、页号/尝试序号、精确参数、HTTP status/null、可观测耗时、读到的字节/前缀范围、错误类别/重试原因。网络来源和时间为工具记录，不是经外部独立认证的事实。
@@ -61,11 +65,11 @@ urllib 的默认重定向须关闭；3xx 保留响应体并视为不可重试失
 
 ## Task 3：测试、真实小流量、审查和提交
 
-- [ ] RED：至少覆盖零/单末页/两页（含 opaque `+/=` cursor）、native query 不变、server echo 严格类型、缺 DOI/摘要、重复 identity/游标循环/空页带 cursor/hitCount漂移；保留每次独立日志。
-- [ ] RED：恰好记录预算仍带 nextCursor，pages/bytes/total/deadline/慢响应前缀；429后成功/Retry-After超限/5xx耗尽/403只一次/HTML200/坏JSON/错误对象/缺identity/响应超过请求pageSize；不能静默跳项。
-- [ ] GREEN：按冻结接口最小实现。补报错包可验证/已有out不覆盖/调用前坏协议不请求；移动离线验证；篡改原页/attempt/query/计数/记录并重填inventory仍拒绝；外部SHA错拒绝。
-- [ ] 跑新专项 normal及-S；重跑 S0专项和旧7项bundle（不改旧内核）；root适当完整回归。SPEC→QUALITY两阶段独立审查后才提交。
-- [ ] root实际小试跑：一条明确生态学 query，<=3页/<=30条；另以 `DOI:"10.1186/s13643-020-01542-z"` 单记录验证末页。全部真实 metadata/原始响应放 ignored work，保存 request/response/receipt 和移动重放。若访问失败记录失败，不改网络配置，不把mock当live。
-- [ ] README/路线/GOAL/日志/验收同步，说明仅此API与范围、索引变化/生态学覆盖/人工待审，不声称 WoS/Scopus/OpenAlex 已自动接入。按准确文件清单本地 commit，goal继续 S1b/S2。
+- [x] RED：至少覆盖零/单末页/两页（含 opaque `+/=` cursor）、native query 不变、server echo 严格类型、缺 DOI/摘要、重复 identity/游标循环/空页带 cursor/hitCount漂移；保留每次独立日志。
+- [x] RED：恰好记录预算仍带 nextCursor，pages/bytes/total/deadline/慢响应前缀；429后成功/Retry-After超限/5xx耗尽/403只一次/HTML200/坏JSON/错误对象/缺identity/响应超过请求pageSize；不能静默跳项。
+- [x] GREEN：按冻结接口最小实现。补报错包可验证/已有out不覆盖/调用前坏协议不请求；移动离线验证；篡改原页/attempt/query/计数/记录并重填inventory仍拒绝；外部SHA错拒绝。
+- [x] 跑新专项 normal及-S；重跑 S0专项和旧7项bundle（不改旧内核）；root适当完整回归。SPEC→QUALITY两阶段独立审查后才提交。
+- [x] root实际小试跑：一条明确生态学 query，<=3页/<=30条；另以 `DOI:"10.1186/s13643-020-01542-z"` 单记录验证末页。全部真实 metadata/原始响应放 ignored work，保存 request/response/receipt 和移动重放。若访问失败记录失败，不改网络配置，不把mock当live。
+- [x] README/路线/GOAL/日志/验收同步，说明仅此API与范围、索引变化/生态学覆盖/人工待审，不声称 WoS/Scopus/OpenAlex 已自动接入。按准确文件清单本地 commit，goal继续 S1b/S2。
 
 依据：[Europe PMC REST](https://dev.europepmc.org/RestfulWebService)及[团队游标公告](https://groups.google.com/a/ebi.ac.uk/g/epmc-webservices/c/yG8kMl1R3cI)。root 前置形状探针已实测 DOI 单记录 HTTP200、API6.9、11111B、无 nextCursorMark，记录 `work/research-scale-20261105/api-probe-001/`；这不是本客户端验收，不替代上面的真实试跑。

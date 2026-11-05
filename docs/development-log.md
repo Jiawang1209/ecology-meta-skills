@@ -400,3 +400,15 @@ S0提交收尾修正：59853f7 中合成CSV采用CRLF，暂存检查输出4处�
 - 当前S1a初稿24 tests虽通过，独立SPEC实测4处deadline/计数/严格pin缺口，FAIL与probe保存；同一owner正在新增RED/修复，不跳过审查发布。新优先级不扩大其API范围，也不因改计划丢弃已授权工作。
 
 本地优先设计复核收尾：独立只读review提出完整传递模块/资源/解释器/外部reader身份绑定和两处旧顺序措辞；均修正后final PASS，原审查保留。七份本地优先文档链接通过，单独检查diff退出0后只暂存这些文档；S1a未完成源码/预算补项不混入。本地提交主题：`docs: prioritize user-supplied local paper libraries`。
+
+
+## 2026-11-05 S1a：有界Europe PMC真实检索与留证
+
+- 起点9aa7f3f，期间用户本地优先要求另提交ea73400；单一owner只新增epmc_search.py/test_epmc_search.py，S0 helper/旧提取core/registry不变。原始RED和每轮失败/修复都保留。
+- 首24项虽通过，SPEC实际发现解析后deadline、EOF边界、累计unique>hitCount和float pin四缺口；RED014后28通过。SPECv002又发现失败/异常状态丢最终deadline次诊断，RED023后30通过，v003PASS。
+- QUALITYv001用984350B协议/18页有效输入实测：raw17.7MB但attempts35.4MB超过自身reader32MiB，client错误封存exhausted。原坏包/SHA/repro保留；共享预请求metadata预留、header4096前缀声明、精确array计账修复后在第17请求前bounded/attempt_metadata_budget，16记录与31473455B台账可重放。进一步writer/reader同限流式JSON，超表示上限留原件/有界prefix/incomplete诊断不封存成功。
+- 最终39 normal3.317s/-S3.820s、SPECv004和QUALITYv002独立39+原复现/headers/前缀等探针PASS。早期611全量481.394s作为baseline保留；最后代码另跑622全量OK468.577s/0skip，不把旧数字冒充新版本。
+- live001(先前1f60837b)与live002(最终b743ec30)各4次实际请求：DOI终页1条，生态关键词报告1006/实收3页30条，bounded/max_pages。两轮12+12文件由当前三脚本副本/-S/无Git/PYTHONPATH/外部PATH迁根离线重放0，首轮原件/receipt不改。元数据不等全文、检索充分或人工确认。
+- 最终脚本SHA b743ec3089fad51cfcea2c01013a0e74737894ff22e6200a9d02e57bc4578151；测试SHA346794bd5bac95092d19e6041ff041bbd26c5a77f431edf5854695fb5cc99492。s1a-evidence/001–039及spec/quality全部保留，原始网络metadata放s1a-live-001/002，不入Git。
+- README/GOAL/路线/plan/验收及工程协议示例同步。S1a仍为CLI，RIS/检索SKILL注册与A发布包接入未交付；按本地优先继续L0a→配对/K0/PDF/本地typed闭环。L0a四文件实施计划已写，独立readiness READY，补齐重新核验预算耗尽退出2的明确语义；不要求用户搜索历史或逐文件人工批准。
+- 验收：[S1a](validation/2026-11-05-epmc-search.md)。本地提交主题：`feat: capture bounded Europe PMC searches with offline replay`；不push/远程CI/安装/配置改动，整体goal active。

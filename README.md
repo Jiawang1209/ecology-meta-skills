@@ -24,6 +24,7 @@ GitHub Description：
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
 | 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0 工程完成，继续 S1/Q 等批次；不声称已支持千篇真实提取 |
 | S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；真实 API/RIS/检索 skill 注册待 S1 |
+| S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
 | 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | 已优先纳入持续计划，尚未实现；单文件工具不等于大目录自动处理 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
@@ -104,8 +105,26 @@ python3 skills/ecology-literature-search/scripts/search_records.py validate work
 CSV 列为 `record_id,title,doi,year,authors,journal,abstract,url`，不声称兼容任意 WoS/Scopus 导出。
 当前硬限额为 CSV 16 MiB/10000 条/每字段 1 Mi 字符，并遵守冻结协议的更低限额；超限清晰报错。
 输出目录必须新建，重复试跑请换目录；选择实际路径，拒绝软链路径。
-这是仓库内实验 CLI，**尚未注册独立检索 SKILL.md，也未纳入 A 的可移动发布包**；真实 API、RIS、筛选和规模调度分批继续。
+这是仓库内实验 CLI，**尚未注册独立检索 SKILL.md，也未纳入 A 的可移动发布包**；真实 API 由 S1a 提供，RIS、筛选和规模调度分批继续。
 详见[S0 验收](docs/validation/2026-11-05-search-records.md)。
+
+### 有界 Europe PMC 查询（S1a）
+
+以下为会联网的工程演示，[协议](examples/epmc-search/protocol.json)限定每次最多3页/30条、单次请求20秒/总120秒。
+正式研究需替换研究问题和各来源完整检索策略；本例不代表研究者批准或生态学检索充分。
+
+```bash
+python3 skills/ecology-literature-search/scripts/epmc_search.py search \
+  --protocol examples/epmc-search/protocol.json --query-id ecology-bounded --out work/epmc-demo
+python3 skills/ecology-literature-search/scripts/epmc_search.py validate work/epmc-demo
+```
+
+实际试跑中 provider 报告1006条，预算只取得30条，结果正确保持 bounded；单 DOI 查询取得1条并记录终页。
+数字是2026-11-05该次查询观察，不是恒定数据库条数。每页/失败体/请求/游标/计数保留，validate不联网。
+HTTP/结构失败与预算截断分开；search退出0表示有效exhausted/bounded，退出1仍保存可验证failed/anomalous包，退出2为输入/未封存错误。
+白名单响应头只保留最多4096字符前缀并标明截断，参数台账32MiB；过长查询/游标不静默裁切。
+衍生JSON writer/replay同限，超出当前表示上限保留原件及incomplete诊断，不返回成功receipt。
+这种transport exhausted不等于科学检索完整，也不代表已取得正文/附件。见[S1a验收](docs/validation/2026-11-05-epmc-search.md)。
 
 ## 先提取、再复核，可以跨论文并行
 
