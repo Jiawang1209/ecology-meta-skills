@@ -389,3 +389,14 @@ S0提交收尾修正：59853f7 中合成CSV采用CRLF，暂存检查输出4处�
 - 起点 S0 928708a；S1拆成API客户端S1a与RIS/检索SKILL/发布S1b，避免一次塞入多个子系统。新计划固定 endpoint/core/json/synonym=false及明确wire/回显类型，不改S0协议或旧提取核心。
 - 独立检索方法审查提出3点：关闭urllib自动重定向、所有attempt共同计预算和间隔、deadline/截断/异常/Retry-After同时命中的状态优先级。计划已逐项具体化；原始body在解析前持久保存，网络失败不使用S0异常rmtree包装删证据；不可预期中断保留incomplete数据，不当封存成功。
 - 下一步单一owner新增epmc_search.py/test_epmc_search.py，先模拟状态机RED再实现，随后独立SPEC/QUALITY及<=3页/30条生态学query与单末页实际验收。前置11111B单DOI探针只作为形状证据，不能替代本客户端验收。整体goal active，不push/install/改网络配置。
+
+
+## 2026-11-05 用户场景补充：本地文献库优先
+
+- 用户明确许多正文/附件需依期刊权限自行下载，实际典型输入是本地大量论文/附件。保持当前active goal和已完成P0/S0，不重置；S1a按已授权范围收尾后优先L0→K0→L1→L2，再继续S1b/S2/Q/B/C/D/F。在线搜索仅为并列发现/缺件入口，本地无需先API/DOI/下载历史。
+- 独立源码审计确认：现有 direct file_readings 的READERS和channels无PDF；旧附件read_pdf保留页/行但不是OCR，旧候选链依赖真实网络registry。本地必须有显式provenance，不能填假HTTP200/URL/下载尝试，也不能把外层PDF原型或notes当批处理候选。
+- 新增本地库设计，更新GOAL/总计划/README/路线：原目录只读，输出独立；平铺/子目录/映射，filename/同SHA只给提示，不自动合paper/study；缺件/不支持/未分配/统计身份未知保留，H独立pending。
+- L0做目录清点/配对，K0前移完整旧实现兼容登记，L1接direct PDF和本地附件链，L2要求实际typed候选→复核→新版本/导出，不只交索引。没有用户库路径时先合成目录/既有允许来源工程验收，不声称已读用户真实库。
+- 当前S1a初稿24 tests虽通过，独立SPEC实测4处deadline/计数/严格pin缺口，FAIL与probe保存；同一owner正在新增RED/修复，不跳过审查发布。新优先级不扩大其API范围，也不因改计划丢弃已授权工作。
+
+本地优先设计复核收尾：独立只读review提出完整传递模块/资源/解释器/外部reader身份绑定和两处旧顺序措辞；均修正后final PASS，原审查保留。七份本地优先文档链接通过，单独检查diff退出0后只暂存这些文档；S1a未完成源码/预算补项不混入。本地提交主题：`docs: prioritize user-supplied local paper libraries`。

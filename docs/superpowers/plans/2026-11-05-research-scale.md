@@ -4,13 +4,15 @@
 
 **Goal:** 交付可追溯检索、持久分批提取/封存复核及工程规模/行为验证，保持科学人工门槛独立。
 
-**Architecture:** 新检索组件与外层项目调度放在旧 extraction runtime 之外，通过固定协议、来源 pins、已有 B1/B3 接口和不可变 receipts 连接。先检索记录契约，再 API/筛选，再外层队列/复核；最后精简旧入口并处理历史兼容、行为与真实候选示例。
+**Architecture:** 新检索组件与外层调度先放在旧 extraction runtime 之外，通过固定协议、来源 pins、B1/B3 和不可变 receipts 连接。S0/S1a 后优先本地 L0/K0/L1/L2，再继续检索导入/筛选及规模队列；本地入口不依赖搜索。L1/L2 对旧核心的必要扩展先登记兼容及完整传递闭包，之后 Q0 复用该已验收契约；最后精简入口、行为与真实示例。
 
 **Tech Stack:** Python 3.9+ 标准库 JSON/CSV/urllib/hashlib/sqlite3/unittest，实际宿主 subagent 工具；沿用 macOS/Linux 和可选 Pillow/Poppler 范围。不强绑模型 API、云队列、Docker 或 Kubernetes。
 
 ---
 
 ## 执行约束与分批台账
+
+优先级更新：当前 S1a 按原范围收尾，随后优先 L0→K0→L1→L2，S1b/RIS/独立检索入口和 S2 保留。见[本地库设计](../specs/2026-11-05-local-library-design.md)。用户不需要先搜索才能解析已下载文件，也不假造网络来源链。
 
 [设计](../specs/2026-11-05-research-scale-design.md)是总范围；S0 的可执行细节见[首批计划](2026-11-05-search-records.md)。后续各批在依赖冻结后补写同目录的独立具体计划再写代码，不在总计划中预造尚未验证的内部 API。
 
@@ -19,6 +21,10 @@
 - [x] P0：旧 GOAL 原字节归档，新 GOAL/README/路线/开发记录、设计及计划；基线 80347b9，独立检索/规模只读审查，新工作区已有 7 项包基线通过。S0 契约漏项经独立规格审查修复并复审，P0 SPEC/QUALITY PASS；整体 goal active。
 - [x] S0：严格协议/CSV 导入/原始字节与字段定位/可移动完整核验；未知检索日期/报告数不猜，保存完整 occurrence。583全量/24专项、独立SPEC/QUALITY与3条合成示例移根通过，详见[S0验收](../../validation/2026-11-05-search-records.md)。
 - [ ] S1：先写分页/错误/预算测试，再 Europe PMC client +受限 RIS；独立检索 skill 的 baseline→forward 行为试跑、真实 <=3 页/<=30 条小查询和单末页验证；证据离线复验。
+- [ ] L0：本地明确根目录只读清点/预算/格式线索，平铺/论文子目录/显式映射；保留未分配/缺件/冲突，filename hint不当绑定，原文件不改不移。
+- [ ] K0：前移B中的当前完整runtime/creator/archive兼容登记，保留旧inventories/报告，只授权已知完整闭包和有限组合，不执行保存代码。
+- [ ] L1：direct PDF dispatch与页/行channels、Poppler/扫描/partial/累计限额；本地ZIP/附件链不伪装HTTP下载。新产物通过严格B1/B3/源绑定/移根才标批处理支持。
+- [ ] L2：本地候选provenance/严格数字与统计身份/映射/复核/新数据版/导出；必须有实际typed闭环，notes不能改名冒充候选，人工H独立待完成。
 - [ ] S2：重复分组只输出候选与冲突，不删源；独立题摘/全文决定/更正/计数；显式选定 report+来源文件到 B1 的桥接，不自动按题目归并 study。
 - [ ] Q0：全局冻结 project/registry/protocol/split/规则与来源 pin；有界 B1 批次，验证全局 split 在单批的合法子集绑定，错配/跨批身份变化拒绝。
 - [ ] Q1：持久调度、独占领取、预算预留、复核积压与字节上限、停止 producer 后恢复、封存包和复核差异记录。SQLite 如用，删除/损坏可从权威记录重建；缓存不能替代来源真实性。
