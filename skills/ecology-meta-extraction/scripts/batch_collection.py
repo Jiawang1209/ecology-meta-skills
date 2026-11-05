@@ -124,7 +124,7 @@ def _derive(run, state):
                                 node_id=selected['node_id'],status=leaf['status'],error_code=summary['error_code'],
                                 warning_codes=summary['warning_codes']))
         elif kind=='candidates':
-            adapt(job,claim,artifact,batch._safe(path.parent,data['readings']['path']),'readings')
+            adapt(job,claim,artifact,batch._safe(path.parent,data['readings']['path']),'file_readings' if data.get('candidate_version')=='local-file-readings/1' else 'readings')
             for key,typ,idkey in [('candidates','candidate','candidate_id'),('mappings','candidate_mapping','mapping_id'),('coverage','legacy_coverage',None)]:
                 for i,record in enumerate(data[key]):
                     row=add(typ,record.get(idkey) if idkey else None,record,f'/{key}/{i}')

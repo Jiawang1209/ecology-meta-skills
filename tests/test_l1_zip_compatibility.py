@@ -47,12 +47,12 @@ class ZipParentAuthorityTests(unittest.TestCase):
         self.assertEqual(len(additions),20);self.assertFalse(additions & old['ALLOWED_PAIRS'])
         # This test keeps the exact A+B1 checkpoint; B2 independently checks
         # every new profile/pair/creator rather than changing this expectation.
-        preceding_pairs={p for p in profiles.ALLOWED_PAIRS if not any(v.startswith('legacy-l1b-b2-pre-') for v in p[:2])}
+        preceding_pairs={p for p in profiles.ALLOWED_PAIRS if not any(v.startswith(('legacy-l1b-b2-pre-','legacy-l2a-pre-')) for v in p[:2])}
         self.assertEqual(preceding_pairs,old['ALLOWED_PAIRS']|additions);self.assertEqual(len(preceding_pairs),108)
-        preceding_creators=tuple(p for p in profiles.V1_CREATOR_PROFILES if not any(v.startswith('legacy-l1b-b2-pre-') for v in p))
+        preceding_creators=tuple(p for p in profiles.V1_CREATOR_PROFILES if not any(v.startswith(('legacy-l1b-b2-pre-','legacy-l2a-pre-')) for v in p))
         self.assertEqual(preceding_creators,old['V1_CREATOR_PROFILES']+(('legacy-l1b-pre-runtime','legacy-l1b-pre-predictions'),))
-        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith('legacy-l1b-b2-pre-')),924)
-        self.assertEqual(len(profiles._current_runtime(Path(readings.__file__).parent)),48)
+        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith(('legacy-l1b-b2-pre-','legacy-l2a-pre-'))),924)
+        self.assertEqual(len(profiles._current_runtime(Path(readings.__file__).parent)),49)
 
 
 class ZipBridgeTests(unittest.TestCase):

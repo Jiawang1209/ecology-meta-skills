@@ -26,8 +26,8 @@
 - [x] L0b：显式文件/paper/角色配对，保留未分配/缺件/冲突，原文件不改；33专项/698全量、独立双审/迁根/缺件CLI与1000合成来源配对通过，见[验收](../../validation/2026-11-05-local-library-mapping.md)。
 - [x] K0：完整runtime/creator/archive兼容登记，原582/54/4保留，新增113/16/1；8+33-S+7-S、706全量、独立双审和四条实际迁根通过，见[验收](../../validation/2026-11-05-local-library-compatibility.md)。
 - [x] L1a：最终normal750/-S750（46可选skip）、新actual/旧路线/完整包迁根及独立SPEC/QUALITY PASS；Q1/Q2关闭，按本批本地提交交付，见[验收](../../validation/2026-11-05-local-library-pdf.md)。
-- [ ] L1b：[具体计划](2026-11-05-local-library-archive.md)的A+B1工程验收通过，775双模式/真实DOCX-ZIP/完整包/14历史路线/26独立探针及SPEC→QUALITY均PASS；按本批本地提交交付。必做PDF成员B2未完成，暂不勾整项L1b；本地来源不伪装HTTP下载。
-- [ ] L2：本地候选provenance/严格数字与统计身份/映射/复核/新数据版/导出；必须有实际typed闭环，notes不能改名冒充候选，人工H独立待完成。
+- [x] L1b：A+B1及必做PDF成员B2已本地提交并验收（B2提交6fcef0c）。804普通/804无site（46可选Pillow skip）、真实PDF合成ZIP包装、完整包/迁根/19历史路线及独立SPEC→freshQUALITY PASS；本地来源不伪装HTTP下载。见[验收](../../validation/2026-11-05-local-library-archive.md)。
+- [ ] L2：本地候选provenance/严格数字与统计身份/映射/复核/新数据版/导出；必须有实际typed闭环，notes不能改名冒充候选，人工H独立待完成。 L2a[具体计划](2026-11-05-local-library-candidates.md)已完成工程验收：修复后828双模式、1真实候选2provisional数值字段、独立AI复核/JSON及CSV/当前包迁根、SPEC002及QUALITY002 PASS，见[验收](../../validation/2026-11-05-local-library-candidates.md)；L2b ZIP/表格typed和跨claim接入保留后续，不提前完成整项。
 - [ ] S2：重复分组只输出候选与冲突，不删源；独立题摘/全文决定/更正/计数；显式选定 report+来源文件到 B1 的桥接，不自动按题目归并 study。
 - [ ] Q0：全局冻结 project/registry/protocol/split/规则与来源 pin；有界 B1 批次，验证全局 split 在单批的合法子集绑定，错配/跨批身份变化拒绝。
 - [ ] Q1：持久调度、独占领取、预算预留、复核积压与字节上限、停止 producer 后恢复、封存包和复核差异记录。SQLite 如用，删除/损坏可从权威记录重建；缓存不能替代来源真实性。

@@ -180,7 +180,7 @@ def _position(document, ref):
     raise ValueError('Evidence physical position does not exist or has wrong format')
 
 
-def _evidence(entries, documents, owner=None, candidate_version="1.0"):
+def _evidence(entries, documents, owner=None, candidate_version="1.0", *, resolve_evidence=None):
     evidence = {}
     for item in _list(entries, 'evidence'):
         _object(item, 'evidence entry')
@@ -197,7 +197,7 @@ def _evidence(entries, documents, owner=None, candidate_version="1.0"):
         if owner is not None and item['scope'] == 'local' and item['node_id'] != owner['node_id']:
             raise ValueError('Local evidence must belong to the candidate document')
         quote = _text(item.get('quote'), 'evidence.quote')
-        resolved = resolve_location('1.1', document, item.get('ref')) if candidate_version == '1.1' else None
+        resolved = (resolve_evidence(document, item.get('ref')) if resolve_evidence else resolve_location('1.1', document, item.get('ref'))) if candidate_version == '1.1' else None
         physical = resolved['text'] if resolved is not None else _position(document, item.get('ref'))
         offsets, start = [], 0
         while True:
@@ -300,7 +300,7 @@ def _token(field, evidence, candidate_version="1.0"):
     return _decimal(field['value'])
 
 
-def _candidate(candidate, documents, candidate_version="1.0"):
+def _candidate(candidate, documents, candidate_version="1.0", *, resolve_evidence=None):
     _object(candidate, 'candidate')
     _text(candidate.get('candidate_id'), 'candidate_id')
     document = documents.get(_text(candidate.get('node_id'), 'candidate.node_id'))
@@ -310,7 +310,7 @@ def _candidate(candidate, documents, candidate_version="1.0"):
         raise ValueError('Invalid candidate statistical role declaration')
     _text(candidate.get('raw_text'), 'raw_text')
     linkage.checked_review(candidate.get('review'), 'candidate')
-    evidence = _evidence(candidate.get('evidence'), documents, candidate, candidate_version)
+    evidence = _evidence(candidate.get('evidence'), documents, candidate, candidate_version, resolve_evidence=resolve_evidence)
     if not evidence:
         raise ValueError('Candidate requires source evidence')
     fields = _object(candidate.get('fields'), 'candidate.fields')
@@ -378,6 +378,9 @@ def validate_candidates(path):
     data = load(path)
     _object(data, 'candidate artifact')
     version = data.get('candidate_version')
+    if version == 'local-file-readings/1':
+        import local_candidates
+        return local_candidates.validate_candidates(path)
     validate_candidate_version(version)
     pin = _object(data.get('readings'), 'readings')
     if pin.get('path') != 'readings/readings.json':
@@ -545,8 +548,11 @@ def _check(cid, mapping, kind, target_id, key, left, right, incompatible=None):
 def compare_candidates(path, linkage_path):
     """Recompute sidecar checks against current assessed V1/V2 sources, read-only."""
     path = inventory._input(path); link_path = inventory._input(linkage_path)
-    data = validate_candidates(path)['data']
+    report = validate_candidates(path); data = report['data']
     assessment = linkage.assess(load(link_path), link_path.parent)
+    if data['candidate_version'] == 'local-file-readings/1':
+        import local_candidates
+        local_candidates.check_target(report, assessment)
     by_id = {c['candidate_id']:c for c in data['candidates']}
     checks, unlinked, warnings, linked = [], [], list(assessment['warnings']), []
     for mapping in data['mappings']:

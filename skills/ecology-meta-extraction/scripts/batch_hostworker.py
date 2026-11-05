@@ -54,17 +54,57 @@ def run_payload(path):
     return readings.read_files(path,Path(path).absolute().parent/'output/raw')
 
 
+def _local_candidate_path(path, data=None):
+    """Recognize only fixed known local roots, without replaying source parsers."""
+    path=Path(path).absolute();data=data if data is not None else batch.load(batch._safe(path.parent,path.name))
+    if data.get('candidate_version')=='local-file-readings/1':return path
+    if data.get('reviewed_version')=='1.0':
+        readings.require(data.get('review',{}).get('path')=='review/review.json','Fixed reviewed snapshot path required')
+        rp=batch._safe(path.parent,'review/review.json');review=batch.load(rp)
+        readings.require(review.get('inputs',{}).get('candidate',{}).get('path')=='candidate/candidates.json','Fixed reviewed candidate path required')
+        cp=batch._safe(rp.parent,'candidate/candidates.json')
+        if batch.load(cp).get('candidate_version')=='local-file-readings/1':return cp
+    return None
+
+
+def is_local_artifact(path):
+    return _local_candidate_path(path) is not None
+
+
 def replay_artifact(path, *, expected_binding=None, expected_runtime=None):
-    data=batch.load(path);schema=data.get('schema_version')
-    readings.require(schema in ('file-readings/1','semantic-notes/1'),'Expected typed local-file artifact')
-    validator=readings.validate_file_readings if schema=='file-readings/1' else readings.validate_semantic_notes
-    report=validator(path,expected_binding=expected_binding,expected_runtime=expected_runtime)
+    path=Path(path).absolute();data=batch.load(batch._safe(path.parent,path.name));schema=data.get('schema_version')
+    local_path=_local_candidate_path(path,data)
+    if local_path is not None:
+        import local_candidates
+        # Authenticate actual active claim/runtime before ANY source replay,
+        # including the nested reviewed derivation's independent revalidation.
+        local_report=local_candidates.validate_candidates(local_path,expected_binding=expected_binding,expected_runtime=expected_runtime)
+        report=local_report['readings_report']
+        if local_path==path:
+            kind='candidates';reachable=local_report['reachable_files']
+        else:
+            import reviewed_dataset
+            reviewed_dataset.validate_reviewed(path)
+            kind='reviewed_dataset';root=path.parent;reachable={path.name}
+            for name in data['files']:reachable.add(batch._safe(root,name).relative_to(root).as_posix())
+            rp=batch._safe(root,'review/review.json');review=batch.load(rp);reachable.add(rp.relative_to(root).as_posix())
+            pins=list(review['inputs']['files'])+list(review['events'])+list(review['history'])
+            for pin in review['events']:
+                event=batch.load(batch._safe(rp.parent,pin['path']))
+                if event['actor']['kind']=='human':pins.append(event['confirmation'])
+            for pin in pins:reachable.add(batch._safe(rp.parent,pin['path']).relative_to(root).as_posix())
+            reachable=sorted(reachable)
+    else:
+        readings.require(schema in ('file-readings/1','semantic-notes/1'),'Expected typed local-file artifact')
+        validator=readings.validate_file_readings if schema=='file-readings/1' else readings.validate_semantic_notes
+        report=validator(path,expected_binding=expected_binding,expected_runtime=expected_runtime)
+        kind='file_readings' if schema=='file-readings/1' else 'semantic_notes';reachable=report['reachable_files']
     coverage=[]
     for document in report['documents']:
         parsed=document['raw_parse'];status=parsed['status']
         read_status='read' if status=='read' and parsed.get('complete') is True else 'unsupported' if status=='unsupported' else 'failed' if status=='read_error' else 'unread'
         coverage.append(dict(path=document['source_pin']['path'],read_status=read_status,target_data_presence='unknown'))
-    return dict(validated=report['validated'],artifact_type='file_readings' if schema=='file-readings/1' else 'semantic_notes',source_coverage=coverage,all_sources_read=report['all_sources_read'],reachable_files=report['reachable_files'],notes_semantics_verified=False,analysis_ready=False)
+    return dict(validated=report['validated'],artifact_type=kind,source_coverage=coverage,all_sources_read=report['all_sources_read'],reachable_files=reachable,notes_semantics_verified=False,analysis_ready=False)
 
 
 def finalize_return(run, job_id, artifact_path, *, job_status=None, failures=None):
@@ -84,6 +124,7 @@ def finalize_return(run, job_id, artifact_path, *, job_status=None, failures=Non
     path=Path(artifact_path).absolute();relative=path.relative_to(worker).as_posix()
     readings.require(relative.startswith('output/'),'Return artifact outside own exclusive output')
     data=batch.load(batch._safe(worker,relative));kind={'file-readings/1':'file_readings','semantic-notes/1':'semantic_notes'}.get(data.get('schema_version'))
+    if _local_candidate_path(path,data) is not None:kind='candidates' if data.get('candidate_version')=='local-file-readings/1' else 'reviewed_dataset'
     readings.require(kind is not None,'Opaque return artifact forbidden')
     artifact=batch._pin(worker,relative,artifact_type=kind)
     report=batch._file_replay(worker,artifact,job,run,claim)

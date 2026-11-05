@@ -43,7 +43,7 @@ class L1PdfCompatibilityTests(unittest.TestCase):
         runtime=profiles._current_runtime(scripts)
         expected=[k0.batch._pin(scripts.parent,p.relative_to(scripts.parent).as_posix()) for p in sorted(scripts.parent.rglob('*')) if p.is_file() and p.suffix in ('.py','.md','.json') and '__pycache__' not in p.parts]
         expected=sorted([dict(p,path='runtime/skill/'+p['path']) for p in expected],key=lambda p:p['path'])
-        self.assertEqual(runtime,expected);self.assertEqual(len(runtime),48)
+        self.assertEqual(runtime,expected);self.assertEqual(len(runtime),49)
         self.assertEqual([p for p in runtime if not p['path'].endswith('.py')],profiles.CURRENT_INSTRUCTION_PINS)
         self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS),13)
 
@@ -58,7 +58,7 @@ class L1PdfCompatibilityTests(unittest.TestCase):
         self.assertEqual(len(expected),18);self.assertEqual({p for p in profiles.ALLOWED_PAIRS if p[0] in runtime_ids and p[1] in archive_ids},snapshot);self.assertEqual(len(snapshot),88)
         creators=old['V1_CREATOR_PROFILES']+(('legacy-l1-pre-runtime','legacy-l1-pre-predictions'),)
         self.assertEqual(profiles.V1_CREATOR_PROFILES[:len(creators)],creators)
-        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith(('legacy-l1b-pre-','legacy-l1b-b2-pre-'))),808)
+        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith(('legacy-l1b-pre-','legacy-l1b-b2-pre-','legacy-l2a-pre-'))),808)
 
 if __name__=='__main__':unittest.main()
 

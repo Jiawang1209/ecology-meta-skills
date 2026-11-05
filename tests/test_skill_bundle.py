@@ -79,8 +79,8 @@ class SkillBundleTests(unittest.TestCase):
         originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
                      for p in (ROOT / SKILL).rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(len(originals), 49)
-        self.assertEqual(sum(p.endswith('.py') for p in originals), 35)
+        self.assertEqual(len(originals), 50)
+        self.assertEqual(sum(p.endswith('.py') for p in originals), 36)
         originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
         for name in OPERATIONAL_REFERENCES:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
@@ -174,7 +174,7 @@ class SkillBundleTests(unittest.TestCase):
         out = self.build(self.base / 'bundle', root=root)
         self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
                              for data in payload(out).values()))
-        self.assertEqual(len(payload(out)), 54)
+        self.assertEqual(len(payload(out)), 55)
 
     def test_moved_bundle_pdf_helper_is_stdlib_only_and_uses_frozen_absence(self):
         built=self.build(self.base/'pdf-bundle');moved=self.base/'moved-pdf';shutil.move(str(built),moved)
@@ -243,7 +243,7 @@ class SkillBundleTests(unittest.TestCase):
                             if p['path'].startswith(SKILL.as_posix() + '/')
                             and Path(p['path']).suffix in ('.py', '.md', '.json')]
         self.assertEqual(runtime['skill']['module_pins'], runtime_expected)
-        self.assertEqual(len(runtime_expected), 48)
+        self.assertEqual(len(runtime_expected), 49)
         profile_check = self.cwd / 'check-profile.py'
         profile_check.write_text(
             'import json, pathlib, sys\n'

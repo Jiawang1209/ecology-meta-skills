@@ -843,7 +843,8 @@ def _result_check(run, result, claim, job, artifact_root, *, replay=True):
     if replay and typed:
         reachable=set()
         for artifact in typed:
-            if artifact['artifact_type'] in ('file_readings','semantic_notes'):
+            import batch_hostworker
+            if artifact['artifact_type'] in ('file_readings','semantic_notes') or batch_hostworker.is_local_artifact(_safe(artifact_root,artifact['path'])):
                 report=_file_replay(artifact_root,artifact,job,run,claim)
                 if report['source_coverage']!=result['source_coverage']:fail('Result source coverage differs from physical replay')
                 if result['job_status']=='succeeded' and not report['all_sources_read']:fail('Reader errors/partial scope cannot complete job')

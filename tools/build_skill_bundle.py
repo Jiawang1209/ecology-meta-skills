@@ -46,6 +46,7 @@ SKILL_RESOURCES = (
     'scripts/file_readings.py',
     'scripts/linkage.py',
     'scripts/local_zip_reader.py',
+    'scripts/local_candidates.py',
     'scripts/review_bundle.py',
     'scripts/review_corrections.py',
     'scripts/review_decisions.py',

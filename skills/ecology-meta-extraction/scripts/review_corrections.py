@@ -69,8 +69,14 @@ def parent_report(data, base, depth, seen):
     return report
 
 
+def reject_local(path):
+    if load(inventory._input(path)).get('candidate_version')=='local-file-readings/1':
+        raise ValueError('Unsupported local correction: deferred to L2b')
+
+
 def _logical(report,claim):
     """Identity is replayed bound data, never caller supplied logical IDs."""
+    reject_local(Path(report['candidate_path']))
     data=candidates.validate_candidates(Path(report['candidate_path']))['data']
     subject=claim['subject']
     candidate=next((c for c in data['candidates'] if c['candidate_id']==subject['candidate_id']),None)

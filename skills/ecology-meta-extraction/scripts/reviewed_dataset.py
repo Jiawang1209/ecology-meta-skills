@@ -74,6 +74,7 @@ def v1_evidence(evidence, source_id):
     ref=evidence['ref']
     item=dict(source_id=source_id,locator=json.dumps(ref,sort_keys=True,ensure_ascii=False),quote=evidence['quote'])
     if ref.get('kind')=='pdf':item['page']=ref['page']
+    elif ref.get('kind')=='pdf_page_line':item['page']=ref['physical_page']
     return item
 
 
@@ -91,7 +92,8 @@ def _derive(review_path):
         raise ValueError('Stale review cannot be materialized: '+'; '.join(report['stale_reasons']))
     ledger=report['data'];root=review_path.parent.parent
     cp=Path(report['candidate_path']);tp=Path(report['target_linkage_path'])
-    data=candidates.validate_candidates(cp)['data']
+    candidate_report=candidates.validate_candidates(cp);data=candidate_report['data']
+    is_local=data['candidate_version']=='local-file-readings/1'
     assessment=linkage.assess(extraction.load(tp),tp.parent)
     comparison=candidates.compare_candidates(cp,tp)
     base=copy.deepcopy(assessment['extraction'])
@@ -99,8 +101,11 @@ def _derive(review_path):
         source['path']=_relative_source(source['path'],assessment['extraction_path'].parent,root)
     provisional=copy.deepcopy(base)
     states={reviews._subject_key(s['subject']):s for s in reviews.reduce_decisions(review_path)['subjects']}
-    contents_path=cp.parent/'readings/contents/contents.json';contents=extraction.load(contents_path)
-    nodes={n['node_id']:n for n in contents['nodes']}
+    if is_local:
+        nodes=candidate_report['documents']
+    else:
+        contents_path=cp.parent/'readings/contents/contents.json';contents=extraction.load(contents_path)
+        nodes={n['node_id']:n for n in contents['nodes']}
     observations={o['observation_id']:o for o in provisional['observations']}
     studies={s['study_id']:s for s in provisional['studies']}
     rows=[]
@@ -208,14 +213,29 @@ def _derive(review_path):
         if row['status']!='applied':continue
         candidate=next(c for c in data['candidates'] if c['candidate_id']==row['candidate_id'])
         node=nodes[candidate['node_id']]
-        sid='ATT-'+node['sha256'][:16]
-        if sid in source_ids and not any(s['source_id']==sid and s.get('source_type')=='attachment' and s['sha256']==node['sha256'] for s in provisional['sources']):
-            raise ValueError('Attachment source ID collision')
-        if sid not in source_ids:
-            path=inventory._file(contents_path.parent,node['path'])
-            provisional['sources'].append(dict(source_id=sid,path=path.relative_to(root).as_posix(),sha256=node['sha256'],access='partial',
-                                               source_type='attachment',notes='Retained B2 physical attachment node; not article body evidence'))
-            source_ids.add(sid)
+        if is_local:
+            pin=node['source_pin'];role=pin['source_role']
+            mapping=next(m for m in data['mappings'] if m['mapping_id']==row['mapping_id'])
+            sid=mapping['source_id'] if role=='article' else 'ATT-'+reviews.canonical_sha256(pin)
+            source=next((v for v in provisional['sources'] if v['source_id']==sid),None)
+            if source is not None:
+                if source['sha256']!=pin['sha256'] or any(source.get(k,role)!=role for k in ('source_type','source_role')) or (source.get('local_source_pin') is not None and source['local_source_pin']!=pin):
+                    raise ValueError('Local source role/occurrence ID collision')
+                if role=='attachment' and source.get('local_source_pin')!=pin:
+                    raise ValueError('Local attachment occurrence ID collision')
+            else:
+                source=dict(source_id=sid,sha256=pin['sha256'],access='partial');provisional['sources'].append(source);source_ids.add(sid)
+            source.update(path=Path(node['source_path']).relative_to(root).as_posix(),source_type=role,source_role=role,local_source_pin=copy.deepcopy(pin))
+            row.update(local_source_pin=copy.deepcopy(pin),source_role=role)
+        else:
+            sid='ATT-'+node['sha256'][:16]
+            if sid in source_ids and not any(s['source_id']==sid and s.get('source_type')=='attachment' and s['sha256']==node['sha256'] for s in provisional['sources']):
+                raise ValueError('Attachment source ID collision')
+            if sid not in source_ids:
+                path=inventory._file(contents_path.parent,node['path'])
+                provisional['sources'].append(dict(source_id=sid,path=path.relative_to(root).as_posix(),sha256=node['sha256'],access='partial',
+                                                   source_type='attachment',notes='Retained B2 physical attachment node; not article body evidence'))
+                source_ids.add(sid)
         obs=observations[row['observation_id']];study=studies[obs['study_id']]
         if sid not in study['source_ids']:study['source_ids'].append(sid)
         original=candidate['fields'][row['field']]

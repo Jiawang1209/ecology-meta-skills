@@ -28,6 +28,7 @@ import linkage
 import review_bundle
 from supplement_bundle import assess_bindings
 import supplement_candidates as candidates
+from direct_pdf_reader import PdfBindingError
 
 VERSION = '1.0'
 ACTIONS = {'accept':'accepted', 'reject':'rejected', 'defer':'deferred', 'propose_correction':'deferred'}
@@ -117,6 +118,9 @@ def _copy_pins(source, target, pins):
 
 def _candidate_files(path):
     data = candidates.validate_candidates(path)['data']
+    if data['candidate_version'] == 'local-file-readings/1':
+        import local_candidates
+        return data, local_candidates.snapshot_files(path)
     reading = inventory._file(path.parent, data['readings']['path'])
     reading_data = load(reading)
     contents = inventory._file(reading.parent, reading_data['contents_path'])
@@ -218,6 +222,7 @@ def init_review(candidates_path, linkage_path, out):
 def init_correction_review(candidates_path, linkage_path, predecessor_review, correction, out):
     """Publish a fresh 1.1 ledger with verified immutable predecessor provenance."""
     import review_corrections
+    review_corrections.reject_local(candidates_path)
     if not isinstance(correction,dict):correction=load(inventory._input(correction))
     correction=copy.deepcopy(review_corrections.shape(correction))
     predecessor=inventory._input(predecessor_review);parent=validate_review(predecessor)
@@ -395,6 +400,9 @@ def validate_review(path, *, _depth=0, _seen=frozenset()):
             if comparison['target_content_sha256']!=inputs['target_content_sha256']: raise ValueError('Target scientific content changed')
             if version=='1.1':
                 review_corrections.check_relation(data,dict(candidate_path=str(candidate_path),target_linkage_path=str(target_path)),parent_report)
+        except PdfBindingError as exc:
+            if load(candidate_path).get('candidate_version') == 'local-file-readings/1':raise
+            reasons.append('Input replay failed: '+str(exc))
         except (OSError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc: reasons.append('Input replay failed: '+str(exc))
     return dict(structural_valid=True,validated=not reasons,inputs_verified=not reasons,stale=bool(reasons),stale_reasons=reasons,
                 analysis_ready=False,data=data,events=events,candidate_path=str(candidate_path),target_linkage_path=str(target_path),
