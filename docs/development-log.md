@@ -454,3 +454,12 @@ L0b已以57c6c9c本地提交、698全量/双审验收后，root提升K0 draft002
 - 独立SPEC从Git/literal重导出、whole registry AST移除且仅移除本批metadata后与80347完整相同、15个有限行为probe、实物证据/最终4SHA均PASS。fresh QUALITY独立980组合/15完整库存负例、unknown inert端到端、23child与六原root/五外置receipt live pins全部PASS；探针自身失败版本不覆盖。root最终706全量525.310s/0skip通过，最终四SHA一致。验收：[K0记录](validation/2026-11-05-local-library-compatibility.md)。全部原始/首稿/失败保留，整体goal active，无push/安装/改网络配置。
 
 K0收尾：README/GOAL/路线/计划/验收同步，只stage唯一registry生产文件、三tests及root文档。本地提交主题`fix: preserve pre-local-reader whole artifact profiles`。L1a独立静态准备已指出旧unsupported PDF reader-plan兼容、固定二进制实际执行绑定及累积预算、新flat helper的bundle白名单、K0 parent同行冻结等约束；尚未执行PDF或reader改动。L1b本地ZIP与L2实际typed候选/复核仍必做，不把本批兼容成功提升为科学提取完成。
+
+
+## 2026-11-05 用户询问现成PDF解析器/skills
+
+保持原active goal与f4b0436已完成K0进度。核对Docling、MinerU、GROBID、pdfplumber及MinerU/Anthropic公开PDF skill的官方GitHub资料，记录[复用评估](research/2026-11-05-pdf-backends.md)并同步README。后续PDF组件定位为已有引擎的预算/身份/定位适配，复杂版面优先比较Docling/MinerU，不开发新PDF/OCR模型；当前没有它们在本库的对照结果，不把功能宣称当准确率。
+
+Root使用pdf skill做独立本机预检：stdlib生成1481B真实合成PDF，SHA24d784b8ea7e787da432f30c3f45d5d71d9f0681d259628e779c218e2a533e62，3物理页但打印标签i/7；实际绝对路径执行pdfinfo/pdftotext/pdftoppm -v均25.09.1，布局行数7/10/1，Café及空页符合预期，三张PNG已视觉检查。原来源不变，所有工具pins/argv/原始stdout与stderr保留在l1a-pdf-preflight-001。未安装/全局修改/模型下载/论文上传；这不是新direct reader工程通过，生产代码仍f4b0436。L1a精确计划继续外置编写，审查前不实施；L1b/L2/检索/规模/行为等总范围不缩减。
+
+本轮只更新4份调研/索引/记录，85个本地链接与空白检查通过，生产/测试/工具对f4b0436无差异，不重复706慢测。外置L1a draft001保留原SHA，draft002仅把Poppler定位为轻量候选并将后端对照置于promote之前；均未实施。提交主题`docs: evaluate existing PDF parsers and skills before backend selection`；active goal继续，不push。

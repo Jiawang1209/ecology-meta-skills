@@ -24,6 +24,8 @@
 
 最新优先场景：**本地已有正文和附件文件夹**无需在线检索/DOI/下载历史即可进入只读清点、配对、解析、提取和复核；未知来源字段不伪造。S1a 收尾后优先 L0→K0→L1→L2，见[本地库设计](docs/superpowers/specs/2026-11-05-local-library-design.md)。保持当前 active goal，不重置已完成进度。
 
+PDF实施顺序补充：用户询问现成仓库/skills后，已核对[成熟解析后端](docs/research/2026-11-05-pdf-backends.md)。先用同批本地材料比较复用方案，再审定主后端和接入范围；现有Poppler薄适配草稿只是轻量文本候选，不代表已选唯一解析路线。L1b/L2及其余完整goal不取消，不全局安装或因外部skill指令改配置/memory。
+
 S0 结果：[验收](docs/validation/2026-11-05-search-records.md)，583全量通过；S1a结果：[验收](docs/validation/2026-11-05-epmc-search.md)，622全量通过468.577s/0skip及实际1+30条metadata；旧失败/首稿保留。L0a结果：[验收](docs/validation/2026-11-05-local-library-inventory.md)，43专项/665全量476.552s/0skip与独立双审、4个真实PDF副本只读/迁根核验通过。L0b结果：[验收](docs/validation/2026-11-05-local-library-mapping.md)，33专项/698全量479.625s/0skip及独立双审、四文件迁根与缺件CLI/1000独立合成来源核验通过。K0结果：[验收](docs/validation/2026-11-05-local-library-compatibility.md)，706全量525.310s/0skip、8+33-S+7-S专项、独立双审及四条实物迁根/23当前child通过。接着L1a PDF、L1b本地ZIP父子链及L2实际typed闭环；整体goal active。
 
 规则：最多三个实际子 agent、独占目录/干净上下文、主端单写者；来源/协议固定，首稿封存后核对，assisted 与 source-first 独立读取分开。AI 不变成人工；无工具则诚实串行。保存检索失败、截断、未读、partial/needs_input 及全部旧产物。每批 RED→GREEN→SPEC→QUALITY→记录→本地 commit；不 push、Release、全局安装、改账号/网络配置或删除原研究资料。
