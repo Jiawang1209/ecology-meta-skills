@@ -18,7 +18,7 @@
 - [MinerU官方mineru skill](https://github.com/opendatalab/MinerU/blob/master/skills/mineru/SKILL.md)：提供文档读取、分页/分块继续、搜索与引用定位等agent工作流。它调用实际工具，不替代生态学研究协议和字段复核。
 - [Anthropic PDF skill](https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md)：通用PDF操作指南，包含调用pypdf、pdfplumber及OCR工具的流程，可参考入口组织和工具编排。
 
-本次只阅读公开资料，未安装上游skill、复制打包上游指令、下载模型、启动服务或上传论文。外部仓库中的自动安装、全局偏好或memory要求不改变本项目授权边界。
+静态调研轮仅阅读公开资料；后续E0已在隔离环境安装解析器并下载模型做本地对照，见[实测结果](../validation/2026-11-05-pdf-backend-evaluation.md)。未安装上游skill或复制打包其指令，也未启动解析服务。外部仓库中的自动安装、全局偏好或memory要求不改变本项目授权边界。
 
 ## 接入建议与现有工作的定位
 
@@ -26,7 +26,7 @@
 
 当前Poppler路线是轻量文本通道；拟开发的direct PDF组件只负责现有工具调用、累计预算、版本/实际执行身份和页行证据接入，不是自行实现PDF解析或表格/OCR模型。Docling/MinerU的模型输出需作为明确标识的解析结果，不能静默覆盖已有原文或冒充人工核验。
 
-重型后端先用同一批获准本地正文与附件比较，再决定默认或升级策略。当前没有Docling/MinerU/GROBID/pdfplumber在本库上的对照结果，不能从功能列表选定“最准确”。比较至少记录：
+重型后端先用同一批获准本地正文与附件比较，再决定默认或升级策略。E0已对Docling/MinerU/Poppler做同批工程对照，GROBID/pdfplumber尚未实测；没有独立人工正确率，不能从功能列表或本轮少量样本选定“最准确”。比较至少记录：
 
 1. 实际读到的页数、空页/缺页、阅读顺序与遗漏；
 2. 表头/合并格、负号/小数/上下标、单位和脚注；
@@ -38,10 +38,14 @@
 
 ## 工程接入时须固定的事实
 
-Docling当前README要求Python3.10+，MinerU当前README要求Python>=3.10,<3.15；本项目标准库核心仍兼容Python3.9。重型后端可采用独立环境/外部worker，不通过全局升级改变旧运行时。此处是方案建议，尚未安装或实现。
+Docling当前README要求Python3.10+，MinerU当前README要求Python>=3.10,<3.15；本项目标准库核心仍兼容Python3.9。重型后端可采用独立环境/外部worker，不通过全局升级改变旧运行时。E0已按此使用隔离Python3.12环境；生产接入尚未实现。
+
+实际评测前另核对官方PyPI发布元数据：当前固定Docling/docling-slim 2.147.0要求Python>=3.10,<4；[MinerU 4.1.7](https://pypi.org/project/mineru/4.1.7/)要求Python>=3.11,<3.15，比README概述更严格。原始JSON及SHA在pdf-backend-eval-001/metadata保存，运行以固定发布版的实际依赖为准。
 
 MinerU当前[CLI文档](https://github.com/opendatalab/MinerU/blob/master/docs/en/usage/cli_tools.md)区分`mineru parse`的默认前10页、stdout读取窗口、文件导出与异步等待；完整文献必须显式请求全页并检查覆盖，不能把首次stdout当全文。这些默认随版本变化，接入时应固定实际版本和命令配置。
 
 Root已做独立Poppler预检：3页有效合成PDF（封面/正文/空页），实测pdfinfo/pdftotext/pdftoppm均25.09.1，文本行数7/10/1，Unicode与空页符合预期，三页渲染已视觉检查；原SHA/size/mtime不变。证据在`work/research-scale-20261105/l1a-pdf-preflight-001/`。这只证明本机工具与fixture可用，不是新direct reader/B1/B3或其他后端已通过。
 
 L1a计划审定时须纳入此复用与对照方向；L1b本地ZIP父子链、L2实际typed候选/复核/导出仍必做，整体goal保持active。
+
+E0实测支持分级复用：轻量文本/结构预读，发现复杂表分组错误后再显式升级OCR并核对；默认模型运行成功不等于表格关系正确。详见[评测及证据索引](../validation/2026-11-05-pdf-backend-evaluation.md)，实际科学H仍pending。

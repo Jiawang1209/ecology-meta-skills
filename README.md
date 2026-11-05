@@ -64,7 +64,8 @@ V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
 
 PDF底层优先复用成熟引擎：当前Poppler作为轻量文本通道，Docling/MinerU作为版面、表格和OCR后端的优先评测候选，
 GROBID可补论文结构/书目信息，pdfplumber可补文本型表格复核。项目自己的skill负责研究协议、来源定位、统计字段与复核。
-已核对的官方仓库和现成PDF skills、版本约束及比较标准见[解析后端评估](docs/research/2026-11-05-pdf-backends.md)；目前尚未完成这些后端在本库上的对照测试。
+已核对的官方仓库和现成PDF skills、版本约束及比较标准见[解析后端评估](docs/research/2026-11-05-pdf-backends.md)；已完成5份本地文件/47页、25次主模式运行和2次强制OCR诊断，见[E0工程评测](docs/validation/2026-11-05-pdf-backend-evaluation.md)。
+默认完整模式仍可能错分复杂表格；Table S4中MinerU强制OCR恢复了分组，而Docling强制OCR未解决拼行。采用文本预读→结构检查→有理由升级OCR→复核的接入方向，尚未实现生产自动路由或direct PDF worker。
 
 ### 本地目录只读清点（L0a）
 

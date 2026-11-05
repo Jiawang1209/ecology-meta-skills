@@ -463,3 +463,11 @@ K0收尾：README/GOAL/路线/计划/验收同步，只stage唯一registry生产
 Root使用pdf skill做独立本机预检：stdlib生成1481B真实合成PDF，SHA24d784b8ea7e787da432f30c3f45d5d71d9f0681d259628e779c218e2a533e62，3物理页但打印标签i/7；实际绝对路径执行pdfinfo/pdftotext/pdftoppm -v均25.09.1，布局行数7/10/1，Café及空页符合预期，三张PNG已视觉检查。原来源不变，所有工具pins/argv/原始stdout与stderr保留在l1a-pdf-preflight-001。未安装/全局修改/模型下载/论文上传；这不是新direct reader工程通过，生产代码仍f4b0436。L1a精确计划继续外置编写，审查前不实施；L1b/L2/检索/规模/行为等总范围不缩减。
 
 本轮只更新4份调研/索引/记录，85个本地链接与空白检查通过，生产/测试/工具对f4b0436无差异，不重复706慢测。外置L1a draft001保留原SHA，draft002仅把Poppler定位为轻量候选并将后端对照置于promote之前；均未实施。提交主题`docs: evaluate existing PDF parsers and skills before backend selection`；active goal继续，不push。
+
+## 2026-11-05 E0：成熟PDF后端同批实跑
+
+入口f2f3e7b。root仅在ignored外置E目录安装独立Python3.12环境、固定模型并执行同批5文件/47页；提交范围仅计划/研究/README/GOAL/验收/日志。Poppler、Docling native/标准、MinerU Flash/Standard共25次最终成功运行；合成机械检查、页号集合和原件pin保持通过，不等同完整内容准确率。另对Table S4默认分组错误做两次有界强制OCR诊断，MinerU改善、Docling未改善；无人工金标准或analysis_ready声明。
+
+所有首次失败与修正保留：jieba wheel-only条件、root多进程入口、MinerU停滞下载转HTTP、校验器错误要求非选定元数据；重试不换版本/省略依赖/伪造marker，均受原阶段预算限制。耗时采用time -l命令real，RSS不是独立聚合进程树/GPU内存，原harness预算扫描开销不当解析速度。逻辑路径字节约6.48GiB，原Python3.12全局环境仍未安装Docling/MinerU/Torch。详见[E0验收](validation/2026-11-05-pdf-backend-evaluation.md)。
+
+生产代码对f4b0436无差异，不重复706慢测；独立SPEC/fresh QUALITY均PASS，审查报告及pins见验收。91本地链接、空白、原始数据/失败保全与57已终止attempt核对通过；阶段累计1153.658秒，不把其当命令性能。L1a固定工具/预算/定位适配、L1b本地ZIP、L2候选闭环及完整goal继续；提交主题`docs: record same-cohort PDF backend evaluation`，不push。
