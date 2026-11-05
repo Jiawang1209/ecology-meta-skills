@@ -23,6 +23,7 @@ import attachment_readers
 from bounded_zip import StrictZipReader, ZipIntegrityError
 import content_inventory as inventory
 import delimited_reader
+import direct_pdf_reader
 import xlsx_reader
 
 
@@ -145,9 +146,15 @@ def _leaf_config(request, pdf_allowed):
     fmt, opts, limits = request['format'], request['options'], request['limits']
     ids = dict(docx='docx-strict-wrapper@1', csv='delimited@1.0', tsv='delimited@1.0',
                xlsx='xlsx@1.0', txt='utf8-lines@1', xml='jats-physical@1')
+    if pdf_allowed:
+        ids['pdf'] = 'pdf-layout-lines@1'
     _require(isinstance(fmt, str) and fmt in ids and request['format_reader'] == ids[fmt], 'Unsupported selected member reader')
     # These two direct-reader contracts live in file_readings; duplicating only
     # their fixed data avoids importing that controller back into its helper.
+    if fmt == 'pdf':
+        direct_pdf_reader.reader_options(opts, snapshot=True)
+        direct_pdf_reader.reader_limits(limits, snapshot=True)
+        return
     if fmt == 'txt':
         expected = dict(encoding='utf-8-sig', whitespace='verbatim', line_breaks='LF_CRLF_CR',
                         byte_offsets='zero_based_end_exclusive_original')
@@ -478,6 +485,10 @@ def inspect_archive(path, limits, source_pin):
 def physical_channels(parsed):
     """Known selected formats only; never recurse through arbitrary strings."""
     fmt = parsed['format']
+    if fmt == 'pdf' and parsed.get('status') in ('read', 'partial'):
+        return [(dict(kind='pdf_page_line', physical_page=page['physical_page'],
+                      line_number=line['line_number']), line['text'])
+                for page in parsed['pages'] for line in page['lines']]
     if fmt == 'txt':
         return [(v['locator'], v['text']) for v in parsed.get('lines', [])]
     if fmt == 'xml':
@@ -508,7 +519,7 @@ def _selected_metadata(node, request, index, source_pin):
 def read_zip(path, options, limits, source_pin, *, leaf_reader):
     options = reader_options(options, snapshot=True)
     limits = reader_limits(limits, snapshot=True)
-    selected = validate_selections(options, limits)
+    selected = validate_selections(options, limits, pdf_allowed=True)
     _pin(source_pin)
     try:
         info = inspect_archive(path, limits, source_pin)

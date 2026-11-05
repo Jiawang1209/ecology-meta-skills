@@ -48,4 +48,31 @@ helper预审002关闭不替代最终完整矩阵；后续XML边界和混合TXT/C
 - [x] 最终普通全量及无site全量，记录实际tests/skips/exit/耗时和输入前后pins。
 - [x] 独立SPEC，随后fresh QUALITY；所有已发现阻断修复并复核。
 - root只同步已审查的六份状态/计划/日志文档，112份测试/运行输入与两指令不变；按唯一18文件allowlist检查暂存并以`feat: preserve local archive lineage and selected document readings`本地提交，提交后核对Git树/状态并快进主工作区，外置收据保留，不push。该Git动作由实际收据证明，避免为状态再造递归commit。
-- [ ] B2显式选定PDF成员与真实PDF合成包装试跑，独立验收/本地提交后才完成L1b。
+- [x] B2显式选定PDF成员与真实PDF合成包装试跑，独立验收/本地提交后才完成L1b。
+
+## L1b B2 最终工程验收（2026-11-05）
+
+B2从已提交的`b5a924639a66d27e4f9b1a49629c2bd0ce439c46`开发，修改前实际产出选定非PDF ZIP run108/B3149、选定PDF前置拒绝及247文件V1报告；完整前驱来源和外置receipt保持不变。当前只增加前驱119 pin、22精确组合和1 creator，历史权限为1043/130/8，旧对象及matcher函数不变。
+
+显式选择的ZIP内PDF现在与直接PDF共用claim前的工具身份绑定、每任务PDF数量/字节/总时限预算。物理页/行、严格整数定位及UTF-8输入均校验。工具身份或清理异常通过受信子进程的私有74状态保留为阻断，不发布拒绝事件或推进head；未知/畸形74也阻断，普通非保留失败沿用旧行为。未改既有PDF引擎、hostworker或评价器。
+
+| 门槛 | 最终证据 |
+|---|---|
+| 冻结 | 113份完整测试输入、49运行资源、13指令pins，测试及复核前后相同 |
+| 普通全量 | 804项，677.077s，0skip，exit0 |
+| 无site全量 | 804项，607.307s，46项可选Pillow skip，exit0 |
+| 真实来源试跑 | 未改动SOIL附件PDF的9物理页/153行；外层ZIP明确为controller合成包装，不是作者原始ZIP；无新下载 |
+| 原文定位 | rootZIP SHA+成员node+PDF物理8页5行，词面1118.60及实际quote/token spans；role/unit/n/group未知，TableS4列对齐待复核 |
+| 迁根 | source-only A4文件/0child；B002 run108及B3149各1当前受信child，整个来源图字节不变 |
+| 完整发布包 | 修正后的bundle002：54文件/53payload；迁根后屏蔽W、B002原件、旧输入及网络，重放A/B1/B3通过 |
+| 历史兼容 | 19历史路线/38验证child；合计25有效guarded CLI/42验证child；原16完整图及61外置receipt不变，native PDF进程另计 |
+| 独立SPEC | PASS，16435B，SHA3202b4d9cad8def2afd959c31bb9099fe137d001f7eb2122f31c4d2d8e4e78e7 |
+| fresh QUALITY | PASS，12414B，SHAd4073a0d8ca3a52f2b53c507d9ce7a5a45d8b75c1394c29f97bca988d787ab58；5组自建探针及混合阈值、canonical/raw和B3指针补充核验通过 |
+
+两组全量并行且各自独立TMPDIR，不作为性能对照。实物试跑证明物理读取/词面来源链：抽查一条AI未审note，extraction仍partial，0typed/0canonical、analysis_ready=false，不能据此声称科学取数准确率或完整目标搜索。原真实十篇结果仍为9partial/1needs_input、815 AI notes、0typed/0canonical；H人工方案/标签/独立性待完成。
+
+实际B001首稿把披露字段放入不支持的protocol顶层，产品正确拒绝；改为既有target内容及外置manifest后新建B002，未放宽schema。独立SPEC发现bundle001外置guard遗漏B002原目录，首次无原件声明无效且不计最终验收；保留首稿后修正外置脚本，新建完整bundle002通过。所有首失败、源码RED、notes UTF-8及深层74帧回归记录保留。
+
+外置证据根为`work/research-scale-20261105/l1b-b2-implementation-001/`：`root-final-matrix-v001.json`、两份独立报告、`root-historical-invariance-v001.json`及各actual/legacy/bundle记录。双审只允许更新六份共享状态文档，113输入及两份指令继续保持冻结；按17文件allowlist执行本地提交，提交后Git树和主工作区快进由`commit-receipt-v001.json`及`main-integration-v001.json`记录，不为提交编号再造状态提交。
+
+完整L1b工程门槛已通过，实际本地交付以这些Git收据为准。接下来是L2a直接本地PDF/TXT/DOCX typed候选→独立复核→新版本导出；ZIP/表格typed留L2b。L2整体、RIS/筛选、千篇调度、skill入口精简、行为评测及其余目标批次仍未完成，原生goal active；H保持外部pending。

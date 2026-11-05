@@ -58,7 +58,7 @@ class L1PdfCompatibilityTests(unittest.TestCase):
         self.assertEqual(len(expected),18);self.assertEqual({p for p in profiles.ALLOWED_PAIRS if p[0] in runtime_ids and p[1] in archive_ids},snapshot);self.assertEqual(len(snapshot),88)
         creators=old['V1_CREATOR_PROFILES']+(('legacy-l1-pre-runtime','legacy-l1-pre-predictions'),)
         self.assertEqual(profiles.V1_CREATOR_PROFILES[:len(creators)],creators)
-        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith('legacy-l1b-pre-')),808)
+        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith(('legacy-l1b-pre-','legacy-l1b-b2-pre-'))),808)
 
 if __name__=='__main__':unittest.main()
 

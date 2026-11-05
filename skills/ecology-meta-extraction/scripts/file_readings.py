@@ -68,7 +68,7 @@ def reader_plan(source_pins, *, archive_selections=None):
             require(isinstance(selected,list) and all(isinstance(v,dict) and isinstance(v.get('member_chain'),list)
                     and all(isinstance(s,str) for s in v['member_chain']) for v in selected),'Invalid archive selections')
             options=local_zip_reader.reader_options(sorted(selected,key=lambda v:tuple(v['member_chain'])))
-            limits=local_zip_reader.reader_limits();local_zip_reader.validate_selections(options,limits)
+            limits=local_zip_reader.reader_limits();local_zip_reader.validate_selections(options,limits,pdf_allowed=True)
             remaining.discard(pin['path'])
         elif fmt=='pdf':options=direct_pdf_reader.reader_options();limits=direct_pdf_reader.reader_limits()
         elif fmt in ('csv','tsv'):options=delimited_reader.reader_options(fmt);limits=delimited_reader.reader_limits()
@@ -83,8 +83,9 @@ def reader_plan(source_pins, *, archive_selections=None):
     return result
 
 
-def validate_plan(plan, source_pins):
+def _validate_plan_entries(plan, source_pins):
     require(isinstance(plan,list) and len(plan)==len(source_pins),'Plan must cover exact own sources')
+    require(all(isinstance(p,dict) for p in plan),'Reader plan entries must be objects')
     require([p.get('source_pin') for p in plan]==sorted(source_pins,key=lambda p:p['path']),'Plan source pins/order differ')
     for entry,base in zip(plan,reader_plan(source_pins)):
         require(isinstance(entry,dict) and set(entry)==set(base),'Reader plan schema differs')
@@ -95,7 +96,7 @@ def validate_plan(plan, source_pins):
             continue
         for key in ('source_pin','format','format_reader'):require(entry[key]==base[key],'Reader identity/source differs')
         fmt=entry['format'];opts=entry['options'];limits=entry['limits']
-        if fmt=='zip':local_zip_reader.validate_selections(opts,limits)
+        if fmt=='zip':local_zip_reader.validate_selections(opts,limits,pdf_allowed=True)
         elif fmt=='pdf':direct_pdf_reader.reader_options(opts,snapshot=True);direct_pdf_reader.reader_limits(limits,snapshot=True)
         elif fmt in ('csv','tsv'):
             require(opts==delimited_reader.reader_options(fmt,opts),'Delimited options incomplete');delimited_reader.reader_limits(limits,snapshot=True)
@@ -109,7 +110,33 @@ def validate_plan(plan, source_pins):
             require(opts==base['options'],'Reader options differ')
             defaults,hard=(TXT_LIMITS,TXT_HARD) if fmt=='txt' else (XML_LIMITS,XML_HARD) if fmt=='xml' else ({'max_bytes':33554432},{'max_bytes':134217728})
             _limits(limits,defaults,hard)
-    pdfs=[entry for entry in plan if entry['format_reader']=='pdf-layout-lines@1']
+    return plan
+
+
+def pdf_entries_validated(plan):
+    """Project known validated PDF occurrences without opening sources/tools.
+
+    Selection indexes count every leaf, matching the controlled callback and
+    retained metadata. Equal-byte sources remain distinct logical occurrences.
+    """
+    pdfs=[]
+    for entry in plan:
+        if (entry['format'],entry['format_reader'])==('pdf','pdf-layout-lines@1'):
+            pdfs.append(entry)
+        elif (entry['format'],entry['format_reader'])==('zip','local-archive-members@1'):
+            for index,request in enumerate(entry['options']['selected_members'],1):
+                if (request['format'],request['format_reader'])!=('pdf','pdf-layout-lines@1'):continue
+                pin=dict(path='inputs/L'+format(index,'05d')+'.pdf',sha256=request['sha256'],bytes=request['bytes'])
+                for key in ('source_role','source_version'):
+                    if key in entry['source_pin']:pin[key]=entry['source_pin'][key]
+                pdfs.append(dict(source_pin=pin,**{k:copy.deepcopy(request[k]) for k in ('format','format_reader','options','limits')}))
+    return pdfs
+
+
+def validate_plan(plan, source_pins):
+    _validate_plan_entries(plan,source_pins)
+    pdfs=pdf_entries_validated(plan)
+    if pdfs:local_zip_reader._utf8(plan)
     require(len(pdfs)<=32 and sum(e['source_pin']['bytes'] for e in pdfs)<=536870912 and sum(e['limits']['wall_timeout_ms'] for e in pdfs)<=3600000,'New PDF job budget exceeds hard bounds')
     return plan
 
@@ -378,8 +405,15 @@ def _span(value, text, *, empty=False):
 
 
 def _validate_notes(data, raw):
+    zip_entries=[entry for entry in raw.get('reader_plan',[]) if
+                 (entry['format'],entry['format_reader'])==('zip','local-archive-members@1')]
+    if pdf_entries_validated(zip_entries):local_zip_reader._utf8(data)
     def locator_matches(trusted, candidate):
         if trusted.get('kind')=='zip_member':
+            if trusted.get('leaf__kind')=='pdf_page_line':
+                return (isinstance(candidate,dict) and set(candidate)=={'kind','root_source_path','node_id','format','leaf__kind','leaf__physical_page','leaf__line_number'}
+                        and all(type(candidate[key]) is int and candidate[key]>0 for key in ('leaf__physical_page','leaf__line_number'))
+                        and batch.canonical(trusted)==batch.canonical(candidate))
             return (isinstance(candidate,dict) and batch.canonical(trusted)==batch.canonical(candidate))
         if trusted.get('kind')=='pdf_page_line':
             return (isinstance(candidate,dict) and set(candidate)=={'kind','physical_page','line_number'}

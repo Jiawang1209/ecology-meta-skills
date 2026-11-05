@@ -518,3 +518,40 @@ L1b计划draft004经独立review004 READY后提升为[正式计划](superpowers/
 最终SPEC001与fresh QUALITY001均PASS。SPEC独立核112冻结输入、完整权限和19 guarded CLI/37 child；QUALITY新增26对抗探针通过，再核13指令/32保护源/54文件bundle与108/149运行图。QUALITY自有probe初次混入故意symlink样本的输出放置错误、静态审计的child argv/footer skip两个格式假设均保留首稿/失败，再修外置harness，不改产品源码或重跑已绿全量。
 
 双审允许root仅更新六份共享状态/计划/日志，112输入与两指令保持freeze001。A+B1按18文件唯一allowlist及提交主题`feat: preserve local archive lineage and selected document readings`本地交付；提交后的HEAD、Git树与测试字节核对、主工作区快进分别记外置receipt，不push。完整L1b须另完成B2真实PDF成员；本地typed、检索、规模、入口/行为及H仍pending，原生goal active。
+
+## 2026-11-05 L1b B2：在claim前绑定PDF成员
+
+A+B1实际提交`b5a924639a66d27e4f9b1a49629c2bd0ce439c46`，112测试输入/六状态文档Git树核验后主工作区快进，双方干净，未push。B2从固定b5重取97 Git blob、48/35/36=119项/49唯一SHA；完整旧权限924/108/7/13，下一批只增加119前驱pin/22精确组合/一个creator为1043/130/8，不动态信任保存包内代码。
+
+任何B2生产/tests/两指令修改前，root实际受信导出并执行一次parent producer，保存选定TXT ZIP raw/notes/108文件run/149文件B3，以及选定PDF的factory与main-init前置拒绝（0capture/0PDFparse/0Popen、无run/head）。另存247文件V1，receiptSHA`85f2b6d8608c7c49ae8d9333d29c6b87acd6130b4312c3774de4e75100f48f8e`/116476B。导出原路径移走后只保留作字节证据。root文件清单核验首轮误用Path组件顺序，与producer相对POSIX字符串顺序不同；108/149/247全部成员/字节均一致，保留首失败后只修派生排序，不重跑producer、不改旧pins或图。
+
+独立plan/capture review001 READY核验全部97来源、实际图/notes/head/creator/外置receipt、明确PDF拒绝及真实PDF原件/副本不变；提升[具体计划](superpowers/plans/2026-11-05-local-library-archive-pdf.md)，记录GO后交唯一source/test owner按TDD开发。两指令由root预先冻结13pins，source owner只改已审定runtime/projection/helper/profile及测试范围，不改既有PDF引擎/hostworker/evaluator。
+
+真实SOIL附件PDF仍为SHA69b8b3f49b419f6c970563bd0c1f0e0733839cca3d19d11f1c597da7bcec1f31/768435B；root已只读复制并制作明确controller合成的ZIP包装SHA3e80757a85e06e0b7814038c0082ca42c04f382b7ba026f31fa870e3bb3fbc27/618994B，保存选择前manifest，原PDF/副本SHA/bytes/mtime未变，尚未做本批真实PDF解析。它不是作者原始ZIP，也不是纯合成PDF科学基准。后续真实接入、源码冻结、完整迁根/发布包/历史回放、双模式全量、SPEC→freshQUALITY及本地提交仍待完成；整个goal/H不提前闭合。
+
+## L1b B2 最终工程验收（2026-11-05）
+
+B2从已提交的`b5a924639a66d27e4f9b1a49629c2bd0ce439c46`开发，修改前实际产出选定非PDF ZIP run108/B3149、选定PDF前置拒绝及247文件V1报告；完整前驱来源和外置receipt保持不变。当前只增加前驱119 pin、22精确组合和1 creator，历史权限为1043/130/8，旧对象及matcher函数不变。
+
+显式选择的ZIP内PDF现在与直接PDF共用claim前的工具身份绑定、每任务PDF数量/字节/总时限预算。物理页/行、严格整数定位及UTF-8输入均校验。工具身份或清理异常通过受信子进程的私有74状态保留为阻断，不发布拒绝事件或推进head；未知/畸形74也阻断，普通非保留失败沿用旧行为。未改既有PDF引擎、hostworker或评价器。
+
+| 门槛 | 最终证据 |
+|---|---|
+| 冻结 | 113份完整测试输入、49运行资源、13指令pins，测试及复核前后相同 |
+| 普通全量 | 804项，677.077s，0skip，exit0 |
+| 无site全量 | 804项，607.307s，46项可选Pillow skip，exit0 |
+| 真实来源试跑 | 未改动SOIL附件PDF的9物理页/153行；外层ZIP明确为controller合成包装，不是作者原始ZIP；无新下载 |
+| 原文定位 | rootZIP SHA+成员node+PDF物理8页5行，词面1118.60及实际quote/token spans；role/unit/n/group未知，TableS4列对齐待复核 |
+| 迁根 | source-only A4文件/0child；B002 run108及B3149各1当前受信child，整个来源图字节不变 |
+| 完整发布包 | 修正后的bundle002：54文件/53payload；迁根后屏蔽W、B002原件、旧输入及网络，重放A/B1/B3通过 |
+| 历史兼容 | 19历史路线/38验证child；合计25有效guarded CLI/42验证child；原16完整图及61外置receipt不变，native PDF进程另计 |
+| 独立SPEC | PASS，16435B，SHA3202b4d9cad8def2afd959c31bb9099fe137d001f7eb2122f31c4d2d8e4e78e7 |
+| fresh QUALITY | PASS，12414B，SHAd4073a0d8ca3a52f2b53c507d9ce7a5a45d8b75c1394c29f97bca988d787ab58；5组自建探针及混合阈值、canonical/raw和B3指针补充核验通过 |
+
+两组全量并行且各自独立TMPDIR，不作为性能对照。实物试跑证明物理读取/词面来源链：抽查一条AI未审note，extraction仍partial，0typed/0canonical、analysis_ready=false，不能据此声称科学取数准确率或完整目标搜索。原真实十篇结果仍为9partial/1needs_input、815 AI notes、0typed/0canonical；H人工方案/标签/独立性待完成。
+
+实际B001首稿把披露字段放入不支持的protocol顶层，产品正确拒绝；改为既有target内容及外置manifest后新建B002，未放宽schema。独立SPEC发现bundle001外置guard遗漏B002原目录，首次无原件声明无效且不计最终验收；保留首稿后修正外置脚本，新建完整bundle002通过。所有首失败、源码RED、notes UTF-8及深层74帧回归记录保留。
+
+外置证据根为`work/research-scale-20261105/l1b-b2-implementation-001/`：`root-final-matrix-v001.json`、两份独立报告、`root-historical-invariance-v001.json`及各actual/legacy/bundle记录。双审只允许更新六份共享状态文档，113输入及两份指令继续保持冻结；按17文件allowlist执行本地提交，提交后Git树和主工作区快进由`commit-receipt-v001.json`及`main-integration-v001.json`记录，不为提交编号再造状态提交。
+
+完整L1b工程门槛已通过，实际本地交付以这些Git收据为准。接下来是L2a直接本地PDF/TXT/DOCX typed候选→独立复核→新版本导出；ZIP/表格typed留L2b。L2整体、RIS/筛选、千篇调度、skill入口精简、行为评测及其余目标批次仍未完成，原生goal active；H保持外部pending。

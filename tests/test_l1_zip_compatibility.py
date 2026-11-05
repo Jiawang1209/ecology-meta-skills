@@ -45,9 +45,13 @@ class ZipParentAuthorityTests(unittest.TestCase):
         additions|={('legacy-l1b-pre-runtime','current-collection','batch-collection/1',profiles.COLLECTION_DERIVATION),
                     ('legacy-l1b-pre-runtime','current-predictions',profiles.POLICY,profiles.DERIVATION)}
         self.assertEqual(len(additions),20);self.assertFalse(additions & old['ALLOWED_PAIRS'])
-        self.assertEqual(profiles.ALLOWED_PAIRS,old['ALLOWED_PAIRS']|additions);self.assertEqual(len(profiles.ALLOWED_PAIRS),108)
-        self.assertEqual(profiles.V1_CREATOR_PROFILES,old['V1_CREATOR_PROFILES']+(('legacy-l1b-pre-runtime','legacy-l1b-pre-predictions'),))
-        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for x in g.values()),924)
+        # This test keeps the exact A+B1 checkpoint; B2 independently checks
+        # every new profile/pair/creator rather than changing this expectation.
+        preceding_pairs={p for p in profiles.ALLOWED_PAIRS if not any(v.startswith('legacy-l1b-b2-pre-') for v in p[:2])}
+        self.assertEqual(preceding_pairs,old['ALLOWED_PAIRS']|additions);self.assertEqual(len(preceding_pairs),108)
+        preceding_creators=tuple(p for p in profiles.V1_CREATOR_PROFILES if not any(v.startswith('legacy-l1b-b2-pre-') for v in p))
+        self.assertEqual(preceding_creators,old['V1_CREATOR_PROFILES']+(('legacy-l1b-pre-runtime','legacy-l1b-pre-predictions'),))
+        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith('legacy-l1b-b2-pre-')),924)
         self.assertEqual(len(profiles._current_runtime(Path(readings.__file__).parent)),48)
 
 
@@ -170,7 +174,7 @@ class ZipBridgeTests(unittest.TestCase):
                 channels=readings._channels(parsed,source_pin=source);self.assertTrue(channels)
                 self.assertTrue(all(loc['root_source_path']==source['path'] and loc['kind']=='zip_member' and loc['format']==fmt for loc,text in channels))
 
-    def test_unknown_roots_and_pdf_selection_reject_before_init_and_no_selection_runs_no_tool(self):
+    def test_unknown_roots_and_explicit_disabled_pdf_reject_and_no_selection_runs_no_tool(self):
         body=b'%PDF-synthetic';outer=fixtures.archive([('unselected.pdf',body)])
         path=self.root/'pdf-containing.zip';path.write_bytes(outer);source=fixtures.pin(outer)
         with self.assertRaises(ValueError):readings.reader_plan([source],archive_selections={'inputs/unknown.zip':[]})
@@ -181,7 +185,8 @@ class ZipBridgeTests(unittest.TestCase):
         selected=dict(member_chain=['unselected.pdf'],sha256=hashlib.sha256(body).hexdigest(),bytes=len(body),
                       **{k:pdf[k] for k in ('format','format_reader','options','limits')})
         with patch('subprocess.Popen',side_effect=AssertionError('Rejected selection invoked tool')):
-            with self.assertRaises(ValueError):readings.reader_plan([source],archive_selections={source['path']:[selected]})
+            plan=readings.reader_plan([source],archive_selections={source['path']:[selected]})
+            with self.assertRaises(ValueError):fixtures.local.validate_selections(plan[0]['options'],plan[0]['limits'],pdf_allowed=False)
         self.assertFalse(self.run.exists())
 
     def test_mixed_format_b3_gap_whitelists_and_true_move_pointers(self):

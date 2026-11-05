@@ -40,6 +40,12 @@ class BatchError(ValueError):
         self.detail = dict(reason=reason, stage=stage, affected=affected)
 
 
+class CriticalFileReplayError(Exception):
+    """An unclassified critical child lane cannot publish a history event."""
+    def __init__(self):
+        super().__init__('critical_file_replay_transport')
+
+
 def fail(reason, stage='validation', affected=None):
     raise BatchError(reason, stage, affected)
 
@@ -339,18 +345,36 @@ def _bind_split(jobs, split):
         if group is None or canonical(group['paper_doi'])!=canonical(job.get('paper_doi')) or group['split']!=job['split']:fail('Job identity/split differs from pinned split groups',affected=job['job_id'])
 
 
+def _pdf_entries(options):
+    """Inspect only the known job-plan mapping; preserve main-only options."""
+    if not isinstance(options,dict):fail('Runtime reader options must be an object')
+    if 'file_readings' not in options:return []
+    plans=options['file_readings']
+    if not isinstance(plans,dict):fail('Reader plans must be a job mapping')
+    import file_readings
+    pdfs=[]
+    for job_id,plan in plans.items():
+        _identifier(job_id)
+        if not isinstance(plan,list) or not all(isinstance(entry,dict) and 'source_pin' in entry for entry in plan):
+            fail('Reader plan entries must be objects with source pins')
+        file_readings.validate_plan(plan,[entry['source_pin'] for entry in plan])
+        pdfs.extend(file_readings.pdf_entries_validated(plan))
+    return pdfs
+
+
 def _runtime(stage, override):
     override=override or {}
     allowed={'model_version','provider','reader_options','execution_mode','agent_id'}
     if not isinstance(override,dict) or set(override)-allowed:fail('Unsupported runtime override; implementation pins are measured, not supplied')
+    options=override.get('reader_options',{})
+    pdfs=_pdf_entries(options)
     code=Path(__file__).resolve().parent;skill=code.parent
     for name in sorted(p.relative_to(skill).as_posix() for p in skill.rglob('*') if p.is_file() and p.suffix in ('.py','.md','.json') and '__pycache__' not in p.parts):
         source=skill/name;target=stage/'runtime/skill'/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
     executable=Path(sys.executable).resolve()
     interpreter=dict(implementation=platform.python_implementation(),version=sys.version,cache_tag=sys.implementation.cache_tag,executable_sha256=digest(executable),platform=platform.platform(),stdlib='actual_interpreter_runtime')
     import direct_pdf_reader
-    options=override.get('reader_options',{})
-    pdf_binding=direct_pdf_reader.capture_execution() if direct_pdf_reader.has_pdf(options) else None
+    pdf_binding=direct_pdf_reader.capture_execution() if pdfs else None
     external=[]
     for name in ('pdftotext','pdfinfo'):
         if pdf_binding is not None:
@@ -518,7 +542,7 @@ def _check_runtime(run, runtime, *, current=False):
     for p in runtime['skill']['module_pins']:_verify(run,p)
     if fingerprint(runtime['options']['value'])!=runtime['options']['sha256']:fail('Runtime options changed')
     import direct_pdf_reader
-    new_pdf=direct_pdf_reader.has_pdf(runtime['options']['value'])
+    new_pdf=bool(_pdf_entries(runtime['options']['value']))
     if new_pdf or 'direct_pdf_execution' in runtime:
         binding=direct_pdf_reader.validate_runtime(runtime)
         if current:direct_pdf_reader.verify_execution(binding,budget=direct_pdf_reader.Budget(direct_pdf_reader.CAPTURE_LIMITS))
@@ -657,13 +681,39 @@ def _registry_shape(registry):
 def _file_replay(root, artifact, job, run, claim):
     """Main-only full claim supplies the binding to frozen trusted code."""
     protocol=load(_verify(_job_root(run,job),job['protocol_pin']))
-    script="import sys,json;sys.path.insert(0,sys.argv[1]);import batch_hostworker as h;r=h.replay_artifact(sys.argv[2],**json.load(sys.stdin));print(json.dumps(r))"
+    # Private control transport from this fixed trusted child, never an
+    # artifact/report schema. Critical PDF failures must not become ordinary
+    # rejected submissions (which publish a new history event).
+    script="""import sys,json
+sys.path.insert(0,sys.argv[1])
+import batch_hostworker as h
+from direct_pdf_reader import PdfBindingError,PdfCleanupError
+try:
+    r=h.replay_artifact(sys.argv[2],**json.load(sys.stdin))
+except (PdfBindingError,PdfCleanupError) as exc:
+    print(json.dumps({'_trusted_file_replay_critical':type(exc).__name__,'code':exc.code},sort_keys=True,separators=(',',':')))
+    sys.exit(74)
+print(json.dumps(r))
+"""
     # Compute expected binding using main-owned job/claim, never worker echoes.
     target=protocol.get('target_canonical_json_sha256') or fingerprint(protocol.get('target'))
     binding=dict(job_id=job['job_id'],revision=job['revision'],attempt_id=claim['attempt_id'],paper_id=job['paper_id'],paper_doi=job.get('paper_doi'),protocol_pin=job['protocol_pin'],target_canonical_json_sha256=target,source_pins=sorted(job['source_pins'],key=lambda p:p['path']),dependency_fingerprint=claim['dependency_fingerprint'])
-    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(__file__).resolve().parent),str(Path(root)/artifact['path'])],input=canonical(dict(expected_binding=binding,expected_runtime=_worker_runtime(claim['runtime'],job['job_id']))).decode(),capture_output=True,text=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(__file__).resolve().parent),str(Path(root)/artifact['path'])],input=canonical(dict(expected_binding=binding,expected_runtime=_worker_runtime(claim['runtime'],job['job_id']))),capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+    if process.returncode==74:
+        try:report=load_json_stdout(process.stdout)
+        except RecursionError:raise CriticalFileReplayError() from None
+        if not isinstance(report,dict) or set(report)!={'_trusted_file_replay_critical','code'}:raise CriticalFileReplayError()
+        try:exact=process.stdout==canonical(report)+b'\n'
+        except (ValueError,TypeError,RecursionError):raise CriticalFileReplayError() from None
+        if not exact:raise CriticalFileReplayError()
+        import direct_pdf_reader
+        kind,code=report['_trusted_file_replay_critical'],report['code']
+        if kind=='PdfCleanupError' and code=='cleanup_failed':raise direct_pdf_reader.PdfCleanupError()
+        if kind=='PdfBindingError' and code in ('binding_schema','source_identity_mismatch','interpreter_identity_mismatch','tool_identity_mismatch','tool_probe_failed','tool_version_mismatch'):
+            raise direct_pdf_reader.PdfBindingError(code)
+        raise CriticalFileReplayError()
     report=load_json_stdout(process.stdout)
-    if process.returncode or report.get('validated') is not True:fail('File artifact trusted replay failed',affected=artifact['path'])
+    if process.returncode or not isinstance(report,dict) or report.get('validated') is not True:fail('File artifact trusted replay failed',affected=artifact['path'])
     if report.get('artifact_type')!=artifact['artifact_type']:fail('File artifact type differs from root schema')
     report['reachable_files']={(PurePosixPath(artifact['path']).parent/name).as_posix() for name in report['reachable_files']}
     return report
@@ -806,6 +856,7 @@ def _result_check(run, result, claim, job, artifact_root, *, replay=True):
 def record_attempt(run, result, out, *, expected_head):
     """Validate and snapshot worker outputs in a new claimed accepted directory."""
     run=Path(run).absolute();result=load(result) if isinstance(result,(str,Path)) else copy.deepcopy(result)
+    from direct_pdf_reader import PdfBindingError
     with _writer(run):
         state=_validated_state(run);_cas(state,expected_head)
         jid=result.get('job_id') if isinstance(result,dict) else None
@@ -831,6 +882,8 @@ def record_attempt(run, result, out, *, expected_head):
             pins += [dict(_pin(worker,name),path=claim['worker_directory']+'/'+name) for name in _files(worker) if name.startswith('output/')]
             _append(run,state,'result',job_id=jid,data=dict(result_path=base+'/result.json'),pins=pins)
             return run/base/'result.json'
+        except PdfBindingError:
+            raise
         except (ValueError,OSError) as exc:
             detail=exc.detail if isinstance(exc,BatchError) else dict(reason=str(exc),stage='submission',affected=None)
             _append(run,state,'rejected',job_id=jid,data=dict(attempt_id=claim['attempt_id'],diagnostic=detail))
