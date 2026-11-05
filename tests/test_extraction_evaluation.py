@@ -538,4 +538,36 @@ class PredictionFreezeTests(unittest.TestCase):
         if not alias.exists():self.skipTest('Case-alias regression requires a case-insensitive filesystem')
         self.assert_physical_alias_blocked(alias)
 
+class LocalPredictionInputTests(unittest.TestCase):
+    def local_case(self,version):
+        import test_local_candidates as direct
+        import test_local_candidate_sources as local_sources
+        import test_reference_evaluation as reference
+        import local_candidates
+        import review_decisions
+        import reviewed_dataset
+        import batch_hostworker
+        case=(direct.LocalCandidateTests if version==1 else local_sources.LocalSourcesTests)();case.setUp();self.addCleanup(case.doCleanups)
+        write(case.inputs/'numeric.json',reference.DEFAULT_RULES);case.manifest['numeric_rules_pin']=pin(case.inputs,'numeric.json')
+        if version==1:case.prepare()
+        else:
+            case.prepare_v2();doc=next(d for d in local_candidates.validate_candidates(case.cp)['documents'].values() if d['source_role']=='article');case.fill(case.data,doc);case.save(case.data)
+        review=review_decisions.init_review(case.cp,case.link,case.root/'review');review=case.accept(review);review=case.accept(review,mapping=True)
+        product=reviewed_dataset.materialize_reviewed(review,case.worker/'output/reviewed');result=batch_hostworker.finalize_return(case.run,'one',product);case.record(case.c,result)
+        return case
+
+    def test_known_local_families_freeze_and_none_reference_evaluation(self):
+        for version in (1,2):
+            case=self.local_case(version)
+            with self.subTest(version=version):
+                receipt=evaluation.freeze_predictions(case.run,case.root/'prediction')
+                report=evaluation.validate_predictions(receipt);self.assertTrue(report['validated'])
+                claims=report['fieldview']['claims'];mean=next(r for r in claims if r['field']=='mean')
+                self.assertEqual(mean['lexical'],'10');self.assertEqual(mean['review_state'],'accepted');self.assertEqual(mean['application_state'],'applied')
+                self.assertEqual(mean['raw_token']['text'],'10');self.assertEqual(mean['original_schema']['candidate_version'],'local-file-readings/'+str(version))
+                output=evaluation.evaluate_predictions(receipt,None,Path(receipt.path).parent/'protocols.json',case.root/'evaluation')
+                self.assertTrue(evaluation.validate_evaluation(output)['validated'])
+                result=batch.load(output.path);self.assertEqual(result['reference_access']['status'],'not_requested');self.assertFalse(result['analysis_ready']);self.assertEqual(result['scientific_status'],'pending_human')
+
+
 if __name__=='__main__':unittest.main()

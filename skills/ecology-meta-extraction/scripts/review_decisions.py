@@ -118,7 +118,7 @@ def _copy_pins(source, target, pins):
 
 def _candidate_files(path):
     data = candidates.validate_candidates(path)['data']
-    if data['candidate_version'] == 'local-file-readings/1':
+    if data['candidate_version'] in ('local-file-readings/1','local-file-readings/2'):
         import local_candidates
         return data, local_candidates.snapshot_files(path)
     reading = inventory._file(path.parent, data['readings']['path'])
@@ -401,7 +401,7 @@ def validate_review(path, *, _depth=0, _seen=frozenset()):
             if version=='1.1':
                 review_corrections.check_relation(data,dict(candidate_path=str(candidate_path),target_linkage_path=str(target_path)),parent_report)
         except PdfBindingError as exc:
-            if load(candidate_path).get('candidate_version') == 'local-file-readings/1':raise
+            if load(candidate_path).get('candidate_version') in ('local-file-readings/1','local-file-readings/2'):raise
             reasons.append('Input replay failed: '+str(exc))
         except (OSError,ValueError,TypeError,KeyError,ImportError,RuntimeError) as exc: reasons.append('Input replay failed: '+str(exc))
     return dict(structural_valid=True,validated=not reasons,inputs_verified=not reasons,stale=bool(reasons),stale_reasons=reasons,
@@ -510,5 +510,9 @@ def main():
         print(json.dumps(result,ensure_ascii=False,allow_nan=False));return 0
     except (OSError,ValueError,TypeError,KeyError) as exc:print('ERROR: '+str(exc),file=sys.stderr);return 1
 
+
+from local_admission_transport import scoped as _scoped
+for _operation_name in ('init_review','init_correction_review','validate_review','copy_review_snapshot','record_decision','reduce_decisions'):
+    globals()[_operation_name]=_scoped(globals()[_operation_name])
 
 if __name__=='__main__':sys.exit(main())

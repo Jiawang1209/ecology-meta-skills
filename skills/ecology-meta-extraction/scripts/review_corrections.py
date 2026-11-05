@@ -70,13 +70,44 @@ def parent_report(data, base, depth, seen):
 
 
 def reject_local(path):
-    if load(inventory._input(path)).get('candidate_version')=='local-file-readings/1':
-        raise ValueError('Unsupported local correction: deferred to L2b')
+    # Legacy call site retained; local adapters now validate their own claims.
+    return None
+
+
+def _local_logical(report,claim):
+    import local_candidates as local
+    import batch_jobs as batch
+    local_report=local.validate_candidates(report['candidate_path']);data=local_report['data'];subject=claim['subject']
+    candidate=next((c for c in data['candidates'] if c['candidate_id']==subject['candidate_id']),None)
+    mapping=next((m for m in data['mappings'] if m['mapping_id']==claim['mapping_id'] and m['candidate_id']==subject['candidate_id']),None)
+    if candidate is None or subject['field'] not in candidate['fields'] or not mapping or mapping['status']!='linked':raise ValueError('Correction requires individually linked local field claims')
+    path=Path(report['target_linkage_path']);assessment=linkage.assess(load(path),path.parent);local.check_target(local_report,assessment)
+    obs,_=candidates._bind(data,candidate,mapping,assessment);study=next(s for s in assessment['extraction']['studies'] if s['study_id']==obs['study_id'])
+    def contexts(owner):return {key:{k:owner.get('fields',{}).get(key,{}).get(k) for k in ('value','status')} for key in candidates.CONTEXT_FIELDS}
+    document=local_report['documents'][candidate['node_id']]
+    identity=dict(paper_id=data['paper_id'],doi=candidates.doi(data.get('doi')),field=subject['field'],bound={k:obs[k] for k in ('study_id','observation_id','comparison_id','timepoint_id','group_id')},candidate_context=contexts(candidate),target_context=contexts(obs),study_context=contexts(study),mapping_context=mapping['context'],expected_group_id=mapping['expected_group_id'],source_role=document['source_pin']['source_role'])
+    verified=local._candidate(candidate,local_report['documents'],data['candidate_version']);field=candidate['fields'][subject['field']]
+    physical={eid:dict(document_sha256=e['document_sha256'],scope=e['scope'],ref=copy.deepcopy(e['ref']),quote=e['quote'],quote_offsets=list(e['_quote_offsets']),physical_text=e['_physical_text']) for eid,e in verified.items()}
+    used=field.get('evidence',[])+field.get('role_evidence',[]);proof=field.get('table_proof')
+    normalized_proof=None
+    if proof is not None:
+        normalized_proof=copy.deepcopy(proof)
+        for key in ('value_evidence_id','role_header_evidence_id','row_kind_evidence_id','count_unit_evidence_id','count_scope_evidence_id'):
+            eid=proof[key];normalized_proof[key]=None if eid is None else physical[eid]
+            if eid is not None:used.append(eid)
+        normalized_proof['context_evidence_ids']={k:physical[eid] for k,eid in proof['context_evidence_ids'].items()};used+=list(proof['context_evidence_ids'].values())
+    by_proof={batch.fingerprint(physical[eid]):physical[eid] for eid in used}
+    token=field.get('token')
+    if token is not None:token=dict(text=token['text'],fragments=[dict(evidence=physical[f['evidence_id']],start=f['start'],end=f['end']) for f in token['fragments']])
+    value=field.get('value')
+    if subject['field'] in candidates.NUMERIC_FIELDS and value is not None:value=Decimal(str(value))
+    revision=dict(value=value,token=token,evidence=[by_proof[k] for k in sorted(by_proof)],source_sha256=document['document_sha256'],source_bytes=document['source_pin']['bytes'],table_proof=normalized_proof,count_unit=field.get('count_unit'),scope=field.get('scope'))
+    return identity,revision
 
 
 def _logical(report,claim):
     """Identity is replayed bound data, never caller supplied logical IDs."""
-    reject_local(Path(report['candidate_path']))
+    if load(Path(report['candidate_path'])).get('candidate_version') in ('local-file-readings/1','local-file-readings/2'):return _local_logical(report,claim)
     data=candidates.validate_candidates(Path(report['candidate_path']))['data']
     subject=claim['subject']
     candidate=next((c for c in data['candidates'] if c['candidate_id']==subject['candidate_id']),None)
@@ -122,6 +153,11 @@ def check_relation(data,current_report,parent):
     old_identity,old_revision=_logical(parent,data['inputs']['correction']['old_claim'])
     new_identity,new_revision=_logical(current_report,data['inputs']['correction']['new_claim'])
     if old_identity!=new_identity:raise ValueError('Correction logical field identity/context differs')
+    old_data=load(Path(parent['candidate_path']));new_data=load(Path(current_report['candidate_path']))
+    if old_data.get('candidate_version') in ('local-file-readings/1','local-file-readings/2') and new_data.get('candidate_version') in ('local-file-readings/1','local-file-readings/2'):
+        cp=Path(current_report['candidate_path']);protocol=load(cp.parent/'readings/protocol.json')
+        relation=protocol.get('target',{}).get('local_source_version_relation')
+        if (relation is not None or old_data['article_sha256']!=new_data['article_sha256']) and relation!={'previous_article_sha256':old_data['article_sha256'],'article_sha256':new_data['article_sha256']}:raise ValueError('Changed local article leaf requires an exact frozen source-version relation')
     if old_revision==new_revision:raise ValueError('Correction requires changed value/token/evidence/source')
 
 

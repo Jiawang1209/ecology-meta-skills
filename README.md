@@ -22,14 +22,15 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
-| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a、L0a/L0b、K0、L1a及L1b已完成工程验收；继续本地typed候选及规模等批次 |
+| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a、L0a/L0b、K0、L1a/L1b及L2a/L2b已完成工程验收；继续RIS导入、筛选审计及规模等批次 |
 | S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；API已由S1a补齐，RIS/检索skill注册仍待S1b |
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
-| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/ZIP、本地候选和规模处理 | L0a/L0b、L1a/L1b及L2a工程验收通过；继续ZIP/表格typed、跨claim复核和千篇调度 |
+| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/ZIP、本地候选和规模处理 | L0a/L0b、L1a/L1b及L2a/L2b工程验收通过；继续文献导入、筛选审计和千篇调度 |
 | K0 | 完整历史运行时/归档/创建者兼容登记 | 已验收：706全量、独立双审与四条实际迁根通过；尚未增加PDF读取器 |
 | L1a | 本地正文/附件 PDF 的物理页与行读取、工具身份和预算绑定 | 工程验收通过：750普通全量/750无site全量（46可选Pillow skip）、新版实际迁根及独立SPEC/QUALITY PASS；见验收记录 |
-| L1b | 本地ZIP来源链、显式附件选择及PDF成员接入 | A+B1及B2工程验收通过：804普通全量/804无site（46可选Pillow skip）、真实PDF合成ZIP包装试跑、迁根及独立双审；L2 typed闭环继续 |
-| L2a | 直接本地PDF/TXT/DOCX候选、独立AI复核和版本化导出 | 工程验收通过：修复后828普通/828无site（46可选Pillow skip）、1真实候选2provisional数值字段、JSON/CSV/完整包迁根及独立双审；L2b继续 |
+| L1b | 本地ZIP来源链、显式附件选择及PDF成员接入 | A+B1及B2工程验收通过：804普通全量/804无site（46可选Pillow skip）、真实PDF合成ZIP包装试跑、迁根及独立双审；typed接入见L2a/L2b |
+| L2a | 直接本地PDF/TXT/DOCX候选、独立AI复核和版本化导出 | 工程验收通过：修复后828普通/828无site（46可选Pillow skip）、1真实候选2provisional数值字段、JSON/CSV/完整包迁根及独立双审；ZIP等扩展见L2b |
+| L2b | ZIP成员、表格/XML typed与跨轮次复用/修正 | 工程验收通过：修复后880普通/880无site（46可选skip）、真实ZIP闭环、6组合成流程、76历史重放、完整包迁根及SPEC002/独立QUALITY001均通过；本地提交/集成收据见验收记录 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
@@ -64,7 +65,7 @@ V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
 本地库目标流程：**只读清点 → 确认正文/附件关系 → 逐篇解析 → 目标取数 → 封存复核 → 新版本导出**。
 原目录保持不变，结果写到独立工作目录；无 DOI/检索历史时保留未知字段，不伪造来源 URL、HTTP 状态或下载时间。
 现有 V1 可借实际 PDF/视觉工具读取正文，附件 PDF 也有既有读取路径；L1a direct-file PDF worker已通过新版真实接入、最终两full和独立双审。
-本地路径依[本地库设计](docs/superpowers/specs/2026-11-05-local-library-design.md)已完成ZIP父子链和直接PDF/TXT/DOCX typed复核导出，继续ZIP/表格typed和跨claim接入；当前不声称已完成千篇真实自动取数。
+本地路径依[本地库设计](docs/superpowers/specs/2026-11-05-local-library-design.md)已完成ZIP父子链、直接PDF/TXT/DOCX及显式ZIP/表格/XML narrative typed复核导出，支持经核验的跨claim复用/修正；千篇规模调度和真实自动取数质量仍待后续验证。
 ZIP分批实现见[计划](docs/superpowers/plans/2026-11-05-local-library-archive.md)与[开发验收记录](docs/validation/2026-11-05-local-library-archive.md)。
 PDF成员的[具体接入计划](docs/superpowers/plans/2026-11-05-local-library-archive-pdf.md)已完成工程验收，修改前产物/拒绝行为保留；真实试跑使用明确标注的controller合成ZIP包装，内部真实PDF未改动。
 真实DOCX-ZIP已能保留成员链并生成来源绑定的AI词面note，但脚注、嵌入对象及部分绘图仍未读，结果诚实保持`needs_input`，不是完整科学取数。
@@ -361,3 +362,5 @@ A 完整发布包/CI 已完成；当前先推进本地清点/配对与 PDF/候�
 V3.2 的复核决定、新版本与导出用法见[指南](skills/ecology-meta-extraction/references/reviewed-datasets.md)，工程与科学边界见[验收](docs/validation/2026-11-04-v3.2-review-closure.md)。
 
 CSV/XLSX支持范围、严格版本和真实验收见[V3.3记录](docs/validation/2026-11-04-v3.3-tabular-attachments.md)；完整仓库另提供[raw-format验证工具](skills/ecology-meta-extraction/references/tabular-validation.md)。
+
+L2b工程验收通过：选定ZIP成员/表格/XML narrative的显式typed候选、历史绑定保留的复用和修正，以及本地候选评价输入适配；880双模式全量（无site有46项可选Pillow skip）、真实ZIP流程和独立SPEC/QUALITY均通过。前驱为L2a `b85ad3f`；本地提交与集成以[验收记录](docs/validation/2026-11-06-local-library-typed-closure.md)列出的外置Git收据为准。见[本批计划](docs/superpowers/plans/2026-11-06-local-library-typed-closure.md)。

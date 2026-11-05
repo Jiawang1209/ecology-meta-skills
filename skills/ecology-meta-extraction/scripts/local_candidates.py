@@ -14,6 +14,7 @@ import linkage
 import supplement_candidates as shared
 
 VERSION = 'local-file-readings/1'
+VERSIONS=(VERSION,'local-file-readings/2')
 KEYS = {'candidate_version','readings','provenance','paper_id','article_sha256','doi','coverage','candidates','mappings','review','analysis_ready'}
 REVIEW = dict(status='ai_unreviewed',human_reviewed=False)
 
@@ -38,6 +39,8 @@ def _sources(report):
 
 
 def _raw(path, *, expected_binding=None, expected_runtime=None):
+    import local_admission_transport as admission
+    expected_binding,expected_runtime=admission.bound_expectations(path,expected_binding,expected_runtime)
     report=raw.validate_file_readings(path,expected_binding=expected_binding,expected_runtime=expected_runtime)
     data=batch.load(path)
     # Raw validator authenticates these exact plans before any local adaptation.
@@ -79,9 +82,14 @@ def _count(field, verified, kind='analysed_n'):
     return proofs[0]
 
 
-def _candidate(candidate,documents):
-    verified=shared._candidate(candidate,documents,'1.1',resolve_evidence=_resolver)
+def _candidate(candidate,documents,version=VERSION):
+    if version==VERSION:resolver=_resolver
+    else:
+        import local_tabular_proofs as tables
+        resolver=tables.resolve
+    verified=shared._candidate(candidate,documents,'1.1',resolve_evidence=resolver)
     raw.require(candidate.get('review')=={'status':'unreviewed'},'Local candidate remains AI unreviewed')
+    table_counts={}
     for key in shared.NUMERIC_FIELDS:
         field=candidate['fields'][key]
         if field['status']=='reported':
@@ -92,38 +100,56 @@ def _candidate(candidate,documents):
             evidence,(_,end)=_proof(field,verified)
             raw.require(re.match(r'[A-Za-z]',evidence['_physical_text'][end:]) is None,
                         'Local numeric token crops a contiguous annotation suffix in the physical source')
+            if version!=VERSION and evidence['_tabular']:
+                proof=tables.verify(key,field,candidate,verified,documents[candidate['node_id']])
+                if key in ('n','analysed_n'):table_counts[key]=proof
+                continue
             if key in shared.COUNT_FIELDS:
                 raw.require(candidate['role']=='group_summary','Local reported count requires explicit group-summary role')
                 if key in ('design_n','sampled_n'):_count(field,verified,key)
     proofs=[]
     for key in ('analysed_n','n'):
-        if candidate['fields'][key]['status']=='reported':proofs.append(_count(candidate['fields'][key],verified))
+        if candidate['fields'][key]['status']=='reported':proofs.append(table_counts[key] if key in table_counts else _count(candidate['fields'][key],verified))
     raw.require(not proofs or len(proofs)==2 and proofs[0]==proofs[1],'n and analysed_n require the same exact count proof')
     return verified
 
 
-def init_candidates(raw_path, out):
-    raw_path=Path(raw_path).absolute();report=_raw(raw_path);documents,article=_sources(report)
+def init_candidates(raw_path, out, *, candidate_version=VERSION):
+    raw.require(candidate_version in VERSIONS,'Unknown local candidate version')
+    raw_path=Path(raw_path).absolute()
+    if candidate_version==VERSION:report=_raw(raw_path);documents,article=_sources(report)
+    else:
+        import local_candidate_sources as sources
+        report=sources.replay(raw_path);documents,article=sources.source_views(report,Path(out).absolute())
     with batch._new_output(out) as stage:
         for name in report['reachable_files']:
             source=batch._safe(raw_path.parent,name);target=stage/'readings'/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
         raw.require(batch.digest(raw_path)==report['raw_sha256'],'Raw changed during snapshot')
-        data=dict(candidate_version=VERSION,readings=dict(path='readings/file-readings.json',sha256=report['raw_sha256']),provenance=dict(kind='user_supplied_local'),paper_id=report['binding']['paper_id'],article_sha256=article['sha256'],doi=report['binding']['paper_doi'],coverage=[dict(node_id=node,status='pending',reason='Explicit local target review pending',review=dict(status='unreviewed')) for node in documents],candidates=[],mappings=[],review=dict(REVIEW),analysis_ready=False)
+        if candidate_version!=VERSION:sources.copy_member_sources(report,stage)
+        data=dict(candidate_version=candidate_version,readings=dict(path='readings/file-readings.json',sha256=report['raw_sha256']),provenance=dict(kind='user_supplied_local'),paper_id=report['binding']['paper_id'],article_sha256=article['sha256'],doi=report['binding']['paper_doi'],coverage=[dict(node_id=node,status='pending',reason='Explicit local target review pending',review=dict(status='unreviewed')) for node in documents],candidates=[],mappings=[],review=dict(REVIEW),analysis_ready=False)
         batch._write(stage/'candidates.json',data);validate_candidates(stage/'candidates.json')
     return Path(out).absolute()/'candidates.json'
 
 
 def validate_candidates(path, *, expected_binding=None, expected_runtime=None):
     path=Path(path).absolute();data=batch.load(batch._safe(path.parent,path.name))
-    raw.require(isinstance(data,dict) and set(data)==KEYS and data['candidate_version']==VERSION,'Invalid local candidates schema')
+    raw.require(isinstance(data,dict) and set(data)==KEYS and data['candidate_version'] in VERSIONS,'Invalid local candidates schema')
     # Reject escaped lone surrogates/nonfinite metadata before parser replay or publication.
     batch.canonical(data)
     raw.require(batch.canonical(data['review'])==batch.canonical(REVIEW) and data['analysis_ready'] is False and data['provenance']=={'kind':'user_supplied_local'},'Local candidates cannot claim human/scientific approval')
     pin=data['readings'];raw.require(isinstance(pin,dict) and set(pin)=={'path','sha256'} and pin['path']=='readings/file-readings.json','Fixed local raw path required')
     rp=batch._safe(path.parent,pin['path']);raw.require(batch.digest(rp)==pin['sha256'],'Local raw SHA differs')
-    report=_raw(rp,expected_binding=expected_binding,expected_runtime=expected_runtime);documents,article=_sources(report)
+    if data['candidate_version']==VERSION:
+        report=_raw(rp,expected_binding=expected_binding,expected_runtime=expected_runtime);documents,article=_sources(report)
+        members=[]
+    else:
+        import local_candidate_sources as sources
+        report=sources.replay(rp,expected_binding=expected_binding,expected_runtime=expected_runtime);documents,article=sources.source_views(report,path.parent)
+        members=sources.member_files(documents)
+        for d in documents.values():
+            if d['member_path'] is not None:batch._verify(path.parent,dict(d['source_pin'],path=d['member_path']))
     raw.require((data['paper_id'],data['doi'],data['article_sha256'])==(report['binding']['paper_id'],report['binding']['paper_doi'],article['sha256']),'Local paper/article identity differs')
-    reachable=[path.name]+['readings/'+n for n in report['reachable_files']]
+    reachable=[path.name]+['readings/'+n for n in report['reachable_files']]+members
     raw.require(set(batch._files(path.parent))==set(reachable),'Extra/missing local candidate snapshot files')
     seen=set()
     for cov in shared._list(data['coverage'],'coverage'):
@@ -134,7 +160,7 @@ def validate_candidates(path, *, expected_binding=None, expected_runtime=None):
     raw.require(seen==set(documents),'Missing local source coverage')
     by_id={};proofs={}
     for candidate in shared._list(data['candidates'],'candidates'):
-        evidence=_candidate(candidate,documents);cid=candidate['candidate_id'];raw.require(cid not in by_id,'Duplicate candidate_id');by_id[cid]=candidate;proofs[cid]=evidence
+        evidence=_candidate(candidate,documents,data['candidate_version']);cid=candidate['candidate_id'];raw.require(cid not in by_id,'Duplicate candidate_id');by_id[cid]=candidate;proofs[cid]=evidence
     ids=set()
     for mapping in shared._list(data['mappings'],'mappings'):
         shared._object(mapping,'mapping');mid=shared._text(mapping.get('mapping_id'),'mapping_id');cid=mapping.get('candidate_id')
@@ -144,7 +170,8 @@ def validate_candidates(path, *, expected_binding=None, expected_runtime=None):
             for key in ('observation_id','expected_group_id','source_id','target_content_sha256'):shared._text(mapping.get(key),key)
             shared._object(mapping.get('context'),'mapping context')
         else:raw.require(mapping.get('observation_id') is None,'Unlinked mapping cannot select observation')
-    return dict(validated=True,analysis_ready=False,data=data,readings_report=report,documents=documents,reachable_files=reachable,local_library_mapping_validation='not_performed',semantic_validation='not_performed; literal replay does not authenticate scientific roles')
+    public_report=report if data['candidate_version']==VERSION else {key:value for key,value in report.items() if not key.startswith('_')}
+    return dict(validated=True,analysis_ready=False,data=data,readings_report=public_report,documents=documents,reachable_files=reachable,local_library_mapping_validation='not_performed',semantic_validation='not_performed; literal replay does not authenticate scientific roles')
 
 
 def snapshot_files(path):
@@ -159,6 +186,12 @@ def source_document(path,node_id):
 def check_target(report, assessment):
     target=assessment['extraction'];binding=report['readings_report']['binding'];protocol=batch.load(Path(report['readings_report']['raw_path']).parent/'protocol.json')
     raw.require('target_frozen_from_manifest' in protocol and batch.fingerprint(protocol['target_frozen_from_manifest'])==protocol.get('target_canonical_json_sha256')==shared.target_content_sha256(target)==binding['target_canonical_json_sha256'],'Local target scientific-content snapshot is missing or differs')
+    if report['data']['candidate_version']!=VERSION:
+        article=next(d for d in report['documents'].values() if d['source_role']=='article')
+        for mapping in report['data']['mappings']:
+            if mapping['status']!='linked':continue
+            source=next((s for s in target['sources'] if s['source_id']==mapping['source_id']),None)
+            raw.require(source is not None and source.get('local_source_occurrence')==article['local_source_occurrence'] and source.get('sha256')==article['document_sha256'] and source.get('bytes')==article['local_source_occurrence']['bytes'] and source.get('source_role')=='article' and source.get('source_type')=='article','Target article occurrence differs from selected leaf')
     for mapping in report['data']['mappings']:
         if mapping['status']!='linked':continue
         candidate=next(c for c in report['data']['candidates'] if c['candidate_id']==mapping['candidate_id']);document=report['documents'][candidate['node_id']]
@@ -168,3 +201,12 @@ def check_target(report, assessment):
         if document['source_pin']['source_role']=='article' and source:
             for key in ('source_type','source_role'):
                 raw.require(key not in source or source[key]=='article','Mapped target source role conflicts with actual local article occurrence')
+
+
+# One public operation shares only fresh v2 physical proofs. V1 replay semantics
+# and every independently invoked operation remain unchanged.
+from local_admission_transport import scoped as _scoped
+init_candidates=_scoped(init_candidates)
+validate_candidates=_scoped(validate_candidates)
+snapshot_files=_scoped(snapshot_files)
+source_document=_scoped(source_document)

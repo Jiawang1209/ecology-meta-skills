@@ -124,7 +124,7 @@ def _derive(run, state):
                                 node_id=selected['node_id'],status=leaf['status'],error_code=summary['error_code'],
                                 warning_codes=summary['warning_codes']))
         elif kind=='candidates':
-            adapt(job,claim,artifact,batch._safe(path.parent,data['readings']['path']),'file_readings' if data.get('candidate_version')=='local-file-readings/1' else 'readings')
+            adapt(job,claim,artifact,batch._safe(path.parent,data['readings']['path']),'file_readings' if data.get('candidate_version')in ('local-file-readings/1','local-file-readings/2') else 'readings')
             for key,typ,idkey in [('candidates','candidate','candidate_id'),('mappings','candidate_mapping','mapping_id'),('coverage','legacy_coverage',None)]:
                 for i,record in enumerate(data[key]):
                     row=add(typ,record.get(idkey) if idkey else None,record,f'/{key}/{i}')
@@ -194,6 +194,7 @@ def _derive(run, state):
         for attempt in item['attempts']:
             claim=attempt['claim'];result=attempt['result'];oldjob=revision_jobs[(jid,claim['revision'])]
             row=dict(id=namespace(*prefix,jid,oldjob['paper_id'],claim['revision'],claim['attempt_id'],'attempt'),job_id=jid,paper_id=oldjob['paper_id'],revision=claim['revision'],attempt_id=claim['attempt_id'],status=result['job_status'] if result else 'recovered' if 'recovery' in attempt else 'running',claim=copy.deepcopy(claim),result=copy.deepcopy(result),recovery=copy.deepcopy(attempt.get('recovery')),artifacts=copy.deepcopy(result['artifacts']) if result else [],analysis_ready=False)
+            if 'admission_basis' in attempt:row['admission_basis']=attempt['admission_basis']
             index['attempts'].append(row);rev=revrows[(jid,claim['revision'])];rev['attempt_ids'].append(claim['attempt_id'])
             packages[rev['package_path']]['attempts'].append(dict(attempt_id=claim['attempt_id'],claim_path='run/'+str(Path(claim['worker_directory']).parent/'claim.json'),result_path='run/'+claim['result_directory']+'/result.json' if result else None,artifacts=[dict(pin=p,path='run/'+claim['result_directory']+'/artifacts/'+p['path']) for p in row['artifacts']],recovery=copy.deepcopy(attempt.get('recovery'))))
             ask('attempt_state',row['id'],dict(status=row['status'],source_coverage=result.get('source_coverage') if result else None,missing_materials=result.get('missing_materials') if result else None,failures=result.get('failures') if result else None,review_queue=result.get('review_queue') if result else None,recovery=row['recovery']))

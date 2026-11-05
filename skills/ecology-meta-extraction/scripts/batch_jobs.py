@@ -299,6 +299,9 @@ def _protocol(path, job, *, numeric_rules=None):
     for field,expected in declared_bindings.items():
         if field in p and canonical(p[field])!=canonical(expected):fail('Worker protocol/job frozen declaration differs: '+field)
     if 'numeric_comparison_policy' in p and canonical(p['numeric_comparison_policy'])!=canonical(numeric_rules):fail('Worker numeric policy differs from pinned numeric rules')
+    if isinstance(p.get('target'),dict) and 'local_source_version_relation' in p['target']:
+        relation=p['target']['local_source_version_relation']
+        if not isinstance(relation,dict) or set(relation)!={'previous_article_sha256','article_sha256'} or any(not isinstance(v,str) or SHA.fullmatch(v) is None for v in relation.values()):fail('Invalid frozen local source-version relation')
     if p.get('analysis_ready',False) is not False or p.get('human_gold',False) is not False:fail('Worker protocol claims scientific approval')
     if 'source_inputs' in p and p['source_inputs']!=job['source_pins']:fail('Protocol source pins differ')
     target=p.get('target_frozen_from_manifest')
@@ -320,6 +323,9 @@ def _protocol(path, job, *, numeric_rules=None):
         elif isinstance(value,list):
             for item in value:walk(item)
     walk(p)
+    if isinstance(p.get('target'),dict) and 'local_source_occurrences' in p['target']:
+        import local_candidate_sources
+        local_candidate_sources.validate_occurrences(p,job['source_pins'])
     return p
 
 
@@ -404,7 +410,7 @@ def _key(job, deps, runtime):
     return fingerprint(dict(job={k:v for k,v in job.items() if k not in {'runtime','status','attempt','output_directory','dependency_fingerprint','cache_status'}},dependencies=deps,runtime=runtime))
 
 
-def _stage_job(root, job, input_root, mapping=None, *, numeric_rules=None):
+def _stage_job(root, job, input_root, mapping=None, *, numeric_rules=None, admission_budget=None):
     _job_schema(job);result=copy.deepcopy(job)
     for field in ('source_pins',):
         for p in job[field]:
@@ -412,7 +418,13 @@ def _stage_job(root, job, input_root, mapping=None, *, numeric_rules=None):
             if original is None or any(original.get(k)!=p[k] for k in ('sha256','bytes')):fail('Audit source mapping mismatch')
             _copy_pin(input_root,original,root,p['path'])
     for field in ('candidate_input','decision_input'):
-        result[field]['pins']=sorted([_copy_pin(input_root,p,root) for p in job[field]['pins']],key=lambda p:p['path'])
+        copied=[]
+        for p in job[field]['pins']:
+            if p.get('version')=='accepted-review-snapshot/1':
+                import local_admission_transport as admission
+                copied.append(admission.copy_pin(input_root,p,root,budget=admission_budget or admission.Budget()))
+            else:copied.append(_copy_pin(input_root,p,root))
+        result[field]['pins']=sorted(copied,key=lambda p:p['path'])
     result['source_pins']=sorted(result['source_pins'],key=lambda p:p['path'])
     result['protocol_pin']=_copy_pin(input_root,job['protocol_pin'],root,'protocol.json')
     _protocol(root/'protocol.json',result,numeric_rules=numeric_rules)
@@ -454,6 +466,12 @@ def init_jobs(manifest, out, *, input_root=None, audit_map=None, runtime=None):
             file_readings.validate_plan(plans[job['job_id']],job['source_pins'])
         elif job.get('task_kind')=='file_reading':fail('File reading job needs explicit reader plan before init/claim')
     input_root=Path(input_root).absolute() if input_root is not None else source.parent
+    for job in m['jobs']:
+        protocol=load(_verify(input_root,job['protocol_pin']))
+        if isinstance(protocol.get('target'),dict) and 'local_source_occurrences' in protocol['target']:
+            import local_candidate_sources
+            if job['job_id'] not in plans:fail('Local occurrences require frozen physical plan')
+            local_candidate_sources.validate_occurrences(protocol,job['source_pins'],plans[job['job_id']])
     audit=load(audit_map) if audit_map else None
     if audit is not None and (not isinstance(audit,dict) or audit.get('schema_version')!='batch-audit-map/1' or audit.get('main_process_only') is not True):fail('Invalid main-only audit map')
     mappings={}
@@ -466,6 +484,9 @@ def init_jobs(manifest, out, *, input_root=None, audit_map=None, runtime=None):
                 key=entry['logical_path']
                 if key in mappings[jid]:fail('Duplicate audit source mapping')
                 mappings[jid][key]=entry['original_pin']
+    import local_admission_transport as admission
+    parent_mode=admission.parent_kind(m.get('parent_run'))
+    admission_budget=admission.Budget()
     with _new_output(out) as stage:
         bound=_runtime(stage,runtime);final=copy.deepcopy(m)
         final.update(run_id=_identifier(m.get('run_id') or 'run-'+uuid.uuid4().hex),status='initialized',initialization_status='bound',initialized_at=now())
@@ -474,14 +495,17 @@ def init_jobs(manifest, out, *, input_root=None, audit_map=None, runtime=None):
         if audit is not None:_write(stage/'main-audit-map.json',audit)
         for name,target in (('split_pin','dependencies/split.json'),('numeric_rules_pin','dependencies/numeric-rules.json')):
             final[name]=_copy_pin(input_root,m[name],stage,target)
+        if parent_mode=='accepted_parent':
+            parent=copy.deepcopy(m['parent_run'])
+            parent['archive_pin']=admission.copy_pin(input_root,parent['archive_pin'],stage,'dependencies/parent-run.zip',budget=admission_budget);final['parent_run']=parent
         jobs=[]
         for job in m['jobs']:
             folder=stage/f"jobs/{job['job_id']}/revisions/{job['revision']}"
             folder.mkdir(parents=True)
-            jobs.append(_stage_job(folder,job,input_root,mappings.get(job['job_id']) if audit is not None else None,numeric_rules=load(stage/'dependencies/numeric-rules.json')))
+            jobs.append(_stage_job(folder,job,input_root,mappings.get(job['job_id']) if audit is not None else None,numeric_rules=load(stage/'dependencies/numeric-rules.json'),admission_budget=admission_budget))
         final['jobs']=jobs;_write(stage/'manifest.json',final)
         _append(stage,None,'init',data=dict(run_id=final['run_id']),pins=_pins(stage))
-        validate_run(stage)
+        _validated_state(stage,_budget=admission_budget)
     return Path(out).absolute()
 
 
@@ -489,7 +513,7 @@ def _read_state(run):
     run=Path(run).absolute();head=load(_safe(run,'head.json'))
     if not isinstance(head,dict) or set(head)!={'generation','event_sha256'} or type(head['generation']) is not int or head['generation']<0 or not isinstance(head['event_sha256'],str) or not SHA.fullmatch(head['event_sha256']):fail('Invalid head')
     manifest=load(_safe(run,'manifest.json'));runtime=load(_safe(run,'runtime.json'))
-    jobs={j['job_id']:dict(job=j,status='queued',attempts=[],active=None) for j in manifest['jobs']}
+    jobs={j['job_id']:dict(job=j,status='queued',attempts=[],active=None,admission_generation=0) for j in manifest['jobs']}
     expected=set();parent=None;events=[]
     for n in range(head['generation']+1):
         name=f'history/{n:08d}.json';path=_safe(run,name);event=load(path)
@@ -504,12 +528,12 @@ def _read_state(run):
         item=jobs[jid]
         if kind=='claim':
             if item['status']!='queued' or item['active'] is not None:fail('Illegal claim transition')
-            claim=load(_safe(run,data['claim_path']));item['status']='running';item['active']=claim;item['attempts'].append(dict(claim=claim,result=None))
+            claim=load(_safe(run,data['claim_path']));item['status']='running';item['active']=claim;item['attempts'].append(dict(claim=claim,result=None,claim_generation=n,admission_generation=item['admission_generation']))
         elif kind=='result':
             if item['active'] is None:fail('Result without active claim')
             result=load(_safe(run,data['result_path']))
             if result['attempt_id']!=item['active']['attempt_id']:fail('Result attempt history mismatch')
-            item['attempts'][-1]['result']=result;item['status']=result['job_status'];item['active']=None
+            item['attempts'][-1]['result']=result;item['attempts'][-1]['result_generation']=n;item['status']=result['job_status'];item['active']=None
         elif kind=='recovery':
             if item['active'] is None or data['attempt_id']!=item['active']['attempt_id']:fail('Recovery without current claim')
             item['attempts'][-1]['recovery']=data;item['status']='queued';item['active']=None
@@ -520,7 +544,7 @@ def _read_state(run):
             if item['active'] is not None:fail('Revision while running')
             replacement=load(_safe(run,data['job_path']))
             if replacement['revision']!=item['job']['revision']+1:fail('Non-monotone revision')
-            item.update(job=replacement,status='queued',active=None)
+            item.update(job=replacement,status='queued',active=None,admission_generation=n)
         elif kind!='rejected':fail('Unknown history transition')
     if parent!=head['event_sha256']:fail('Head SHA mismatch')
     expected.update({'head.json','.writer.lock'})
@@ -560,10 +584,15 @@ def _check_runtime(run, runtime, *, current=False):
             if actual!=ext['sha256']:fail('External reader changed')
 
 
-def _verify_job(run, job, *, numeric_rules=None):
+def _verify_job(run, job, *, numeric_rules=None, runtime=None):
     _job_schema(job);root=_job_root(run,job)
     for p in job['source_pins']+job['candidate_input']['pins']+job['decision_input']['pins']+[job['protocol_pin']]:_verify(root,p)
-    _protocol(root/'protocol.json',job,numeric_rules=numeric_rules)
+    protocol=_protocol(root/'protocol.json',job,numeric_rules=numeric_rules)
+    if isinstance(protocol.get('target'),dict) and 'local_source_occurrences' in protocol['target']:
+        import local_candidate_sources
+        plan=(runtime or load(_safe(run,'runtime.json')))['options']['value'].get('file_readings',{}).get(job['job_id'])
+        if plan is None:fail('Local occurrences require frozen physical plan')
+        local_candidate_sources.validate_occurrences(protocol,job['source_pins'],plan)
 
 
 def _cas(state, expected_head):
@@ -631,7 +660,11 @@ def claim_job(run, job_id, expected_head, *, owner='controller', runtime_identit
         with _new_output(run/base) as stage:
             worker=stage/'worker';worker.mkdir()
             root=_job_root(run,job)
-            for p in job['source_pins']+job['candidate_input']['pins']+job['decision_input']['pins']+[job['protocol_pin']]:_copy_pin(root,p,worker)
+            for p in job['source_pins']+job['candidate_input']['pins']+job['decision_input']['pins']+[job['protocol_pin']]:
+                if p.get('version')=='accepted-review-snapshot/1':
+                    import local_admission_transport as admission
+                    admission.copy_pin(root,p,worker,budget=state['_admission_budget'])
+                else:_copy_pin(root,p,worker)
             # Trusted code is copied, not linked to a shared/source tree.
             projected_runtime=_worker_runtime(actual_runtime,job_id)
             for p in projected_runtime['skill']['module_pins']:_copy_pin(run,p,worker)
@@ -678,7 +711,7 @@ def _registry_shape(registry):
         _check_pin({k:asset[k] for k in ('path','sha256','bytes')})
 
 
-def _file_replay(root, artifact, job, run, claim):
+def _file_replay(root, artifact, job, run, claim, *, admission_context=None, runtime_profile_id='current-runtime'):
     """Main-only full claim supplies the binding to frozen trusted code."""
     protocol=load(_verify(_job_root(run,job),job['protocol_pin']))
     # Private control transport from this fixed trusted child, never an
@@ -698,7 +731,10 @@ print(json.dumps(r))
     # Compute expected binding using main-owned job/claim, never worker echoes.
     target=protocol.get('target_canonical_json_sha256') or fingerprint(protocol.get('target'))
     binding=dict(job_id=job['job_id'],revision=job['revision'],attempt_id=claim['attempt_id'],paper_id=job['paper_id'],paper_doi=job.get('paper_doi'),protocol_pin=job['protocol_pin'],target_canonical_json_sha256=target,source_pins=sorted(job['source_pins'],key=lambda p:p['path']),dependency_fingerprint=claim['dependency_fingerprint'])
-    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(__file__).resolve().parent),str(Path(root)/artifact['path'])],input=canonical(dict(expected_binding=binding,expected_runtime=_worker_runtime(claim['runtime'],job['job_id']))),capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+    import local_admission_transport as admission
+    graph=admission.raw_graph(Path(root)/artifact['path'])
+    context=admission.expectations(graph,current_binding=binding,current_runtime=_worker_runtime(claim['runtime'],job['job_id']),dependencies=admission_context or [],runtime_profile_id=runtime_profile_id)
+    process=subprocess.run([sys.executable,'-B','-I','-c',script,str(Path(__file__).resolve().parent),str(Path(root)/artifact['path'])],input=canonical(dict(expected_binding=binding,expected_runtime=_worker_runtime(claim['runtime'],job['job_id']),replay_context=context)),capture_output=True,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
     if process.returncode==74:
         try:report=load_json_stdout(process.stdout)
         except RecursionError:raise CriticalFileReplayError() from None
@@ -796,7 +832,7 @@ def load_json_stdout(text):
     except (ValueError,TypeError):return {}
 
 
-def _result_check(run, result, claim, job, artifact_root, *, replay=True):
+def _result_check(run, result, claim, job, artifact_root, *, replay=True, admission_context=None, runtime_profile_id='current-runtime'):
     if not isinstance(result,dict) or set(result)-RESULT_KEYS or not (RESULT_KEYS-{'synthetic','exclusion_decision'})<=set(result) or result.get('schema_version')!='batch-result/1':fail('Invalid result schema')
     for key in ('job_id','revision','attempt_id','claim_identity','runtime','dependency_pins','dependency_fingerprint'):
         if canonical(result[key])!=canonical(claim[key]):fail('Result does not echo claim '+key)
@@ -845,7 +881,7 @@ def _result_check(run, result, claim, job, artifact_root, *, replay=True):
         for artifact in typed:
             import batch_hostworker
             if artifact['artifact_type'] in ('file_readings','semantic_notes') or batch_hostworker.is_local_artifact(_safe(artifact_root,artifact['path'])):
-                report=_file_replay(artifact_root,artifact,job,run,claim)
+                report=_file_replay(artifact_root,artifact,job,run,claim,admission_context=admission_context,runtime_profile_id=runtime_profile_id)
                 if report['source_coverage']!=result['source_coverage']:fail('Result source coverage differs from physical replay')
                 if result['job_status']=='succeeded' and not report['all_sources_read']:fail('Reader errors/partial scope cannot complete job')
                 reachable.update(report['reachable_files'])
@@ -868,14 +904,15 @@ def record_attempt(run, result, out, *, expected_head):
             _check_runtime(run,state['runtime'],current=True)
             if Path(out).absolute()!=run/claim['result_directory']:fail('Result out must be the controller allocated directory')
             worker=run/claim['worker_directory']
-            _result_check(run,result,claim,item['job'],worker)
+            context=state['job_admissions'].get((jid,item['job']['revision']),[])
+            _result_check(run,result,claim,item['job'],worker,admission_context=context,runtime_profile_id=state['runtime_profile_id'])
             with _new_output(out) as stage:
                 artifacts=stage/'artifacts';artifacts.mkdir()
                 for p in result['artifacts']:_copy_pin(worker,p,artifacts)
                 if result['process_status']=='failed' and not result['artifacts']:
                     for name in _files(worker):
                         if name.startswith('output/'):_copy_pin(worker,_pin(worker,name),stage/'diagnostics')
-                _result_check(run,result,claim,item['job'],artifacts)
+                _result_check(run,result,claim,item['job'],artifacts,admission_context=context,runtime_profile_id=state['runtime_profile_id'])
                 _write(stage/'result.json',result)
             base=claim['result_directory'];pins=[dict(p,path=base+'/'+p['path']) for p in _pins(run/base)]
             # Also freeze every worker output byte, so accepted results do not
@@ -891,15 +928,16 @@ def record_attempt(run, result, out, *, expected_head):
             raise
 
 
-def _validated_state(run):
+def _validated_state(run, *, _ancestry=(), _budget=None):
     state=_read_state(run);_check_runtime(run,state['runtime'])
     import trusted_artifact_profiles as profiles
     state['runtime_profile_id']=profiles.match_runtime_profile(run,state['runtime'],scripts=Path(__file__).resolve().parent)
     for name in ('split_pin','numeric_rules_pin'):_verify(run,state['manifest'][name])
     _bind_split([item['job'] for item in state['jobs'].values()],load(_verify(run,state['manifest']['split_pin'])))
     numeric_rules=load(_verify(run,state['manifest']['numeric_rules_pin']))
+    attempts={}
     for item in state['jobs'].values():
-        _verify_job(run,item['job'],numeric_rules=numeric_rules)
+        _verify_job(run,item['job'],numeric_rules=numeric_rules,runtime=state['runtime'])
         for attempt in item['attempts']:
             claim=attempt['claim']
             job=load(_safe(run,f"jobs/{claim['job_id']}/revisions/{claim['revision']}/job.json"))
@@ -907,7 +945,37 @@ def _validated_state(run):
             if canonical(deps)!=canonical(claim['dependency_pins']) or _key(job,deps,claim['runtime'])!=claim['dependency_fingerprint']:fail('Claim dependency identity mismatch')
             identities={'execution_mode','agent_id','provider','model_version'}
             if canonical({k:v for k,v in claim['runtime'].items() if k not in identities})!=canonical({k:v for k,v in state['runtime'].items() if k not in identities}):fail('Claim tool/runtime binding mismatch')
-            if attempt['result'] is not None:_result_check(run,attempt['result'],claim,job,Path(run)/claim['result_directory']/'artifacts')
+            attempts[claim['attempt_id']]=(attempt,job)
+    import local_admission_transport as admission
+    budget=_budget or admission.Budget()
+    parents=admission.parent_entries(run,state['manifest'].get('parent_run'),ancestry=_ancestry,budget=budget)
+    eligible=[];admissions={};genesis=digest(Path(run)/'history/00000000.json')
+    for event in state['events']:
+        generation=event['generation'];kind=event['kind']
+        if kind=='init':jobs=state['manifest']['jobs']
+        elif kind=='revision':jobs=[load(_safe(run,event['data']['job_path']))]
+        else:jobs=[]
+        for job in jobs:
+            _verify_job(run,job,numeric_rules=numeric_rules,runtime=state['runtime'])
+            admissions[(job['job_id'],job['revision'])]=admission.resolve_dependencies(job,_job_root(run,job),eligible,generation=generation,budget=budget,parent_entries=parents)
+        if kind=='claim':
+            claim=load(_safe(run,event['data']['claim_path']));attempt,job=attempts[claim['attempt_id']]
+            context=admissions[(job['job_id'],job['revision'])]
+            for dep in context:
+                if dep not in parents and dep['selector']['run_genesis']==genesis and dep['selector']['result_generation']>=generation:fail('Forward/self claim dependency')
+            attempt['admission_context']=context
+        if kind=='result':
+            result=load(_safe(run,event['data']['result_path']));attempt,job=attempts[result['attempt_id']];claim=attempt['claim'];context=attempt['admission_context']
+            _result_check(run,result,claim,job,Path(run)/claim['result_directory']/'artifacts',admission_context=context,runtime_profile_id=state['runtime_profile_id'])
+            if result['job_status'] in ('succeeded','partial','needs_input') and result['process_status']=='succeeded':
+                for artifact in result['artifacts']:
+                    record=admission.accepted_record(run,job,claim,artifact,generation=generation,event_sha256=digest(Path(run)/('history/'+format(generation,'08d')+'.json')),genesis=genesis,runtime_profile_id=state['runtime_profile_id'],dependencies=context)
+                    if record is not None:
+                        if context:attempt['admission_basis']='current_claim'
+                        eligible.append(record)
+                        graph=admission.raw_graph(_safe(run,claim['result_directory']+'/artifacts/'+artifact['path']))
+                        if graph and any(not n['ancestor'] and any(n['raw_sha256'] in d['raws'] for d in context) for n in graph):attempt['admission_basis']='pinned_accepted_dependency'
+    state['accepted_dependencies']=eligible;state['job_admissions']=admissions;state['parent_dependencies']=parents;state['_admission_budget']=budget
     return state
 
 
@@ -975,8 +1043,11 @@ def revise_job(run, job_id, job, expected_head, *, input_root, reason, audit_map
             if len(entries)!=1:fail('Revision audit mapping missing/duplicated')
             mapping={x['logical_path']:x['original_pin'] for x in entries[0]['source_mapping']}
         _bind_split([job],load(_verify(run,state['manifest']['split_pin'])))
+        import local_admission_transport as admission
+        if admission.parent_kind(state['manifest'].get('parent_run'))=='accepted_parent':_verify(run,state['manifest']['parent_run']['archive_pin'])
+        admission.resolve_dependencies(job,Path(input_root).absolute(),state['accepted_dependencies'],generation=state['head']['generation']+1,parent_entries=state['parent_dependencies'],budget=state['_admission_budget'])
         base=f"jobs/{job_id}/revisions/{job['revision']}"
-        with _new_output(run/base) as stage:_stage_job(stage,job,Path(input_root).absolute(),mapping,numeric_rules=load(_verify(run,state['manifest']['numeric_rules_pin'])))
+        with _new_output(run/base) as stage:_stage_job(stage,job,Path(input_root).absolute(),mapping,numeric_rules=load(_verify(run,state['manifest']['numeric_rules_pin'])),admission_budget=state['_admission_budget'])
         pins=[dict(p,path=base+'/'+p['path']) for p in _pins(run/base)]
         return _append(run,state,'revision',job_id=job_id,data=dict(job_path=base+'/job.json',reason=reason),pins=pins)
 

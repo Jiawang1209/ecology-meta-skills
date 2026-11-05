@@ -266,7 +266,7 @@ def _field_view(run,state):
             if kind=='candidates':candidates.append((path,batch.digest(path),None,None))
         for cp,sha,target,review_rows in candidates:
             data=read(cp)
-            if data.get('candidate_version') not in ('1.0','1.1'):raise ValueError('Unsupported candidate version')
+            if data.get('candidate_version') not in ('1.0','1.1','local-file-readings/1','local-file-readings/2'):raise ValueError('Unsupported candidate version')
             rp=cp.parent/data['readings']['path'];reading=read(rp)
             for i,_doc in enumerate(reading['documents']):representation(rp,f'/documents/{i}','physical_reading_only')
             for i,mapping in enumerate(data['mappings']):

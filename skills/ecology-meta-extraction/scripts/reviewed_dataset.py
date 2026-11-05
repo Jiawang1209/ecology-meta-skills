@@ -93,7 +93,7 @@ def _derive(review_path):
     ledger=report['data'];root=review_path.parent.parent
     cp=Path(report['candidate_path']);tp=Path(report['target_linkage_path'])
     candidate_report=candidates.validate_candidates(cp);data=candidate_report['data']
-    is_local=data['candidate_version']=='local-file-readings/1'
+    is_local=data['candidate_version']in ('local-file-readings/1','local-file-readings/2')
     assessment=linkage.assess(extraction.load(tp),tp.parent)
     comparison=candidates.compare_candidates(cp,tp)
     base=copy.deepcopy(assessment['extraction'])
@@ -227,6 +227,10 @@ def _derive(review_path):
                 source=dict(source_id=sid,sha256=pin['sha256'],access='partial');provisional['sources'].append(source);source_ids.add(sid)
             source.update(path=Path(node['source_path']).relative_to(root).as_posix(),source_type=role,source_role=role,local_source_pin=copy.deepcopy(pin))
             row.update(local_source_pin=copy.deepcopy(pin),source_role=role)
+            if data['candidate_version']=='local-file-readings/2':
+                occurrence=copy.deepcopy(node['local_source_occurrence'])
+                if source.get('local_source_occurrence',occurrence)!=occurrence:raise ValueError('Local source occurrence collision')
+                source['local_source_occurrence']=occurrence;row['local_source_occurrence']=copy.deepcopy(occurrence)
         else:
             sid='ATT-'+node['sha256'][:16]
             if sid in source_ids and not any(s['source_id']==sid and s.get('source_type')=='attachment' and s['sha256']==node['sha256'] for s in provisional['sources']):
@@ -365,5 +369,10 @@ def main():
         print(json.dumps(result,ensure_ascii=False,allow_nan=False))
     except (ValueError,OSError,KeyError,TypeError) as exc:parser.exit(1,'error: '+str(exc)+'\n')
 
+
+from local_admission_transport import scoped as _scoped
+materialize_reviewed=_scoped(materialize_reviewed)
+validate_reviewed=_scoped(validate_reviewed)
+export_reviewed=_scoped(export_reviewed)
 
 if __name__=='__main__':main()

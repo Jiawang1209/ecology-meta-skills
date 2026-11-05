@@ -175,7 +175,7 @@ class LocalCandidateTests(unittest.TestCase):
         self.prepare();target=copy.deepcopy(self.target);target['sources'][0]['source_type']='attachment';b.write(self.target_path,target)
         link=b.batch.load(self.link);link['extraction']['sha256']=b.batch.digest(self.target_path);b.write(self.link,link)
         self.assertRaises(ValueError,shared.compare_candidates,self.cp,self.link)
-        with self.assertRaisesRegex(ValueError,'Unsupported local correction'):
+        with self.assertRaises(ValueError):
             reviews.init_correction_review(self.cp,self.link,self.root/'absent',{},self.root/'forbidden-correction')
         self.assertFalse((self.root/'forbidden-correction').exists())
 

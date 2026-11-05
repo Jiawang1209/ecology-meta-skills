@@ -611,3 +611,66 @@ B2已本地提交6fcef0c06a9081c0c370d93732dfd3cc3924598e，R受控快进后双�
 双审允许root仅更新六份共享状态文档，116输入和13指令仍完全冻结；按25文件allowlist执行本地提交并核对Git树，再受控快进主工作区。实际Git动作由外置`commit-receipt-v001.json`和`main-integration-v001.json`证明，不为提交编号再造状态提交；不push/Release/全局安装。
 
 L2a工程出口已满足，本地交付以Git收据为准。继续L2b和S1b/S2/Q0–Q2/B/C/D/F等完整目标；1000合成调度及有界多论文host流水线尚未验收。H研究者方案、人工参考/裁决及实验独立性继续external pending。
+
+## 2026-11-06 L2b修改前基线与实施启动
+
+L2a本地提交b85ad3f1daa67857f6d5e814aecea2d408505eee并受控快进，双方干净。L2b draft001–004和独立review001/004保留；逐步修正依赖事件顺序、父子时钟、传输硬上限、ZIP article叶字节、一次inventory与完整canonical重放，以及纯重包装不构成数据修正。
+
+修改前封存101Git来源、122完整资源pin/50不同SHA；1162/154/9/13旧权限保留，26精确新增组合对应1284/180/10。实际capture002产出local1 raw3/candidate4/复核/JSONCSV/run170/B3212及完整suffix验证；真实retry→claim保留旧raw绑定，重接入拒绝且head不变；local correction拒绝原样保存。18legacy来源图与correction受保护前驱完整，V1正例来自独立legacy1.1/evaluation251，不是新本地候选。
+
+capture001暴露真实产品缺口：新本地候选B1虽成功，评价器_field_view拒绝候选版本。仅批准已知local1/local2输入识别适配，不改变评分、选择、容差或本地canonical-context证明；无人工reference依旧not_evaluable。metadata第一AST求值失败也保留，仅修外置受限数据读取器。保存的Git导出移到惰性路径，不再执行。
+
+L2a最终v002真实资料的原图/迁根/发布包及source-first共21根和12收据独立哈希复核，不重新解析PDF。Root数据核验PASS；独立capture143项PASS，planreview004条件READY满足，提升本批计划并冻结13指令后单source/test owner实施。当前尚未完成L2b工程出口；整体goal active，H外部pending。证据根work/research-scale-20261105/l2b-implementation-001，原件/失败/首稿均保留；不push/install。
+
+指令应用review001发现current claim被措辞误要求先accepted；root澄清active-current与原accepted-ancestor并明确local不得合并/重pin旧raw，13pin v002冻结及review002三场景PASS。v001和首次RED保留，期间无runtime产物。[本批验收台账](validation/2026-11-06-local-library-typed-closure.md)仍标in progress；不能把修改前捕获或指令核验当作L2b功能通过。
+
+L2b Gate1普通6/无site6、旧local1回归22及独立补充28通过；Gate2修复root发现的Mean/model中间表头误借用、独立SPEC发现的bounded count header整组范围/单位/作用域绕过，最终11normal/11-S及独立38+3通过。原RED和修复版本保留；reviewer一次range-result覆盖事故及无原字节hash的恢复转录限制已写入验收台账，未隐藏。当前旧parent212文件collection用可信CLI重放通过，无默认admission_basis派生字段回写；完整1284/180/10权限由修改前数据追加。单次公开reviewed验证重复ZIP inventory6次的测量已交owner优化到operation-local证明共享。Gate3仍在开发，未做最终验收/commit。
+
+L2b v003最后专项：来源10normal/10-S、接入16normal/16-S通过。210项shared首轮两模式均3fail，保留全部日志：两处旧inventory计数未随三个批准helper更新，另有真实metadata-only B3离线CLI因new admission eager imports触发urllib/ssl失败。单owner修新helper按需加载，不削弱offline socket guard、不改protected reader；root继续等待复测，不启动finalfreeze/fullmatrix。27组新parent数据整包复制后真移动、1456文件和70组旧/新source-moved图数据pin核对完成，尚非CLI验收；76路线driver已备好，旧v001排序差异准备稿保留，v002仅规范控制器pin行顺序、不归一化artifact内容。
+
+Root froze126 complete test inputs/53 runtime+evaluator pins after owner handoff. Fullnormal/nosite child76075/76074 use sessions60176/29626; source remains unchanged until both terminal. First historical replay collection592 fails: old provenance-only parent metadata is misread as accepted-parent authority. Keep failure and old graphs; no external metadata paths may be followed. Sourcev002 renewal required after fix. Actual ZIP draftv001 sealed before fresh source-first AI: mean/SD match; the AI labelled bare n=3 analysed_n. Preserve original AI report, record assisted disagreement and keep n unknown under frozen rules/Hpending. This v001 attempt is not final validation.
+
+
+## L2b final review checkpoint: source epoch v002 and narrow repair
+
+Source v002 completed 876 normal tests (747.341s, no skips) and 876 no-site tests (687.696s, 46 optional Pillow skips), all passing. Actual current-code validation completed 76 historical routes/49 validator children, six real-target moved routes/two children and six current-bundle routes/two children. A separate six-case synthetic pilot completed CSV/XLSX/XML, unchanged reuse, same-run correction and linked changed-article correction, including 30 moved current-code CLI replays. These are engineering observations for v002, not a final L2b acceptance or a scientific accuracy estimate. The real target repeats the same SOIL paper; no new independent experiments. Independent source-first AI retained n=3 as an observed literal with unknown unit/tier; analysed_n remains unknown and H pending.
+
+Final SPEC001 FAIL: a bounded group-means caption could override explicit non-summary Row type cells. The first narrow repair rejects original same-header-row cases but independent prefreeze probes still accept Raw observations and an unknown row kind with a split header (Mean row1, Row type row2, values row3). All first failures, source epochs, reports and positive controls are preserved. The sole source owner is repairing the recognized active header scope with RED-to-GREEN CSV/TSV/XLSX tests. Formal v003 freeze, renewed full matrix, actual/synthetic workflows, moves/bundle, SPEC002, fresh QUALITY and local commit/guarded fast-forward remain pending. No new runtime alias is added for a dirty intermediate epoch. Full goal stays active; H remains external pending.
+
+
+Candidate-v004 independent prefreeze recheck passed 33/33 real CSV/TSV/XLSX cases (12 conflicting-kind negatives and 21 positive controls). Root froze formal source epoch v003:127 test inputs/53 runtime+evaluator resources. Renewed normal/no-site full suites and76 historical current-code replay routes started with all W source/test/instruction bytes frozen. Real-draft controller v004 first failed before claim/raw/numeric work because root orchestration replaced three historical L2a source directory references too broadly. The complete partial actual-pilot-003 and error receipt are preserved; new controller v005 restores those immutable source paths and writes exclusively to actual-pilot-004. Product source did not change; no earlier output is overwritten. Six-case synthetic pilot renewal is harness-only under synthetic-pilot-002. All final acceptance gates remain pending; goal active/H pending.
+
+
+## L2b source v003: final engineering gates, review pending
+
+The row-kind/header-band repair passed the independent 33-case check. Original SPEC001 FAIL and delta001 FAIL remain unchanged. Formal freeze-v003 has127 complete test inputs/53 runtime+evaluator files; only the helper and its tests changed fromv002. Protected27, instruction13 and36 other evaluator AST definitions remain exact.
+
+| Actual v003 gate | Result |
+|---|---|
+| Normal full suite | 880 tests,751.316s,0skip,exit0 |
+| No-site full suite | 880 tests,693.525s,46optionalPillow skips,exit0 |
+| Historical current-code replay | 76CLI/49validator children,PASS; genuine prior moves reused, not new moves |
+| New real-target true move and complete bundle | Each6CLI/2children,PASS; bundle58members/57payload |
+| Six synthetic complete workflows | 9accepted public flows including3lineage baselines,6true moves,30current-W no-site CLI,PASS;14,438files individually verified |
+
+Both actual full-suite tool handles reached terminal0 and test PIDs disappeared. Before/after/current127 pins equal the freeze. Parallel mode timings are not a performance comparison. Synthetic scripted AI-labelled fixtures are not actual multi-model or scientific accuracy evidence.
+
+Real actual-pilot-004 repeats the same SOIL PDFs in a disclosed synthetic ZIP. First draft SHA d0242913f0ade19d952d0cfa6d5c97bf9fed00b9e471951e617e395125ecfd5a was sealed before fresh source-first AI. Immutable report SHA33a2d44c367def062fde110863db09ec8aac9fdd4722d983000384e6a447ed33 agrees on mean21.08/SD1.82; bare n=3 remains an observed literal with unknown tier/unit and analysed_n=null. Outputs:1provisional observation/2fields,JSON37/CSV38files,run182/B3collection227. No new independent experiment; root prior exposure is explicit. H,eligibility and experimental independence remain pending.
+
+Evidence root: work/research-scale-20261105/l2b-implementation-001/. Final inputs are root-source-freeze-v003,root-final-matrix-v003,root-main-actual-gates-v003,root-synthetic-verification-v003,actual-pilot-004,actual-move-003,bundle-actual-003,legacy-replay-003 andsynthetic-pilot-002. Failed actual-pilot-003 is retained; its controller-path correction changed no product code. The earlier Gate2 range-file overwrite limitation remains: original file bytes were not preserved; recovered tool transcription is not claimed byte-exact. A later root document-controller encoding failure occurred before execution and changed no files; receipt retained, apply_patch/ASCII-only controllers used afterward.
+
+Final SPEC002 is in progress; a different fresh QUALITY, local commit and guarded integration remain pending. Full goal stays active with S1b/S2/Q0-Q2/B/C/D/F scope intact and H external pending.
+
+
+Final SPEC002 PASS at sourcev003, report21007bytes/SHA7a39b36d91976001f7ce60ed8643c9c057e86e548d96515351e105f8efecee7a; source127exact after review. Fresh no-history QUALITY reviewer /root/l2b_quality_final_v003 now active. Local acceptance/commit/integration remain pending; goalactive/Hpending.
+
+
+## Root final L2b engineering acceptance - 2026-11-06
+
+Formal sourcev003 engineering gates are accepted. Final SPEC002 PASS (21007bytes/SHA7a39b36d91976001f7ce60ed8643c9c057e86e548d96515351e105f8efecee7a) is followed by fresh different-agent QUALITY001 PASS (15436bytes/SHA5efaf487def524e2672bfbb7c0d61b0e89ea64dad7f88c468ac5c91664f2be9d), with no actionable unresolved engineering defect. Source127/runtime53, protected27/instruction13/evaluator36 and exact historical authority remain independently verified. Both full880 suites and all actual/synthetic/legacy/move/bundle gates above refer to this exact final source, not the rejected v001/v002.
+
+L2a+L2b now close the local engineering extraction/review/versioned-export stage: explicit local v2 occurrence/article-leaf binding, ZIP/table/XML narrative candidates, accepted cross-claim reuse/corrections, passive bounded transport and current-code compatibility. This does not establish unrestricted PDF/OCR/XML-table support, science accuracy, eligibility, experimental independence, human H or1000-task capacity. The original real-ten record is unchanged; repeated SOIL pilots remain versions with zero new independent experiments. All stated first-failure/preservation limitations, including the Gate2 overwritten range JSON, remain part of the acceptance record.
+
+Root will commit exactly35 allowlisted files (owner27,root2instructions,root6docs), then guarded local fast-forward and focused current-R public validation of moved data. The external immutable receipts are the authority for these subsequent transitions: work/research-scale-20261105/l2b-implementation-001/root-final-acceptance-v003.json,commit-receipt-v001.json,integration-receipt-v001.json,post-integration-smoke-001/summary.json and root-final-local-record-v001.json. Do not infer a completed Git action from this precommit paragraph alone; consult those observed receipts. No source or instruction changes occur after the tested/reviewed freeze; final doc updates only record this acceptance.
+
+Whole goal remains ACTIVE. Next implementation batch is S1b bounded RIS/import/search-skill/portable-delivery, using the actually accepted integrated L2b parent and fresh G0 capture. S2 dedup/screening, Q0-Q2 durable bounded queues/recovery/1000 synthetic plus bounded real host, B/C progressive loading/examples/behavior, D/F real evidence/final audits remain. Future S1b draft003/companion003/review002 have static preparation only, and future S2 planning is external only: neither is an implementation GO. H remains external pending; no fabricated human labels or scientific accuracy. No push/release/global installation/worktree cleanup is performed.

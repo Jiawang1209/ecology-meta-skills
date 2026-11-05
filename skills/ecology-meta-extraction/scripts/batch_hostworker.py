@@ -57,13 +57,13 @@ def run_payload(path):
 def _local_candidate_path(path, data=None):
     """Recognize only fixed known local roots, without replaying source parsers."""
     path=Path(path).absolute();data=data if data is not None else batch.load(batch._safe(path.parent,path.name))
-    if data.get('candidate_version')=='local-file-readings/1':return path
+    if data.get('candidate_version')in ('local-file-readings/1','local-file-readings/2'):return path
     if data.get('reviewed_version')=='1.0':
         readings.require(data.get('review',{}).get('path')=='review/review.json','Fixed reviewed snapshot path required')
         rp=batch._safe(path.parent,'review/review.json');review=batch.load(rp)
         readings.require(review.get('inputs',{}).get('candidate',{}).get('path')=='candidate/candidates.json','Fixed reviewed candidate path required')
         cp=batch._safe(rp.parent,'candidate/candidates.json')
-        if batch.load(cp).get('candidate_version')=='local-file-readings/1':return cp
+        if batch.load(cp).get('candidate_version')in ('local-file-readings/1','local-file-readings/2'):return cp
     return None
 
 
@@ -71,7 +71,11 @@ def is_local_artifact(path):
     return _local_candidate_path(path) is not None
 
 
-def replay_artifact(path, *, expected_binding=None, expected_runtime=None):
+def replay_artifact(path, *, expected_binding=None, expected_runtime=None, replay_context=None, _preflight_done=False):
+    if replay_context is not None and not _preflight_done:
+        import local_admission_transport as admission
+        with admission.replay_scope(path,replay_context):
+            return replay_artifact(path,_preflight_done=True)
     path=Path(path).absolute();data=batch.load(batch._safe(path.parent,path.name));schema=data.get('schema_version')
     local_path=_local_candidate_path(path,data)
     if local_path is not None:
@@ -124,10 +128,11 @@ def finalize_return(run, job_id, artifact_path, *, job_status=None, failures=Non
     path=Path(artifact_path).absolute();relative=path.relative_to(worker).as_posix()
     readings.require(relative.startswith('output/'),'Return artifact outside own exclusive output')
     data=batch.load(batch._safe(worker,relative));kind={'file-readings/1':'file_readings','semantic-notes/1':'semantic_notes'}.get(data.get('schema_version'))
-    if _local_candidate_path(path,data) is not None:kind='candidates' if data.get('candidate_version')=='local-file-readings/1' else 'reviewed_dataset'
+    if _local_candidate_path(path,data) is not None:kind='candidates' if data.get('candidate_version')in ('local-file-readings/1','local-file-readings/2') else 'reviewed_dataset'
     readings.require(kind is not None,'Opaque return artifact forbidden')
     artifact=batch._pin(worker,relative,artifact_type=kind)
-    report=batch._file_replay(worker,artifact,job,run,claim)
+    context=state['job_admissions'].get((job_id,job['revision']),[])
+    report=batch._file_replay(worker,artifact,job,run,claim,admission_context=context,runtime_profile_id=state['runtime_profile_id'])
     artifacts=[batch._pin(worker,name,artifact_type=kind if name==relative else 'supporting_file') for name in batch._files(worker) if name.startswith('output/')]
     requested=set(batch._requested(job));kinds={kind}
     if kind=='semantic_notes':kinds.add('file_readings')
@@ -137,7 +142,7 @@ def finalize_return(run, job_id, artifact_path, *, job_status=None, failures=Non
     readings.require(status in ('succeeded','partial','needs_input'),'Reader return only supports succeeded/partial/needs_input; actual process failures use B1 failure contract')
     reasons=copy.deepcopy(failures) if failures is not None else ([] if status=='succeeded' else ['Requested extraction artifacts remain incomplete; physical readings/AI notes do not validate scientific meaning' if report['all_sources_read'] else 'Some supplied sources are unsupported, invalid, over budget or outside declared reader scope; no blind retry'])
     result=dict(schema_version='batch-result/1',job_id=job_id,revision=claim['revision'],attempt_id=claim['attempt_id'],claim_identity=claim['claim_identity'],started_at=claim['claimed_at'],finished_at=batch.now(),runtime=claim['runtime'],dependency_pins=claim['dependency_pins'],dependency_fingerprint=claim['dependency_fingerprint'],process_status='succeeded',format_status='valid',job_status=status,artifacts=artifacts,source_coverage=report['source_coverage'],missing_materials=[m for m in job['materials'] if m['acquisition_status']!='available'],publication_completeness='unknown',failures=reasons,review_queue=['Scientific role, context, unit and n require human review'],scientific_status='pending_human',analysis_ready=False)
-    batch._result_check(run,result,claim,job,worker)
+    batch._result_check(run,result,claim,job,worker,admission_context=context,runtime_profile_id=state['runtime_profile_id'])
     return result
 
 

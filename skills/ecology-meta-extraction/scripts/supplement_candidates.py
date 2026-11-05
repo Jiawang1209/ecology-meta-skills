@@ -378,7 +378,7 @@ def validate_candidates(path):
     data = load(path)
     _object(data, 'candidate artifact')
     version = data.get('candidate_version')
-    if version == 'local-file-readings/1':
+    if version in ('local-file-readings/1','local-file-readings/2'):
         import local_candidates
         return local_candidates.validate_candidates(path)
     validate_candidate_version(version)
@@ -550,7 +550,7 @@ def compare_candidates(path, linkage_path):
     path = inventory._input(path); link_path = inventory._input(linkage_path)
     report = validate_candidates(path); data = report['data']
     assessment = linkage.assess(load(link_path), link_path.parent)
-    if data['candidate_version'] == 'local-file-readings/1':
+    if data['candidate_version'] in ('local-file-readings/1','local-file-readings/2'):
         import local_candidates
         local_candidates.check_target(report, assessment)
     by_id = {c['candidate_id']:c for c in data['candidates']}
