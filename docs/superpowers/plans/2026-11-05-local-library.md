@@ -25,6 +25,8 @@
 
 README、GOAL、宏观台账、验收文档、提交由 root 负责。不得修改旧技能、creator、reader、validator、registry、历史 inventories 或可信 profiles。本批不得声称已处理用户真实库、支持 direct PDF、完成科学取数或识别 1000 个独立研究。合成 1000 文件仅验证工程清点。
 
+实施收尾：L0a已通过43专项/665全量（476.552s/0skip）、独立SPECv003/QUALITYv002及迁根核验，见[验收](../../validation/2026-11-05-local-library-inventory.md)。下方步骤保留编写时的规划清单，执行事实以验收/开发日志为准；下一批已另立[L0b显式配对计划](2026-11-05-local-library-mapping.md)，尚未实现。
+
 ## 冻结 CLI、API 与输出契约
 
 ```sh

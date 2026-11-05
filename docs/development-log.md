@@ -412,3 +412,14 @@ S0提交收尾修正：59853f7 中合成CSV采用CRLF，暂存检查输出4处�
 - 最终脚本SHA b743ec3089fad51cfcea2c01013a0e74737894ff22e6200a9d02e57bc4578151；测试SHA346794bd5bac95092d19e6041ff041bbd26c5a77f431edf5854695fb5cc99492。s1a-evidence/001–039及spec/quality全部保留，原始网络metadata放s1a-live-001/002，不入Git。
 - README/GOAL/路线/plan/验收及工程协议示例同步。S1a仍为CLI，RIS/检索SKILL注册与A发布包接入未交付；按本地优先继续L0a→配对/K0/PDF/本地typed闭环。L0a四文件实施计划已写，独立readiness READY，补齐重新核验预算耗尽退出2的明确语义；不要求用户搜索历史或逐文件人工批准。
 - 验收：[S1a](validation/2026-11-05-epmc-search.md)。本地提交主题：`feat: capture bounded Europe PMC searches with offline replay`；不push/远程CI/安装/配置改动，整体goal active。
+
+
+## 2026-11-05 L0a：本地目录清点实施与审查
+
+- 起点 `f841257`，单一 owner 只新增 research_pipeline 三个实现文件及 test_local_library.py；根负责四个合成示例/说明、README及验收/计划记录。无需搜索协议、DOI、URL或网络登记；未改旧 extraction runtime/可信历史。
+- 初稿 35 项通过后，独立 SPEC 合成探针仍发现完整遍历条目不守恒、触限原因与数量/配额/深度矛盾。原 FAIL 保留；RED09 八个子场景复现，修复后普通/-S各38项通过，SPECv002独立正反例PASS。没有将测试数当作安全或科学正确性的证明。
+- QUALITYv001 又复现发布 stat/replace 间并发同名文件被覆盖、根打开后 fstat 错误泄漏 fd、mkdir 后 open 失败残留自身空输出目录。报告/脚本/首轮探针保留。同一 owner RED13/14 后用原子no-clobber hardlink发布并补fd/早期out所有权清理，最终43普通/-S通过；SPECv003/QUALITYv002独立正反例和真实新link边界PASS。最终严格冻结全量665项/476.552s/0skip通过，源码与审查hash一致。
+- 根合成四文件试跑核对 unassigned/重复字节提示/not_checked与实际来源核验/迁根；两篇既有允许的正文和附件共4个PDF、21154949B只清点字节/文件头，不宣称解析。原始来源SHA保持；独立运行时三文件副本在无Git/PYTHONPATH、-E -s -S -B/无外部PATH环境实际迁根核验4来源通过。root smoke首个helper误用3.9不存在的file_digest，CLI前失败已保留，改流式SHA另建目录试跑成功。
+- 中间root-full-001为660项/521.686s通过，但跨修复窗口仅作中间记录。最终源码严格冻结的新root-full-002为665项/476.552s/0skip通过；当前状态见[L0a验收记录](validation/2026-11-05-local-library-inventory.md)。L0b显式配对仍未实现，后续依次K0/L1/L2，整体goal active。
+
+L0a收尾：最终runtime004三文件副本无Git/PYTHONPATH/-E -s -S -B/无外部PATH，真移动source/index后核验4个PDF来源成功；原四PDF SHA/大小最终重查一致。最终合成示例005为4unassigned/1重复字节组，原输入SHA/size/mtime不变。所有旧source/profile/evaluator/fixtures与80347b9无差异。独立L0b计划审查发现ID唯一性、raw-pin纯函数边界和issue payload三处规划歧义，draft003修正后review002 READY；001/002/003草稿与失败审查保留，root在L0a验收后提升正式计划。README/GOAL/路线/计划/验收同步，本地提交主题`feat: inventory local paper libraries without search prerequisites`；不push/安装/远程CI，整体goal active，下一批L0b尚未实现。

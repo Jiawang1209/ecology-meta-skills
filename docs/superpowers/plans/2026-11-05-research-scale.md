@@ -22,7 +22,8 @@
 - [x] S0：严格协议/CSV 导入/原始字节与字段定位/可移动完整核验；未知检索日期/报告数不猜，保存完整 occurrence。583全量/24专项、独立SPEC/QUALITY与3条合成示例移根通过，详见[S0验收](../../validation/2026-11-05-search-records.md)。
 - [x] S1a：有界Europe PMC/失败与原始页面、预算/共享replay，39专项/622全量/独立双审、两轮真实1+30条metadata与移动重放通过。详见[S1a验收](../../validation/2026-11-05-epmc-search.md)。
 - [ ] S1b：受限RIS、独立检索skill/forward验证、完整发布包接入；在本地优先批次后继续。
-- [ ] L0：本地明确根目录只读清点/预算/格式线索，平铺/论文子目录/显式映射；保留未分配/缺件/冲突，filename hint不当绑定，原文件不改不移。
+- [x] L0a：本地明确根只读清点/预算/格式线索与来源核验/迁根，43专项/665全量及独立双审通过，见[验收](../../validation/2026-11-05-local-library-inventory.md)。
+- [ ] L0b：显式文件/paper/角色配对，保留未分配/缺件/冲突，filename hint不当绑定，原文件不改不移；按[具体计划](2026-11-05-local-library-mapping.md)继续。
 - [ ] K0：前移B中的当前完整runtime/creator/archive兼容登记，保留旧inventories/报告，只授权已知完整闭包和有限组合，不执行保存代码。
 - [ ] L1：direct PDF dispatch与页/行channels、Poppler/扫描/partial/累计限额；本地ZIP/附件链不伪装HTTP下载。新产物通过严格B1/B3/源绑定/移根才标批处理支持。
 - [ ] L2：本地候选provenance/严格数字与统计身份/映射/复核/新数据版/导出；必须有实际typed闭环，notes不能改名冒充候选，人工H独立待完成。

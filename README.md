@@ -22,10 +22,10 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
-| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0 工程完成，继续 S1/Q 等批次；不声称已支持千篇真实提取 |
-| S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；真实 API/RIS/检索 skill 注册待 S1 |
+| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a与L0a已完成，继续本地配对/PDF/候选及规模等批次；不声称已支持千篇真实提取 |
+| S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；API已由S1a补齐，RIS/检索skill注册仍待S1b |
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
-| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | 已优先纳入持续计划，尚未实现；单文件工具不等于大目录自动处理 |
+| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | L0a只读清点已验收：43专项/665全量与独立双审；显式配对/PDF批任务/本地候选闭环仍待后续 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
@@ -60,6 +60,28 @@ V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
 原目录保持不变，结果写到独立工作目录；无 DOI/检索历史时保留未知字段，不伪造来源 URL、HTTP 状态或下载时间。
 现有 V1 可借实际 PDF/视觉工具读取正文，附件 PDF 也有既有读取路径；但 direct-file 批量 worker 目前尚不支持 PDF。
 因此“大目录配对、PDF 批任务、本地来源候选闭环”依[本地库设计](docs/superpowers/specs/2026-11-05-local-library-design.md)优先开发，不能宣称已完成自动批处理。
+
+### 本地目录只读清点（L0a）
+
+本地入口不要求搜索记录或 DOI。新 CLI 登记相对路径、来源 SHA、格式线索、未处理项和重复字节提示；
+原目录只读，全部文件先保持 `unassigned`，不会凭目录名自动认定正文与附件关系。
+可用四个明确合成的[示例文件](examples/local-library.md)试跑：
+
+```bash
+mkdir -p work/local-demo
+python3 -S -B -m research_pipeline.local_library scan \
+  --root examples/local-library --library-id synthetic-library --out work/local-demo/index
+python3 -S -B -m research_pipeline.local_library validate work/local-demo/index
+python3 -S -B -m research_pipeline.local_library validate work/local-demo/index \
+  --source-root examples/local-library
+```
+
+输出目录必须是来源之外的新目录。保存 scan 返回的 `inventory_sha256`，验证时可加 `--expected-sha256` 固定版本。
+不带 source-root 只校验元数据，明确返回 `not_checked`；指定新根后重新核验索引内完整文件，可迁移目录。
+预算触限或文件问题保留 `bounded/partial`，scan退出3；验证来源缺失/不符退出2，不能当成完整成功。
+软链/特殊文件不跟随，ZIP不展开，PDF只登记文件头线索；本批不解析正文或提取数值。
+该 CLI 目前仅在完整仓库提供，尚未加入已有可移动发布包。见[L0a验收](docs/validation/2026-11-05-local-library-inventory.md)；
+下一批按[显式配对计划](docs/superpowers/plans/2026-11-05-local-library-mapping.md)继续。
 
 ## 完整可移动发布包
 
@@ -274,7 +296,7 @@ python3 -m unittest discover -s tests -v
 CI 定义见[GitHub Actions 工作流](.github/workflows/ci.yml)：覆盖 Linux/macOS、标准库与可选 Pillow 环境，
 保留历史兼容测试所需的 Git 历史，并运行发布包移根测试。本地提交不会触发远程 Actions；远程结果需实际运行后确认。
 
-后续依次推进：**A 完整发布包/CI → B 精简入口与完整示例 → C 固定行为评测 → D 真实论文候选与人工基准**。
+A 完整发布包/CI 已完成；当前先推进本地清点/配对与 PDF/候选闭环，随后继续规模调度及 **B 精简入口与完整示例 → C 固定行为评测 → D 真实论文候选与人工基准**。
 行为评测会检查触发/不触发、模式选择、任务结果、证据与未知值处理，并记录实际耗时、token 和人工复核负担；
 现有独立试跑保留为历史证据，不能替代可重复的发布级评测集。
 入口按任务路由、相关参考按需读取，符合 [OpenAI 渐进加载说明](https://learn.chatgpt.com/docs/build-skills)；
@@ -286,7 +308,7 @@ CI 定义见[GitHub Actions 工作流](.github/workflows/ci.yml)：覆盖 Linux/
 1000 条检索记录、1000 篇纳入论文和 1000 个独立实验分别统计。规模先做明确合成压测和小流量实际运行，人工科学门槛独立保留。
 见[新总计划](docs/superpowers/plans/2026-11-05-research-scale.md)、[设计](docs/superpowers/specs/2026-11-05-research-scale-design.md)和[当前 GOAL](GOAL.md)。
 
-用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a 有界 API 收尾后转入，搜索不是本地取数前置。
+用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a与L0a已验收，接着显式配对；搜索不是本地取数前置。
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
 当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。

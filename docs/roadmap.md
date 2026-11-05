@@ -29,7 +29,7 @@
 
 S0 已完成：冻结完整检索协议、规范CSV、原始字节/定位/未知状态和闭合可移动重放；24专项/583全量、独立双审及移根实例通过。见[验收](validation/2026-11-05-search-records.md)。接着 S1a 有界 API；RIS/独立 SKILL 注册和完整检索仍待后续，goal active。
 
-S1a 已完成：39最终专项/622全量0skip、独立SPEC/QUALITY及两轮小流量live/移根通过；实际query报告1006而预算30，保留bounded，不宣称充分检索。见[验收](validation/2026-11-05-epmc-search.md)。现在优先[L0a本地清点](superpowers/plans/2026-11-05-local-library.md)，不把PDF读取/配对/typed闭环提前勾完。
+S1a 已完成：39最终专项/622全量0skip、独立SPEC/QUALITY及两轮小流量live/移根通过；实际query报告1006而预算30，保留bounded，不宣称充分检索。见[验收](validation/2026-11-05-epmc-search.md)。L0a只读清点已完成：43专项/665全量476.552s/0skip、独立双审、4个真实PDF副本迁根核验通过，见[验收](validation/2026-11-05-local-library-inventory.md)。接着[L0b显式配对](superpowers/plans/2026-11-05-local-library-mapping.md)，PDF读取/本地typed闭环仍待后续。
 
 截至 2026-11-05，连续 V3 工程目标已完成并关闭；下面按时间追加的“goal active/继续”语句保留为历史过程。
 用户已认可新一轮分批范围：[交付与评测设计](superpowers/specs/2026-11-05-v35-delivery-design.md)。
