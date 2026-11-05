@@ -1,0 +1,270 @@
+"""Portable delivery checks using synthetic inputs, never real-paper accuracy."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BUILDER = ROOT / 'tools/build_skill_bundle.py'
+SKILL = Path('skills/ecology-meta-extraction')
+EVALUATOR = Path('benchmarks/evaluate_extraction.py')
+OPERATIONAL_REFERENCES = (Path('benchmarks/reference-contract.md'),
+                          Path('tests/fixtures/batch/contract.json'))
+
+
+def pin(root, relative, **extra):
+    data = (root / relative).read_bytes()
+    return dict(path=relative, sha256=hashlib.sha256(data).hexdigest(),
+                bytes=len(data), **extra)
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, sort_keys=True) + '\n', encoding='utf-8')
+
+
+def payload(root):
+    return {p.relative_to(root).as_posix(): p.read_bytes()
+            for p in root.rglob('*') if p.is_file()}
+
+
+class SkillBundleTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.base = Path(self.temp.name).resolve()
+        self.cwd = self.base / 'unrelated-cwd'
+        self.cwd.mkdir()
+        self.env = dict(os.environ)
+        self.env.pop('PYTHONPATH', None)
+        # Prove these operations do not invoke Git or external reader programs.
+        self.env['PATH'] = str(self.base / 'no-external-programs')
+
+    def command(self, script, *args, isolated=True):
+        # B1's existing sibling imports require the ordinary script directory.
+        # -E/-s/-S still remove environment/user/site-package import fallbacks.
+        flags = ['-I', '-S', '-B'] if isolated else ['-E', '-s', '-S', '-B']
+        return subprocess.run([sys.executable, *flags, str(script),
+                               *map(str, args)], cwd=str(self.cwd), env=self.env,
+                              capture_output=True, text=True)
+
+    def build(self, out, root=ROOT):
+        result = self.command(root / 'tools/build_skill_bundle.py', '--out', out)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return out
+
+    def source_copy(self):
+        root = self.base / 'source-copy'
+        shutil.copytree(ROOT / SKILL, root / SKILL,
+                        ignore=shutil.ignore_patterns('__pycache__'))
+        (root / 'tools').mkdir()
+        self.assertTrue(BUILDER.is_file(), 'portable bundle builder is missing')
+        shutil.copyfile(BUILDER, root / 'tools/build_skill_bundle.py')
+        (root / 'benchmarks').mkdir()
+        shutil.copyfile(ROOT / EVALUATOR, root / EVALUATOR)
+        for name in OPERATIONAL_REFERENCES:
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, root / name)
+        return root
+
+    def test_manifest_pins_every_payload_and_preserves_full_source_tree(self):
+        out = self.build(self.base / 'bundle')
+        originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
+                     for p in (ROOT / SKILL).rglob('*')
+                     if p.is_file() and '__pycache__' not in p.parts}
+        self.assertEqual(len(originals), 47)
+        self.assertEqual(sum(p.endswith('.py') for p in originals), 33)
+        originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
+        for name in OPERATIONAL_REFERENCES:
+            originals[name.as_posix()] = (ROOT / name).read_bytes()
+        actual = payload(out)
+        self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
+        for name, data in originals.items():
+            self.assertEqual(actual[name], data, name)
+        manifest = json.loads(actual['bundle-manifest.json'])
+        self.assertEqual(manifest['schema_version'], 'skill-bundle/1')
+        expected = [pin(out, name) for name in sorted(actual)
+                    if name != 'bundle-manifest.json']
+        self.assertEqual(manifest['files'], expected)
+        self.assertEqual(set(manifest), {'schema_version', 'files'})
+        self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
+        self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
+        guide = actual['PORTABLE.md'].decode('utf-8')
+        for term in ('SKILL.md', 'extraction.py', 'evaluate_extraction.py',
+                     'Python 3.9', 'Pillow', 'Poppler', 'human_reviewed'):
+            self.assertIn(term, guide)
+
+    def test_duplicate_builds_have_identical_payload_bytes(self):
+        first = self.build(self.base / 'first')
+        second = self.build(self.base / 'second')
+        self.assertEqual(payload(first), payload(second))
+
+    def test_existing_output_directory_file_and_dangling_link_are_unchanged(self):
+        out = self.build(self.base / 'bundle')
+        (out / 'stale.txt').write_text('retain this stale output', encoding='utf-8')
+        before = payload(out)
+        result = self.command(BUILDER, '--out', out)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('already exists', result.stderr)
+        self.assertEqual(before, payload(out))
+        file_out = self.base / 'existing-file'
+        file_out.write_bytes(b'protected')
+        link_out = self.base / 'dangling-link'
+        link_out.symlink_to(self.base / 'absent-target')
+        for target in (file_out, link_out):
+            with self.subTest(target=target.name):
+                result = self.command(BUILDER, '--out', target)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('already exists', result.stderr)
+        self.assertEqual(file_out.read_bytes(), b'protected')
+        self.assertTrue(link_out.is_symlink())
+        self.assertFalse((self.base / 'absent-target').exists())
+
+    def test_missing_mandatory_sources_leave_no_output(self):
+        root = self.source_copy()
+        for index, name in enumerate((SKILL / 'scripts/batch_jobs.py', SKILL / 'SKILL.md',
+                     SKILL / 'references/data-contract.md',
+                     SKILL / 'agents/openai.yaml', EVALUATOR,
+                     *OPERATIONAL_REFERENCES)):
+            with self.subTest(source=name):
+                source = root / name
+                raw = source.read_bytes()
+                source.unlink()
+                out = self.base / ('rejected-' + str(index))
+                result = self.command(root / 'tools/build_skill_bundle.py', '--out', out)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('Missing mandatory source', result.stderr)
+                self.assertFalse(out.exists())
+                source.write_bytes(raw)
+
+    def test_symlink_sources_and_resource_directories_leave_no_output(self):
+        root = self.source_copy()
+        for name in (SKILL / 'scripts/extraction.py', EVALUATOR,
+                     SKILL / 'references', SKILL / 'agents'):
+            with self.subTest(source=name):
+                source = root / name
+                retained = source.with_name(source.name + '.retained')
+                source.rename(retained)
+                source.symlink_to(retained, target_is_directory=retained.is_dir())
+                out = self.base / 'rejected'
+                result = self.command(root / 'tools/build_skill_bundle.py', '--out', out)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('Symlink source', result.stderr)
+                self.assertFalse(out.exists())
+                source.unlink()
+                retained.rename(source)
+
+    def test_exact_allowlist_excludes_private_junk_even_with_code_suffix(self):
+        root = self.source_copy()
+        for relative in ('work/private-paper.pdf', 'tests/private-fixture.json',
+                         '.git/config', 'private.txt',
+                         str(SKILL / 'scripts/private.py'),
+                         str(SKILL / 'references/private.md'),
+                         str(SKILL / 'agents/private.yaml')):
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text('PRIVATE SYNTHETIC SENTINEL\n', encoding='utf-8')
+        out = self.build(self.base / 'bundle', root=root)
+        self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
+                             for data in payload(out).values()))
+        self.assertEqual(len(payload(out)), 52)
+
+    def test_moved_bundle_runs_extraction_evaluator_and_synthetic_b1(self):
+        built = self.build(self.base / 'initial-location')
+        moved = self.base / 'moved-bundle'
+        shutil.move(str(built), str(moved))
+        self.assertFalse((moved / '.git').exists())
+        cli = moved / SKILL / 'scripts/extraction.py'
+        extraction = self.cwd / 'synthetic-extraction.json'
+        result = self.command(cli, 'init', extraction, '--question',
+                              'Synthetic metadata only; not scientific evidence')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(extraction.is_file())
+        result = self.command(cli, 'validate', extraction, '--check-files')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        data = json.loads(extraction.read_text(encoding='utf-8'))
+        self.assertFalse(data['observations'])
+        result = self.command(moved / EVALUATOR, '--help')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('usage:', result.stdout)
+
+        inputs = self.cwd / 'synthetic-inputs'
+        write_json(inputs / 'protocol.json', dict(schema_version='worker-protocol/1',
+                   paper_id='synthetic-paper', version='v1',
+                   target={'description': 'synthetic metadata only'}))
+        write_json(inputs / 'split.json', dict(schema_version='split/1', synthetic=True))
+        write_json(inputs / 'numeric.json', dict(schema_version='numeric/1',
+                   synthetic=True, scientific_approval='pending_H'))
+        (inputs / 'inputs').mkdir()
+        (inputs / 'inputs/source.txt').write_text('Synthetic source. Not scientific data.\n', encoding='utf-8')
+        job = dict(schema_version='batch-job/1', job_id='synthetic-job', revision=1,
+                   paper_id='synthetic-paper', paper_doi=None, split='dev',
+                   protocol_pin=pin(inputs, 'protocol.json', version='v1'),
+                   source_pins=[pin(inputs, 'inputs/source.txt', source_role='article', source_version='v1')],
+                   candidate_input=dict(status='absent', pins=[]),
+                   decision_input=dict(status='absent', pins=[]),
+                   task_scope='synthetic metadata inventory', task_kind='metadata_inventory',
+                   materials=[], publication_completeness='unknown',
+                   scientific_status='pending_human', analysis_ready=False)
+        manifest = dict(schema_version='batch-manifest/1', run_id='synthetic-run',
+                        synthetic=True, frozen_at='2026-11-04T00:00:00+00:00',
+                        split_pin=pin(inputs, 'split.json'),
+                        numeric_rules_pin=pin(inputs, 'numeric.json'), jobs=[job],
+                        scientific_gates={'status': 'pending_H'})
+        write_json(inputs / 'manifest.json', manifest)
+        batch_cli = moved / SKILL / 'scripts/batch_jobs.py'
+        run = self.cwd / 'synthetic-run'
+        result = self.command(batch_cli, 'init', inputs / 'manifest.json', '--out', run,
+                              isolated=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        result = self.command(batch_cli, 'validate', run, isolated=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertTrue(report['validated'])
+        self.assertFalse(report['analysis_ready'])
+        runtime = json.loads((run / 'runtime.json').read_text(encoding='utf-8'))
+        bundle_manifest = json.loads((moved / 'bundle-manifest.json').read_text(encoding='utf-8'))
+        runtime_expected = [dict(p, path='runtime/skill/' + p['path'][len(SKILL.as_posix()) + 1:])
+                            for p in bundle_manifest['files']
+                            if p['path'].startswith(SKILL.as_posix() + '/')
+                            and Path(p['path']).suffix in ('.py', '.md', '.json')]
+        self.assertEqual(runtime['skill']['module_pins'], runtime_expected)
+        self.assertEqual(len(runtime_expected), 46)
+        profile_check = self.cwd / 'check-profile.py'
+        profile_check.write_text(
+            'import json, pathlib, sys\n'
+            'sys.path.insert(0, sys.argv[1])\n'
+            'import trusted_artifact_profiles as profiles\n'
+            'run = pathlib.Path(sys.argv[2])\n'
+            'runtime = json.loads((run / "runtime.json").read_text())\n'
+            'print(profiles.match_runtime_profile(run, runtime))\n', encoding='utf-8')
+        result = self.command(profile_check, moved / SKILL / 'scripts', run)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.strip(), 'current-runtime')
+
+        # A queued, invented metadata run is valid engineering input for B4;
+        # freezing it does not fabricate candidates or scientific reference data.
+        result = self.command(moved / EVALUATOR, 'freeze', '--run', run,
+                              '--out', self.cwd / 'synthetic-predictions')
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        receipt = json.loads(result.stdout)
+        self.assertEqual(pin(Path(receipt['path']).parent, 'predictions.json')['sha256'],
+                         receipt['sha256'])
+        result = self.command(moved / EVALUATOR, 'validate',
+                              '--predictions', receipt['path'],
+                              '--predictions-sha256', receipt['sha256'])
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        replay = json.loads(result.stdout)
+        self.assertEqual(replay['runtime_profile_id'], 'current-runtime')
+        self.assertEqual(replay['archive_profile_id'], 'current-predictions')
+
+
+if __name__ == '__main__':
+    unittest.main()

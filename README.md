@@ -14,16 +14,24 @@ GitHub Description：
 | V2.1 | 线性图裁切、读者取点、坐标换算、QA；逐侧可见性判定及CI百分数核对 | 已修复并用新模拟图复测；估计值与作者报告值分开 |
 | V2.2 | 显式关联研究/处理/时点/分层，复制来源的统一复核包 | 已实现；5篇真实论文流程验证，数值金标准及未决项见验收 |
 | V3.0 | 公开附件发现、下载登记及复核包接入；仓库入口分开保留 | 已实现并跑通5篇；档案包只核验目录，内容未解析 |
-| V3.1 | 有界归档来源链、DOCX/PDF定位读取、独立候选与显式核对 | 已实现；196项测试、五篇迁移重建及使用性试跑，统计语义仍需复核 |
+| V3.1 | 有界归档来源链、DOCX/PDF定位读取、独立候选与显式核对 | 已实现；五篇迁移重建及使用性试跑，统计语义仍需复核 |
 | V3.2 | 不可变复核决定、新数据版本及字段导出 | 工程已实现；两篇真实流程、人工/独立数值门槛待完成 |
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
+| V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
+| 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
-## 使用首版 skill
+V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
+真实十篇批量试跑为 **9 partial / 1 needs_input、815 条 AI 未审 notes、0 typed candidates、0 canonical observations**。
+这说明批处理和证据交付链已运行，尚未证明真实论文能稳定产出符合研究目标的数值数据；实际研究者参考与裁决仍为 H pending。
+详见[工程终验](docs/validation/2026-11-05-v3-final-engineering.md)和[独立使用验收](docs/validation/2026-11-05-v3.4-b5-independent-use.md)。
+
+## 使用 skill
 
 入口：[skills/ecology-meta-extraction/SKILL.md](skills/ecology-meta-extraction/SKILL.md)。
-整个 ecology-meta-extraction 目录可放到支持 SKILL.md 的 agent 环境中；具体自动发现目录
-以所用客户端为准。也可以直接让 agent 阅读仓库内的入口及其引用文件。
+可以直接让 agent 阅读仓库内的入口及其引用文件。具体自动发现目录以所用客户端为准。
+单独复制 ecology-meta-extraction 目录可使用目录内工具，但不含仓库外的 B4 评价器；
+需要完整能力时保留整个仓库布局，或使用下述完整发布包。
 本仓库不会自动安装全局 skill、下载模型或修改 agent 配置。
 
 示例请求：
@@ -40,6 +48,56 @@ GitHub Description：
 V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
 内置 CLI 只管理、校验、导出提取记录，不是 PDF 解析器，也不是自动 meta 分析引擎。
 如果全文不可读，必须说明读到的范围。
+
+## 完整可移动发布包
+
+构建方式如下，测试与状态见[交付验收](docs/validation/2026-11-05-v35-delivery.md)：
+
+```bash
+python3 tools/build_skill_bundle.py --out work/release-demo
+```
+
+输出目录保留 `skills/ecology-meta-extraction/` 和 `benchmarks/evaluate_extraction.py` 的相对关系，
+并附 `PORTABLE.md`、逐文件 SHA256/大小的 `bundle-manifest.json`。移动整个目录后可让 agent 阅读其中的 SKILL.md，
+从包内路径运行 CLI；输出目录必须是新目录。**完整功能需要保留整个包**，不是只复制内层 skill 文件夹。
+此包另带 B4 操作契约和一份明确合成的 JSON 词表示例，不包含 Git 历史、测试套件、真实论文、工作产物或解释器；
+无需原仓库或 Git 即可运行提取、读取、批处理和 B4 评价工具。
+仓库专用的 raw-format 开发验收脚本不随包提供；该工具和历史开发清单链接的可用范围在 PORTABLE.md 中说明。
+
+依赖：Python 3.9+；大部分工具使用标准库。图像处理需要可选 Pillow，PDF 阅读/渲染需要系统可用的 Poppler。
+原子防覆盖发布支持 macOS/Linux。构建不联网、不安装依赖，也不自动上传 GitHub Release。
+
+## 先提取、再复核，可以跨论文并行
+
+推荐按论文形成流水线：提取者封存论文 A 的首稿后，复核者检查 A，提取者继续论文 B。
+不要让两个 agent 同时修改同一份提取表。协调者收集差异、保留原稿、生成新版本并整合最终清单。
+少量简单文件可以串行；多 agent 会增加 token 消耗，是否更快要实测总耗时和复核负担。
+
+| 角色 | 输入与输出 | 边界 |
+|---|---|---|
+| 提取者 | 本篇原始材料、冻结的研究协议；独占目录内的候选/证据/未知项 | 首稿先封存，不查看他人答案后冒充独立提取 |
+| 来源核对者（assisted） | 固定来源、协议、已封存首稿；独立差异与复核意见 | 看过首稿后不再称 source-first 独立参考 |
+| 独立二次提取者（按需） | 只给原始材料与协议；封存自己的结果后再比较 | 不提前给首稿、参考答案或裁决结果 |
+| 主 agent | 重放校验、汇总、差异队列与版本写入 | 共享状态单写者；AI 一致不自动成为 human_reviewed |
+
+**把长期规则写进 skill，把本次研究要求放进任务并冻结为 protocol。**
+来源、统计身份、未知值、不可变首稿、并发目录、AI/人工身份属于长期规则；
+研究问题、纳排标准、目标指标、允许格式、资源/并发上限属于本次研究设置。
+主 agent 根据这些约束安排子任务，脚本校验结构、来源哈希和状态。自然语言约束需要执行证据和校验配合。
+
+可使用下面的任务说明：
+
+```text
+使用 ecology-meta-extraction，先把本次研究目标和纳排标准冻结为 protocol，再按论文拆分任务。
+提取者只读本篇来源和协议，输出到独占目录；每篇首稿封存后才交给来源核对者。
+核对者输出差异和未决项，不直接改首稿；主 agent 统一写新版本和复核队列。
+需要独立二次提取时，只给原始材料和协议，双方封存后再比较。
+最多三个子 agent 同时活动；缺材料/统计身份不明时保留 partial/needs_input。
+AI 核对不得标成人工确认。记录实际执行方式、总耗时、可得的 token 用量和待人工复核数量。
+```
+
+现有 V3.4 已支持宿主实际子 agent 的独占 worker、封存和主端验收，见[批处理指南](skills/ecology-meta-extraction/references/batch-workflow.md)。
+上述“提取→复核”流水线是推荐操作方式，**尚无自动复核调度器**；它不改变既有复核状态或人工门槛。
 
 V2图像工具另提供PDF页面渲染/图片裁切与线性取点换算，依赖可选Pillow、Poppler；取点由AI或研究者阅读图像完成，
 当前不提供全自动图形识别。用法及范围见[图表取数指南](skills/ecology-meta-extraction/references/figure-digitization.md)。
@@ -101,7 +159,7 @@ DOCX用标准库；原子防覆盖发布支持macOS/Linux。图片、复杂Word�
 不明中心数和±保留原样，不能自动变mean/SE；跨行数字须明确视觉拼接。候选独立于旧观测，
 add-candidates将其接入已有论文/研究附件绑定，build生成可移动复核包和派生对照，仍analysis_ready=false。
 
-当前五篇的内容清单已确认是3份DOCX和2份PDF（其中一篇嵌套ZIP）。附件目标数字不是每篇都有；
+V3.1 五篇试跑的内容清单确认为3份DOCX和2份PDF（其中一篇嵌套ZIP）。附件目标数字不是每篇都有；
 S5六组Shannon中心数/±的统计身份仍未定，S3十二条mean±SE不属于旧Shannon目标。人工科学复核仍未完成。
 
 ## 数据工具快速试用
@@ -153,6 +211,16 @@ audit-evidence输出引文/页码检查报告，PDF依赖可选pdftotext（Poppl
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+CI 定义见[GitHub Actions 工作流](.github/workflows/ci.yml)：覆盖 Linux/macOS、标准库与可选 Pillow 环境，
+保留历史兼容测试所需的 Git 历史，并运行发布包移根测试。本地提交不会触发远程 Actions；远程结果需实际运行后确认。
+
+后续依次推进：**A 完整发布包/CI → B 精简入口与完整示例 → C 固定行为评测 → D 真实论文候选与人工基准**。
+行为评测会检查触发/不触发、模式选择、任务结果、证据与未知值处理，并记录实际耗时、token 和人工复核负担；
+现有独立试跑保留为历史证据，不能替代可重复的发布级评测集。
+入口按任务路由、相关参考按需读取，符合 [OpenAI 渐进加载说明](https://learn.chatgpt.com/docs/build-skills)；
+行为评测设计参考 [OpenAI 技能评测方法](https://developers.openai.com/blog/eval-skills)。
+具体范围和验收见[后续设计](docs/superpowers/specs/2026-11-05-v35-delivery-design.md)。
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
 当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。

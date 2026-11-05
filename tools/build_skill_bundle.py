@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Build a deterministic, complete portable delivery without Git or third parties."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+
+SKILL = 'skills/ecology-meta-extraction/'
+# Exact reviewed resource inventory: additions require an explicit delivery update.
+# Never recursively include work, tests, new scripts, or private source material.
+SKILL_RESOURCES = (
+    'SKILL.md',
+    'agents/openai.yaml',
+    'references/batch-workflow.md',
+    'references/candidate-example.md',
+    'references/counts-and-evidence.md',
+    'references/data-contract.md',
+    'references/ecology-coding.md',
+    'references/figure-digitization.md',
+    'references/review-bundle.md',
+    'references/review-decisions.md',
+    'references/reviewed-datasets.md',
+    'references/supplement-contents.md',
+    'references/supplements.md',
+    'references/tabular-validation.md',
+    'scripts/annotation_kits.py',
+    'scripts/attachment_readers.py',
+    'scripts/batch_collection.py',
+    'scripts/batch_hostworker.py',
+    'scripts/batch_jobs.py',
+    'scripts/bounded_zip.py',
+    'scripts/candidate_locations.py',
+    'scripts/content_inventory.py',
+    'scripts/delimited_reader.py',
+    'scripts/digitize.py',
+    'scripts/evaluation_context.py',
+    'scripts/evaluation_graph.py',
+    'scripts/evaluation_reference.py',
+    'scripts/evidence_audit.py',
+    'scripts/extraction.py',
+    'scripts/figure_contract.py',
+    'scripts/file_readings.py',
+    'scripts/linkage.py',
+    'scripts/review_bundle.py',
+    'scripts/review_corrections.py',
+    'scripts/review_decisions.py',
+    'scripts/reviewed_dataset.py',
+    'scripts/supplement_bundle.py',
+    'scripts/supplement_candidates.py',
+    'scripts/supplement_content_bundle.py',
+    'scripts/supplement_contents.py',
+    'scripts/supplement_discovery.py',
+    'scripts/supplement_discovery_v11.py',
+    'scripts/supplement_io.py',
+    'scripts/supplement_registry.py',
+    'scripts/supplements.py',
+    'scripts/trusted_artifact_profiles.py',
+    'scripts/xlsx_reader.py',
+)
+SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
+                            + ['benchmarks/evaluate_extraction.py',
+                               'benchmarks/reference-contract.md',
+                               'tests/fixtures/batch/contract.json']))
+
+PORTABLE = """# Portable ecology extraction bundle
+
+Keep this whole directory and its relative layout together. The skill entrypoint
+is `skills/ecology-meta-extraction/SKILL.md`; `agents/openai.yaml` contains host
+metadata. Give the entrypoint to your skill-capable host or follow it manually.
+Copying only the skill folder is not a complete installation: B4 uses the sibling
+`benchmarks/evaluate_extraction.py`. This delivery needs no Git checkout/history.
+It does not install or activate a skill globally.
+
+Use Python 3.9+ (Python itself and external dependencies are not bundled). Core
+record, batch and evaluation commands use the standard library. Image operations
+require optional Pillow; PDF reading/rendering requires installed Poppler tools
+such as pdftotext, pdfinfo and pdftoppm. Missing optional readers remain explicit
+limitations; this bundle does not install packages or invoke models.
+
+From the bundle directory, for example:
+
+```sh
+python3 skills/ecology-meta-extraction/scripts/extraction.py init draft.json --question "Your research question"
+python3 skills/ecology-meta-extraction/scripts/extraction.py validate draft.json --check-files
+python3 skills/ecology-meta-extraction/scripts/batch_jobs.py --help
+python3 benchmarks/evaluate_extraction.py --help
+```
+
+Absolute script paths also work from another directory. Store research inputs and
+outputs separately. This bundle includes no papers, private datasets or test suite.
+`benchmarks/reference-contract.md` and the explicitly synthetic vocabulary fixture
+`tests/fixtures/batch/contract.json` support links in the batch workflow. Its link
+to `docs/superpowers/plans/2026-11-04-v3.4-batch-evaluation.md` is an omitted
+historical development checklist, not an operational prerequisite.
+The raw-format development validator `benchmarks/validate_tabular_attachments.py`
+referenced in `references/tabular-validation.md` is not included and requires the
+original repository; extraction, attachment readers, candidates and B4 evaluation
+remain available in this bundle.
+`bundle-manifest.json` lists every delivered payload's relative path, SHA256 and
+byte count (excluding the manifest itself). Source code bytes are preserved.
+
+Python checks structure, provenance and replay. AI reads/interprets supplied
+materials and must preserve unknowns, evidence and review scope. AI agreement,
+passing validation or a synthetic test never establishes human_reviewed status,
+independent human reference data, scientific correctness or analysis readiness.
+Actual human review and study-specific protocol decisions remain with researchers.
+"""
+
+
+def source_bytes(root, relative):
+    """Reject links in every selected resource path before reading regular files."""
+    path = root
+    for part in Path(relative).parts:
+        path = path / part
+        if path.is_symlink():
+            raise ValueError('Symlink source forbidden: ' + relative)
+    if not path.is_file():
+        raise ValueError('Missing mandatory source: ' + relative)
+    return path.read_bytes()
+
+
+def build_bundle(out):
+    """Reserve a new destination; remove our output on any failed construction."""
+    out = Path(out)
+    if out.exists() or out.is_symlink():
+        raise ValueError('Output already exists: ' + str(out))
+    root = Path(__file__).resolve().parents[1]
+    # Read the entire bounded inventory before creating any output directory.
+    files = {name: source_bytes(root, name) for name in SOURCE_FILES}
+    files['PORTABLE.md'] = PORTABLE.encode('utf-8')
+    manifest = dict(schema_version='skill-bundle/1', files=[
+        dict(path=name, sha256=hashlib.sha256(data).hexdigest(), bytes=len(data))
+        for name, data in sorted(files.items())])
+    files['bundle-manifest.json'] = (json.dumps(manifest, sort_keys=True, indent=2)
+                                     + '\n').encode('utf-8')
+    out.parent.mkdir(parents=True, exist_ok=True)
+    # mkdir is exclusive even if another process created the destination after
+    # our initial check. Never merge into or replace an existing output.
+    try:
+        out.mkdir()
+    except FileExistsError:
+        raise ValueError('Output already exists: ' + str(out)) from None
+    try:
+        for name, data in sorted(files.items()):
+            target = out / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+    except BaseException:
+        shutil.rmtree(out)
+        raise
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True,
+                        help='New directory for the complete portable bundle')
+    args = parser.parse_args()
+    try:
+        out = build_bundle(args.out)
+    except (OSError, ValueError) as exc:
+        parser.exit(1, str(exc) + '\n')
+    print('Built portable bundle: ' + str(out))
+
+
+if __name__ == '__main__':
+    main()

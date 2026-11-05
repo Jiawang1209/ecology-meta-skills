@@ -341,3 +341,17 @@
 
 
 2026-11-05 V3工程终验完成：实现cdddfe21，R0–R4/review1.1、D0–D4/D1.5/D2.5、B0–B5及F全部工程证据通过。552全量OK473.693s0skip；552-S OK414.121s46Pillow skips；最终独立SOURCE/EVIDENCE PASS，无已知源码/运行缺口。B5v003六条当前CLI/10可信子进程通过，原238文件报告同SHA/120988B、两轮部分结果/首稿/12+212空白kits未改；34scopes6219paths保护零差异。真实十篇9partial/1needs_input/815未审notes/0typed/0canonical/Hpending保留，软件通过不升级科学准确性。见[最终验收](validation/2026-11-05-v3-final-engineering.md)及[B5](validation/2026-11-05-v3.4-b5-independent-use.md)。最终记录本地提交后关闭native工程goal；不push/install/deploy/外部发送/统计综合。
+
+
+## 2026-11-05 V3 后续 A：可移动完整包、CI 与使用文档
+
+- 起点 `3e99d50`，新隔离分支 `codex/v35-delivery`；旧 V3 工程 GOAL 已完成，不重新标 active。用户认可发布→入口→行为评测→真实候选/人工基准分批顺序，允许 subagent 和本地测试/commit，并要求 README 及时更新。
+- 单一实现 owner `delivery_implementer` 负责构建器、7 项测试和 CI；主流程维护 README/路线/设计/计划/验收。随后独立 `delivery_spec_review`、`delivery_quality_review` 顺序审查，两者最终 PASS。
+- RED：初始 7 项因构建器缺失失败，加入目录外操作契约/合成词表后补充 RED。首轮移根 B1 的直接 `-I` 启动无法导入同目录模块，保留失败并改用其实际支持的 `-E -s -S`；不修改冻结运行时。普通与无 site-packages GREEN 均通过。
+- 主流程全量 559 tests OK 470.620s / 0 skip；主流程最终 7 项 `-S` OK 4.240s。审查额外验证读取/写入/manifest 后异常及 KeyboardInterrupt 清理、目标目录竞争保留对方哨兵。CI 原 7 分钟草稿按历史全量耗时改为 20 分钟，标准库项显式用 `-S`；只验证本地命令和 YAML，远程 Actions 未执行。
+- 新构建器采用确切白名单；52 文件（含 47 个原 skill 文件、B4 评价器、操作契约、合成词表、PORTABLE 和 manifest）。无 Git/原仓库依赖的移根运行完成 extraction、B1、B4 freeze/validate 及 current profile 重放。相同源构建的 payload/manifest 字节一致；未知代码后缀私有哨兵不会进入包。
+- 独立规格审查根据原 SKILL.md:61 确认 raw-format 开发验收 CLI 为完整仓库专用，不扩大运行时范围；PORTABLE/README 明示其排除及历史开发清单链接边界。完整包覆盖提取/读取/批处理/B4，必须保留整个相对布局。
+- 实际包 `work/v35-delivery-20261105/portable-v1/`，52 文件；manifest SHA256 `7763472cbd5677f1623db6994db8484bdeb4e451dac2cd53822c37852beb149d`。逐条文件 SHA/大小零差异，外置 receipt/失败/审查/测试记录在同批 evidence 目录。
+- README 更新 V3.4 工程终验、真实十篇限制、完整包和研究者用法：提取→封存→复核可跨论文并行；assisted 与 source-first 独立二次提取分开，原稿独占，主端单写者，AI 不提升为实际人工身份。本批没有自动复核调度器，也未精简原 skill 入口或新增行为 harness；B/C/D 计划单列。
+- 现有 skills、benchmarks、tests/fixtures 对起点无改动，旧真实工作产物不在本批写入范围；9partial/1needs_input/815 AI notes/0typed/0canonical/Hpending 不变。没有 push、Release、全局安装或人工标签。验收：[A 交付](validation/2026-11-05-v35-delivery.md)。
+- 本批本地提交主题：`feat: add portable skill bundle and CI with current usage docs`；主工作目录以同一提交快进，保留隔离工作区和证据。实际提交哈希以 Git 为准。

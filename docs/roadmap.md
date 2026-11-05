@@ -1,6 +1,6 @@
 # ecology-meta-skills 开发路线
 
-核对日期：2026-11-04。历史状态来自Git及对应计划/验收，不把计划勾选等同于科学准确性证明。
+核对日期：2026-11-05。历史状态来自Git及对应计划/验收，不把计划勾选等同于科学准确性证明。
 
 | 阶段 | 已完成范围 | 提交 | 验收与边界 |
 |---|---|---|---|
@@ -16,12 +16,18 @@
 | V3.1 | 附件实际读取、定位候选、显式核对及可移动包 | B0–B4逐批完成，提交见日志/Git | [验收](validation/2026-11-04-v3.1-supplement-content.md)，196项测试；18候选/6身份未知，非人工金标准 |
 | V3.2 | 不可变复核决定、新数据版本、两篇真实流程case | R0–R4工程完成，科学门槛pending | [验收](validation/2026-11-04-v3.2-review-closure.md)；两篇不同指标/临时目标，不充当同目标科学正例 |
 | V3.3 | CSV/TSV、受限XLSX与候选新版本 | D0–D4逐批完成，提交见日志/Git | [验收](validation/2026-11-04-v3.3-tabular-attachments.md)；331项/真实格式，科学primary summary待核 |
-| V3.4（执行） | 批量job/恢复/worker、重复研究提示、评价工具 | B0–B2工程完成；B3汇总/十篇run继续 | [B2实际验收](validation/2026-11-04-v3.4-b2-host-workers.md)、[执行蓝图](superpowers/plans/2026-11-04-v3.4-batch-evaluation.md)；人工H另列 |
+| V3.4 | 批量job/恢复/worker、汇总、预测冻结、字段/线性图评价及空白标注包 | B0–B5/F 工程完成 | [最终工程验收](validation/2026-11-05-v3-final-engineering.md)、[独立使用](validation/2026-11-05-v3.4-b5-independent-use.md)；人工H pending |
 
 截至基线的5包共有19条观测、21个open问题、6个blocking问题及10组原引文未决，全部analysis_ready=false。
 “后续V2/V3”等旧文档语句描述当时阶段，不是当前尚未做过这些功能。
 
 ## 当前有限范围
+
+截至 2026-11-05，连续 V3 工程目标已完成并关闭；下面按时间追加的“goal active/继续”语句保留为历史过程。
+用户已认可新一轮分批范围：[交付与评测设计](superpowers/specs/2026-11-05-v35-delivery-design.md)。
+本批 A 已交付完整可移动发布包、CI 定义、README；559 项全量/7 项无 site-packages 包测试与独立双审通过，远程 CI 尚未运行。见[验收](validation/2026-11-05-v35-delivery.md)。随后 B 入口路由/完整示例、C 可重复行为评测、D 真实候选/实际人工基准。
+尚未实现自动提取→复核调度器；操作上可跨论文并行，但首稿必须封存，assisted 核对与 source-first 独立提取分开。
+旧 GOAL 不重新标 active，科学 H 不随工程完成升级。
 
 V3.1的B0–B4已按每批开发、测试、审查、记录、commit收敛并完成；[旧目标](goals/2026-11-04-v3.1-completed.md)保留。
 P0规划已在64b09a0交付；研究者随后授权连续执行，当前[GOAL](../GOAL.md)覆盖R→D→B全部工程批次，不在V3.2或V3.3完成时停止。
