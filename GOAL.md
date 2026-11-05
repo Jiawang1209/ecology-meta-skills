@@ -17,7 +17,7 @@
 
 [总设计](docs/superpowers/specs/2026-11-05-research-scale-design.md) · [实施台账](docs/superpowers/plans/2026-11-05-research-scale.md) · [首批 S0](docs/superpowers/plans/2026-11-05-search-records.md) · [开发日志](docs/development-log.md)。
 
-S0 结果：[验收](docs/validation/2026-11-05-search-records.md)，完整583项通过477.180s/0skip。下一批 S1a 计划已在隔离工作区准备，整体 goal 不在 S0 完成时关闭。
+S0 结果：[验收](docs/validation/2026-11-05-search-records.md)，完整583项通过477.180s/0skip。接着按[S1a计划](docs/superpowers/plans/2026-11-05-epmc-search.md)开发有界真实分页；S0代码59853f7/示例换行补正928708a均保留，整体 goal 不在 S0 完成时关闭。
 
 规则：最多三个实际子 agent、独占目录/干净上下文、主端单写者；来源/协议固定，首稿封存后核对，assisted 与 source-first 独立读取分开。AI 不变成人工；无工具则诚实串行。保存检索失败、截断、未读、partial/needs_input 及全部旧产物。每批 RED→GREEN→SPEC→QUALITY→记录→本地 commit；不 push、Release、全局安装、改账号/网络配置或删除原研究资料。
 

@@ -382,3 +382,10 @@ P0 审查收尾：初次 SPEC 发现 S0 严格协议漏概念/同义词、日期
 - 验收：[S0](validation/2026-11-05-search-records.md)。本地提交主题：`feat: freeze search protocols and replay canonical bibliography imports`；整体原生goal保持active，直接继续S1a。
 
 S0提交收尾修正：59853f7 中合成CSV采用CRLF，暂存检查输出4处行尾空白，但同一shell继续执行commit，检查没有阻止提交。保留该提交/首版输入和s0-example-001/原baseline；只把合成示例行尾改LF，另开s0-example-002重放/移根通过（3条/物理行2、3、4–5/日期unknown仍然成立），新capture SHA86aa65c9fb84ff356e6e03f8f19155ae5d32f8c71ca545f4ee47c52718be2dbe。生产代码无改，不重复583慢测；后续检查单独确认exit后commit。补正提交主题：`fix: normalize synthetic search example line endings`。
+
+
+## 2026-11-05 S1a 计划就绪：有界 Europe PMC 客户端
+
+- 起点 S0 928708a；S1拆成API客户端S1a与RIS/检索SKILL/发布S1b，避免一次塞入多个子系统。新计划固定 endpoint/core/json/synonym=false及明确wire/回显类型，不改S0协议或旧提取核心。
+- 独立检索方法审查提出3点：关闭urllib自动重定向、所有attempt共同计预算和间隔、deadline/截断/异常/Retry-After同时命中的状态优先级。计划已逐项具体化；原始body在解析前持久保存，网络失败不使用S0异常rmtree包装删证据；不可预期中断保留incomplete数据，不当封存成功。
+- 下一步单一owner新增epmc_search.py/test_epmc_search.py，先模拟状态机RED再实现，随后独立SPEC/QUALITY及<=3页/30条生态学query与单末页实际验收。前置11111B单DOI探针只作为形状证据，不能替代本客户端验收。整体goal active，不push/install/改网络配置。
