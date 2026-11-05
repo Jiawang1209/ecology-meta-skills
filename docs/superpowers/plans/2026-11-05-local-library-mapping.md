@@ -12,7 +12,9 @@
 
 ## 1. 范围、文件边界及前置
 
-本计划已由root在[L0a验收](../../validation/2026-11-05-local-library-inventory.md)后审定，依据[本地库设计](../specs/2026-11-05-local-library-design.md)的L0与[L0a计划](2026-11-05-local-library.md)的L0b。L0a公开字段/退出语义保持不变；本计划尚未实施，不要求用户重复选择执行方式。独立review001三处歧义已在draft003修正，review002为READY；各版草稿/审查保存在work/research-scale-20261105，不覆盖历史。
+本计划已由root在[L0a验收](../../validation/2026-11-05-local-library-inventory.md)后审定，依据[本地库设计](../specs/2026-11-05-local-library-design.md)的L0与[L0a计划](2026-11-05-local-library.md)的L0b。L0a公开字段/退出语义保持不变；编写时为待实施，现已按下方收尾记录验收；不要求用户重复选择执行方式。独立review001三处歧义已在draft003修正，review002为READY；各版草稿/审查保存在work/research-scale-20261105，不覆盖历史。
+
+实施收尾：L0b已通过33专项/698全量（479.625s/0skip）、独立SPEC/QUALITY及根迁根/缺件/规模试跑，见[验收](../../validation/2026-11-05-local-library-mapping.md)。下方步骤保留编写时清单，执行事实以验收/开发日志为准；下一批K0兼容尚未实施。
 
 仅新增：
 

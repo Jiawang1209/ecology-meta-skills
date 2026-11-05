@@ -22,10 +22,10 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
-| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a与L0a已完成，继续本地配对/PDF/候选及规模等批次；不声称已支持千篇真实提取 |
+| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a与L0a/L0b已完成，继续兼容/PDF/候选及规模等批次；不声称已支持千篇真实提取 |
 | S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；API已由S1a补齐，RIS/检索skill注册仍待S1b |
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
-| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | L0a只读清点已验收：43专项/665全量与独立双审；显式配对/PDF批任务/本地候选闭环仍待后续 |
+| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/本地候选和规模处理 | L0a清点及L0b配对已验收；L0b为33专项/698全量与独立双审；PDF批任务/本地候选闭环仍待后续 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
@@ -81,7 +81,28 @@ python3 -S -B -m research_pipeline.local_library validate work/local-demo/index 
 预算触限或文件问题保留 `bounded/partial`，scan退出3；验证来源缺失/不符退出2，不能当成完整成功。
 软链/特殊文件不跟随，ZIP不展开，PDF只登记文件头线索；本批不解析正文或提取数值。
 该 CLI 目前仅在完整仓库提供，尚未加入已有可移动发布包。见[L0a验收](docs/validation/2026-11-05-local-library-inventory.md)；
-下一批按[显式配对计划](docs/superpowers/plans/2026-11-05-local-library-mapping.md)继续。
+配对用法见下节及[实施计划](docs/superpowers/plans/2026-11-05-local-library-mapping.md)。
+
+### 正文与附件显式配对（L0b）
+
+配对输入把 `file_id`、来源版本、`paper_id` 和正文/附件角色绑定。
+可以让 agent 根据你明确给出的目录规则或文件内关系证据准备 JSON；文件名相似只能保留为建议，
+不要求你逐文件手填哈希，也不会自动认定同一篇论文或同一项研究。
+完整四文件演示及输入生成步骤见[配对示例](examples/local-library-mapping.md)。
+
+```bash
+python3 -S -B -m research_pipeline.library_mapping freeze \
+  --inventory INDEX_DIR --expected-inventory-sha256 INVENTORY_SHA \
+  --input EXPLICIT_JSON --source-root SOURCE --out NEW_MAP_DIR
+python3 -S -B -m research_pipeline.library_mapping validate NEW_MAP_DIR
+python3 -S -B -m research_pipeline.library_mapping validate NEW_MAP_DIR --source-root SOURCE
+```
+
+缺正文、缺必需附件、多正文、角色冲突及未分配文件保留为未解决项；明确的其他关系继续保留。
+明确共用的附件可关联多篇论文，不合并论文身份。AI依据是可追溯声明，不代表脚本已认证PDF中的关系语义。
+输出仅包含映射及两份清点元数据；原 index 可以移走，实际来源仍须保留并重新指定根核验。
+不带 source-root 仍为 `not_checked`，不会继承之前的来源检查。有效但未解决返回3，来源缺失/变动或验证失败返回2。
+该批尚不解析 PDF 或产生候选数据，也未加入已有可移动发布包。见[L0b验收](docs/validation/2026-11-05-local-library-mapping.md)。
 
 ## 完整可移动发布包
 
@@ -308,7 +329,7 @@ A 完整发布包/CI 已完成；当前先推进本地清点/配对与 PDF/候�
 1000 条检索记录、1000 篇纳入论文和 1000 个独立实验分别统计。规模先做明确合成压测和小流量实际运行，人工科学门槛独立保留。
 见[新总计划](docs/superpowers/plans/2026-11-05-research-scale.md)、[设计](docs/superpowers/specs/2026-11-05-research-scale-design.md)和[当前 GOAL](GOAL.md)。
 
-用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a与L0a已验收，接着显式配对；搜索不是本地取数前置。
+用户补充的本地库入口优先执行 L0→K0→L1→L2：目录/配对与兼容、PDF/本地候选和复核；S1a与L0a/L0b已验收，接着兼容登记和PDF接入；搜索不是本地取数前置。
 
 设计和实施计划位于 [docs/superpowers](docs/superpowers)。
 当前有限目标与并行规则见[GOAL.md](GOAL.md)，完整阶段见[开发路线](docs/roadmap.md)，逐批测试/审查/提交见[开发日志](docs/development-log.md)。

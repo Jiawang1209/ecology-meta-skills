@@ -423,3 +423,16 @@ S0提交收尾修正：59853f7 中合成CSV采用CRLF，暂存检查输出4处�
 - 中间root-full-001为660项/521.686s通过，但跨修复窗口仅作中间记录。最终源码严格冻结的新root-full-002为665项/476.552s/0skip通过；当前状态见[L0a验收记录](validation/2026-11-05-local-library-inventory.md)。L0b显式配对仍未实现，后续依次K0/L1/L2，整体goal active。
 
 L0a收尾：最终runtime004三文件副本无Git/PYTHONPATH/-E -s -S -B/无外部PATH，真移动source/index后核验4个PDF来源成功；原四PDF SHA/大小最终重查一致。最终合成示例005为4unassigned/1重复字节组，原输入SHA/size/mtime不变。所有旧source/profile/evaluator/fixtures与80347b9无差异。独立L0b计划审查发现ID唯一性、raw-pin纯函数边界和issue payload三处规划歧义，draft003修正后review002 READY；001/002/003草稿与失败审查保留，root在L0a验收后提升正式计划。README/GOAL/路线/计划/验收同步，本地提交主题`feat: inventory local paper libraries without search prerequisites`；不push/安装/远程CI，整体goal active，下一批L0b尚未实现。
+
+
+## 2026-11-05 L0b：显式本地配对实施
+
+- 起点 `36c53f7`，上一goal turn为有效开发/提交进展；当前原生goal仍active，按已审定L0b计划直接实施。单一owner仅新增mapping_contract.py/library_mapping.py/test_library_mapping.py，root负责README/示例/验收/计划与提交，独立只读K0准备审计并行进行。
+- owner-v001–v015保留RED、fixture修正、首轮失败及各版GREEN。初稿普通33项/1.520s、-S33项/1.519s通过，已冻结三SHA进入SPEC；独立SPECv001为55项合成探针+256关系组合PASS，QUALITYv001独立14组故障/资源/CLI探针PASS，最终698全量479.625s/0skip通过，不拿前批665项当新验收。
+- 根字面执行新四文件合成示例：4files/2papers/4bindings、metadata-only not_checked/fresh checked；实际迁移包并移走原index，五py独立副本/-E -s -S -B/无Git/PYTHONPATH与外部PATH重放成功，来源SHA/size/mtime不变。mapping2573B、SHA ff89ec97d2c17a0a930135daa644ee2f22b8e03e55a6b8b1d9b0ce46b8752971，证据l0b-example-001。
+- 独立根规模试跑l0b-scale-001：1000独立合成TXT/41000B、1000明确toy paper/正文绑定，全部assigned、1000来源核验、无冲突；scan0.188s、freeze含来源0.542s、validate含来源0.243s，来源不变。这是清点/配对工程，不是1000论文解析/worker调度或科学提取；owner另有1个附件共用给1000身份的关系测试，两个规模场景明确分开。
+- 根缺件CLI试跑l0b-missing-001：只有3合成来源，checked不冒充材料齐全；退出3/unresolved/唯一paper-B的missing_attachment(supp-B)，paper-A两完整关系保留，未解决paper1。
+- K0只读审计实测当前46runtime/33collection/34prediction共113pins/47独立对象与80347b9/cdddfe21同字节；原582pins/13instruction不变，现有legacy未覆盖今天整体。拟下一批完整注册113pins/16有限组合/1完整creator alias；registry自身变化采用已提交parent库存随下次core改动同行登记，不求自指固定点。K0尚未实现，不改旧core或执行保存代码。
+- 当前验收记录：[L0b](validation/2026-11-05-local-library-mapping.md)。不push/安装/改配置；PDF/实际typed候选/复核闭环仍待K0/L1/L2，整体goal不缩围。
+
+L0b收尾：初稿三SHA在SPEC/QUALITY/最终full窗口相同，无源码修复后重跑；55独立SPEC checks+256关系组合、14独立QUALITY故障/资源探针通过。普通33/-S33与最终698全量479.625s/0skip通过；四文件例子、独立五py运行时迁根、三文件缺件CLI和1000独立合成小文件工程试跑通过。L0a原四文件、旧skill/evaluator/fixtures/builder不变。README/GOAL/路线/计划/验收同步；本地提交主题`feat: freeze explicit local paper and supplement mappings`。整体goal active，K0草稿002已独立READY但须等本L0b提交后正式登记，不提前改core；无push/安装/远程CI/配置修改，科学H仍pending。
