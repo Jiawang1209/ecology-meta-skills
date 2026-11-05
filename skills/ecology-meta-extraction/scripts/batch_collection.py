@@ -84,12 +84,45 @@ def _derive(run, state):
                 if kind=='file_readings':
                     # Keep parse metadata/locator, not a second copy of every raw cell.
                     record={k:v for k,v in doc.items() if k!='raw_parse'}
-                    parsed=doc['raw_parse'];record['raw_parse']={k:v for k,v in parsed.items() if k not in ('lines','records','sheets','blocks','tables','channels','pages')}
+                    parsed=doc['raw_parse']
+                    if parsed.get('format_reader')=='local-archive-members@1':
+                        keys=('format','format_reader','status','complete','options','limits','backend','root_source',
+                              'inventory_complete','usage','scope','warnings','error','review','scientific_classification')
+                        record['raw_parse']={k:parsed[k] for k in keys}
+                    else:
+                        record['raw_parse']={k:v for k,v in parsed.items() if k not in ('lines','records','sheets','blocks','tables','channels','pages')}
                     original=None
                 else:
                     record={k:v for k,v in doc.items() if k not in ('paragraphs','blocks','tables','sheets','records','lines','channels','pages')}
                     original=doc['reading_id']
                 row=add('physical_document',original,record,f'/documents/{i}');ask('physical_reading_only',row['id'],record)
+                if kind=='file_readings' and parsed.get('format_reader')=='local-archive-members@1':
+                    root_path=doc['source_pin']['path'];root_sha=doc['source_pin']['sha256']
+                    gaps={warning['node_id']:warning['code'] for warning in parsed['warnings']}
+                    for j,node in enumerate(parsed['nodes']):
+                        member=dict(root_source_path=root_path,root_source_sha256=root_sha,
+                                    **{k:node[k] for k in ('node_id','parent_id','member_name','member_chain','depth',
+                                                          'format','sha256','bytes','status')})
+                        member_row=add('archive_member',node['node_id'],member,f'/documents/{i}/raw_parse/nodes/{j}')
+                        if node['node_id'] in gaps:
+                            ask('archive_member_gap',member_row['id'],dict(root_source_path=root_path,
+                                node_id=node['node_id'],code=gaps[node['node_id']]))
+                    for j,selected in enumerate(parsed['selected_documents']):
+                        leaf=selected['raw_parse'];backend=leaf.get('backend',{});review=leaf.get('review',{})
+                        summary=dict(format=leaf['format'],status=leaf['status'],complete=leaf.get('complete',False),
+                            backend_name=backend.get('reader'),backend_version=backend.get('version'),
+                            execution_binding_sha256=backend.get('execution_binding_sha256'),scope=leaf.get('scope',[]),
+                            warning_codes=[w['code'] for w in leaf.get('warnings',[])],
+                            error_code=(leaf.get('error') or {}).get('code'),missing_dependencies=leaf.get('missing_dependencies',[]),
+                            review_status=review.get('status'),human_reviewed=False)
+                        selected_record=dict(root_source_path=root_path,node_id=selected['node_id'],
+                            member_chain=selected['member_chain'],source=selected['source'],reader_plan=selected['reader_plan'],parse_summary=summary)
+                        selected_row=add('selected_archive_document',selected['node_id'],selected_record,
+                                         f'/documents/{i}/raw_parse/selected_documents/{j}')
+                        if not (leaf['status']=='read' and leaf.get('complete') is True):
+                            ask('selected_archive_document_gap',selected_row['id'],dict(root_source_path=root_path,
+                                node_id=selected['node_id'],status=leaf['status'],error_code=summary['error_code'],
+                                warning_codes=summary['warning_codes']))
         elif kind=='candidates':
             adapt(job,claim,artifact,batch._safe(path.parent,data['readings']['path']),'readings')
             for key,typ,idkey in [('candidates','candidate','candidate_id'),('mappings','candidate_mapping','mapping_id'),('coverage','legacy_coverage',None)]:

@@ -89,7 +89,8 @@ finally:case.doCleanups()
 
     def test_F7_inventories_preserve_all_prior_entries_and_match_immutable_git(self):
         import trusted_artifact_profiles as profiles
-        self.assertEqual(profiles.V1_CREATOR_PROFILES,tuple(('legacy-'+c+'-runtime','legacy-'+c+'-predictions') for c in ('b4b1','b4b2','c423','f7','k0-pre','l1-pre')))
+        old_creators=tuple(('legacy-'+c+'-runtime','legacy-'+c+'-predictions') for c in ('b4b1','b4b2','c423','f7','k0-pre','l1-pre'))
+        self.assertEqual(profiles.V1_CREATOR_PROFILES[:len(old_creators)],old_creators)
         old={}
         for node in ast.parse(git_bytes(COMMITS['f7'],'skills/ecology-meta-extraction/scripts/trusted_artifact_profiles.py')).body:
             if not isinstance(node,ast.Assign):continue
@@ -108,7 +109,7 @@ finally:case.doCleanups()
                 path=('skills/ecology-meta-extraction/'+pin['path'].removeprefix('runtime/skill/')) if kind=='runtime' else ('benchmarks/evaluate_extraction.py' if pin['path']=='toolchain/evaluate_extraction.py' else 'skills/ecology-meta-extraction/scripts/'+Path(pin['path']).name)
                 raw=git_bytes(COMMITS['f7'],path);self.assertEqual((pin['sha256'],pin['bytes']),(hashlib.sha256(raw).hexdigest(),len(raw)));unique.add(pin['sha256'])
         self.assertEqual(len(unique),47)
-        self.assertEqual(sum(len(p['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for p in group.values()),808)
+        self.assertEqual(sum(len(p['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,p in group.items() if not name.startswith('legacy-l1b-pre-')),808)
         from test_k0_compatibility import profile_snapshot
         baseline=profile_snapshot(COMMITS['k0-pre'])
         self.assertEqual(sum(len(p['pins']) for group in ('LEGACY_RUNTIMES','LEGACY_ARCHIVES') for p in baseline[group].values()),582)

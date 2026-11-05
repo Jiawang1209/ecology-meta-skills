@@ -45,6 +45,7 @@ SKILL_RESOURCES = (
     'scripts/figure_contract.py',
     'scripts/file_readings.py',
     'scripts/linkage.py',
+    'scripts/local_zip_reader.py',
     'scripts/review_bundle.py',
     'scripts/review_corrections.py',
     'scripts/review_decisions.py',
@@ -82,6 +83,10 @@ such as pdftotext, pdfinfo and pdftoppm. Missing optional readers remain explici
 limitations; this bundle does not install packages or invoke models.
 New direct PDF runs require the actual matching interpreter and fixed-resolver
 Poppler binary paths, bytes, hashes and versions; movement does not rebind them.
+Supplied local ZIPs use local_zip_reader.py for source-only lineage and explicitly
+selected non-PDF leaves. Keep each whole inventory/run; inventory alone is partial.
+Selected PDF members require the later binding extension. Archive integrity and
+physical reading do not establish scientific classification or completeness.
 
 From the bundle directory, for example:
 

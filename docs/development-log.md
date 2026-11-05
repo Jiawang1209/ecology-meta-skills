@@ -494,3 +494,27 @@ L1a最终收尾：保留cold启动、EPERM与全部首失败，分别修复固�
 最终full005 normal750/570.106s/0skip/exit0，no-site750/512.239s/46可选Pillow skip/exit0；109 full输入各before/after/current相同，owner151记录独立匹配（去重109但路径集合不同，union113）。真实新A005/B004原页/行/quote/span及partial/needs_input保持，七oldroute004与53文件bundle004真迁根重放共34current child匹配182Popen，原PDF/旧报告/外置receipts前后不变。SPEC004与fresh QUALITY005最终PASS，先前所有NEEDS_REVISION/PENDING原字节保留；无剩余本批工程阻断。见[最终验收](validation/2026-11-05-local-library-pdf.md)。
 
 root同步8份共享文档、两入口和源码/测试，在独立终判后按本批唯一提交主题 feat: integrate bounded direct PDF physical readings 本地交付；HEAD、Git tree与tested-source字节对应在外置receipt记录，不push。后续L1b draft003仅结构READY，须以本批实际已提交parent补齐来源/TaskA0再promote；L2、检索/规模/精简/行为与H pending仍保留，原生goal active。
+
+## 2026-11-05 L1b：固定已提交前驱与修改前兼容样本
+
+L1a实际提交为`e5ad4e86f799d797a223bc1714dbb2d60d87bdd3`，主工作区已本地快进，双方干净。L1b从此固定Git重新导出94个受信blob，runtime/collection/prediction为47/34/35项、48唯一SHA；静态重建完整旧权限，不执行历史包内软件。计划draft004及独立审查外置进行，尚未修改生产、tests或两份skill指令。
+
+任何L1b源码修改前，实际生成原版unsupported ZIP的110文件run、150文件collection和243文件V1评价；完整pins、外置receipt及root复核保存在`work/research-scale-20261105/l1b-archive-implementation-001/`。V1报告SHA`797f21f92c8bac8c0a9a763f950696c9c5000a6473a7d8e4a6c14669426bab00`/115333B；受信producer移至保留目录，不供后续重放。首轮harness在运行producer之前因来源清单与artifact清单的路径/字段规范不同而断言失败，保留`capture-attempt001`，只修正expected规范后成功；未放宽产品校验。
+
+真实PMC9944454 DOCX-ZIP原件与自有副本SHA/bytes/mtime一致，尚未解压。A+B1非PDF只是部分检查点，B2明确选定PDF成员并在claim前绑定仍为L1b必做；L2、检索、千篇调度、入口/行为评测及科学H保持待完成。
+
+L1b计划draft004经独立review004 READY后提升为[正式计划](superpowers/plans/2026-11-05-local-library-archive.md)。源码agent连续502/DNS/EOF终止，仅留下新tests首稿；root核对终止状态后接手同一owner范围，未改网络/客户端配置。缺模块5项RED后实现helper，扩展12项通过；一次新增测试插入位置错误造成NameError，首稿与诊断保留后仅修测试位置。ZIP默认/旧unsupported、完整前驱20项权限增加和B3排除重复raw均有对应RED→GREEN。中间focused-matrix-001的12+5+8+5项-S通过、source前后一致；bundle两个历史数量断言53/47分别更新为实际54/48，首失败保留。
+
+独立helper预审复现R1结束标记歧义（预扫描1项但ZipFile分配3/3项）和R2已知元数据超限仍调用reader。root先补两个有效失败，再修“admitted EOCD必须与ZipFile最后签名一致”和完整已知metadata/选定wrapper的调用前预算；普通comment及精确metadata阈值保留。15项-S通过，独立review-002重现root/nested/Office零越界构造、1000B无回调和2973/2974/2975阈值后关闭R1/R2；这不是最终SPEC/QUALITY。
+
+真实A001：PMC9944454原ZIP只读副本、2个公开节点、40实际文件项/3559537检查字节，清点包完整真迁根通过。真实B001：明确选定Data_Sheet_1.docx后才init/claim，读取103物理通道、绑定一个来源不明统计角色的词面1.5；脚注/尾注/OLE/绘图/替代内容等缺口保留，根partial、extraction needs_input、0typed/0canonical/无人审。108文件run/149文件collection自有复制→真迁根后由当前trusted CLI在原件/旧路径/网络不可用的instrumentation下各1个当前child重放通过，原ZIP/副本/SHA/bytes/mtime与源码前后未变。源码/helper最后快照和真实完整bundle/历史兼容/全量双模式及最终双审仍需继续；不提交半验收批次。详见[开发验收](validation/2026-11-05-local-library-archive.md)。
+
+收尾准备审查又发现未选中非法UTF8 XML误报整个ZIP损坏，以及混合格式B3队列/指针测试缺口。分别保留有效RED、只修改固定XMLfallback、补齐TXT/CSV/XLSX/DOCX与partial/unsupported/unselected的精确row/queue白名单、artifact_metadata无物理文本复制、真迁根指针解析；独立preparation002闭环。新增fixture缺json import的首错误也保留，未改产品来通过测试。
+
+最终freeze001 helper SHA48b4667534e3bd44fc1fe4d21ed9acf88f39bf32cae0daa5b7e03df1ea0b3752，112完整测试输入及119 current inventory项/49唯一SHA；两指令固定。用此版本重生真实B002，0typed/0canonical/needs_input保留；54文件/53payload整bundle搬走后重放A清点与B002 run/B3通过。独立14历史路线/33验证child（另74 native PDF进程）、16原图/61外置receipt前后相同。历史AST inspection初次不识别符号POLICY的外置harness错误保留后修正，不改W或重跑CLI。
+
+最终全量normal001为775/595.977s/0skip/exit0，nosite001为775/533.612s/46可选Pillow skip/exit0，112输入各before/after/current等于freeze001；进程handle均terminal。两模式并行不是性能对照。最终SPEC静态部分已核，仍须终判→fresh QUALITY→文档终态/本地提交；整体goal和L1b B2/L2/检索/规模/行为/H不提前完成。
+
+最终SPEC001与fresh QUALITY001均PASS。SPEC独立核112冻结输入、完整权限和19 guarded CLI/37 child；QUALITY新增26对抗探针通过，再核13指令/32保护源/54文件bundle与108/149运行图。QUALITY自有probe初次混入故意symlink样本的输出放置错误、静态审计的child argv/footer skip两个格式假设均保留首稿/失败，再修外置harness，不改产品源码或重跑已绿全量。
+
+双审允许root仅更新六份共享状态/计划/日志，112输入与两指令保持freeze001。A+B1按18文件唯一allowlist及提交主题`feat: preserve local archive lineage and selected document readings`本地交付；提交后的HEAD、Git树与测试字节核对、主工作区快进分别记外置receipt，不push。完整L1b须另完成B2真实PDF成员；本地typed、检索、规模、入口/行为及H仍pending，原生goal active。

@@ -10,6 +10,7 @@ import io
 import json
 from pathlib import Path
 import re
+import tempfile
 import zipfile
 import zlib
 from xml.parsers import expat
@@ -21,6 +22,7 @@ import attachment_readers
 import direct_pdf_reader
 import delimited_reader
 import xlsx_reader
+import local_zip_reader
 from supplement_candidates import PRINTED_NUMBER
 
 REVIEW = dict(status='unreviewed', human_reviewed=False)
@@ -32,7 +34,7 @@ XML_OPTIONS = dict(encoding='utf-8-sig', external_doctype='record_only_no_resolu
 XML_LIMITS = dict(max_bytes=33554432, max_nodes=200000, max_depth=128, max_attributes=1000000, max_text_bytes=33554432, max_events=1000000)
 XML_HARD = dict(max_bytes=134217728, max_nodes=2000000, max_depth=512, max_attributes=4000000, max_text_bytes=134217728, max_events=5000000)
 DOCX_OPTIONS = dict(external_relationships='record_only', word_pages='not_rendered', scope='legacy_direct_physical_body')
-READERS = dict(pdf='pdf-layout-lines@1', csv='delimited@1.0', tsv='delimited@1.0', xlsx='xlsx@1.0', docx='docx-strict-wrapper@1', txt='utf8-lines@1', xml='jats-physical@1', unsupported='unsupported@1')
+READERS = dict(zip='local-archive-members@1', pdf='pdf-layout-lines@1', csv='delimited@1.0', tsv='delimited@1.0', xlsx='xlsx@1.0', docx='docx-strict-wrapper@1', txt='utf8-lines@1', xml='jats-physical@1', unsupported='unsupported@1')
 BINDING_KEYS = {'job_id','revision','attempt_id','paper_id','paper_doi','protocol_pin','target_canonical_json_sha256','source_pins','dependency_fingerprint'}
 RAW_KEYS = {'schema_version','binding','runtime','reader_plan','documents','files','scientific_classification','review','analysis_ready'}
 NOTES_KEYS = {'schema_version','binding','raw_package_pin','files','records','coverage_notes','review','analysis_ready'}
@@ -52,15 +54,23 @@ def _limits(value, defaults, hard):
     return dict(value)
 
 
-def reader_plan(source_pins):
+def reader_plan(source_pins, *, archive_selections=None):
     """Expand every option/limit before init/claim. Put plans under job_id."""
-    result=[]
+    require(archive_selections is None or isinstance(archive_selections,dict),'Archive selections must be a mapping')
+    archive_selections=archive_selections or {};remaining=set(archive_selections);result=[]
     for pin in sorted(source_pins,key=lambda p:p['path']):
         batch._check_pin(pin)
         fmt=Path(pin['path']).suffix.lower().lstrip('.')
         if fmt not in READERS:fmt='unsupported'
         options={};limits=dict(max_bytes=33554432)
-        if fmt=='pdf':options=direct_pdf_reader.reader_options();limits=direct_pdf_reader.reader_limits()
+        if fmt=='zip':
+            selected=archive_selections.get(pin['path'],[])
+            require(isinstance(selected,list) and all(isinstance(v,dict) and isinstance(v.get('member_chain'),list)
+                    and all(isinstance(s,str) for s in v['member_chain']) for v in selected),'Invalid archive selections')
+            options=local_zip_reader.reader_options(sorted(selected,key=lambda v:tuple(v['member_chain'])))
+            limits=local_zip_reader.reader_limits();local_zip_reader.validate_selections(options,limits)
+            remaining.discard(pin['path'])
+        elif fmt=='pdf':options=direct_pdf_reader.reader_options();limits=direct_pdf_reader.reader_limits()
         elif fmt in ('csv','tsv'):options=delimited_reader.reader_options(fmt);limits=delimited_reader.reader_limits()
         elif fmt=='xlsx':options=xlsx_reader.reader_options();limits=xlsx_reader.reader_limits()
         elif fmt=='txt':options=dict(TXT_OPTIONS);limits=dict(TXT_LIMITS)
@@ -69,6 +79,7 @@ def reader_plan(source_pins):
             options=dict(DOCX_OPTIONS)
             limits=dict(max_bytes=33554432, office=inventory._limits({}), attachment=attachment_readers._limits({}))
         result.append(dict(source_pin=copy.deepcopy(pin),format=fmt,format_reader=READERS[fmt],options=options,limits=limits))
+    require(not remaining,'Archive selection root is unknown or not ZIP')
     return result
 
 
@@ -77,14 +88,15 @@ def validate_plan(plan, source_pins):
     require([p.get('source_pin') for p in plan]==sorted(source_pins,key=lambda p:p['path']),'Plan source pins/order differ')
     for entry,base in zip(plan,reader_plan(source_pins)):
         require(isinstance(entry,dict) and set(entry)==set(base),'Reader plan schema differs')
-        legacy_pdf=(Path(entry['source_pin']['path']).suffix.lower()=='.pdf' and (entry['format'],entry['format_reader'])==('unsupported','unsupported@1'))
-        if legacy_pdf:
+        legacy_unsupported=(Path(entry['source_pin']['path']).suffix.lower() in ('.pdf','.zip') and (entry['format'],entry['format_reader'])==('unsupported','unsupported@1'))
+        if legacy_unsupported:
             require(entry['source_pin']==base['source_pin'] and entry['options']=={},'Legacy PDF identity/options differ')
             _limits(entry['limits'],{'max_bytes':33554432},{'max_bytes':134217728})
             continue
         for key in ('source_pin','format','format_reader'):require(entry[key]==base[key],'Reader identity/source differs')
         fmt=entry['format'];opts=entry['options'];limits=entry['limits']
-        if fmt=='pdf':direct_pdf_reader.reader_options(opts,snapshot=True);direct_pdf_reader.reader_limits(limits,snapshot=True)
+        if fmt=='zip':local_zip_reader.validate_selections(opts,limits)
+        elif fmt=='pdf':direct_pdf_reader.reader_options(opts,snapshot=True);direct_pdf_reader.reader_limits(limits,snapshot=True)
         elif fmt in ('csv','tsv'):
             require(opts==delimited_reader.reader_options(fmt,opts),'Delimited options incomplete');delimited_reader.reader_limits(limits,snapshot=True)
         elif fmt=='xlsx':xlsx_reader.reader_options(opts,snapshot=True);xlsx_reader.reader_limits(limits,snapshot=True)
@@ -219,9 +231,25 @@ def _xml(body, limits):
     return dict(channels=channels,doctype=doctype,usage=counts,backend=dict(reader='stdlib.expat',version=expat.EXPAT_VERSION),scope=['safety-parse all XML; physical paragraph/cell/title/label/caption descendant text; XML-normalized decoded characters, not raw XML byte spans'])
 
 
+def _zip_leaf_reader(body, request, index, *, source_pin, runtime):
+    """Current trusted code chooses the controlled temporary basename/reader."""
+    name='L'+format(index,'05d')+'.'+request['format']
+    pin=dict(path='inputs/'+name,sha256=request['sha256'],bytes=request['bytes'])
+    for key in ('source_role','source_version'):
+        if key in source_pin:pin[key]=source_pin[key]
+    plan=dict(source_pin=pin,**{k:copy.deepcopy(request[k]) for k in ('format','format_reader','options','limits')})
+    with tempfile.TemporaryDirectory(prefix='local-archive-leaf-') as directory:
+        target=Path(directory)/name;target.write_bytes(body)
+        return parse_file(target,plan,runtime=runtime)
+
+
 def parse_file(path, entry, *, runtime=None):
     """Only trusted bounded readers. Deterministic errors retain no partial text."""
     validate_plan([entry],[entry['source_pin']]);fmt=entry['format'];limits=entry['limits']
+    if fmt=='zip':
+        def leaf_reader(body,request,index):
+            return _zip_leaf_reader(body,request,index,source_pin=entry['source_pin'],runtime=runtime)
+        return local_zip_reader.read_zip(path,entry['options'],limits,entry['source_pin'],leaf_reader=leaf_reader)
     if fmt=='pdf':
         execution=direct_pdf_reader.validate_runtime(runtime)
         return direct_pdf_reader.read_pdf(path,entry['options'],limits,execution,entry['source_pin'])
@@ -301,16 +329,29 @@ def validate_file_readings(path, *, replay=True, expected_binding=None, expected
         if replay:
             trusted=parse_file(source,entry,runtime=runtime)
             same=(batch.canonical(document['raw_parse'])==batch.canonical(trusted)
-                  if entry['format_reader']=='pdf-layout-lines@1' else document['raw_parse']==trusted)
+                  if entry['format_reader'] in ('pdf-layout-lines@1','local-archive-members@1') else document['raw_parse']==trusted)
             require(same,'Raw parse differs from trusted replay')
     require(set(data['files'])==expected_files,'Unreferenced raw package files')
     return dict(validated=bool(replay),sources_verified=True,binding_verified_against_claim=expected_binding is not None,replay_performed=bool(replay),raw_parse_verified=bool(replay),all_sources_read=all(d['raw_parse'].get('status')=='read' and d['raw_parse'].get('complete') is True for d in data['documents']),notes_schema_verified=False,notes_source_spans_verified=False,notes_semantics_verified=False,analysis_ready=False,documents=data['documents'],binding=data['binding'],runtime=runtime,reachable_files=[path.name]+sorted(data['files']))
 
 
-def _channels(parsed):
+def _channels(parsed, *, source_pin=None):
     """Explicit trusted physical channels only, never arbitrary recursive text."""
     result=[];fmt=parsed['format']
-    if fmt=='pdf' and parsed.get('status') in ('read','partial'):
+    if fmt=='zip' and parsed.get('format_reader')=='local-archive-members@1':
+        require(source_pin is not None,'Trusted ZIP source occurrence required')
+        batch._check_pin(source_pin)
+        if not parsed['inventory_complete']:
+            require(parsed['root_source'] is None and not parsed['nodes'] and not parsed['selected_documents'],'Failed ZIP cannot expose channels')
+            return []
+        require(batch.canonical(parsed['root_source'])==batch.canonical({k:source_pin[k] for k in ('sha256','bytes')}),'ZIP root source differs')
+        for document in parsed['selected_documents']:
+            for locator,text in _channels(document['raw_parse']):
+                require(isinstance(locator,dict) and all(isinstance(k,str) and (isinstance(v,str) or type(v) is int)
+                        for k,v in locator.items()),'Flat physical ZIP leaf locator required')
+                value=dict(kind='zip_member',root_source_path=source_pin['path'],node_id=document['node_id'],format=document['raw_parse']['format'])
+                value.update({'leaf__'+k:v for k,v in locator.items()});result.append((value,text))
+    elif fmt=='pdf' and parsed.get('status') in ('read','partial'):
         result=[(dict(kind='pdf_page_line',physical_page=page['physical_page'],line_number=line['line_number']),line['text']) for page in parsed['pages'] for line in page['lines']]
     elif fmt=='txt':result=[(v['locator'],v['text']) for v in parsed.get('lines',[])]
     elif fmt=='xml':result=[(v['locator'],v['text']) for v in parsed.get('channels',[])]
@@ -338,6 +379,8 @@ def _span(value, text, *, empty=False):
 
 def _validate_notes(data, raw):
     def locator_matches(trusted, candidate):
+        if trusted.get('kind')=='zip_member':
+            return (isinstance(candidate,dict) and batch.canonical(trusted)==batch.canonical(candidate))
         if trusted.get('kind')=='pdf_page_line':
             return (isinstance(candidate,dict) and set(candidate)=={'kind','physical_page','line_number'}
                     and candidate['kind']=='pdf_page_line'
@@ -349,7 +392,7 @@ def _validate_notes(data, raw):
     for document in raw['documents']:
         sha=document['source_pin']['sha256'];documents.setdefault(sha,[])
         seen=seen_channels.setdefault(sha,set())
-        for channel in _channels(document['raw_parse']):
+        for channel in _channels(document['raw_parse'],source_pin=document['source_pin']):
             # Trusted physical locators are flat scalar mappings. Keep the full
             # locator AND text in the key; distinct text must remain ambiguous.
             key=(frozenset(channel[0].items()),channel[1])

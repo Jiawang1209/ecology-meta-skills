@@ -43,7 +43,7 @@ class L1PdfCompatibilityTests(unittest.TestCase):
         runtime=profiles._current_runtime(scripts)
         expected=[k0.batch._pin(scripts.parent,p.relative_to(scripts.parent).as_posix()) for p in sorted(scripts.parent.rglob('*')) if p.is_file() and p.suffix in ('.py','.md','.json') and '__pycache__' not in p.parts]
         expected=sorted([dict(p,path='runtime/skill/'+p['path']) for p in expected],key=lambda p:p['path'])
-        self.assertEqual(runtime,expected);self.assertEqual(len(runtime),47)
+        self.assertEqual(runtime,expected);self.assertEqual(len(runtime),48)
         self.assertEqual([p for p in runtime if not p['path'].endswith('.py')],profiles.CURRENT_INSTRUCTION_PINS)
         self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS),13)
 
@@ -54,9 +54,11 @@ class L1PdfCompatibilityTests(unittest.TestCase):
             for name,value in old[group].items():self.assertEqual(getattr(profiles,group)[name],value)
         expected={(('legacy-l1-pre-runtime' if r=='current-runtime' else r),a.replace('current-','legacy-l1-pre-'),p,c) for r,a,p,c in old['ALLOWED_PAIRS'] if a.startswith('current-')}
         expected|={('legacy-l1-pre-runtime','current-collection','batch-collection/1','b3-replay-index/1'),('legacy-l1-pre-runtime','current-predictions',profiles.POLICY,profiles.DERIVATION)}
-        self.assertEqual(len(expected),18);self.assertEqual(profiles.ALLOWED_PAIRS,old['ALLOWED_PAIRS']|expected);self.assertEqual(len(profiles.ALLOWED_PAIRS),88)
-        self.assertEqual(profiles.V1_CREATOR_PROFILES,old['V1_CREATOR_PROFILES']+(('legacy-l1-pre-runtime','legacy-l1-pre-predictions'),))
-        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for x in g.values()),808)
+        snapshot=old['ALLOWED_PAIRS']|expected;runtime_ids={p[0] for p in snapshot};archive_ids={p[1] for p in snapshot}
+        self.assertEqual(len(expected),18);self.assertEqual({p for p in profiles.ALLOWED_PAIRS if p[0] in runtime_ids and p[1] in archive_ids},snapshot);self.assertEqual(len(snapshot),88)
+        creators=old['V1_CREATOR_PROFILES']+(('legacy-l1-pre-runtime','legacy-l1-pre-predictions'),)
+        self.assertEqual(profiles.V1_CREATOR_PROFILES[:len(creators)],creators)
+        self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith('legacy-l1b-pre-')),808)
 
 if __name__=='__main__':unittest.main()
 
