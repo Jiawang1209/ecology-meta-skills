@@ -19,7 +19,8 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
-| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal 已开启；分批计划已写，首批从检索协议/离线记录开始；不声称已支持千篇真实提取 |
+| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0 工程完成，继续 S1/Q 等批次；不声称已支持千篇真实提取 |
+| S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；真实 API/RIS/检索 skill 注册待 S1 |
 | 后续 | 效应量换算及统计综合 | 未实现 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
@@ -67,6 +68,35 @@ python3 tools/build_skill_bundle.py --out work/release-demo
 
 依赖：Python 3.9+；大部分工具使用标准库。图像处理需要可选 Pillow，PDF 阅读/渲染需要系统可用的 Poppler。
 原子防覆盖发布支持 macOS/Linux。构建不联网、不安装依赖，也不自动上传 GitHub Release。
+
+## 科研检索：当前先提供离线记录核心（S0）
+
+S0 可以冻结研究问题、概念/同义词、原样检索式、数据库/平台、限制及理由、日期角色和资源预算，
+导入固定八列的规范 CSV，保留原始协议/CSV、每条 occurrence 和物理行位置，生成带 SHA/大小清单的可移动数据包。
+检索日期未提供时保持 unknown；导入时间另外记录。报告命中数与实际收到数分开，不自动去重、筛选或宣称检索完整。
+
+可用明确合成的[协议](examples/search-records/protocol.json)和[CSV](examples/search-records/export.csv)试跑：
+
+```bash
+mkdir -p work/search-demo
+python3 skills/ecology-literature-search/scripts/search_records.py freeze-protocol \
+  examples/search-records/protocol.json --out work/search-demo/protocol
+python3 skills/ecology-literature-search/scripts/search_records.py import-csv \
+  --protocol work/search-demo/protocol/protocol.json --query-id q1 \
+  --source examples/search-records/export.csv --reported-hits 1000 --out work/search-demo/capture
+python3 skills/ecology-literature-search/scripts/search_records.py validate work/search-demo/capture
+```
+
+示例实际只有 3 条合成记录，1000 是演示中的声明命中数；重复源 ID、缺 DOI 和引号内换行均保留。
+输出 protocol.json、raw/export.csv、records.json、capture.json；保留 CLI 返回的 capture SHA，
+移动后可用 `validate NEW_DIRECTORY --expected-sha256 EXTERNAL_CAPTURE_SHA` 锚定该版本。
+哈希和结构重放不认证科学来源或人工身份；human_reviewed/analysis_ready 始终 false。
+
+CSV 列为 `record_id,title,doi,year,authors,journal,abstract,url`，不声称兼容任意 WoS/Scopus 导出。
+当前硬限额为 CSV 16 MiB/10000 条/每字段 1 Mi 字符，并遵守冻结协议的更低限额；超限清晰报错。
+输出目录必须新建，重复试跑请换目录；选择实际路径，拒绝软链路径。
+这是仓库内实验 CLI，**尚未注册独立检索 SKILL.md，也未纳入 A 的可移动发布包**；真实 API、RIS、筛选和规模调度分批继续。
+详见[S0 验收](docs/validation/2026-11-05-search-records.md)。
 
 ## 先提取、再复核，可以跨论文并行
 

@@ -368,3 +368,15 @@
 - 本 P0 提交主题：`docs: plan reproducible search and thousand-paper workflow goal`。原生 goal 持续 active，接着 S0 先测试 RED 后实现。
 
 P0 审查收尾：初次 SPEC 发现 S0 严格协议漏概念/同义词、日期角色、限制理由和冻结资源预算字段；在生产实现前补齐具体 schema、低预算约束和非空正反例。原 FAIL 与最终 SPEC PASS、独立 QUALITY PASS 分别保存，87 个文档链接与归档原字节核验通过。P0 只暂存八份文档，S0 owner 的未完成代码不混入。单次公开 API 形状探针已保存原始 11111B 响应/请求：PRISMA-S DOI 查询 HTTP200/1记录/无 nextCursorMark，仅证明该小请求行为，不当作 S1 客户端验收或正式生态学检索。
+
+
+## 2026-11-05 S0：冻结检索协议与离线记录核心
+
+- 起点 P0 `bd97f8d`，单一 owner `s0_search_records_owner` 只新增 search_records.py/search_contract.py/test_search_records.py；主端补明确合成 examples/search-records 与 README/验收/路线/GOAL，未注册新 SKILL.md 或改 A bundle。
+- RED18tests/25缺实现失败，补完整协议字段后RED20/29；24项边界测试另发现表头被低字段预算误限、JSON1e999溢出traceback，原失败保留后修复。最终24 normal 7.455s、24-S 7.587s、旧bundle7项4.077s通过。
+- 主流程全量583 OK477.180s/0skip；独立SPEC专项normal/-S各24及语义/定位/预算/receipt探针通过，独立QUALITY-S24和68/68实际CLI畸形JSON/重填哈希/路径等边界通过；冻结源码hash与最终审查一致。
+- 主端三条合成CSV实例：重复源ID、DOI候选、无DOI/摘要、Unicode和第4–5行引号内换行保留，声明命中1000而实收3、searched_at unknown、coverage unknown不变。四文件数据包1739B capture receipt SHA645de9734691a456531ae9029109fa0ed463a1b316efa9ea432a88d9290d79c0，实际移动/独立两脚本/-S/无外部PATH与PYTHONPATH核验通过。
+- 新SKILL之前的独立baseline只给协议/CSV/可用工具，正确完成登记并说明1000/3未对齐、日期未知、检索与筛选未完成。该场景baseline没有失败，只作为dev证据；不声称后续技能已测提升或held-out/科学正确率。
+- 原始RED/失败/GREEN/完整回归/双审/探针位于 work/research-scale-20261105/s0-evidence，实例s0-example-001、baseline行为behavior-baseline-001；均保留。旧extraction skill/evaluator/trusted profiles和真实研究历史无变动。
+- 本批工程不含API/RIS/筛选/千篇调度，正式研究者/H门槛pending。S1a有界API计划已准备并经独立只读方法审查，明确拒绝自动重定向、跨所有attempt预算和状态优先级，后续再测试实现。无push/Release/安装/网络配置改动。
+- 验收：[S0](validation/2026-11-05-search-records.md)。本地提交主题：`feat: freeze search protocols and replay canonical bibliography imports`；整体原生goal保持active，直接继续S1a。

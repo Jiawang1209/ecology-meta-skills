@@ -7,8 +7,8 @@
 | 批次 | 状态与出口 |
 |---|---|
 | P0 | 完成：设计、总计划、S0 具体计划、当前 GOAL/README/路线/日志；旧目标原字节归档，独立 SPEC/QUALITY PASS |
-| S0 | 实施中：严格检索协议冻结、规范 CSV 导入、来源定位与可移动离线核验；先 RED 后实现，尚待最终审查/验收 |
-| S1 | 待实施：Europe PMC 有界真实分页、错误/截断登记、受限 RIS、独立检索 skill |
+| S0 | 工程完成：严格协议/规范 CSV、来源定位和可移动核验；24专项/583全量与独立SPEC/QUALITY PASS，见验收 |
+| S1 | 接着实施：先有界 Europe PMC 分页/错误/截断，再受限 RIS/独立检索 skill；尚未宣称正式检索充分 |
 | S2 | 待实施：非破坏重复候选、独立筛选决定/计数、到现有提取输入的显式桥接 |
 | Q0–Q2 | 待实施：项目/有界批次、持久队列/预算/积压/恢复/封存复核，1000 合成规模与有界实际 host 演示 |
 | B/C | 待实施：精简入口/按需加载、完整示例与历史兼容、可重复行为评测 |
@@ -16,6 +16,8 @@
 | H | 外部科学门槛：实际研究者方案/检索策略确认、人工参考/裁决和实验独立性；pending，不造标签或准确率 |
 
 [总设计](docs/superpowers/specs/2026-11-05-research-scale-design.md) · [实施台账](docs/superpowers/plans/2026-11-05-research-scale.md) · [首批 S0](docs/superpowers/plans/2026-11-05-search-records.md) · [开发日志](docs/development-log.md)。
+
+S0 结果：[验收](docs/validation/2026-11-05-search-records.md)，完整583项通过477.180s/0skip。下一批 S1a 计划已在隔离工作区准备，整体 goal 不在 S0 完成时关闭。
 
 规则：最多三个实际子 agent、独占目录/干净上下文、主端单写者；来源/协议固定，首稿封存后核对，assisted 与 source-first 独立读取分开。AI 不变成人工；无工具则诚实串行。保存检索失败、截断、未读、partial/needs_input 及全部旧产物。每批 RED→GREEN→SPEC→QUALITY→记录→本地 commit；不 push、Release、全局安装、改账号/网络配置或删除原研究资料。
 

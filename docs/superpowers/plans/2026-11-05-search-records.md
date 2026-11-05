@@ -64,19 +64,21 @@ capture.json 至少绑定 schema `search-capture/1`、kind manual_export、proto
 
 ## Task 2：RED→GREEN 与真实行为边界
 
-- [ ] 先写至少覆盖下面不变量的测试并运行记录缺实现 RED；CLI 和最小 Python API 根据测试定义，避免大而全框架。
-- [ ] 正常 freeze/import/validate，原始字节/来源记录/缺失信息不变；searched_at unknown、reported_hits null，与 captured_at 分开。
-- [ ] 引号多行/BOM/Unicode、重复源 ID、无 DOI/无摘要仍保留；稳定 occurrence 身份与物理行范围正确。
-- [ ] 同一 raw+protocol+参数重新导入的 records 稳定；运行时间可以不同但不得覆盖原目录。
-- [ ] 非法协议/日期/重复 query、未知键版本、bool 报告数、负数、坏 CSV/表头/编码/空行/预算均拒绝；不留貌似成功输出，已有输出/原输入不变。
-- [ ] 非空 concepts/同义词、具理由的非空 limits、非空日期角色与范围、低于硬上限的自定义导入预算要有正例；漏理由/日期角色、预算 bool/未知键/零负/超硬上限/timeout 和字节相互矛盾要有反例。不能只用空列表掩盖字段遗漏。
-- [ ] 所有来源文件/中间目录 symlink、路径逃逸、extra/missing files、protocol/raw/records 篡改拒绝；即使手工重算 inventory 仍必须从 raw/protocol 重算结果发现伪造的衍生记录。
-- [ ] 整包移动到仓库外、无网络/Git/PYTHONPATH、标准库 `-S` 仍验证；saved script/README instructions 不执行。
-- [ ] 跑 `python3 -B -m unittest discover -s tests -p test_search_records.py -v`、同命令加 `-S`，保存每次唯一日志；新旧 bundle 7 项仍通过。涉及旧内核的代码为零，root 在 S0 完成后跑全量适当回归。
+- [x] 先写至少覆盖下面不变量的测试并运行记录缺实现 RED；CLI 和最小 Python API 根据测试定义，避免大而全框架。
+- [x] 正常 freeze/import/validate，原始字节/来源记录/缺失信息不变；searched_at unknown、reported_hits null，与 captured_at 分开。
+- [x] 引号多行/BOM/Unicode、重复源 ID、无 DOI/无摘要仍保留；稳定 occurrence 身份与物理行范围正确。
+- [x] 同一 raw+protocol+参数重新导入的 records 稳定；运行时间可以不同但不得覆盖原目录。
+- [x] 非法协议/日期/重复 query、未知键版本、bool 报告数、负数、坏 CSV/表头/编码/空行/预算均拒绝；不留貌似成功输出，已有输出/原输入不变。
+- [x] 非空 concepts/同义词、具理由的非空 limits、非空日期角色与范围、低于硬上限的自定义导入预算要有正例；漏理由/日期角色、预算 bool/未知键/零负/超硬上限/timeout 和字节相互矛盾要有反例。不能只用空列表掩盖字段遗漏。
+- [x] 所有来源文件/中间目录 symlink、路径逃逸、extra/missing files、protocol/raw/records 篡改拒绝；即使手工重算 inventory 仍必须从 raw/protocol 重算结果发现伪造的衍生记录。
+- [x] 整包移动到仓库外、无网络/Git/PYTHONPATH、标准库 `-S` 仍验证；saved script/README instructions 不执行。
+- [x] 跑 `python3 -B -m unittest discover -s tests -p test_search_records.py -v`、同命令加 `-S`，保存每次唯一日志；新旧 bundle 7 项仍通过。涉及旧内核的代码为零，root 在 S0 完成后跑全量适当回归。
 
 ## Task 3：审查、记录、本地提交
 
-- [ ] 实现者完成并冻结源码后，独立 SPEC→独立 QUALITY；任何修改修复后复审。
-- [ ] root 更新 README/路线/开发日志和 S0 验收，明确 API/RIS/自动筛选/完整检索 skill 尚未实现。
-- [ ] 检查文档链接、`git diff --check` 和旧 skill/evaluator/registry 无变化；按精确文件清单本地 commit，保留所有 RED/失败/首稿，不 push。
-- [ ] S0 完成直接进入 S1 具体计划与实现，整体原生 goal 保持 active。
+- [x] 实现者完成并冻结源码后，独立 SPEC→独立 QUALITY；任何修改修复后复审。
+- [x] root 更新 README/路线/开发日志和 S0 验收，明确 API/RIS/自动筛选/完整检索 skill 尚未实现。
+- [x] 检查文档链接、`git diff --check` 和旧 skill/evaluator/registry 无变化；按精确文件清单本地 commit，保留所有 RED/失败/首稿，不 push。
+- [x] S0 完成直接进入 S1 具体计划与实现，整体原生 goal 保持 active。
+
+S0 执行结果：24专项normal/-S通过，完整583项通过477.180s/0skip，独立SPEC/QUALITY PASS。两类边界失败和修复、68条独立CLI探针及实际3条示例移根保存，见[验收](../../validation/2026-11-05-search-records.md)。无SKILL baseline场景已通过，不虚构技能带来的改进。接着S1a，原生goal active。

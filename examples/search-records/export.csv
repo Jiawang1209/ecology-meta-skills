@@ -1,0 +1,5 @@
+﻿record_id,title,doi,year,authors,journal,abstract,url
+export-1,SYNTHETIC nitrogen and grassland,10.0000/synthetic-a,2020,Synthetic Author A,Synthetic Journal,Synthetic metadata only.,
+export-1,SYNTHETIC alternate export title,https://doi.org/10.0000/SYNTHETIC-A,2020,Synthetic Author A,Synthetic Journal,Synthetic duplicate candidate; not an independent study.,
+export-3,"SYNTHETIC 土壤
+metadata with a quoted newline",,unknown,,,,
