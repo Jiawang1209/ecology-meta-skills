@@ -66,16 +66,41 @@ SKILL_RESOURCES = (
     'scripts/trusted_artifact_profiles.py',
     'scripts/xlsx_reader.py',
 )
+# Separate exact search family; do not extend the protected extraction inventory.
+SEARCH_SKILL = 'skills/ecology-literature-search/'
+SEARCH_RESOURCES = (
+    'SKILL.md',
+    'agents/openai.yaml',
+    'references/search-workflow.md',
+    'references/ris-import.md',
+    'scripts/search_contract.py',
+    'scripts/search_records.py',
+    'scripts/epmc_search.py',
+    'scripts/ris_parser.py',
+    'scripts/ris_contract.py',
+    'scripts/ris_import.py',
+)
+# Only these explicitly synthetic operational inputs are delivered.
+SEARCH_EXAMPLES = (
+    'examples/search-records/protocol.json',
+    'examples/search-records/export.csv',
+    'examples/epmc-search/protocol.json',
+    'examples/search-ris/protocol.json',
+    'examples/search-ris/export.ris',
+)
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
+                            + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
                             + ['benchmarks/evaluate_extraction.py',
                                'benchmarks/reference-contract.md',
-                               'tests/fixtures/batch/contract.json']))
+                               'tests/fixtures/batch/contract.json', 'skills/README.md']
+                            + list(SEARCH_EXAMPLES)))
 
-PORTABLE = """# Portable ecology extraction bundle
+PORTABLE = """# Portable ecology search and extraction bundle
 
 Keep this whole directory and its relative layout together. The skill entrypoint
-is `skills/ecology-meta-extraction/SKILL.md`; `agents/openai.yaml` contains host
-metadata. Give the entrypoint to your skill-capable host or follow it manually.
+is selected through `skills/README.md`: `skills/ecology-literature-search/SKILL.md`
+for protocols and bibliographic metadata, or `skills/ecology-meta-extraction/SKILL.md`
+for supplied papers/attachments. Each skill has `agents/openai.yaml` host metadata. Give the entrypoint to your skill-capable host or follow it manually.
 Copying only the skill folder is not a complete installation: B4 uses the sibling
 `benchmarks/evaluate_extraction.py`. This delivery needs no Git checkout/history.
 It does not install or activate a skill globally.
@@ -119,6 +144,42 @@ materials and must preserve unknowns, evidence and review scope. AI agreement,
 passing validation or a synthetic test never establishes human_reviewed status,
 independent human reference data, scientific correctness or analysis readiness.
 Actual human review and study-specific protocol decisions remain with researchers.
+
+## Search and bibliography route
+
+Search protocol freezing, canonical CSV/RIS import and all search replay commands
+use Python 3.9+ standard-library modules. They do not require Pillow or Poppler.
+Only `epmc_search.py search` uses the network through its fixed Europe PMC API;
+`validate` replays retained packages offline and needs no provider access. RIS
+manual intake does not fetch URLs or full text. This bundle includes no model or
+agent execution service. A supplied local paper can go directly to extraction
+without a search, DOI or download-history prerequisite.
+
+The five files under `examples/search-records`, `examples/epmc-search` and
+`examples/search-ris` are explicitly synthetic engineering inputs, not actual
+vendor exports, completed research strategies or scientific validation data.
+From this whole bundle, create an output parent and choose new output directories:
+
+```sh
+mkdir -p work/search-demo
+python3 skills/ecology-literature-search/scripts/search_records.py freeze-protocol examples/search-records/protocol.json --out work/search-demo/protocol
+python3 skills/ecology-literature-search/scripts/search_records.py import-csv --protocol work/search-demo/protocol/protocol.json --query-id q1 --source examples/search-records/export.csv --out work/search-demo/csv
+python3 skills/ecology-literature-search/scripts/search_records.py validate work/search-demo/csv
+python3 skills/ecology-literature-search/scripts/ris_import.py import --protocol examples/search-ris/protocol.json --query-id q1 --source examples/search-ris/export.ris --out work/search-demo/ris
+python3 skills/ecology-literature-search/scripts/ris_import.py validate work/search-demo/ris
+python3 skills/ecology-literature-search/scripts/epmc_search.py search --protocol examples/epmc-search/protocol.json --query-id ecology-bounded --out work/search-demo/epmc
+python3 skills/ecology-literature-search/scripts/epmc_search.py validate work/search-demo/epmc
+```
+
+Keep every whole output and its returned external SHA receipt. After moving a
+package, add `--expected-sha256 EXTERNAL_SHA` to its validation command. Search
+scripts use ordinary script-directory sibling imports; absolute script paths
+work from unrelated directories with `python3 -B -S`. No PYTHONPATH, Git checkout,
+network or site packages are needed for offline replay. Preserve raw/protocol
+bytes, failures, unknown search times and repeated occurrences. Coverage remains
+bounded/manual; screening/deduplication and missing/paywalled full text stay
+pending. Import/validation does not create human review, eligibility decisions,
+report/study identity, scientific accuracy or analysis readiness.
 """
 
 

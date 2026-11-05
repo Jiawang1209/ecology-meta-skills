@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ecology Literature Search"
+  short_description: "Traceable searches and bibliography imports"
+  default_prompt: "Use $ecology-literature-search to plan and record my ecological literature search, preserving raw results, uncertainties, and provenance."

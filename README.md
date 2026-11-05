@@ -25,6 +25,7 @@ GitHub Description：
 | 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a、L0a/L0b、K0、L1a/L1b及L2a/L2b已完成工程验收；继续RIS导入、筛选审计及规模等批次 |
 | S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；API已由S1a补齐，RIS/检索skill注册仍待S1b |
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
+| S1b | 有界RIS导入、独立检索skill入口与完整交付 | 工程验收通过：普通919项全通过；无site919项中873通过/46可选Pillow跳过；独立试用/来源核对、74文件完整包外移38条CLI及最终SPEC/独立QUALITY通过；本地提交/集成见验收收据 |
 | 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/ZIP、本地候选和规模处理 | L0a/L0b、L1a/L1b及L2a/L2b工程验收通过；继续文献导入、筛选审计和千篇调度 |
 | K0 | 完整历史运行时/归档/创建者兼容登记 | 已验收：706全量、独立双审与四条实际迁根通过；尚未增加PDF读取器 |
 | L1a | 本地正文/附件 PDF 的物理页与行读取、工具身份和预算绑定 | 工程验收通过：750普通全量/750无site全量（46可选Pillow skip）、新版实际迁根及独立SPEC/QUALITY PASS；见验收记录 |
@@ -41,7 +42,9 @@ V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版�
 
 ## 使用 skill
 
-入口：[skills/ecology-meta-extraction/SKILL.md](skills/ecology-meta-extraction/SKILL.md)。
+按任务选择[两个 skill 入口](skills/README.md)：已有论文和附件使用[ecology-meta-extraction](skills/ecology-meta-extraction/SKILL.md)；研究/检索协议、Europe PMC 或 CSV/RIS 书目登记使用[ecology-literature-search](skills/ecology-literature-search/SKILL.md)。新检索入口已完成本批工程验收。
+
+RIS 导入保留原文件、重复字段和字节/行位置，输出来源绑定的登记包；未知检索时间及命中数保持未知。它不下载全文，也不自动认定去重、研究资格或实验独立性。付费或缺失全文保留待补材料；本地已有论文无需先补检索历史。操作与合成示例见[RIS 指南](skills/ecology-literature-search/references/ris-import.md)，本批证据与限制见[S1b 验证记录](docs/validation/2026-11-06-ris-search-skill.md)。
 可以直接让 agent 阅读仓库内的入口及其引用文件。具体自动发现目录以所用客户端为准。
 单独复制 ecology-meta-extraction 目录可使用目录内工具，但不含仓库外的 B4 评价器；
 需要完整能力时保留整个仓库布局，或使用下述完整发布包。

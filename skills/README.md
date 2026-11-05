@@ -1,0 +1,15 @@
+# Ecology meta-analysis skills
+
+Choose the entrypoint for the material/task already available.
+
+| Task | Entrypoint |
+|---|---|
+| Plan a search or import/search bibliographic metadata | [ecology-literature-search](ecology-literature-search/SKILL.md) |
+| Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |
+
+Local files do not require prior online search, DOI or download history. A
+bibliography does not supply full text; missing/paywalled material stays pending.
+Keep each complete skill/resource directory. The full portable bundle preserves
+both entrypoints and operational examples without a Git checkout or global
+installation. Researcher approval, scientific eligibility/independence and actual
+human reference data remain explicit external decisions.

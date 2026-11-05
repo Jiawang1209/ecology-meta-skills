@@ -1,0 +1,25 @@
+TY  - JOUR
+ID  - synthetic-ris-one
+T1  - SYNTHETIC nitrogen addition study
+unindented title continuation
+AU  - Synthetic, A.
+AU  - Synthetic, A.
+AB  - Synthetic first abstract line.
+
+Synthetic second abstract line.
+DO  - https://doi.org/10.99999/SYNTHETIC-ONE
+PY  - 2020/03/
+LA  - zz-synthetic
+UR  - https://example.invalid/synthetic-one
+N1  - Explicit synthetic fixture; literal \n stays text.
+ER  -
+
+TY - GEN
+ID - synthetic-ris-two
+TI -
+T1 - SYNTHETIC uncertain-title record
+DO -
+DO - 10.99999/SYNTHETIC-TWO
+Y1 - 2020///Spring
+KW - SYNTHETIC
+ER -

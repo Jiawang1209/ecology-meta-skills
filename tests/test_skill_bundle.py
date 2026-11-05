@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,27 @@ SKILL = Path('skills/ecology-meta-extraction')
 EVALUATOR = Path('benchmarks/evaluate_extraction.py')
 OPERATIONAL_REFERENCES = (Path('benchmarks/reference-contract.md'),
                           Path('tests/fixtures/batch/contract.json'))
+SEARCH_SKILL = Path('skills/ecology-literature-search')
+# Independent exact expected additions; not read from the builder under test.
+SEARCH_ADDITIONS = tuple(Path(name) for name in (
+    'skills/README.md',
+    'skills/ecology-literature-search/SKILL.md',
+    'skills/ecology-literature-search/agents/openai.yaml',
+    'skills/ecology-literature-search/references/search-workflow.md',
+    'skills/ecology-literature-search/references/ris-import.md',
+    'skills/ecology-literature-search/scripts/search_contract.py',
+    'skills/ecology-literature-search/scripts/search_records.py',
+    'skills/ecology-literature-search/scripts/epmc_search.py',
+    'skills/ecology-literature-search/scripts/ris_parser.py',
+    'skills/ecology-literature-search/scripts/ris_contract.py',
+    'skills/ecology-literature-search/scripts/ris_import.py',
+    'examples/search-records/protocol.json',
+    'examples/search-records/export.csv',
+    'examples/epmc-search/protocol.json',
+    'examples/search-ris/protocol.json',
+    'examples/search-ris/export.ris',
+))
+
 
 
 def pin(root, relative, **extra):
@@ -72,7 +94,17 @@ class SkillBundleTests(unittest.TestCase):
         for name in OPERATIONAL_REFERENCES:
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, root / name)
+        for name in SEARCH_ADDITIONS:
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, root / name)
         return root
+
+    def test_new_search_resources_are_delivered_and_linked(self):
+        out = self.build(self.base / 'search-bundle')
+        missing = [name.as_posix() for name in SEARCH_ADDITIONS if not (out / name).is_file()]
+        self.assertFalse(missing, 'missing search delivery resources: ' + ', '.join(missing))
+        from test_search_skill import validate_search_resources
+        self.assertTrue(validate_search_resources(out, delivered=True)['links'])
 
     def test_manifest_pins_every_payload_and_preserves_full_source_tree(self):
         out = self.build(self.base / 'bundle')
@@ -83,6 +115,8 @@ class SkillBundleTests(unittest.TestCase):
         self.assertEqual(sum(p.endswith('.py') for p in originals), 39)
         originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
         for name in OPERATIONAL_REFERENCES:
+            originals[name.as_posix()] = (ROOT / name).read_bytes()
+        for name in SEARCH_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
@@ -100,6 +134,26 @@ class SkillBundleTests(unittest.TestCase):
         for term in ('SKILL.md', 'extraction.py', 'evaluate_extraction.py',
                      'Python 3.9', 'Pillow', 'Poppler', 'human_reviewed'):
             self.assertIn(term, guide)
+
+    def test_delivered_markdown_links_and_portable_commands_use_delivered_paths(self):
+        out = self.build(self.base / 'links-and-guide')
+        from test_search_skill import validate_markdown_links
+        owners = [p.relative_to(out).as_posix() for p in (out / 'skills').rglob('*.md')]
+        links = validate_markdown_links(out, owners, delivered=True)
+        omissions = [link for link in links if link.get('omitted')]
+        self.assertEqual(len(omissions), 1)
+        guide = (out / 'PORTABLE.md').read_text(encoding='utf-8')
+        command_scripts = set()
+        for line in guide.splitlines():
+            if line.startswith('python3 '):
+                parts = shlex.split(line)
+                script = parts[1]
+                self.assertTrue((out / script).is_file(), 'guide command points outside delivered payload: ' + script)
+                command_scripts.add(script)
+        self.assertTrue({str(SKILL / 'scripts/extraction.py'), str(EVALUATOR),
+                         str(SEARCH_SKILL / 'scripts/search_records.py'),
+                         str(SEARCH_SKILL / 'scripts/epmc_search.py'),
+                         str(SEARCH_SKILL / 'scripts/ris_import.py')}.issubset(command_scripts))
 
     def test_duplicate_builds_have_identical_payload_bytes(self):
         first = self.build(self.base / 'first')
@@ -129,37 +183,45 @@ class SkillBundleTests(unittest.TestCase):
 
     def test_missing_mandatory_sources_leave_no_output(self):
         root = self.source_copy()
-        for index, name in enumerate((SKILL / 'scripts/batch_jobs.py', SKILL / 'scripts/direct_pdf_reader.py', SKILL / 'scripts/local_zip_reader.py', SKILL / 'SKILL.md',
-                     SKILL / 'references/data-contract.md',
-                     SKILL / 'agents/openai.yaml', EVALUATOR,
-                     *OPERATIONAL_REFERENCES)):
+        expected = tuple(sorted(
+            [p.relative_to(ROOT) for p in (ROOT / SKILL).rglob('*')
+             if p.is_file() and '__pycache__' not in p.parts]
+            + [EVALUATOR, *OPERATIONAL_REFERENCES, *SEARCH_ADDITIONS]))
+        for index, name in enumerate(expected):
             with self.subTest(source=name):
                 source = root / name
                 raw = source.read_bytes()
                 source.unlink()
-                out = self.base / ('rejected-' + str(index))
-                result = self.command(root / 'tools/build_skill_bundle.py', '--out', out)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn('Missing mandatory source', result.stderr)
-                self.assertFalse(out.exists())
-                source.write_bytes(raw)
+                out = self.base / ('uncreated-parent-' + str(index)) / 'rejected'
+                try:
+                    result = self.command(root / 'tools/build_skill_bundle.py', '--out', out)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('Missing mandatory source', result.stderr)
+                    self.assertFalse(out.exists())
+                    self.assertFalse(out.parent.exists(), 'missing source must fail before any output-parent creation')
+                finally:
+                    source.write_bytes(raw)
 
     def test_symlink_sources_and_resource_directories_leave_no_output(self):
         root = self.source_copy()
-        for name in (SKILL / 'scripts/extraction.py', EVALUATOR,
-                     SKILL / 'references', SKILL / 'agents'):
+        for index, name in enumerate((SKILL / 'scripts/extraction.py', EVALUATOR,
+                     SKILL / 'references', SKILL / 'agents', *SEARCH_ADDITIONS,
+                     SEARCH_SKILL / 'references', SEARCH_SKILL / 'scripts',
+                     SEARCH_SKILL / 'agents', Path('examples/search-ris'))):
             with self.subTest(source=name):
                 source = root / name
                 retained = source.with_name(source.name + '.retained')
                 source.rename(retained)
                 source.symlink_to(retained, target_is_directory=retained.is_dir())
-                out = self.base / 'rejected'
-                result = self.command(root / 'tools/build_skill_bundle.py', '--out', out)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn('Symlink source', result.stderr)
-                self.assertFalse(out.exists())
-                source.unlink()
-                retained.rename(source)
+                out = self.base / ('rejected-' + str(index))
+                try:
+                    result = self.command(root / 'tools/build_skill_bundle.py', '--out', out)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn('Symlink source', result.stderr)
+                    self.assertFalse(out.exists())
+                finally:
+                    source.unlink()
+                    retained.rename(source)
 
     def test_exact_allowlist_excludes_private_junk_even_with_code_suffix(self):
         root = self.source_copy()
@@ -167,14 +229,21 @@ class SkillBundleTests(unittest.TestCase):
                          '.git/config', 'private.txt',
                          str(SKILL / 'scripts/private.py'),
                          str(SKILL / 'references/private.md'),
-                         str(SKILL / 'agents/private.yaml')):
+                         str(SKILL / 'agents/private.yaml'),
+                         str(SEARCH_SKILL / 'scripts/private.py'),
+                         str(SEARCH_SKILL / 'references/private.md'),
+                         str(SEARCH_SKILL / 'agents/private.yaml'),
+                         'examples/search-ris/private.ris',
+                         'examples/search-ris/private/protocol.json',
+                         'examples/search-records/private.csv',
+                         'examples/epmc-search/private.json'):
             target = root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text('PRIVATE SYNTHETIC SENTINEL\n', encoding='utf-8')
         out = self.build(self.base / 'bundle', root=root)
         self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
                              for data in payload(out).values()))
-        self.assertEqual(len(payload(out)), 58)
+        self.assertEqual(len(payload(out)), 58 + len(SEARCH_ADDITIONS))
 
     def test_moved_bundle_pdf_helper_is_stdlib_only_and_uses_frozen_absence(self):
         built=self.build(self.base/'pdf-bundle');moved=self.base/'moved-pdf';shutil.move(str(built),moved)
