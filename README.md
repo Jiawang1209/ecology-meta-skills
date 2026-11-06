@@ -1,5 +1,7 @@
 > **2026-11-07 新目标进行中：** 人工复核闭环与统计身份/来源冲突检查。分批实现、测试、本地提交，使用既有10篇作为已暴露回归集；不伪造人审，不改封存原稿。见[本轮计划](docs/superpowers/plans/2026-11-07-review-workspace.md)。
 
+P1检查引擎已通过12项专项及11项摘要/13项交付回归：新增 `python3 -B -m research_pipeline.review_checks EXTRACTION --out NEW_DIR`，可选 `--claims` 显式范围的替代主张、`--figure` 现有图配置。仅产生问题和带物理匹配状态的证据提示，不自动确认统计含义或解决冲突。复核表回读与10篇验证仍在后续批次。
+
 # ecology-meta-skills
 
 ## 当前阶段：10篇新论文稳定性试测已完成

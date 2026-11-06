@@ -818,3 +818,7 @@ S2c结束后按用户要求暂停原生goal；Q0–Q2、B/C、D/F保留规划但
 ## 2026-11-07 review-workspace P0
 
 Native goal active; user approved review closure and scoped checks. Parent8951b16, isolated codex/review-closure. Baseline concise review11 passed. Design/plan recorded. Original raw/drafts/retests and extraction runtime remain protected. Direct transcription receipts do not replace candidate acceptance/correction. Initial controller stdin encoding failure retained as operational failure, not a product test; docs completed with patch. No push.
+
+## 2026-11-07 review-workspace P1
+
+New optional review_support/review_checks modules. RED9 missing-feature assertions, GREEN9; explicit contradictory mean/median RED1/12 then final12PASS. Existing summary11/delivery13PASS. Checks expose central/error identity, units, analysis n, explicit field conflicts, original issues and quote-local definition hints. Optional source alternatives require exact extraction/context/observation/field/source pins; numerical equality avoids false conflict, physical quote matching never certifies semantics. No original extraction skill files changed. CLI prints report generation, never scientific acceptance. Logs outside Git in work/review-closure-20261107/evidence/P1*. No push.
