@@ -102,6 +102,10 @@ LOCAL_RESOURCES = (
     'research_pipeline/library_contract.py',
     'research_pipeline/local_library.py',
     'research_pipeline/library_triage.py',
+    'research_pipeline/review_support.py',
+    'research_pipeline/review_checks.py',
+    'research_pipeline/review_workspace.py',
+    'research_pipeline/review-workflow.md',
 )
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
                             + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
@@ -181,6 +185,23 @@ extraction skill. Optional figure inputs require Pillow and remain unlinked
 unless a separate existing linkage workflow establishes scientific context.
 
 ## Search and bibliography route
+
+Source-bound review forms and scoped identity/conflict questions are optional
+host workflows under `research_pipeline/`. Read `research_pipeline/review-workflow.md`.
+From this whole bundle root:
+
+```sh
+python3 -B -S -m research_pipeline.review_checks --help
+python3 -B -S -m research_pipeline.review_workspace --help
+```
+
+Direct forms return annotations/correction proposals without changing original
+values. Candidate forms append through the existing review ledger; use its
+materialize/export commands for new data versions. Blank actions remain pending.
+External researcher records are declarations, not authenticated identities.
+The original scientific skill runtime and archive closures remain unchanged.
+
+## Search and bibliography commands
 
 Search protocol freezing, canonical CSV/RIS import and all search replay commands
 use Python 3.9+ standard-library modules. They do not require Pillow or Poppler.

@@ -834,3 +834,7 @@ Existing candidate ledger snapshot/catalog now generates its own CSV. Import del
 ## 2026-11-07 independent audit corrections
 
 Independent reviewer retained actual probes: a valid review1.1 corrected-field acceptance failed because the adapter omitted the pinned cross-version reference; CI-only identity questions omitted triggering endpoint evidence. Added retained RED regressions, fixed exact corrected-subject ref forwarding/replay and CI bounds evidence. Checker14PASS; ledger7PASS including actual new12 versus original10 materialization. Also compare a single scoped alternate with the existing field, not just alternatives with each other. Independent final recheck requested. Whole-package human/analysis flags unchanged. Original scientific runtime unchanged.
+
+## 2026-11-07 review-workspace P4
+
+Explicit complete-bundle allowlist adds only3review modules and1workflow reference; protected extraction inventory remains56files/41Python. New complete payload90pins/91files. No-site bundle13PASS including actual moved build/import/validate with no Git/external-program PATH; router/link12PASS; skill quick validator PASS. Initial expected missing-resource RED retained; guide command parser initially mistook -m for a filename, fixed by resolving the actual module .py and reran successfully. No external dependency or UI server added. Actual data stay outside Git. Scientific unknowns and external human-record scope documented. No push.

@@ -24,6 +24,10 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/library_contract.py',
     'research_pipeline/local_library.py',
     'research_pipeline/library_triage.py',
+    'research_pipeline/review_support.py',
+    'research_pipeline/review_checks.py',
+    'research_pipeline/review_workspace.py',
+    'research_pipeline/review-workflow.md',
 ))
 # Independent exact expected additions; not read from the builder under test.
 SEARCH_ADDITIONS = tuple(Path(name) for name in (
@@ -127,6 +131,20 @@ class SkillBundleTests(unittest.TestCase):
         from test_search_skill import validate_search_resources
         self.assertTrue(validate_search_resources(out, delivered=True)['links'])
 
+    def test_moved_review_workspace_build_import_and_validation_need_no_site_packages(self):
+        out=self.build(self.base/'new-review-bundle');moved=self.base/'moved-review-bundle';out.rename(moved)
+        from test_v11 import v11_dataset
+        data=v11_dataset();draft=self.base/'source-bound.json';write_json(draft,data)
+        workspace=self.base/'review-workspace';result_dir=self.base/'review-result'
+        calls=[['build',str(draft),'--out',str(workspace)],
+               ['import',str(workspace/'workspace.json'),'--answers',str(workspace/'answers.csv'),'--out',str(result_dir)],
+               ['validate',str(result_dir/'result.json')]]
+        for args in calls:
+            r=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.review_workspace',*args],
+                             cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
+            self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+        self.assertEqual(json.loads((result_dir/'result.json').read_text())['decisions'],[])
+
     def test_manifest_pins_every_payload_and_preserves_full_source_tree(self):
         out = self.build(self.base / 'bundle')
         originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
@@ -140,7 +158,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 87)
+        self.assertEqual(len(actual), 91)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -149,7 +167,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 86)
+        self.assertEqual(len(expected), 90)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
@@ -173,7 +191,7 @@ class SkillBundleTests(unittest.TestCase):
                 index = 1
                 while parts[index] in ('-B', '-S'):
                     index += 1
-                script = parts[index]
+                script = parts[index + 1].replace('.', '/') + '.py' if parts[index] == '-m' else parts[index]
                 self.assertTrue((out / script).is_file(), 'guide command points outside delivered payload: ' + script)
                 command_scripts.add(script)
         self.assertTrue({str(SKILL / 'scripts/extraction.py'), str(EVALUATOR),
