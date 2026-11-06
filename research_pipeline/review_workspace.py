@@ -154,6 +154,91 @@ def build_workspace(extraction_path, out, claims_path=None, figures=()):
     return Path(out).absolute()/'workspace.json'
 
 
+def _ledger_questions(path):
+    replay=ledger.validate_review(path)
+    require(replay['inputs_verified'] and not replay['stale'],'Existing ledger inputs are stale')
+    states=ledger.reduce_decisions(path)['subjects'];data=replay['data']
+    candidates=load(path.parent/data['inputs']['candidate']['path'])
+    by_id={c['candidate_id']:c for c in candidates['candidates']}
+    questions=[]
+    for state in states:
+        subject=state['subject'];candidate=by_id[subject['candidate_id']]
+        original=(candidate['fields'][subject['field']] if subject['field'] else
+                  next(m for m in candidates['mappings'] if m['mapping_id']==subject['mapping_id'] and m['candidate_id']==subject['candidate_id']))
+        key=subject['field'] or 'mapping'
+        questions.append(dict(question_id='L-'+fingerprint(subject)[:24],code='ledger_subject',severity='medium',
+                              field=key,subject=copy.deepcopy(subject),original=copy.deepcopy(original),
+                              context=dict(summary_kind=candidate['summary_kind'],dispersion_kind=candidate['dispersion_kind'],
+                                           role=candidate['role']),evidence=copy.deepcopy(candidate['evidence']),
+                              current_decision_id=state['decision_id'],current_state=state['state'],
+                              detail='Existing candidate '+key+'; field and mapping decisions remain separate. Unknown roles are not inferred.'))
+    return questions,replay
+
+
+def build_ledger_workspace(review_path,out):
+    original=inventory._input(review_path)
+    _ledger_questions(original)
+    origin=dict(path=str(original),sha256=ex.digest(original))
+    require(not Path(out).absolute().resolve().is_relative_to(original.parent.resolve()),'Output cannot be nested in input ledger')
+    with publish(out) as stage:
+        (stage/'ledger').mkdir();ledger.copy_review_snapshot(original,stage/'ledger')
+        questions,replay=_ledger_questions(stage/'ledger/review.json')
+        data=replay['data']
+        _finalize(stage,'ledger',origin,questions,dict(ledger_head=data['head_sha256'],
+                  ledger_version=data['review_version'],ledger_input_fingerprint=data['input_fingerprint']))
+        validate_workspace(stage/'workspace.json')
+    return Path(out).absolute()/'workspace.json'
+
+
+def _validate_ledger_workspace(base,manifest,questions):
+    expected,replay=_ledger_questions(base/'ledger/review.json');data=replay['data']
+    require(data['head_sha256']==manifest['ledger_head'] and data['review_version']==manifest['ledger_version']
+            and data['input_fingerprint']==manifest['ledger_input_fingerprint'],'Existing ledger head/input changed')
+    require(questions==expected,'Derived ledger question catalog differs')
+    return expected
+
+
+def _apply_ledger(stage,report,decisions):
+    current=stage/'workspace/ledger/review.json'
+    questions={q['question_id']:q for q in report['questions']}
+    for i,decision in enumerate(decisions):
+        q=questions[decision['question_id']]
+        event=dict(subject=q['subject'],action=decision['action'],actor=decision['actor'],
+                   reason=decision['reason'],evidence_ids=decision['evidence_ids'],
+                   parent_head_sha256=load(current)['head_sha256'],
+                   supersedes_decision_id=q['current_decision_id'],confirmation=copy.deepcopy(decision['confirmation']))
+        if event['confirmation']['kind']=='researcher_record':
+            event['confirmation']['path']=str(stage/event['confirmation']['path'])
+        if decision['proposal'] is not None: event['proposal']=decision['proposal']
+        current=ledger.record_decision(current,event,stage/'ledger-steps'/str(i+1))
+    (stage/'ledger-final').mkdir();ledger.copy_review_snapshot(current,stage/'ledger-final')
+    if (stage/'ledger-steps').exists(): shutil.rmtree(stage/'ledger-steps')
+
+
+def _validate_ledger_result(base,report,decisions):
+    original=ledger.validate_review(base/'workspace/ledger/review.json')
+    final=ledger.validate_review(base/'ledger-final/review.json')
+    require(final['inputs_verified'] and not final['stale'],'Final ledger is stale')
+    require(final['data']['inputs']==original['data']['inputs'],'Final ledger inputs changed')
+    prefix=len(original['events']);events=final['events']
+    require(len(events)==prefix+len(decisions),'Final ledger event count differs')
+    require(events[:prefix]==original['events'],'Original ledger events changed')
+    questions={q['question_id']:q for q in report['questions']}
+    for event,decision in zip(events[prefix:],decisions):
+        q=questions[decision['question_id']]
+        for key,value in [('subject',q['subject']),('action',decision['action']),('actor',decision['actor']),
+                          ('reason',decision['reason']),('evidence_ids',decision['evidence_ids']),
+                          ('supersedes_decision_id',q['current_decision_id'])]:
+            require(event[key]==value,'Final ledger event differs from answer: '+key)
+        require(event.get('proposal')==decision['proposal'],'Final correction proposal differs')
+        confirmation=decision['confirmation']
+        if confirmation['kind']=='agent_source_check':
+            require(event['confirmation']==confirmation,'Final AI confirmation differs')
+        else:
+            require(event['confirmation']['kind']=='researcher_record' and event['confirmation']['sha256']==confirmation['sha256'],
+                    'Final researcher record differs')
+
+
 def validate_workspace(path):
     path=inventory._input(path);base=path.parent;manifest=load(path)
     require(manifest.get('workspace_version')==VERSION,'Unsupported workspace version')
@@ -237,7 +322,7 @@ def _read_answers(workspace, answers_path):
         else: require(proposal is None,'Proposal is only valid for propose_correction')
         decisions.append(dict(question_id=row['question_id'],action=action,reason=reason,evidence_ids=evidence_ids,
                               actor=actor,confirmation=confirmation,proposal=proposal,
-                              human_confirmed=actor['kind']=='human' and action=='confirm_transcription',
+                              human_confirmed=actor['kind']=='human' and action==('confirm_transcription' if report['kind']=='direct' else 'accept'),
                               confirmation_scope='transcription_only' if report['kind']=='direct' else 'existing_ledger_subject'))
     return report,actual,decisions
 
@@ -296,11 +381,13 @@ def validate_result(path):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('build');p.add_argument('extraction');p.add_argument('--out',required=True);p.add_argument('--claims');p.add_argument('--figure',action='append',default=[])
+    p=sub.add_parser('build-ledger');p.add_argument('review');p.add_argument('--out',required=True)
     p=sub.add_parser('import');p.add_argument('workspace');p.add_argument('--answers',required=True);p.add_argument('--out',required=True)
     for name in ('validate','status'):
         p=sub.add_parser(name);p.add_argument('path')
     args=parser.parse_args()
     if args.command=='build': result=build_workspace(args.extraction,args.out,args.claims,args.figure)
+    elif args.command=='build-ledger': result=build_ledger_workspace(args.review,args.out)
     elif args.command=='import': result=import_answers(args.workspace,args.answers,args.out)
     else:
         data=load(args.path)

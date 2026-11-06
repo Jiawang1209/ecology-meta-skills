@@ -4,6 +4,8 @@ P1检查引擎已通过12项专项及11项摘要/13项交付回归：新增 `pyt
 
 P2直接提取复核表已通过12项往返/迁移/失效/原件保护测试：`python3 -B -m research_pipeline.review_workspace build EXTRACTION --out NEW_DIR` 生成 `review.md`、原件副本、固定问题及 `answers.csv`；填写后用 `import WORKSPACE_JSON --answers RETURNED_CSV --out NEW_RESULT` 生成新回执。只支持确认原文转录、拒绝、延期、提出更正；不会借回读改数值或补齐未知统计身份。候选账本接入及完整包随后交付。
 
+P3候选账本接入已通过6项往返/字段与关联分离/事务回滚测试，以及现有决定23、数据版本17、更正22项回归。`build-ledger REVIEW_JSON --out NEW_DIR` 生成账本复核表，回读仍调用原 `review_decisions` 追加决定，结果中的 `ledger-final/review.json` 可继续交给既有物化/导出工具。空表不批准字段；实际人工记录仍待研究者提供，测试人审记录均为合成。
+
 # ecology-meta-skills
 
 ## 当前阶段：10篇新论文稳定性试测已完成
