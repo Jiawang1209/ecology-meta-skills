@@ -1,8 +1,8 @@
 # ecology-meta-skills
 
-## 当前阶段：S2c 收尾后暂停
+## 当前阶段：真实论文试跑后的提取与复核改进
 
-S2b/S2c 已完成工程开发与验收。接下来用用户已有的真实论文和附件检验实际取数效果；暂缓千篇调度、入口重构和行为评测等后续开发。原论文、附件和历史记录继续保留。
+S2b/S2c 已完成工程开发与验收。2026-11-06 两篇真实论文试跑后，用户授权启动[范围明确的新 goal](docs/goals/2026-11-06-real-paper-usability.md)：材料杂项提示 → DOCX证据审计衔接 → 简明复核交付 → 版本化真实回归。按批测试、记录、本地提交；千篇调度和新OCR后端继续暂缓。效应量计算与统计综合留给后续研究分析，不是本提取skill的必需功能。原论文、附件、历史Excel和封存首稿继续保留。
 
 可先跑不联网、不调用模型的完整工程示例：
 
@@ -112,6 +112,16 @@ python3 -S -B -m research_pipeline.local_library validate work/local-demo/index 
 不带 source-root 只校验元数据，明确返回 `not_checked`；指定新根后重新核验索引内完整文件，可迁移目录。
 预算触限或文件问题保留 `bounded/partial`，scan退出3；验证来源缺失/不符退出2，不能当成完整成功。
 软链/特殊文件不跟随，ZIP不展开，PDF只登记文件头线索；本批不解析正文或提取数值。
+
+R1新增派生材料提示，保留全部条目，并将已知系统元数据（例如`.DS_Store`）与候选材料分开显示：
+
+```bash
+python3 -B -S -m research_pipeline.library_triage work/local-demo/index \
+  --source-root examples/local-library --out work/local-demo/triage
+```
+
+`triage.json`和`review.md`是advisory视图，不修改原清点或配对结果。隐藏论文不一概排除，名称/内容冲突及未知文件继续待复核；候选文件数不是论文数或已确认科学材料数。旧配对包中的未分配系统文件也不被静默改为已解决。验收见[真实使用改进记录](docs/validation/2026-11-06-real-paper-usability.md)。
+
 该 CLI 目前仅在完整仓库提供，尚未加入已有可移动发布包。见[L0a验收](docs/validation/2026-11-05-local-library-inventory.md)；
 配对用法见下节及[实施计划](docs/superpowers/plans/2026-11-05-local-library-mapping.md)。
 

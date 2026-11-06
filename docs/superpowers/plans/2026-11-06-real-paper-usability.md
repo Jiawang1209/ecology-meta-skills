@@ -12,10 +12,10 @@
 
 ## R0 — Baseline and compatibility prerequisite
 
-- [ ] Run `python3 -B -m unittest discover -s tests -q` before implementation; retain log in the ignored parent evidence directory.
+- [x] Attempt the full baseline before changes and retain its log. Historical replay made it expensive; controller interrupted it without claiming success. Run the directly affected baseline modules instead: 133 tests passed in 8.992 seconds. Full normal/`-S` suites remain final integration gates.
 - [ ] Capture exact pre-change skill/runtime/archive pins from commit `d87df3a8774b320a9bcab0437c3253c85bf74324`; register only a finite reviewed cohort in `scripts/trusted_artifact_profiles.py`. Add compatibility regression tests and keep existing cohort literals intact.
 - [ ] Verify the supplied pilot's existing physical-run/collection still validate after changes. Do not execute their saved Python.
-- [ ] Record goal, design and implementation order; commit planning separately from functional changes.
+- [x] Record goal, design and implementation order; planning committed as `35b46f4` separately from functional changes.
 
 ## R1 — Derived local-material triage
 
