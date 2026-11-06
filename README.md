@@ -1,8 +1,12 @@
 # ecology-meta-skills
 
-## 当前阶段：三项交付修复与新一轮原文重跑
+## 当前阶段：三项交付修复及两篇原文重跑已完成
 
-当前按[本轮计划](docs/superpowers/plans/2026-11-06-field-delivery-contract.md)修复引文归属、标准字段命名和缺失覆盖：方法/单位证据放到对应字段，新增可选交付检查，要求目标组合在canonical主记录中保留null/status/reason，并生成每目标一行的coverage.csv。程序检查相对显式声明的完整性，不推断研究目标或认证科学语义；新的两篇原文试跑正在准备，结果尚待封存与独立复核。
+按[本轮计划](docs/superpowers/plans/2026-11-06-field-delivery-contract.md)，补强引文归属、标准字段和完整缺失覆盖，并用两个全新上下文agent从原文重提取006，封存后独立对比005。新稿62个有来源支持的指标身份字段/68处身份引文未发现方法引用挂错字段；76条记录均使用标准error_type，Du原20条已知SE误报消失；Du28/Chen48行全部进入主记录、自动coverage.csv、导出和review，8个SOC/TN及6个DON缺失组合保留。
+
+**数值与科学边界：** 两版各92个作者数值单元均与独立原文核读一致；24组附件统计量身份、实际分析n及图中16个下端点仍未知。图像估读仍有取点波动；这是两篇已知论文的定向AI来源检查，不是通用准确率或人工接受。coverage.csv提供请求目标标签；普通review.csv的未报告outcome仍为null，通过稳定ID关联标签。
+
+新交付增加[交付检查](skills/ecology-meta-extraction/references/data-contract.md)：针对显式protocol.coverage检查命名/覆盖一致性，缺失行不再只存外部表，不自动补值或认证科学语义。13项新交付测试及96项兼容性、12项完整包测试通过；相关提取/审计专项和独立审查通过，本轮未重跑全库测试。完整包87文件/86payload pins。详见[本轮结果与限制](docs/validation/2026-11-06-field-delivery-contract.md)。
 
 ### 上一轮005的结果与剩余问题
 
