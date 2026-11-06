@@ -36,6 +36,7 @@ SKILL_RESOURCES = (
     'scripts/candidate_locations.py',
     'scripts/content_inventory.py',
     'scripts/delimited_reader.py',
+    'scripts/delivery_check.py',
     'scripts/digitize.py',
     'scripts/direct_pdf_reader.py',
     'scripts/evaluation_context.py',

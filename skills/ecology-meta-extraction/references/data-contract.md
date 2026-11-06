@@ -140,6 +140,51 @@ review = {status, reviewer, notes}。status 为 unreviewed、source_checked、hu
 后两者要求非空 reviewer，例如 agent 名或实际研究者姓名。代理不可自行标注人工复核；
 校验器只能检查声明格式，无法证明 reviewer 是人，也不会自动修改 review。
 
+## 新交付的标准字段与完整覆盖
+
+原有validate兼容旧V1；新的正文/附件交付另外运行delivery_check.py。它检查命名和声明覆盖的一致性，
+不认证引文语义、不补数值、不自动迁移旧稿。先在原文中辨认目标组别/时点，再在读取数值前列出需要交付的
+protocol.coverage；不要看到某个指标缺失就删掉其目标行，也不按组别笛卡尔积创造不存在的汇总。
+
+protocol.coverage为非空列表，每项恰含以下五个非空字符串键：
+
+```json
+{"observation_id":"O_root_control","study_id":"S1","group_id":"Control",
+ "timepoint_id":"T1","target_outcome":"root biomass"}
+```
+
+这是研究目标标签与编码范围声明，不是作者reported数据。observation_id及
+(study_id,group_id,timepoint_id,target_outcome)组合分别唯一。每个声明都有对应的canonical observation，
+其study/group/timepoint ID一致；所有交付observation也必须在声明中。目标标签不必与作者术语拼写相同，
+但对应关系需要读者回查来源，程序不验证二者科学等同。
+
+未报告、不可获取或身份不清的目标也保留observation：相关数值用null/status/reason，
+不伪造来源引文。outcome本身无来源支持时可以null，目标名称保存在target_outcome中；
+组别/采样范围有依据时仍保存，不把设计重复提升为分析n。缺失覆盖不能只写issue或外部JSON。
+coverage.csv由本次主记录自动产生，每个声明一行，明确区分“有行但无作者中心值”和“整行缺失”。
+后者令交付检查失败，不会由程序自动造一条观测。CSV为派生视图，主记录才是覆盖依据。
+
+新交付明确使用以下标准键，即使身份未知也保留相应Field/null/status/reason：
+
+| 内容 | 标准键 | 不要代替为 |
+| --- | --- | --- |
+| 误差身份 | error_type | dispersion_type |
+| 未定身份的中心原数 | central_statistic、central_statistic_type | central、central_type |
+| 明确均值与原分散度 | mean、sd、se；必要时error_value | 把SE或括号值静默改为SD |
+
+每条observation都要有error_type；未报告或不能确定时仍是科学未知，允许且会在摘要中提出真实复核问题。
+若原文已明确SE，直接保存error_type及证据，不仅放在自定义字段中。central_statistic有数值时
+central_statistic_type也必须显式存在，即使是unclear/null。其他有必要的生态学扩展字段仍可使用。
+脚本对已知别名报出具体字段路径，拒绝静默猜测/改名；修正发生在封存前，原尝试与修订原因保留。
+
+```sh
+python3 <skill-dir>/scripts/delivery_check.py extraction.json --out new-delivery-check
+```
+
+输出delivery-check.json及coverage.csv；退出0表示交付契约检查通过，1表示有命名/覆盖等finding，
+2表示输入结构/文件不可用。旧validate退出0不代替这一步。检查通过也不表示指标语义正确、
+人工接受或可直接分析。逐项核对coverage.csv、observations.csv、review.csv的组别/目标和缺失原因后再封存。
+
 ## 问题 issues
 
 每项包含唯一 issue_id、study_id（允许 null）、observation_id（允许 null）、

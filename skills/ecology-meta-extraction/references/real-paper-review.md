@@ -17,7 +17,7 @@ Check title/DOI/design in the actual source and match attachment captions/conten
 
 ## 2. Extract source-first and preserve scientific types
 
-Use the [data contract](data-contract.md) and existing V1/V2 routes. Distinguish numerical values from missing coverage slots. Retain original unit/denominator, sampling time, experimental unit, SD/SE/CI and all three n tiers. Cores, wells and pooled subsamples do not automatically supply analysed_n.
+Use the [data contract](data-contract.md) and existing V1/V2 routes. For new deliveries, declare protocol.coverage from the research targets and actual groups/timepoints before transcribing numerical values. Keep every declared combination as a canonical V1 observation, including null/status/reason for unavailable or unreported values; an external missing ledger or issue alone does not preserve export coverage. Use canonical error_type and central_statistic/central_statistic_type keys, never substitute custom aliases. Distinguish numerical values from missing coverage slots. Retain original unit/denominator, sampling time, experimental unit, SD/SE/CI and all three n tiers. Cores, wells and pooled subsamples do not automatically supply analysed_n.
 
 For DOCX, use a direct body paragraph or physical-cell ref. Physical cell index is not a merged visual column. Preserve partial reading and unsupported story parts; a table caption in one cell cannot authenticate the meaning of another cell's number without separate evidence. Undeclared parentheses or central-statistic identity stays unknown.
 
@@ -31,6 +31,7 @@ Each fresh-context extraction worker reads its own sources/target only, then sea
 
 ```sh
 python3 skills/ecology-meta-extraction/scripts/extraction.py validate /results/paper/extraction.json --check-files
+python3 skills/ecology-meta-extraction/scripts/delivery_check.py /results/paper/extraction.json --out /results/delivery-check
 python3 skills/ecology-meta-extraction/scripts/extraction.py audit-evidence /results/paper/extraction.json --out /results/audit
 python3 skills/ecology-meta-extraction/scripts/review_summary.py /results/paper/extraction.json --out /results/review
 ```
@@ -39,7 +40,11 @@ If an existing digitization is relevant, explicitly add `--figure /results/figur
 
 The view checks registered source byte hashes, not their scientific interpretation. It lists figures separately with `linkage_status=not_assessed`; matching observation IDs or list positions do not establish study/group/timepoint association. For an actual explicit connection, use the existing [review bundle](review-bundle.md) linkage, not this display view.
 
+Before sealing, inspect delivery-check.json/coverage.csv alongside observations.csv and review.csv: all declared targets, including missing combinations, must remain present with the same identifiers and target labels. Resolve contract findings from own sources, retaining earlier attempts. Unknown error identities remain valid unknowns; do not fill them to reduce question counts.
+
 Default handoff:
+
+- `coverage.csv` from delivery_check: one row per declared target, including missing author statistics; `target_outcome` is the requested label, not an author-reported value. Keep the canonical extraction and its protocol.coverage with all other views.
 
 - `review.md`: numerical coverage and grouped review questions, plus open issues and pending protocol decisions.
 - `review.csv`: one row per V1 group/outcome/timepoint with original values, states, error identity and n counting scope. Numeric records and coverage-only rows remain distinguishable.

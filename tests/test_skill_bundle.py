@@ -111,6 +111,15 @@ class SkillBundleTests(unittest.TestCase):
             shutil.copyfile(ROOT / name, root / name)
         return root
 
+    def test_delivery_checker_is_an_explicit_portable_resource(self):
+        import ast
+        tree = ast.parse(BUILDER.read_text(encoding='utf-8'))
+        resources = next(ast.literal_eval(node.value) for node in tree.body
+                         if isinstance(node, ast.Assign)
+                         and any(isinstance(target, ast.Name) and target.id == 'SKILL_RESOURCES'
+                                 for target in node.targets))
+        self.assertIn('scripts/delivery_check.py', resources)
+
     def test_new_search_resources_are_delivered_and_linked(self):
         out = self.build(self.base / 'search-bundle')
         missing = [name.as_posix() for name in SEARCH_ADDITIONS if not (out / name).is_file()]
@@ -123,14 +132,15 @@ class SkillBundleTests(unittest.TestCase):
         originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
                      for p in (ROOT / SKILL).rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(len(originals), 55)
-        self.assertEqual(sum(p.endswith('.py') for p in originals), 40)
+        self.assertEqual(len(originals), 56)
+        self.assertEqual(sum(p.endswith('.py') for p in originals), 41)
         originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
         for name in OPERATIONAL_REFERENCES:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
+        self.assertEqual(len(actual), 87)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -139,6 +149,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
+        self.assertEqual(len(expected), 86)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
@@ -267,6 +278,21 @@ class SkillBundleTests(unittest.TestCase):
         summary = json.loads((self.base / 'review-view/summary.json').read_text())
         self.assertEqual(summary['counts']['reported_mean_records'], 1)
         self.assertFalse(summary['analysis_ready'])
+        from test_extraction import missing
+        observation = data['observations'][0]
+        observation['fields']['error_type'] = missing('unclear')
+        data['protocol']['coverage'] = [dict(
+            {key: observation[key] for key in ('observation_id', 'study_id', 'group_id', 'timepoint_id')},
+            target_outcome='Explicit synthetic target')]
+        write_json(draft, data)
+        checked = self.command(moved / SKILL / 'scripts/delivery_check.py', draft,
+                               '--out', self.base / 'delivery-check', isolated=False)
+        self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+        report = json.loads((self.base / 'delivery-check/delivery-check.json').read_text())
+        self.assertTrue(report['contract_pass'])
+        self.assertEqual(report['counts']['declared_targets'], 1)
+        self.assertFalse(report['analysis_ready'])
+        self.assertFalse(report['human_reviewed'])
 
     def test_symlink_sources_and_resource_directories_leave_no_output(self):
         root = self.source_copy()
@@ -309,7 +335,7 @@ class SkillBundleTests(unittest.TestCase):
         out = self.build(self.base / 'bundle', root=root)
         self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
                              for data in payload(out).values()))
-        self.assertEqual(len(payload(out)), 60 + len(SEARCH_ADDITIONS) + len(LOCAL_ADDITIONS))
+        self.assertEqual(len(payload(out)), 61 + len(SEARCH_ADDITIONS) + len(LOCAL_ADDITIONS))
 
     def test_moved_bundle_pdf_helper_is_stdlib_only_and_uses_frozen_absence(self):
         built=self.build(self.base/'pdf-bundle');moved=self.base/'moved-pdf';shutil.move(str(built),moved)
@@ -378,7 +404,7 @@ class SkillBundleTests(unittest.TestCase):
                             if p['path'].startswith(SKILL.as_posix() + '/')
                             and Path(p['path']).suffix in ('.py', '.md', '.json')]
         self.assertEqual(runtime['skill']['module_pins'], runtime_expected)
-        self.assertEqual(len(runtime_expected), 54)
+        self.assertEqual(len(runtime_expected), 55)
         profile_check = self.cwd / 'check-profile.py'
         profile_check.write_text(
             'import json, pathlib, sys\n'

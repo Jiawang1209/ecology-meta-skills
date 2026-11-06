@@ -13,10 +13,10 @@ Keep outcome identity evidence narrowly attached to source definitions/row label
 ## Batches / acceptance
 
 - [x] Verify clean af5b36f; isolated ignored worktree codex/field-delivery-contract.
-- [ ] Tests first for delivery preflight: aliases, unknowns, zero, exact coverage, lost rows, malformed/duplicate scopes, source tamper, no replacement, CLI exit/status and existing V1 exports.
-- [ ] Implement bounded standard-library delivery_check.py and focused instruction examples. Preserve all three n tiers, author/raw/graph types and previous group-context constraints.
-- [ ] Preserve exact af5byteclosure as finite inert legacy cohort, refresh current pins after docs finalize, add script to explicit portable allowlist; unknown/mixed artifacts still rejected.
-- [ ] Focused tests, portable replay, independent code/skill review. Commit tested implementation locally; update README progress.
+- [x] Tests first for delivery preflight: aliases, unknowns, zero, exact coverage, lost rows, malformed/duplicate scopes, source tamper, no replacement, CLI exit/status and existing V1 exports.
+- [x] Implement bounded standard-library delivery_check.py and focused instruction examples. Preserve all three n tiers, author/raw/graph types and previous group-context constraints.
+- [x] Preserve exact af5byteclosure as finite inert legacy cohort, refresh current pins after docs finalize, add script to explicit portable allowlist; unknown/mixed artifacts still rejected.
+- [x] Focused tests, portable replay, independent code/skill review. Commit tested implementation locally; update README progress.
 - [ ] Fresh-extraction-006: two fork-none workers receive only own raw original copies/unchanged targets and current complete skill; no005data/oldpicks/Excel/error diagnoses. Require ordinary validation, literal audit, delivery preflight, export, summary, source-only semantic check. Preserve initial failed attempts and source-only revisions; seal before comparison.
 - [ ] Independent source review after both seals: targeted quote roles, standardfield names and misleadingquestion counts, all target/missing rows in V1/export/summary/coverage, author numbers, n/statistic identities, figures/context and prior two semantic fixes. Check exact source/output/tool receipts.
 - [ ] Record measured results and remaining limits, README and local commit; integrate locally. New data is AI source_checked, not human_reviewed or analysis-ready. No claim of general accuracy or controlled speed improvement.
