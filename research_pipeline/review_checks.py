@@ -45,7 +45,8 @@ def _finding(code, observation, field, severity, detail, evidence=None, **extra)
 
 
 def _claim_key(value):
-    return str(Decimal(str(value)).normalize()) if ex.finite_number(value) else canonical(value)
+    # Decimal equality is exact; normalize() can round through the ambient context.
+    return ('numeric',Decimal(str(value))) if ex.finite_number(value) else ('text',canonical(value))
 
 
 def _claims(path, data, manifest):

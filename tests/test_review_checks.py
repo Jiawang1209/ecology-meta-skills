@@ -165,3 +165,11 @@ class ReviewChecksTests(unittest.TestCase):
         p.write_text(json.dumps(claims))
         q=next(q for q in self.api().check_extraction(self.path,p)['findings'] if q['code']=='declared_claim_difference')
         self.assertEqual(q['original']['value'],210)
+
+    def test_large_integer_alternatives_compare_exactly_without_decimal_rounding(self):
+        a=10000000000000000000000000001;b=10000000000000000000000000002
+        self.data['observations'][0]['fields']['mean']=reported(a)
+        p,claims=self.claims()
+        claims['claims'][0]['value']=a;claims['claims'][1]['value']=b
+        p.write_text(json.dumps(claims))
+        self.assertIn('declared_claim_difference',{q['code'] for q in self.api().check_extraction(self.path,p)['findings']})

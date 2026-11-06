@@ -838,3 +838,7 @@ Independent reviewer retained actual probes: a valid review1.1 corrected-field a
 ## 2026-11-07 review-workspace P4
 
 Explicit complete-bundle allowlist adds only3review modules and1workflow reference; protected extraction inventory remains56files/41Python. New complete payload90pins/91files. No-site bundle13PASS including actual moved build/import/validate with no Git/external-program PATH; router/link12PASS; skill quick validator PASS. Initial expected missing-resource RED retained; guide command parser initially mistook -m for a filename, fixed by resolving the actual module .py and reran successfully. No external dependency or UI server added. Actual data stay outside Git. Scientific unknowns and external human-record scope documented. No push.
+
+## 2026-11-07 exact claim precision
+
+Independent followup found Decimal.normalize rounded distinct valid29digit integers under the default context, suppressing an alternative-value difference. Retained failing15th checker test, switched to exact Decimal equality without normalize, all15PASS no-site. The in-progress full suite was intentionally interrupted with actual exit130 and its partial log retained; a fresh full suite starts only after this final code change. Neither interrupted run nor old full1100 is counted as this release's full result. Ten-paper outputs will use the final exact comparison implementation.
