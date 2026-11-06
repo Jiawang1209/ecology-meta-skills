@@ -1,4 +1,4 @@
-> **2026-11-07 本轮进展：** 人工复核闭环和有范围约束的统计身份/来源冲突检查已实现，既有10篇流程回归通过；最终全量测试正在运行，尚不声明终验完成。见[本轮目标](GOAL.md)、[计划](docs/superpowers/plans/2026-11-07-review-workspace.md)和[验收记录](docs/validation/2026-11-07-review-workspace.md)。
+> **2026-11-07 本轮工程完成：** 人工复核闭环和有范围约束的统计身份/来源冲突检查已实现，既有10篇流程回归及独立审查通过；最终普通模式 **1137项全部通过，963.438秒**。见[本轮目标](GOAL.md)、[计划](docs/superpowers/plans/2026-11-07-review-workspace.md)和[验收记录](docs/validation/2026-11-07-review-workspace.md)。实际人工科学确认仍待完成。
 
 新增[复核表使用指南](research_pipeline/review-workflow.md)：
 
@@ -17,6 +17,8 @@ python3 -B -m research_pipeline.review_workspace validate /results/replies-001/r
 **10篇验证的含义：** 746条覆盖记录、51条作者均值、93条身份未定中心值、16条独立图估值及36个图中心空值均未改变。10次回读均明确标为AI：8次延期、2次未应用的更正建议，实际人工确认0。3528个细粒度条目包含大量重复上下文和转录检查，不是独立错误数量；尚未测量人工工时减少。[公开工程结果](benchmarks/review-workspace/latest-results.json)及[复现说明](benchmarks/review-workspace/README.md)不含论文原件或作者科学数值。
 
 本机交付在 `work/review-closure-20261107/results-v002/`：先读 `REVIEW_PRIORITY.md` 与 `README.md`，再查看各篇空白填写表。原数值、统计未知、缺失附件、来源冲突和科学判断继续保留，不自动生成可直接分析的数据集。
+
+最终来源核验：1059个受保护文件、56个旧提取skill文件、90个新包载荷pins、310个新结果文件及36个独立审查文件，未发现哈希不一致。专项无site检查16项/跳过1、直接复核13项/跳过1、账本7项和完整包13项通过；本轮未运行无site全量或远端CI。全部原稿、失败和重跑记录保留，仅本地提交，不推送。
 
 # ecology-meta-skills
 

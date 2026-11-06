@@ -279,5 +279,17 @@
   },
   "human_reviewed": false,
   "analysis_ready": false,
-  "limits": "Exposed regression over original canonical extractions; no fresh blind extraction, human reference, numerical recovery claim, elapsed-time speedup or token-cost estimate."
+  "limits": "Exposed regression over original canonical extractions; no fresh blind extraction, human reference, numerical recovery claim, elapsed-time speedup or token-cost estimate.",
+  "full_normal_regression": {
+    "process_exit_code": 0,
+    "tests": 1137,
+    "elapsed_seconds": 963.438,
+    "log_sha256": "6189129c334d5ac9e2c1a4bf28eb1610c9b9f08e5188ed54b433bcc6062937d2",
+    "source_manifest_sha256": "864b63831a6c07aed6b26751d733919848b909475dc49717f2f8bc6d5d372e83",
+    "python_source_count": 139,
+    "source_bytes_unchanged": true,
+    "no_site_scope": "Focused checker16/1skip, workspace13/1skip, ledger7 and portable13; no full no-site claim",
+    "interrupted_runs_not_counted": true
+  },
+  "final_verification_sha256": "7131b07b1a9363fff09cda6a68da29dda90c9191207541a14df424c167ea6521"
 }
