@@ -22,10 +22,11 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
-| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a、L0a/L0b、K0、L1a/L1b及L2a/L2b已完成工程验收；继续RIS导入、筛选审计及规模等批次 |
-| S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；API已由S1a补齐，RIS/检索skill注册仍待S1b |
-| S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/检索SKILL注册仍待S1b |
+| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a/S1b、L0a/L0b、K0、L1a/L1b及L2a/L2b已完成工程验收；继续文献登记、筛选审计及规模等批次 |
+| S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；S1a补齐API，S1b补齐RIS/独立skill入口 |
+| S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/独立skill入口已由S1b补齐 |
 | S1b | 有界RIS导入、独立检索skill入口与完整交付 | 工程验收通过：普通919项全通过；无site919项中873通过/46可选Pillow跳过；独立试用/来源核对、74文件完整包外移38条CLI及最终SPEC/独立QUALITY通过；本地提交/集成见验收收据 |
+| S2a | 文献登记与非破坏重复提示 | 工程验收通过：两模式各176项/0失败错误跳过，六来源38条/迁根/确定性及独立合成1000条CLI通过，最终SPEC/独立QUALITY通过；本地提交/快进以验收收据为准，筛选/交付留给S2b/c |
 | 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/ZIP、本地候选和规模处理 | L0a/L0b、L1a/L1b及L2a/L2b工程验收通过；继续文献导入、筛选审计和千篇调度 |
 | K0 | 完整历史运行时/归档/创建者兼容登记 | 已验收：706全量、独立双审与四条实际迁根通过；尚未增加PDF读取器 |
 | L1a | 本地正文/附件 PDF 的物理页与行读取、工具身份和预算绑定 | 工程验收通过：750普通全量/750无site全量（46可选Pillow skip）、新版实际迁根及独立SPEC/QUALITY PASS；见验收记录 |
@@ -139,7 +140,7 @@ python3 tools/build_skill_bundle.py --out work/release-demo
 依赖：Python 3.9+；大部分工具使用标准库。图像处理需要可选 Pillow，PDF 阅读/渲染需要系统可用的 Poppler。
 原子防覆盖发布支持 macOS/Linux。构建不联网、不安装依赖，也不自动上传 GitHub Release。
 
-## 科研检索：当前先提供离线记录核心（S0）
+## 科研检索：协议与离线记录（S0，已接入检索 skill）
 
 S0 可以冻结研究问题、概念/同义词、原样检索式、数据库/平台、限制及理由、日期角色和资源预算，
 导入固定八列的规范 CSV，保留原始协议/CSV、每条 occurrence 和物理行位置，生成带 SHA/大小清单的可移动数据包。
@@ -165,7 +166,7 @@ python3 skills/ecology-literature-search/scripts/search_records.py validate work
 CSV 列为 `record_id,title,doi,year,authors,journal,abstract,url`，不声称兼容任意 WoS/Scopus 导出。
 当前硬限额为 CSV 16 MiB/10000 条/每字段 1 Mi 字符，并遵守冻结协议的更低限额；超限清晰报错。
 输出目录必须新建，重复试跑请换目录；选择实际路径，拒绝软链路径。
-这是仓库内实验 CLI，**尚未注册独立检索 SKILL.md，也未纳入 A 的可移动发布包**；真实 API 由 S1a 提供，RIS、筛选和规模调度分批继续。
+CSV 记录核心已由 S1b 纳入[独立检索 skill](skills/ecology-literature-search/SKILL.md)和[完整可移动包](#完整可移动发布包)；Europe PMC 查询见 S1a，RIS 导入见[RIS 指南](skills/ecology-literature-search/references/ris-import.md)。新 S2a 登记模块仍在仓库内开发，筛选和规模调度按后续批次推进。
 详见[S0 验收](docs/validation/2026-11-05-search-records.md)。
 
 ### 有界 Europe PMC 查询（S1a）
@@ -185,6 +186,42 @@ HTTP/结构失败与预算截断分开；search退出0表示有效exhausted/boun
 白名单响应头只保留最多4096字符前缀并标明截断，参数台账32MiB；过长查询/游标不静默裁切。
 衍生JSON writer/replay同限，超出当前表示上限保留原件及incomplete诊断，不返回成功receipt。
 这种transport exhausted不等于科学检索完整，也不代表已取得正文/附件。见[S1a验收](docs/validation/2026-11-05-epmc-search.md)。
+
+### 多批次文献登记与重复候选（S2a，仓库实验 CLI）
+
+将已封存的 CSV、RIS 或 Europe PMC 记录包汇总为一份文献登记包，保留每次导入事件、每条原始记录、定位信息和完整输入副本。
+重复候选按已有 DOI 规范化、标题、明确命名空间下的源 ID 或相同留存输入分别分组；不会自动删除记录、合并研究或判断纳入资格。
+无 DOI、重复字段、失败和截断状态仍保留。`whole_input_complete` 仅指留存输入字节完整，不代表检索全面或请求成功。
+
+沿用前面的 `work/search-demo/capture`，将下面内容保存为 `work/registry-input.json`，把 `CAPTURE_SHA256` 换成 `import-csv` 返回的实际 `sha256`：
+
+```json
+{
+  "schema_version": "screening-registry-input/1",
+  "parent": null,
+  "captures": [{
+    "adapter": "csv",
+    "directory": "search-demo/capture",
+    "receipt_sha256": "CAPTURE_SHA256",
+    "source_namespace": "my-export-catalog"
+  }]
+}
+```
+
+`directory` 相对这个 JSON 所在目录解析。来自同一导出库且源 ID 含义一致时才复用同一命名空间；不确定时填 `null`，关闭该类手工源 ID 提示，其他候选规则仍可用。
+
+```bash
+python3 skills/ecology-literature-search/scripts/screening_registry.py build \
+  --input work/registry-input.json --out work/registry-demo
+python3 skills/ecology-literature-search/scripts/screening_registry.py validate \
+  work/registry-demo --expected-sha256 REGISTRY_RECEIPT_SHA256
+```
+
+第二条的 `REGISTRY_RECEIPT_SHA256` 使用第一条返回的实际 `sha256`。输出目录必须不存在；输出含 `registry.json`、`candidates.json`、`receipt.json` 和 `captures/`。
+整体移动数据包后，可用当前仓库代码在新路径离线核验。输入和命名空间不变时，重复建库的输出字节一致；输入文件、原包和旧版本不会被改写。
+普通和无 site-packages 模式各176项测试通过；实际六来源包保留38条 occurrence，独立1000条合成书目也完成建库与锚定校验。
+这些是书目工程验证，千篇 PDF 提取队列、筛选决定和人工科学评价仍分批开发。
+新模块暂未纳入74文件完整交付包或检索 skill 自动路由，计划由 S2c 集成。见[S2a 验证记录](docs/validation/2026-11-06-screening-registry.md)。
 
 ## 先提取、再复核，可以跨论文并行
 
