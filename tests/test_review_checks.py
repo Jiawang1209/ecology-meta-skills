@@ -153,3 +153,15 @@ class ReviewChecksTests(unittest.TestCase):
         second['fields']['mean'] = reported(999)
         self.data['observations'].append(second)
         self.assertNotIn('declared_claim_difference', {x['code'] for x in self.run_check()['findings']})
+
+    def test_ci_only_identity_question_preserves_triggering_endpoint_evidence(self):
+        f=self.data['observations'][0]['fields']
+        f.update(se=missing(),ci_lower=reported(190),ci_upper=reported(230),error_type=missing('unclear'))
+        q=next(q for q in self.run_check()['findings'] if q['code']=='error_identity')
+        self.assertTrue(q['evidence'])
+
+    def test_single_alternative_is_compared_with_existing_original_field(self):
+        p,claims=self.claims();claims['claims']=claims['claims'][1:]
+        p.write_text(json.dumps(claims))
+        q=next(q for q in self.api().check_extraction(self.path,p)['findings'] if q['code']=='declared_claim_difference')
+        self.assertEqual(q['original']['value'],210)

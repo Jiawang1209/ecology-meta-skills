@@ -172,6 +172,11 @@ def _ledger_questions(path):
                                            role=candidate['role']),evidence=copy.deepcopy(candidate['evidence']),
                               current_decision_id=state['decision_id'],current_state=state['state'],
                               detail='Existing candidate '+key+'; field and mapping decisions remain separate. Unknown roles are not inferred.'))
+        if data['review_version']=='1.1' and subject==data['inputs']['correction']['new_claim']['subject']:
+            import review_corrections
+            questions[-1]['cross_version_ref']=review_corrections.old_ref(data['inputs']['correction'])
+            questions[-1]['context']['correction_old_decision']=questions[-1]['cross_version_ref']
+            questions[-1]['context']['correction_new_candidate']=review_corrections.new_ref(data)
     return questions,replay
 
 
@@ -210,6 +215,8 @@ def _apply_ledger(stage,report,decisions):
         if event['confirmation']['kind']=='researcher_record':
             event['confirmation']['path']=str(stage/event['confirmation']['path'])
         if decision['proposal'] is not None: event['proposal']=decision['proposal']
+        if decision['action']=='accept' and 'cross_version_ref' in q:
+            event['supersedes_decision_ref']=q['cross_version_ref']
         current=ledger.record_decision(current,event,stage/'ledger-steps'/str(i+1))
     (stage/'ledger-final').mkdir();ledger.copy_review_snapshot(current,stage/'ledger-final')
     if (stage/'ledger-steps').exists(): shutil.rmtree(stage/'ledger-steps')
@@ -231,6 +238,8 @@ def _validate_ledger_result(base,report,decisions):
                           ('supersedes_decision_id',q['current_decision_id'])]:
             require(event[key]==value,'Final ledger event differs from answer: '+key)
         require(event.get('proposal')==decision['proposal'],'Final correction proposal differs')
+        if decision['action']=='accept' and 'cross_version_ref' in q:
+            require(event.get('supersedes_decision_ref')==q['cross_version_ref'],'Final cross-version correction ref differs')
         confirmation=decision['confirmation']
         if confirmation['kind']=='agent_source_check':
             require(event['confirmation']==confirmation,'Final AI confirmation differs')

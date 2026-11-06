@@ -93,10 +93,13 @@ def _claims(path, data, manifest):
         grouped.setdefault((claim['observation_id'],claim['field']), []).append(copy.deepcopy(claim))
     findings = []
     for (oid, field), alternatives in grouped.items():
-        if len({_claim_key(c['value']) for c in alternatives}) > 1:
+        original=observations[oid]['fields'][field]
+        values={_claim_key(c['value']) for c in alternatives}
+        if known(original): values.add(_claim_key(original['value']))
+        if len(values) > 1:
             findings.append(_finding('declared_claim_difference', observations[oid], field, 'high',
                                      'Different alternative values under an explicitly declared identical scope; resolve against originals.',
-                                     evidence=[ev for c in alternatives for ev in c['evidence']],
+                                     evidence=original.get('evidence',[]) + [ev for c in alternatives for ev in c['evidence']],
                                      alternatives=alternatives, semantic_scope='declared_not_certified'))
     return findings, checks
 
@@ -125,7 +128,7 @@ def check_extraction(extraction_path, claims_path=None, figures=()):
         if any(numeric(f.get(k)) for k in ('sd','se','error_value','ci_lower','ci_upper')) and not known(f.get('error_type')):
             findings.append(_finding('error_identity',obs,'error_type','high',
                                      'Check local dispersion identity separately; no SD/SE/CI conversion or inheritance.',
-                                     evidence=[ev for k in ('sd','se','error_value','error_type') for ev in f.get(k,{}).get('evidence',[])]))
+                                     evidence=[ev for k in ('sd','se','error_value','error_type','ci_lower','ci_upper','ci_level') for ev in f.get(k,{}).get('evidence',[])]))
         for key, field in f.items():
             if field['status'] == 'conflicting':
                 findings.append(_finding('source_conflict',obs,key,'high',field['reason']))

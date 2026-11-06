@@ -119,3 +119,17 @@ class ReviewLedgerFormTests(unittest.TestCase):
         self.assertRaises(ValueError,self.api.import_answers,self.workspace,answers,self.root/'bad')
         self.assertFalse((self.root/'bad').exists())
         self.assertEqual(self.ledger.read_bytes(),before)
+
+    def test_v11_proposed_correction_accepts_with_pinned_cross_version_ref(self):
+        from test_review_corrections import CorrectionTests
+        fixture=CorrectionTests('test_numeric_revision_full_lifecycle_export_and_old_bytes')
+        fixture.setUp();self.addCleanup(fixture.doCleanups)
+        fixture.review=fixture.init();fixture.propose()
+        self.root=fixture.root;self.ledger=fixture.review
+        self.form();answers,_,_=self.answers(('mean','mapping'))
+        result=self.api.import_answers(self.workspace,answers,self.root/'csv-corrected')
+        product=datasets.materialize_reviewed(result.parent/'ledger-final/review.json',self.root/'csv-product')
+        applied=next(r for r in fixture.fields(product) if r['status']=='applied')
+        self.assertEqual(applied['applied_value'],12)
+        self.assertTrue(applied['correction']['supersedes_decision_ref'])
+        self.assertFalse(applied['human_confirmed'])
