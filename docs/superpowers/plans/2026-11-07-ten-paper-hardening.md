@@ -13,7 +13,7 @@ User authorized automatic retrieval of ten new papers and completion of existing
 
 ## Batches
 
-- [ ] Acquire/verify candidates with traceable searches/download failures; freeze10case manifest and A/Bassignment.
+- [x] Acquire/verify candidates with traceable searches/download failures; freeze10case manifest and A/Bassignment.
 - [ ] Capture tested current bundle and clean baseline; run5A cases, seal each source-first attempt and independently review raw-source evidence.
 - [ ] Turn demonstrated failures into regression cases; minimal existing-function fixes with RED/GREEN tests, preserve exact old runtime compatibility if skill bytes change; repeat affected A cases from raw source in new contexts as needed. No success by oldJSON replay alone.
 - [ ] Test/independently review changes and locally commitAfixes; lock complete tool bundle before5Bsource-first cases. No Banswers in implementation contexts before lock.

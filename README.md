@@ -1,6 +1,11 @@
 # ecology-meta-skills
 
-## 当前阶段：三项交付修复及两篇原文重跑已完成
+## 当前阶段：10篇新论文的分批稳定性试测
+
+已自动取得并核验10篇新论文的原始PDF，登记32个实际科学文件及附件访问缺口；按材料/设计类型分成5篇开发试测、5篇独立验收，选定后不因提取失败换样。案例及来源SHA见[试测清单](benchmarks/ten-paper-reliability/cases.json)，流程见[复现实验说明](benchmarks/ten-paper-reliability/README.md)和[计划](docs/superpowers/plans/2026-11-07-ten-paper-hardening.md)。当前开始开发组原文提取，尚未宣称10篇已完成或科学准确率已验证。结果为独立AI来源复核，人工基准仍待研究者确认。
+
+### 上一轮：三项交付修复及两篇原文重跑已完成
+
 
 按[本轮计划](docs/superpowers/plans/2026-11-06-field-delivery-contract.md)，补强引文归属、标准字段和完整缺失覆盖，并用两个全新上下文agent从原文重提取006，封存后独立对比005。新稿62个有来源支持的指标身份字段/68处身份引文未发现方法引用挂错字段；76条记录均使用标准error_type，Du原20条已知SE误报消失；Du28/Chen48行全部进入主记录、自动coverage.csv、导出和review，8个SOC/TN及6个DON缺失组合保留。
 

@@ -1,0 +1,394 @@
+{
+  "purpose": "Purposeful OA engineering corpus, not systematic review or approved scientific eligibility. No numerical answers used in enrollment.",
+  "frozen_at_utc": "2026-11-06T16:31:55.269268+00:00",
+  "enrollment_sha256": "f1f63e802d05339db380963b3a3a9774b9b09f09f0e8a9025b5915a9e5cad33e",
+  "base_commit": "80b56d15de641f85cfaff892ba66cbf021058333",
+  "outcomes": [
+    "SOC",
+    "TN",
+    "MBC",
+    "DON",
+    "BG",
+    "NAG",
+    "LAP",
+    "AP_phosphatase_activity"
+  ],
+  "graph_render_dpi": 300,
+  "human_reference_status": "pending; independent AI source checks only",
+  "cases": [
+    {
+      "case_id": "A01",
+      "batch": "A",
+      "doi": "10.1371/journal.pone.0223026",
+      "title": "The responses of extracellular enzyme activities and microbial community composition under nitrogen addition in an upland soil",
+      "year": 2019,
+      "article_url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0223026",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 1574497,
+          "sha256": "e8e6d9582d51060f48d59e209db9bceafbce2eb5710b22e47984c374b765d2bb"
+        },
+        {
+          "filename": "s001.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 15404,
+          "sha256": "b23b452759a2503175c9e57b892caa954e5c7bd0711c8ca929a8d1e75d2d3062"
+        },
+        {
+          "filename": "s002.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 12907,
+          "sha256": "9ee3151151d3661d073d9af05d14445cfc5cd045350e4cdefaa5ed4f22bee755"
+        },
+        {
+          "filename": "s003.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 15536,
+          "sha256": "ae83d544c7cfe792b8f19fcc4e08fe31288198f0a1806c4b9f52be47b682bb0f"
+        },
+        {
+          "filename": "s004.jpg",
+          "role": "supplement",
+          "format": "jpg",
+          "bytes": 333323,
+          "sha256": "ce446f2e3877265ad38bd025d037b1d3855df3c1bb16f47449bd39b35c463aa6"
+        },
+        {
+          "filename": "s005.jpg",
+          "role": "supplement",
+          "format": "jpg",
+          "bytes": 248140,
+          "sha256": "df2b0f986c490458f12597648c55daeeb5483437ca36adb2766e2d7bc298a061"
+        },
+        {
+          "filename": "s006.xlsx",
+          "role": "supplement",
+          "format": "xlsx",
+          "bytes": 23525,
+          "sha256": "19391c8c8fd25f82fb17e4d973535f2466b8f71850d5f309f2a7cc9d227899e1"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "3b35caea2565f41247b844c8ea265771f292ca0e92d57ce73023ddf46697af5c"
+    },
+    {
+      "case_id": "A02",
+      "batch": "A",
+      "doi": "10.1371/journal.pone.0061188",
+      "title": "Interactive Effects of Nitrogen and Phosphorus on Soil Microbial Communities in a Tropical Forest",
+      "year": 2013,
+      "article_url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0061188",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 575661,
+          "sha256": "5b7b794009a88417fbf08a97c41c6cd5e05d5439fb36ecda82a1bbb6e0f40338"
+        },
+        {
+          "filename": "s001.doc",
+          "role": "supplement",
+          "format": "doc",
+          "bytes": 79360,
+          "sha256": "b9c1be316fb3ceb537952719c07cf923da71f81cc2e4388fea5ea3754491a194"
+        },
+        {
+          "filename": "s002.doc",
+          "role": "supplement",
+          "format": "doc",
+          "bytes": 92672,
+          "sha256": "5a630358f8562dbd2e6c65163b9996e2e0e24762dd6877b041dd12ec73dad570"
+        },
+        {
+          "filename": "s003.doc",
+          "role": "supplement",
+          "format": "doc",
+          "bytes": 24064,
+          "sha256": "1deb3068d1b8700cddf94bac7b3f20687bc3f78211df3ad635038a37e79ffc8f"
+        },
+        {
+          "filename": "s004.doc",
+          "role": "supplement",
+          "format": "doc",
+          "bytes": 24064,
+          "sha256": "580b961e2ddff434285c97396712338862c4833bbe04532f9b6ddb2ae9ea7489"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "68ddea5eee9e27adbab483425fba26a98192f48849f7051dfdfdbb895cb26d51"
+    },
+    {
+      "case_id": "A03",
+      "batch": "A",
+      "doi": "10.1371/journal.pone.0204661",
+      "title": "Simulated nitrogen deposition significantly reduces soil respiration in an evergreen broadleaf forest in western China",
+      "year": 2018,
+      "article_url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0204661",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 6477835,
+          "sha256": "fe1b796c03032b01a161b643e43926f04bdd2897844bc5c5cd6ed6c1d039e49c"
+        },
+        {
+          "filename": "s001.pdf",
+          "role": "supplement",
+          "format": "pdf",
+          "bytes": 9669,
+          "sha256": "c72d5a8da02c44e30e08adf3b7b84cc5c07503603cf6bd70471067cb3b37171e"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "29c962421b7b42c765891cb02f6d87b78f330299077a505f8f9e0b9522cd1ffd"
+    },
+    {
+      "case_id": "A04",
+      "batch": "A",
+      "doi": "10.3389/fpls.2022.829381",
+      "title": "Differentiate Responses of Soil Microbial Community and Enzyme Activities to Nitrogen and Phosphorus Addition Rates in an Alpine Meadow",
+      "year": "2022",
+      "article_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2022.829381/full",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 4135897,
+          "sha256": "46c2be26b52e845453cf65590a81fae93b2c14097861c4be7cea58ea163d71ea"
+        }
+      ],
+      "known_material_gaps": [
+        {
+          "filename": "Image_1.jpeg",
+          "format": "JPEG_declared",
+          "status": "unresolved_download_url",
+          "association": "Article JATS supplementary media filename, publisher HTML agrees",
+          "unknown": "No guessed CDN URLs"
+        },
+        {
+          "filename": "Image_2.jpeg",
+          "format": "JPEG_declared",
+          "status": "unresolved_download_url",
+          "association": "Article JATS supplementary media filename, publisher HTML agrees",
+          "unknown": "No guessed CDN URLs"
+        },
+        {
+          "filename": "Image_3.jpeg",
+          "format": "JPEG_declared",
+          "status": "unresolved_download_url",
+          "association": "Article JATS supplementary media filename, publisher HTML agrees",
+          "unknown": "No guessed CDN URLs"
+        }
+      ],
+      "target_sha256": "269f729dadf7502ac67086c6c6ed774043a37f7fd3c2335c544cdbbacccaa726"
+    },
+    {
+      "case_id": "A05",
+      "batch": "A",
+      "doi": "10.1038/s41598-025-87327-7",
+      "title": "Nitrogen addition restricts key soil ecological enzymes and nutrients by reducing microbial abundance and diversity",
+      "year": "2025",
+      "article_url": "https://www.nature.com/articles/s41598-025-87327-7",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 4052387,
+          "sha256": "987b8511b720d6efa688c3d38110b58d369ca94c03018828b874c026f2efd89f"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "fa2273ba0f64ecf203fd4237433215e0e2bb204424c2b814e7f99fd6e52f5839"
+    },
+    {
+      "case_id": "B01",
+      "batch": "B",
+      "doi": "10.1371/journal.pone.0242643",
+      "title": "Soil microbial community responses to short-term nitrogen addition in China’s Horqin Sandy Land",
+      "year": 2021,
+      "article_url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0242643",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 1866803,
+          "sha256": "ce63bdf51b7ee0ea7b5b880d21afabd166fba3cd87f28632701f4c61cf5b7abb"
+        },
+        {
+          "filename": "s001.tif",
+          "role": "supplement",
+          "format": "tif",
+          "bytes": 2402916,
+          "sha256": "7b6fd36edc78ad3a79f590c0e1e0140dfbaaaa11505135cdec24ffa2a45d96ce"
+        },
+        {
+          "filename": "s002.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 21458,
+          "sha256": "32dbc2e8da46de277f9513b9d6c3fa69478dce0487e3d47b1bc1e6bcd1eb8fc4"
+        },
+        {
+          "filename": "s003.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 21241,
+          "sha256": "f2916c175d68da742557265c3fdf8747c8112d196fdf9e86244a5c05bf4cb8d9"
+        },
+        {
+          "filename": "s004.xlsx",
+          "role": "supplement",
+          "format": "xlsx",
+          "bytes": 20669,
+          "sha256": "8cd1107966a835731a3353c1cf208ae10509b60d82fb988b034fc2cdda3ce431"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "308b1f9dd393cfacdc619a84f61b7ed66082e585c92cdc77278dd2685727f8d0"
+    },
+    {
+      "case_id": "B02",
+      "batch": "B",
+      "doi": "10.1371/journal.pone.0153415",
+      "title": "Seasonality, Rather than Nutrient Addition or Vegetation Types, Influenced Short-Term Temperature Sensitivity of Soil Organic Carbon Decomposition",
+      "year": 2016,
+      "article_url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0153415",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 751390,
+          "sha256": "cb11a3f69a01c5c878311dcac6d55d9772005122ad044c6f85b403ddcdf0603a"
+        },
+        {
+          "filename": "s001.xlsx",
+          "role": "supplement",
+          "format": "xlsx",
+          "bytes": 18396428,
+          "sha256": "15e828c1b7bfea5d7cf87c4b9fed2570a3a8e41a5acbfb526a0af27c90fbb705"
+        },
+        {
+          "filename": "s002.xlsx",
+          "role": "supplement",
+          "format": "xlsx",
+          "bytes": 9609,
+          "sha256": "47fe623bca88833d432df89610a45553de562b0580b8729cce4c7ebcf4949450"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "c316bd90768d1f7177ef3d7b9abcff21a8ec248286e85314cc5241f03270be0e"
+    },
+    {
+      "case_id": "B03",
+      "batch": "B",
+      "doi": "10.1371/journal.pone.0191403",
+      "title": "Effects of short-term warming and nitrogen addition on the quantity and quality of dissolved organic matter in a subtropical Cunninghamia lanceolata plantation",
+      "year": 2018,
+      "article_url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0191403",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 6635467,
+          "sha256": "f467aa5f6e6325eb5ebd23014bbf6fb2f5cc8368af594f0bce1a22c7f91934c0"
+        },
+        {
+          "filename": "s001.tif",
+          "role": "supplement",
+          "format": "tif",
+          "bytes": 1105004,
+          "sha256": "77d2ce05129b47108374a71c923b5f34656832d07e09f9565d4a0c42a83aceaf"
+        },
+        {
+          "filename": "s002.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 14390,
+          "sha256": "00aea8e98d41fb3dd15e4dc0b4f1285aa6cfcd9fd877a5390cd8f3d493d15d47"
+        },
+        {
+          "filename": "s003.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 14081,
+          "sha256": "45a69a2cacca776126eb02aeee581ea975033ea2437b25c82556fe4bdd3200df"
+        },
+        {
+          "filename": "s004.docx",
+          "role": "supplement",
+          "format": "docx",
+          "bytes": 16783,
+          "sha256": "f86d0b4f0efc737daf0560b29635fd3abde39c7440d2d7c2c47e3fde46802b97"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "019094bb4739773a7c773f3c1f0f0d1d1e002c4377fbb394781d7173c35c4098"
+    },
+    {
+      "case_id": "B04",
+      "batch": "B",
+      "doi": "10.3389/fenvs.2023.1298027",
+      "title": "Soil extracellular enzyme activity reflects the change of nitrogen to phosphorus limitation of microorganisms during vegetation restoration in semi-arid sandy land of northern China",
+      "year": "2023",
+      "article_url": "https://www.frontiersin.org/journals/environmental-science/articles/10.3389/fenvs.2023.1298027/full",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 2224999,
+          "sha256": "0b56416eb385e2996ed6dc2ce6a4fde8210185918c4f6d77e9aa3ef79348ea2a"
+        }
+      ],
+      "known_material_gaps": [
+        {
+          "filename": "DataSheet1.docx",
+          "format": "DOCX_declared",
+          "status": "unresolved_download_url",
+          "association": "Publisher article supplementary-material xlink filename; no public absolute download link in captured HTML",
+          "unknown": "Content not obtained; no format/content inference beyond publisher MIME declaration"
+        }
+      ],
+      "target_sha256": "39599c269937d510dce5a96b2b4ae5748b6dc2e1af85a6a4c4ecc63a879c1050"
+    },
+    {
+      "case_id": "B05",
+      "batch": "B",
+      "doi": "10.1038/s41598-020-68163-3",
+      "title": "Soil labile organic carbon fractions and soil enzyme activities after 10 years of continuous fertilization and wheat residue incorporation",
+      "year": "2020",
+      "article_url": "https://www.nature.com/articles/s41598-020-68163-3",
+      "source_pins": [
+        {
+          "filename": "article.pdf",
+          "role": "pdf",
+          "format": "pdf",
+          "bytes": 1103963,
+          "sha256": "67655f6aa2cce64221c876d1d6a3941c7ec116fdb19af64eba2f0960fad38420"
+        },
+        {
+          "filename": "publisher-supplement.pdf",
+          "role": "supplement",
+          "format": "PDF",
+          "bytes": 834360,
+          "sha256": "c7f409a8261cb2c5faf1cd8142974232223403392468894ed7ef051adb323fac"
+        }
+      ],
+      "known_material_gaps": [],
+      "target_sha256": "6e2db0a0656387777913af055f671399938ca16d437234750869b094d68ae1bf"
+    }
+  ]
+}
