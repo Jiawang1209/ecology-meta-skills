@@ -1,5 +1,10 @@
 # ecology-meta-skills
 
+## 本轮终点调整（2026-11-06，用户最新要求）
+
+完成 S2b 和 S2c 的实现、测试、独立审查、本地提交及集成后暂停。Q0–Q2、B/C、D/F 保留在路线图，暂停期间不自动继续。用户将在阶段结束后提供真实数据，无需现在提供。旧批次记录中的“全路线继续”属于历史安排，以本节为准。S2b 采用显式报告归组、供给筛选决定、冲突提示和可追溯计数；延后任意多代自动裁决与跨模块共享预算改造，复用已验收公开接口并说明各阶段限额。真实科学准确率仍待真实材料与人工参考检验。
+
+
 主要场景包括**本地已经下载好的论文和附件**：本地输入不要求先在线搜索或具备下载历史。
 在线检索用于发现文献和登记待补材料，用户补齐文件后进入同一本地处理路径。
 
@@ -27,6 +32,7 @@ GitHub Description：
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/独立skill入口已由S1b补齐 |
 | S1b | 有界RIS导入、独立检索skill入口与完整交付 | 工程验收通过：普通919项全通过；无site919项中873通过/46可选Pillow跳过；独立试用/来源核对、74文件完整包外移38条CLI及最终SPEC/独立QUALITY通过；本地提交/集成见验收收据 |
 | S2a | 文献登记与非破坏重复提示 | 工程验收通过：两模式各176项/0失败错误跳过，六来源38条/迁根/确定性及独立合成1000条CLI通过，最终SPEC/独立QUALITY通过；本地提交/快进以验收收据为准，筛选/交付留给S2b/c |
+| S2b | 显式报告归属、筛选决定与阶段计数 | 修改前469文件/4条CLI基线和独立G0检查通过；正在冻结参与者、冲突裁决、证据与计数规则，尚未实现新筛选接口；见[S2b计划](docs/superpowers/plans/2026-11-06-screening-decisions.md) |
 | 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/ZIP、本地候选和规模处理 | L0a/L0b、L1a/L1b及L2a/L2b工程验收通过；继续文献导入、筛选审计和千篇调度 |
 | K0 | 完整历史运行时/归档/创建者兼容登记 | 已验收：706全量、独立双审与四条实际迁根通过；尚未增加PDF读取器 |
 | L1a | 本地正文/附件 PDF 的物理页与行读取、工具身份和预算绑定 | 工程验收通过：750普通全量/750无site全量（46可选Pillow skip）、新版实际迁根及独立SPEC/QUALITY PASS；见验收记录 |
@@ -404,3 +410,13 @@ V3.2 的复核决定、新版本与导出用法见[指南](skills/ecology-meta-e
 CSV/XLSX支持范围、严格版本和真实验收见[V3.3记录](docs/validation/2026-11-04-v3.3-tabular-attachments.md)；完整仓库另提供[raw-format验证工具](skills/ecology-meta-extraction/references/tabular-validation.md)。
 
 L2b工程验收通过：选定ZIP成员/表格/XML narrative的显式typed候选、历史绑定保留的复用和修正，以及本地候选评价输入适配；880双模式全量（无site有46项可选Pillow skip）、真实ZIP流程和独立SPEC/QUALITY均通过。前驱为L2a `b85ad3f`；本地提交与集成以[验收记录](docs/validation/2026-11-06-local-library-typed-closure.md)列出的外置Git收据为准。见[本批计划](docs/superpowers/plans/2026-11-06-local-library-typed-closure.md)。
+
+S2b 已实现显式报告与筛选checkpoint，专项16项normal/-S通过；最终审查和回归仍在进行，尚未验收。S2c接入现有B1并更新完整交付后暂停，等待真实数据。见[筛选验证记录](docs/validation/2026-11-06-screening-decisions.md)。
+
+## S2b 工程验收（2026-11-06）
+
+v003新16项、既有S2a66项、search_records/search_skill36项，normal/-S各118项全部通过，无失败/错误/跳过。主端核对6份终态日志、冻结源码和465旧文件。最终源码实际5CLI通过；36项独立手算比较、整包外移、错误anchor拒绝及1000显式合成报告通过，build28.362s/validate14.848s。0PDF/0Qjobs，不代表科研准确率。
+
+独立SPEC002和不同fresh QUALITY001通过，无可执行P0/P1/P2；保留SPEC001的输入上限缺陷、RED和修复记录。证据位于work/research-scale-20261105/s2b-implementation-001/。后续本地提交、guardedFF和当前R复验由root-final-local-record-v001.json记录，不在此预造Git结果。
+
+S2a代码不改。当前为仓库CLI；接下来S2c接现有B1并纳入完整包，然后按用户要求暂停。Q/B/C/D/F暂缓，真实材料随后提供。

@@ -1,5 +1,10 @@
 # /goal：可追溯文献检索与大规模提取复核
 
+## 本轮终点调整（2026-11-06，用户最新要求）
+
+完成 S2b 和 S2c 的实现、测试、独立审查、本地提交及集成后暂停。Q0–Q2、B/C、D/F 保留在路线图，暂停期间不自动继续。用户将在阶段结束后提供真实数据，无需现在提供。旧批次记录中的“全路线继续”属于历史安排，以本节为准。S2b 采用显式报告归组、供给筛选决定、冲突提示和可追溯计数；延后任意多代自动裁决与跨模块共享预算改造，复用已验收公开接口并说明各阶段限额。真实科学准确率仍待真实材料与人工参考检验。
+
+
 启动：2026-11-05；更新：2026-11-06。原生 goal：**active**。起点 `80347b9`；当前隔离分支 `codex/research-scale`。用户授权最近几轮方案合并规划并开始实施，按批开发、测试、独立审查和本地 commit，同步 README。
 
 目标：从冻结研究/检索协议、保存原始分页/导入、文献去重与筛选审计，到有界批次提取、首稿封存/复核、恢复和工程规模/行为验证。1000 条合成任务用来验证工程，实际研究规模和科学质量另列证据。
@@ -14,7 +19,7 @@
 | L0b | 工程完成：显式配对/缺件冲突/独立包迁根，33专项/698全量及独立双审通过；1000独立合成文件只验证清点配对 |
 | K0 | 工程完成：完整前驱登记及原件保护，8+33-S+7-S专项/706全量、独立双审、四实物迁根/23当前child通过；未新增reader |
 | L1a/L1b/L2 | 工程验收通过：L1a已提交e5ad4e8；L1b B2为804双模式、真实PDF合成ZIP包装/迁根/双审；L2a为828双模式/真实provisional字段；L2b为880双模式（无site46可选skip）、真实ZIP/6组合成闭环/76历史重放/完整包迁根及SPEC002/独立QUALITY001通过。本地提交/快进见各批外置收据；后续继续S1b/S2/Q等批次 |
-| S2 | S2a工程验收通过：两模式各176项/0失败错误跳过、两轮六来源CLI/迁根/确定性/独立合成1000条登记、最终SPEC/独立QUALITY通过；本地提交/快进以最终收据为准；随后S2b筛选决定/计数、S2c提取桥接与交付，分别验收提交 |
+| S2 | S2a integrated b2a261f; S2b dual118 tests/actual5CLI/1000 synthetic reports/SPEC002/QUALITY001 PASS; local Git receipts authoritative. Next S2c, then pause. |
 | Q0–Q2 | 待实施：项目/有界批次、持久队列/预算/积压/恢复/封存复核，1000 合成规模与有界实际 host 演示 |
 | B/C | 待实施：精简入口/按需加载、完整示例与历史兼容、可重复行为评测 |
 | D/F | 待实施：真实 typed 候选/复核导出工程示例、最终回归/独立审查/本地记录 |
@@ -129,3 +134,19 @@ Final SPEC001 PASS13986B/SHAfbb8ddcfb1dfccf8fd5aa2ad9ed6381690887916c4ef5eb5fb67
 Both176normal/no-site runs and revisedcurrentCLI6/default1000/roottruewholemoves/determinism/sourceproof are complete as recorded above. Root finalepoch004 changes only current status/outcome references in sixrootdocuments, archives all6 priorreviewedbytes, and adds this acceptance record; source3/tests/operationalinstructions/examples remain exact, so no repeated runtime suite is warranted. Git/local integration is a separate actual action: root-final-local-record-v001.json under work/research-scale-20261105/s2a-implementation-001 plus its command/PID/terminal receipts establish actual commit/guardedFF/currentR2CLI outcomes. This paragraph written beforeGit does not invent those outcomes or a self-referential commit hash.
 
 S2a closes ONLY its engineering scope (9paths,469source,460protected), experimentalrepositoryCLI untilS2c. Alloriginals/firstfailures/reports/worktrees/branches remain, no push/release/globalinstall/cleanup. FullgoalACTIVE: nextS2b actualaccepted-parentG0/reportassociation/screening/counts, thenS2c sourceverifiedB1/delivery;Q0-Q2 persistentboundedqueues/recovery/1000syntheticjobs+boundedrealhost,B/C progressiveentry/examples/behavior,D/F actualcandidate/export/finalaudit remain. H researcherapproval/labels/adjudication/experimentalindependence remain externalpending; no humanaccuracy or1000realPDF/Qjob claim.
+
+## S2b 简化实现与验证进度（2026-11-06）
+
+已新增显式报告/筛选checkpoint：保留全部检索原件和未归属记录，重叠归属标冲突；AI/人工及synthetic/actual分开，题摘/全文分别计数，全文只接收同view题摘include，五种结果互斥，排除理由唯一分桶。本地来源只是声明，供给全文阅读证据不是已验证的科学结论。更正生成新checkpoint，不覆盖旧包。无自动多代裁决图/共享消费者改造。
+
+当前冻结v003新代码/测试，16项专项在normal及-S均通过。独立SPEC001发现validate输入大小上限遗漏，已用RED18补测并修复；实现自检另修复路径深度上限。旧失败/001报告保留。最终SPEC复核、新QUALITY、现有S2a/search矩阵、最终源码实际CLI仍待完成，不能据此提前宣称S2b验收/提交。证据：work/research-scale-20261105/s2b-implementation-001/minimal-implementation-001/。首轮5条CLI/36手算检查/1000条显式合成report工程试跑通过；修复后在独立root-actual-pilot-002重跑，不混用源码版本的结果。
+
+S2c只做显式报告/本地文件到既有B1的交接与完整交付，之后按用户要求暂停。真实研究数据由用户在阶段结束后提供。
+
+## S2b 工程验收（2026-11-06）
+
+v003新16项、既有S2a66项、search_records/search_skill36项，normal/-S各118项全部通过，无失败/错误/跳过。主端核对6份终态日志、冻结源码和465旧文件。最终源码实际5CLI通过；36项独立手算比较、整包外移、错误anchor拒绝及1000显式合成报告通过，build28.362s/validate14.848s。0PDF/0Qjobs，不代表科研准确率。
+
+独立SPEC002和不同fresh QUALITY001通过，无可执行P0/P1/P2；保留SPEC001的输入上限缺陷、RED和修复记录。证据位于work/research-scale-20261105/s2b-implementation-001/。后续本地提交、guardedFF和当前R复验由root-final-local-record-v001.json记录，不在此预造Git结果。
+
+S2a代码不改。当前为仓库CLI；接下来S2c接现有B1并纳入完整包，然后按用户要求暂停。Q/B/C/D/F暂缓，真实材料随后提供。

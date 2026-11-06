@@ -1,5 +1,10 @@
 # 开发日志
 
+## 本轮终点调整（2026-11-06，用户最新要求）
+
+完成 S2b 和 S2c 的实现、测试、独立审查、本地提交及集成后暂停。Q0–Q2、B/C、D/F 保留在路线图，暂停期间不自动继续。用户将在阶段结束后提供真实数据，无需现在提供。旧批次记录中的“全路线继续”属于历史安排，以本节为准。S2b 采用显式报告归组、供给筛选决定、冲突提示和可追溯计数；延后任意多代自动裁决与跨模块共享预算改造，复用已验收公开接口并说明各阶段限额。真实科学准确率仍待真实材料与人工参考检验。
+
+
 ## 2026-11-04 B0：审核历史并建立持续goal
 
 - 起点：干净的`codex/v3-supplements`，HEAD `e52eea3`；主工作分支切到`codex/v3.1-supplement-content`。
@@ -769,3 +774,28 @@ Final SPEC001 PASS13986B/SHAfbb8ddcfb1dfccf8fd5aa2ad9ed6381690887916c4ef5eb5fb67
 Both176normal/no-site runs and revisedcurrentCLI6/default1000/roottruewholemoves/determinism/sourceproof are complete as recorded above. Root finalepoch004 changes only current status/outcome references in sixrootdocuments, archives all6 priorreviewedbytes, and adds this acceptance record; source3/tests/operationalinstructions/examples remain exact, so no repeated runtime suite is warranted. Git/local integration is a separate actual action: root-final-local-record-v001.json under work/research-scale-20261105/s2a-implementation-001 plus its command/PID/terminal receipts establish actual commit/guardedFF/currentR2CLI outcomes. This paragraph written beforeGit does not invent those outcomes or a self-referential commit hash.
 
 S2a closes ONLY its engineering scope (9paths,469source,460protected), experimentalrepositoryCLI untilS2c. Alloriginals/firstfailures/reports/worktrees/branches remain, no push/release/globalinstall/cleanup. FullgoalACTIVE: nextS2b actualaccepted-parentG0/reportassociation/screening/counts, thenS2c sourceverifiedB1/delivery;Q0-Q2 persistentboundedqueues/recovery/1000syntheticjobs+boundedrealhost,B/C progressiveentry/examples/behavior,D/F actualcandidate/export/finalaudit remain. H researcherapproval/labels/adjudication/experimentalindependence remain externalpending; no humanaccuracy or1000realPDF/Qjob claim.
+
+
+## S2b actual-parent G0 and scope promotion - 2026-11-06
+
+S2a is actually accepted at b2a261f0845abbe8b2a752892063a8d70f3af879 (local commit/guarded FF/current-R2CLI, both checkouts clean before this promotion). Fresh S2b G0 captured469 Git/current files,435 inert Git blobs, actual pre-change POSIX modes/identities/mtime/ctime, authority1284/180pairs/10creators/13instructions, evaluator37, API8/resources16 and current builder74/73. Four current CLI baselines passed expected exits0/0/2/2, with helper counts1/6/0/1, two true whole external moves and a meaningful internally repinned boolean-count negative. Original/source snapshots remain exact. Baseline seal pins100 payloads.
+
+Independent plan review001 conditionally passes preparation; independent G0 review001 PASS G0 ONLY. Root read both full reports and verified G0's1724 file pins plus938 physical source records. The exact proposed ten paths are now promoted for contract preparation: implementation owner4 (new decisions/newtest plus modified existing screening_contract/registry), root6 documents. Parent469 -> future473, oldprotected463. Current root-only doc promotion gives471 files; no implementation/test source has changed and firstRED/productionGO remain FALSE. The seven semantic closures, supported consumer/error/deadline/launch ownership and source-derived whole-call resource envelope must be reviewed first. External contract-proposal001 is not approved; its conditional1000 arithmetic is explicitly unproven, not runtime evidence.
+
+Root preserved previous four document bytes and the first two new document authoring drafts, then updated current README/GOAL, this log/general plan, and new screening-decisions plan/validation. G0 source/baseline/authority/report receipts remain immutable under work/research-scale-20261105/s2b-implementation-001. No old tests, builder, profile, instruction, adapter, extraction or evaluator change. Full goal S2b/c,Q0-Q2,B/C,D/F stays active; H approval/labels/adjudication/independence external pending. No push/release/global installation/configuration/original/worktree cleanup.
+
+## S2b 简化实现与验证进度（2026-11-06）
+
+已新增显式报告/筛选checkpoint：保留全部检索原件和未归属记录，重叠归属标冲突；AI/人工及synthetic/actual分开，题摘/全文分别计数，全文只接收同view题摘include，五种结果互斥，排除理由唯一分桶。本地来源只是声明，供给全文阅读证据不是已验证的科学结论。更正生成新checkpoint，不覆盖旧包。无自动多代裁决图/共享消费者改造。
+
+当前冻结v003新代码/测试，16项专项在normal及-S均通过。独立SPEC001发现validate输入大小上限遗漏，已用RED18补测并修复；实现自检另修复路径深度上限。旧失败/001报告保留。最终SPEC复核、新QUALITY、现有S2a/search矩阵、最终源码实际CLI仍待完成，不能据此提前宣称S2b验收/提交。证据：work/research-scale-20261105/s2b-implementation-001/minimal-implementation-001/。首轮5条CLI/36手算检查/1000条显式合成report工程试跑通过；修复后在独立root-actual-pilot-002重跑，不混用源码版本的结果。
+
+S2c只做显式报告/本地文件到既有B1的交接与完整交付，之后按用户要求暂停。真实研究数据由用户在阶段结束后提供。
+
+## S2b 工程验收（2026-11-06）
+
+v003新16项、既有S2a66项、search_records/search_skill36项，normal/-S各118项全部通过，无失败/错误/跳过。主端核对6份终态日志、冻结源码和465旧文件。最终源码实际5CLI通过；36项独立手算比较、整包外移、错误anchor拒绝及1000显式合成报告通过，build28.362s/validate14.848s。0PDF/0Qjobs，不代表科研准确率。
+
+独立SPEC002和不同fresh QUALITY001通过，无可执行P0/P1/P2；保留SPEC001的输入上限缺陷、RED和修复记录。证据位于work/research-scale-20261105/s2b-implementation-001/。后续本地提交、guardedFF和当前R复验由root-final-local-record-v001.json记录，不在此预造Git结果。
+
+S2a代码不改。当前为仓库CLI；接下来S2c接现有B1并纳入完整包，然后按用户要求暂停。Q/B/C/D/F暂缓，真实材料随后提供。
