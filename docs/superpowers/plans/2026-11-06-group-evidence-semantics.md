@@ -14,9 +14,14 @@ Improve the agent's decisions through existing skill entry/reference routes, wit
 - [x] Preserve required exact instruction/runtime compatibility; unknown/mixed inputs remain rejected.
 - [x] Add concise entry constraints and focused ecological/evidence/review guidance. No paper answers in skill instructions.
 - [x] Validate skill, focused audit/summary/bundle/compatibility tests and independently review changes. Commit the tested patch locally.
-- [ ] Build a new complete tool bundle and fresh-extraction-005 input copies; freeze source and tool receipts. Two new fork-none agents receive only own raw sources/targets/current skill, no previous outputs, Excel, previous pixels or expected answers.
-- [ ] Both agents independently read sources, redigitize applicable plots, validate/audit/export and perform source-only semantic checks. Seal before controller comparisons.
-- [ ] Independently compare 005 against raw sources and sealed 004: group material scope, every attached outcome quotation, direct numbers, units/statistic identities/n, graph means/endpoints, output omissions and observed elapsed time. No blanket accuracy/speed claims.
-- [ ] Verify old/new seals and originals unchanged. Record failures and any revisions separately. Update README and validation report with measured results; commit the record and locally integrate.
+- [x] Build a new complete tool bundle and fresh-extraction-005 input copies; freeze source and tool receipts. Two new fork-none agents receive only own raw sources/targets/current skill, no previous outputs, Excel, previous pixels or expected answers.
+- [x] Both agents independently read sources, redigitize applicable plots, validate/audit/export and perform source-only semantic checks. Seal before controller comparisons.
+- [x] Independently compare 005 against raw sources and sealed 004: group material scope, every attached outcome quotation, direct numbers, units/statistic identities/n, graph means/endpoints, output omissions and observed elapsed time. No blanket accuracy/speed claims.
+- [x] Verify old/new seals and originals unchanged. Record failures and any revisions separately. Update README and validation report with measured results; commit the record and locally integrate.
 
 Human gates remain: unsupported statistic identities, actual analysed_n, overlapping marginal groups and final scientific acceptance. AI review is not human review. A successful two-paper rerun is bounded evidence, not general scientific accuracy or a thousand-paper benchmark.
+
+
+## Outcome
+
+Specific prior wrong-group and AP-only citation manifestations did not recur in005;92author numerical cells remain source-correct under independent AI checking. This is not full scientific acceptance. Remaining24weak quotation attachments/18fields,20misleading error-type questions from a custom field name, external8missing coverage rows and context-detail variability are documented rather than silently repaired after seal. Full original/new identities and141review-file hashes verified. See the validation record for exact denominators and non-comparable timing/graph metrics.
