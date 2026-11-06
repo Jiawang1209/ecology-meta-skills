@@ -1,8 +1,12 @@
 # ecology-meta-skills
 
-## 当前阶段：10篇新论文的分批稳定性试测
+## 当前阶段：10篇新论文稳定性试测已完成
 
-已自动取得并核验10篇新论文的原始PDF，登记32个实际科学文件及附件访问缺口；按材料/设计类型分成5篇开发试测、5篇独立验收，选定后不因提取失败换样。案例及来源SHA见[试测清单](benchmarks/ten-paper-reliability/cases.json)，流程见[复现实验说明](benchmarks/ten-paper-reliability/README.md)和[计划](docs/superpowers/plans/2026-11-07-ten-paper-hardening.md)。开发组5篇首稿和独立复核已完成，发现并修正PDF串栏引文与未知图形中心被标为均值两类问题，分别重新从原文试跑验证；后5篇仍等待修正版锁定后验收。尚未宣称10篇已完成或科学准确率已验证。结果为独立AI来源复核，人工基准仍待研究者确认。
+已自动取得并核验10篇新论文PDF及22个实际补充文件，按预先固定的5篇开发/5篇独立验收分批试跑；每篇均完成源文稿封存与独立AI来源复核。开发组发现并修正两类问题：PDF串栏引文、未知图形中心被输出为均值；两篇分别用新上下文从原文重跑，原失败稿保留。后5篇使用锁定修正版，未发现新增实质性提取错误。全量工程测试**1100项通过**；详见[实测报告与限制](docs/validation/2026-11-07-ten-paper-hardening.md)。
+
+最终记录含746个声明/覆盖行、51个作者均值记录、93个身份未定中心记录，共保留290个作者统计数值单元；16个图均值估计另存。**覆盖完整不等于统计数据齐全，未定原数不是已确认均值。** 附件访问缺口、超大XLSX拒读、源文冲突、未知n/单位/误差身份仍保留，人工基准待核对。验收组没有合适的目标均值图正例，图像正例泛化仍需更多独立数据验证。
+
+[10篇案例与DOI](benchmarks/ten-paper-reliability/cases.json) · [复现实验流程](benchmarks/ten-paper-reliability/README.md) · [已发现问题及修复](benchmarks/ten-paper-reliability/failure-register.json) · [结果统计](benchmarks/ten-paper-reliability/latest-results.json)。本机逐篇交接和CSV汇总保留在work/ten-paper-hardening-20261107/results/，论文/科学数据未加入Git或发布包。
 
 ### 上一轮：三项交付修复及两篇原文重跑已完成
 

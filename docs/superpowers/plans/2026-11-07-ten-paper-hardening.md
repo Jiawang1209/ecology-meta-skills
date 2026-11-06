@@ -17,7 +17,12 @@ User authorized automatic retrieval of ten new papers and completion of existing
 - [x] Capture tested current bundle and clean baseline; run5A cases, seal each source-first attempt and independently review raw-source evidence.
 - [x] Turn demonstrated failures into regression cases; minimal existing-function fixes with RED/GREEN tests, preserve exact old runtime compatibility if skill bytes change; repeat affected A cases from raw source in new contexts as needed. No success by oldJSON replay alone.
 - [x] Test/independently review changes and locally commitAfixes; lock complete tool bundle before5Bsource-first cases. No Banswers in implementation contexts before lock.
-- [ ] Run/review5Bwithout replacing failures; preserve all originals and sealed versions. If a critical existing-function failure remains, record it, fix/test separately and retain B's original heldout result (retests labeled exposed, never restored to heldout).
-- [ ] Run appropriate focused and final engineering checks, produce concise ten-paper results, reusable benchmark case manifest/procedure without bundling papers, failure/register + human review questions, README/development record and final local commit/integration.
+- [x] Run/review5Bwithout replacing failures; preserve all originals and sealed versions. If a critical existing-function failure remains, record it, fix/test separately and retain B's original heldout result (retests labeled exposed, never restored to heldout).
+- [x] Run appropriate focused and final engineering checks, produce concise ten-paper results, reusable benchmark case manifest/procedure without bundling papers, failure/register + human review questions, README/development record and final local commit/integration.
 
 Stopping criteria: all ten enrolled papers have actual source-first extraction outcomes and independent source review; demonstrated critical existing-function failures are corrected/verified or explicit source/access limits retained; output completeness and remaining scientific unknowns are honest. A study not publishing a target mean/SD/n is not a parsing failure. No general accuracy, human gold or thousand-paper capability claim.
+
+
+## Completed result
+
+Tennewpaper firstattempts plusA03/A05rawretests completed; two demonstrated Aissues corrected andverifiedbefore B-release lock. Five Bfirstattempts independentlyreviewed withlimitations, no newmaterial extractionerror found.746selecteddeclaredrows,51author meanrecords,93untypedcenters/290statcells,16separate graphmeans; notindependent samplecounts orhumanaccuracy. Fullnormal1100PASS1013.394s;focusedcompat102/portable12plus targetedtests and independent reviewsPASS. Access/unknownsource/unsupportedgeometry/humanreference andlackofheldoutgraphpositive remainexplicit. Originalfirstdrafts/retests retained. Finalrecords/README andlocalintegrationcompletedwithno push.
