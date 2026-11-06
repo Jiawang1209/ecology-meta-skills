@@ -23,6 +23,8 @@ For DOCX, use a direct body paragraph or physical-cell ref. Physical cell index 
 
 For graphs, retain original, calibration, picks, visible endpoints and overlay. Estimates stay in the V2 ledger; invisible endpoints remain null. Unsupported geometry or an unclear error type is a reason to retain a gap, not to guess. TIFF may be viewed/rendered by the host, but the physical batch text reader does not perform OCR on it.
 
+Before sealing, perform the source-only semantic check from [counts and evidence](counts-and-evidence.md): check actual treatment/material per group and the support role of every outcome-identity quote; inspect the source rather than treating a literal audit match as approval. Keep the check record and unresolved findings alongside the draft.
+
 Each fresh-context extraction worker reads its own sources/target only, then seals first outputs before reference access. The controller can use a separate reviewer while another paper is being read, but it must not send historical numbers or corrections back into an unsealed source-first draft. AI verification is not human review.
 
 ## 3. Audit and prepare one concise view

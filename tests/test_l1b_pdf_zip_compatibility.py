@@ -498,11 +498,11 @@ class ParentAuthorityTests(unittest.TestCase):
             for name,value in old[key].items():self.assertEqual(getattr(profiles,key)[name],value)
         additions={(('legacy-l1b-b2-pre-runtime' if r=='current-runtime' else r),a.replace('current-','legacy-l1b-b2-pre-'),p,c) for r,a,p,c in old['ALLOWED_PAIRS'] if a.startswith('current-')}
         additions|={('legacy-l1b-b2-pre-runtime','current-collection','batch-collection/1',profiles.COLLECTION_DERIVATION),('legacy-l1b-b2-pre-runtime','current-predictions',profiles.POLICY,profiles.DERIVATION)}
-        preceding_pairs={p for p in profiles.ALLOWED_PAIRS if not any(v.startswith(('legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-')) for v in p[:2])}
+        preceding_pairs={p for p in profiles.ALLOWED_PAIRS if not any(v.startswith(('legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-','legacy-semantic-pre-')) for v in p[:2])}
         self.assertEqual(len(additions),22);self.assertEqual(preceding_pairs,old['ALLOWED_PAIRS']|additions);self.assertEqual(len(preceding_pairs),130)
-        preceding_creators=tuple(p for p in profiles.V1_CREATOR_PROFILES if not any(v.startswith(('legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-')) for v in p))
+        preceding_creators=tuple(p for p in profiles.V1_CREATOR_PROFILES if not any(v.startswith(('legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-','legacy-semantic-pre-')) for v in p))
         self.assertEqual(preceding_creators,old['V1_CREATOR_PROFILES']+(('legacy-l1b-b2-pre-runtime','legacy-l1b-b2-pre-predictions'),));self.assertEqual(len(preceding_creators),8)
-        self.assertEqual(sum(len(x['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in group.items() if not name.startswith(('legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-'))),1043)
+        self.assertEqual(sum(len(x['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in group.items() if not name.startswith(('legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-','legacy-semantic-pre-'))),1043)
         old_tree=ast.parse(history.v1.git_bytes(PARENT,history.REGISTRY));new_tree=ast.parse(Path(profiles.__file__).read_text())
         old_functions={n.name:ast.dump(n) for n in old_tree.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
         new_functions={n.name:ast.dump(n) for n in new_tree.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}

@@ -11,9 +11,9 @@ Improve the agent's decisions through existing skill entry/reference routes, wit
 ## Execution and acceptance
 
 - [x] Verify clean parent 2430558; create ignored isolated worktree on codex/group-evidence-semantics.
-- [ ] Preserve required exact instruction/runtime compatibility; unknown/mixed inputs remain rejected.
-- [ ] Add concise entry constraints and focused ecological/evidence/review guidance. No paper answers in skill instructions.
-- [ ] Validate skill, focused audit/summary/bundle/compatibility tests and independently review changes. Commit the tested patch locally.
+- [x] Preserve required exact instruction/runtime compatibility; unknown/mixed inputs remain rejected.
+- [x] Add concise entry constraints and focused ecological/evidence/review guidance. No paper answers in skill instructions.
+- [x] Validate skill, focused audit/summary/bundle/compatibility tests and independently review changes. Commit the tested patch locally.
 - [ ] Build a new complete tool bundle and fresh-extraction-005 input copies; freeze source and tool receipts. Two new fork-none agents receive only own raw sources/targets/current skill, no previous outputs, Excel, previous pixels or expected answers.
 - [ ] Both agents independently read sources, redigitize applicable plots, validate/audit/export and perform source-only semantic checks. Seal before controller comparisons.
 - [ ] Independently compare 005 against raw sources and sealed 004: group material scope, every attached outcome quotation, direct numbers, units/statistic identities/n, graph means/endpoints, output omissions and observed elapsed time. No blanket accuracy/speed claims.

@@ -26,13 +26,13 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), default=sorted).encode()
 
 
-def sources_from_git():
+def sources_from_git(parent=PARENT, expected_count=53):
     """Capture only inert, regular source blobs at one immutable commit."""
     def git(*args):
         return subprocess.run(['git', *args], cwd=ROOT, check=True, capture_output=True).stdout
-    if git('rev-parse', PARENT + '^{commit}').decode().strip() != PARENT:
+    if git('rev-parse', parent + '^{commit}').decode().strip() != parent:
         raise AssertionError('Exact pre-usability source commit differs')
-    records = git('ls-tree', '-rz', '--full-tree', PARENT, '--', SKILL,
+    records = git('ls-tree', '-rz', '--full-tree', parent, '--', SKILL,
                   'benchmarks/evaluate_extraction.py')
     sources = {}
     for record in records.split(b'\0'):
@@ -46,11 +46,11 @@ def sources_from_git():
             continue
         if (mode, kind) != ('100644', 'blob') or '..' in Path(name).parts or Path(name).is_absolute():
             raise AssertionError('Unexpected frozen source kind or path')
-        raw = git('show', PARENT + ':' + name)
+        raw = git('show', parent + ':' + name)
         if hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() != oid:
             raise AssertionError('Frozen Git blob identity differs')
         sources[name] = raw
-    if len(sources) != 53:
+    if len(sources) != expected_count:
         raise AssertionError('Exact pre-usability source membership differs')
     return sources
 
@@ -97,10 +97,10 @@ class UsabilityCompatibilityTests(unittest.TestCase):
         python = [p for p in pins if p['path'].endswith('.py')]
         return dict(skill=dict(module_pins=pins), tool=dict(pins=python), reader=dict(pins=python))
 
-    def test_current_instruction_closure_matches_reviewed_usability_text(self):
+    def test_current_instruction_closure_matches_reviewed_semantic_text(self):
         self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS), 14)
         self.assertEqual(hashlib.sha256(canonical(profiles.CURRENT_INSTRUCTION_PINS)).hexdigest(),
-                         'd7761f1d4b92ba5deff11e7e99bc0a875781b3e82246a58b6dd6e5b7e071a0ea')
+                         'acd48f097a4b00a9b97e8b27934f80d69a2f3ead67f8a7ed1d6a4f93bf331712')
 
     def test_exact_131_pins_and_previous_whole_authority_are_preserved(self):
         for kind, (count, sha) in COUNTS_HASHES.items():
@@ -115,24 +115,24 @@ class UsabilityCompatibilityTests(unittest.TestCase):
             'ALLOWED_PAIRS', 'COLLECTION_DERIVATION', 'CONTRACTS', 'DERIVATION',
             'LEGACY_ARCHIVES', 'LEGACY_RUNTIMES', 'POLICY', 'V1_CREATOR_PROFILES')}
         for name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES'):
-            old[name] = {k: v for k, v in old[name].items() if not k.startswith(PREFIX)}
-        old['ALLOWED_PAIRS'] = sorted(p for p in old['ALLOWED_PAIRS'] if not any(v.startswith(PREFIX) for v in p))
-        old['V1_CREATOR_PROFILES'] = [p for p in old['V1_CREATOR_PROFILES'] if not any(v.startswith(PREFIX) for v in p)]
+            old[name] = {k: v for k, v in old[name].items() if not k.startswith((PREFIX, 'legacy-semantic-pre-'))}
+        old['ALLOWED_PAIRS'] = sorted(p for p in old['ALLOWED_PAIRS'] if not any(v.startswith((PREFIX, 'legacy-semantic-pre-')) for v in p))
+        old['V1_CREATOR_PROFILES'] = [p for p in old['V1_CREATOR_PROFILES'] if not any(v.startswith((PREFIX, 'legacy-semantic-pre-')) for v in p)]
         self.assertEqual(hashlib.sha256(canonical(old)).hexdigest(),
                          '870eaa5a20e465c4398f8cdac965ab596e43ccb2f75a213856587d1177940983')
         self.assertEqual(sum(len(v['pins']) for group in (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES)
-                             for v in group.values()), 1415)
-        self.assertEqual(len(profiles.ALLOWED_PAIRS), 208)
-        self.assertEqual(len(profiles.V1_CREATOR_PROFILES), 11)
+                             for name, v in group.items() if not name.startswith('legacy-semantic-pre-')), 1415)
+        self.assertEqual(len([p for p in profiles.ALLOWED_PAIRS if not any(v.startswith('legacy-semantic-pre-') for v in p)]), 208)
+        self.assertEqual(len([p for p in profiles.V1_CREATOR_PROFILES if not p[0].startswith('legacy-semantic-pre-')]), 11)
 
     def test_exact_pairs_reuse_only_previous_current_outer_boundaries(self):
-        old = {p for p in profiles.ALLOWED_PAIRS if not any(v.startswith(PREFIX) for v in p)}
+        old = {p for p in profiles.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-semantic-pre-')) for v in p)}
         expected = {(PREFIX + 'runtime' if r == 'current-runtime' else r,
                      a.replace('current-', PREFIX), p, c)
                     for r, a, p, c in old if a.startswith('current-')}
         expected |= {(PREFIX + 'runtime', 'current-collection', 'batch-collection/1', 'b3-replay-index/1'),
                      (PREFIX + 'runtime', 'current-predictions', 'current_attempt_field_assertions/1', 'b4a-current-attempt-assertions/1')}
-        actual = {p for p in profiles.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p)}
+        actual = {p for p in profiles.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p) and not any(v.startswith('legacy-semantic-pre-') for v in p)}
         self.assertEqual(len(expected), 28)
         self.assertEqual(actual, expected)
         for pair in expected:
