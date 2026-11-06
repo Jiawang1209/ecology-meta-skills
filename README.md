@@ -2,6 +2,8 @@
 
 P1检查引擎已通过12项专项及11项摘要/13项交付回归：新增 `python3 -B -m research_pipeline.review_checks EXTRACTION --out NEW_DIR`，可选 `--claims` 显式范围的替代主张、`--figure` 现有图配置。仅产生问题和带物理匹配状态的证据提示，不自动确认统计含义或解决冲突。复核表回读与10篇验证仍在后续批次。
 
+P2直接提取复核表已通过12项往返/迁移/失效/原件保护测试：`python3 -B -m research_pipeline.review_workspace build EXTRACTION --out NEW_DIR` 生成 `review.md`、原件副本、固定问题及 `answers.csv`；填写后用 `import WORKSPACE_JSON --answers RETURNED_CSV --out NEW_RESULT` 生成新回执。只支持确认原文转录、拒绝、延期、提出更正；不会借回读改数值或补齐未知统计身份。候选账本接入及完整包随后交付。
+
 # ecology-meta-skills
 
 ## 当前阶段：10篇新论文稳定性试测已完成
