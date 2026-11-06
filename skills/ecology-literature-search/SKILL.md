@@ -1,6 +1,6 @@
 ---
 name: ecology-literature-search
-description: Prepare ecological literature-search protocols, import canonical CSV or RIS bibliographies, and record bounded Europe PMC metadata queries. Use for search planning or bibliographic records; route supplied full-text extraction to ecology-meta-extraction.
+description: Prepare ecological searches, import CSV/RIS or bounded Europe PMC records, preserve duplicate hints, record supplied title/abstract and full-text screening decisions, and hand selected reports to extraction. Use for search, bibliography registration or screening; use ecology-meta-extraction for reading supplied papers and attachments.
 ---
 
 # Ecology Literature Search
@@ -21,6 +21,11 @@ which studies are eligible for a meta-analysis.
 - For a RIS file, read [RIS import](references/ris-import.md). Use the provided
   protocol when available. Read the search workflow too only if a protocol must
   be prepared or its research scope needs clarification.
+- For duplicate hints, explicit report grouping, supplied screening decisions or
+  selected reports going to extraction, read [screening and handoff](references/screening.md).
+  Read that reference only for these tasks. The complete
+  [synthetic example](../../examples/screening/run_demo.py) exercises the tools
+  without a network, model or real research data.
 
 Use Python 3.9+ and the standard-library tools in this skill directory. Command
 examples assume the repository
@@ -44,9 +49,14 @@ received/normalized occurrences, unconsumed records and gaps separately.
 
 Missing or paywalled full text and attachments stay pending for user-supplied
 files and the local extraction route. Access gaps are not scientific exclusions.
-This version does not deduplicate, perform title/abstract or full-text screening,
-produce PRISMA counts, or dispatch a thousand-paper extraction queue. Preserve
-occurrence provenance for those later stages.
+Registration keeps every occurrence and offers non-destructive duplicate hints.
+Screening tools record explicit mappings and supplied decisions, retain conflicts
+and count report IDs by stage, layer and origin. They do not make scientific
+eligibility decisions or establish independent-study identity. An extraction
+handoff requires an explicitly selected full-text include and matching declared
+local source pins. Its separate B1 initialization verifies and freezes the actual
+input files. A valid handoff alone does not prove access to those files.
+No automatic thousand-paper dispatcher or complete PRISMA assessment is provided.
 
 Researcher strategy approval, eligibility, experimental independence and human
 reference data remain external decisions. AI drafts and source checks stay

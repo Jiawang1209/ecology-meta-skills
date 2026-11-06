@@ -1,9 +1,16 @@
 # ecology-meta-skills
 
-## 本轮终点调整（2026-11-06，用户最新要求）
+## 当前阶段：S2c 收尾后暂停
 
-完成 S2b 和 S2c 的实现、测试、独立审查、本地提交及集成后暂停。Q0–Q2、B/C、D/F 保留在路线图，暂停期间不自动继续。用户将在阶段结束后提供真实数据，无需现在提供。旧批次记录中的“全路线继续”属于历史安排，以本节为准。S2b 采用显式报告归组、供给筛选决定、冲突提示和可追溯计数；延后任意多代自动裁决与跨模块共享预算改造，复用已验收公开接口并说明各阶段限额。真实科学准确率仍待真实材料与人工参考检验。
+S2b/S2c 已完成工程开发与验收。接下来用用户已有的真实论文和附件检验实际取数效果；暂缓千篇调度、入口重构和行为评测等后续开发。原论文、附件和历史记录继续保留。
 
+可先跑不联网、不调用模型的完整工程示例：
+
+```bash
+python3 -B -S examples/screening/run_demo.py --out /absolute/new-demo
+```
+
+示例仅使用自造 CSV/TXT 和合成筛选决定，验证检索登记 → 筛选记录 → 显式文件绑定 → B1 初始化/校验，不代表真实科研提取准确率。见[筛选与交接指南](skills/ecology-literature-search/references/screening.md)。
 
 主要场景包括**本地已经下载好的论文和附件**：本地输入不要求先在线搜索或具备下载历史。
 在线检索用于发现文献和登记待补材料，用户补齐文件后进入同一本地处理路径。
@@ -27,13 +34,14 @@ GitHub Description：
 | V3.3 | 有界CSV/TSV、受限XLSX、实际格候选及严格父来源链 | 工程已实现；真实格式与迁移通过，科学角色/人工门槛另列 |
 | V3.4 | 多论文独占 worker、不可变 attempt/恢复、汇总、预测冻结、字段/线性图评价和两类空白标注包 | 工程终验完成；独立使用与移根重放通过，实际人工科学门槛 H 待完成 |
 | 后续 A | 完整可移动发布包与 CI | 已实现；559 项全量与 7 项无 site-packages 包测试通过，独立双审通过；远程 CI 未运行 |
-| 新目标 | 可追溯论文检索、百篇/千篇分批调度与提取复核流水线 | 原生 goal active；S0/S1a/S1b、L0a/L0b、K0、L1a/L1b及L2a/L2b已完成工程验收；继续文献登记、筛选审计及规模等批次 |
+| 新目标 | 可追溯检索与本地提取复核 | S2c本阶段验收完成后按用户要求暂停；Q规模调度、B/C、D/F暂缓，下一轮验证真实数据 |
 | S0 | 冻结检索协议、规范 CSV 导入与来源离线重放 | 实验 CLI 已验收；24 项专项/无 site-packages、583 项全量及独立双审通过；S1a补齐API，S1b补齐RIS/独立skill入口 |
 | S1a | Europe PMC 有界分页、原始响应/失败留存、预算与离线重放 | 已验收；39专项/622全量、独立双审和两轮真实小试跑通过；RIS/独立skill入口已由S1b补齐 |
 | S1b | 有界RIS导入、独立检索skill入口与完整交付 | 工程验收通过：普通919项全通过；无site919项中873通过/46可选Pillow跳过；独立试用/来源核对、74文件完整包外移38条CLI及最终SPEC/独立QUALITY通过；本地提交/集成见验收收据 |
-| S2a | 文献登记与非破坏重复提示 | 工程验收通过：两模式各176项/0失败错误跳过，六来源38条/迁根/确定性及独立合成1000条CLI通过，最终SPEC/独立QUALITY通过；本地提交/快进以验收收据为准，筛选/交付留给S2b/c |
-| S2b | 显式报告归属、筛选决定与阶段计数 | 修改前469文件/4条CLI基线和独立G0检查通过；正在冻结参与者、冲突裁决、证据与计数规则，尚未实现新筛选接口；见[S2b计划](docs/superpowers/plans/2026-11-06-screening-decisions.md) |
-| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/ZIP、本地候选和规模处理 | L0a/L0b、L1a/L1b及L2a/L2b工程验收通过；继续文献导入、筛选审计和千篇调度 |
+| S2a | 文献登记与非破坏重复提示 | 工程验收通过；模块已由S2c纳入完整交付包，保留全部原始occurrence |
+| S2b | 显式报告归组、供给筛选记录与计数 | 已验收/本地提交2e87d00；冲突、缺全文和未分配记录保留，AI/人工与来源分开 |
+| S2c | 筛选交接、现有B1初始化与完整交付 | 1016项全量通过；80文件包外移及11条实际CLI通过，科学准确率待真实数据检验 |
+| 本地库扩展 | 大目录清点、正文/附件显式配对、PDF/ZIP、本地候选和规模处理 | L0a/L0b、L1a/L1b及L2a/L2b工程验收通过；文献导入和筛选交接已完成；千篇调度暂缓 |
 | K0 | 完整历史运行时/归档/创建者兼容登记 | 已验收：706全量、独立双审与四条实际迁根通过；尚未增加PDF读取器 |
 | L1a | 本地正文/附件 PDF 的物理页与行读取、工具身份和预算绑定 | 工程验收通过：750普通全量/750无site全量（46可选Pillow skip）、新版实际迁根及独立SPEC/QUALITY PASS；见验收记录 |
 | L1b | 本地ZIP来源链、显式附件选择及PDF成员接入 | A+B1及B2工程验收通过：804普通全量/804无site（46可选Pillow skip）、真实PDF合成ZIP包装试跑、迁根及独立双审；typed接入见L2a/L2b |
@@ -226,8 +234,7 @@ python3 skills/ecology-literature-search/scripts/screening_registry.py validate 
 第二条的 `REGISTRY_RECEIPT_SHA256` 使用第一条返回的实际 `sha256`。输出目录必须不存在；输出含 `registry.json`、`candidates.json`、`receipt.json` 和 `captures/`。
 整体移动数据包后，可用当前仓库代码在新路径离线核验。输入和命名空间不变时，重复建库的输出字节一致；输入文件、原包和旧版本不会被改写。
 普通和无 site-packages 模式各176项测试通过；实际六来源包保留38条 occurrence，独立1000条合成书目也完成建库与锚定校验。
-这些是书目工程验证，千篇 PDF 提取队列、筛选决定和人工科学评价仍分批开发。
-新模块暂未纳入74文件完整交付包或检索 skill 自动路由，计划由 S2c 集成。见[S2a 验证记录](docs/validation/2026-11-06-screening-registry.md)。
+这些是书目工程验证，不代表千篇PDF提取或人工科学评价。显式筛选与计数已由S2b实现，S2a/S2b与交接工具已由S2c纳入80文件完整包。见[S2a验证](docs/validation/2026-11-06-screening-registry.md)、[筛选记录](docs/validation/2026-11-06-screening-decisions.md)和[S2c验收](docs/validation/2026-11-06-screening-bridge.md)。
 
 ## 先提取、再复核，可以跨论文并行
 
@@ -377,7 +384,7 @@ python3 -m unittest discover -s tests -v
 CI 定义见[GitHub Actions 工作流](.github/workflows/ci.yml)：覆盖 Linux/macOS、标准库与可选 Pillow 环境，
 保留历史兼容测试所需的 Git 历史，并运行发布包移根测试。本地提交不会触发远程 Actions；远程结果需实际运行后确认。
 
-A 完整发布包/CI 已完成；当前先推进本地清点/配对与 PDF/候选闭环，随后继续规模调度及 **B 精简入口与完整示例 → C 固定行为评测 → D 真实论文候选与人工基准**。
+A与本地清点/解析/typed闭环、检索登记/筛选交接已完成本阶段工程验收。按用户要求在S2c暂停；Q规模调度、B入口重构、C行为评测和D/F后续示例/审计暂缓。下一步优先使用用户真实材料检验结果。
 行为评测会检查触发/不触发、模式选择、任务结果、证据与未知值处理，并记录实际耗时、token 和人工复核负担；
 现有独立试跑保留为历史证据，不能替代可重复的发布级评测集。
 入口按任务路由、相关参考按需读取，符合 [OpenAI 渐进加载说明](https://learn.chatgpt.com/docs/build-skills)；
@@ -411,12 +418,7 @@ CSV/XLSX支持范围、严格版本和真实验收见[V3.3记录](docs/validatio
 
 L2b工程验收通过：选定ZIP成员/表格/XML narrative的显式typed候选、历史绑定保留的复用和修正，以及本地候选评价输入适配；880双模式全量（无site有46项可选Pillow skip）、真实ZIP流程和独立SPEC/QUALITY均通过。前驱为L2a `b85ad3f`；本地提交与集成以[验收记录](docs/validation/2026-11-06-local-library-typed-closure.md)列出的外置Git收据为准。见[本批计划](docs/superpowers/plans/2026-11-06-local-library-typed-closure.md)。
 
-S2b 已实现显式报告与筛选checkpoint，专项16项normal/-S通过；最终审查和回归仍在进行，尚未验收。S2c接入现有B1并更新完整交付后暂停，等待真实数据。见[筛选验证记录](docs/validation/2026-11-06-screening-decisions.md)。
 
-## S2b 工程验收（2026-11-06）
+## 本阶段验证
 
-v003新16项、既有S2a66项、search_records/search_skill36项，normal/-S各118项全部通过，无失败/错误/跳过。主端核对6份终态日志、冻结源码和465旧文件。最终源码实际5CLI通过；36项独立手算比较、整包外移、错误anchor拒绝及1000显式合成报告通过，build28.362s/validate14.848s。0PDF/0Qjobs，不代表科研准确率。
-
-独立SPEC002和不同fresh QUALITY001通过，无可执行P0/P1/P2；保留SPEC001的输入上限缺陷、RED和修复记录。证据位于work/research-scale-20261105/s2b-implementation-001/。后续本地提交、guardedFF和当前R复验由root-final-local-record-v001.json记录，不在此预造Git结果。
-
-S2a代码不改。当前为仓库CLI；接下来S2c接现有B1并纳入完整包，然后按用户要求暂停。Q/B/C/D/F暂缓，真实材料随后提供。
+全量测试：普通模式 1016 项通过；无 site 模式 970 项通过、46 项可选 Pillow 跳过；均无失败/错误。80 文件完整包、11 条实际 CLI、迁移/worker 隔离和独立双审通过。本地提交与复验收据见 [S2c 验收记录](docs/validation/2026-11-06-screening-bridge.md)。这些是工程验证，真实科研取数效果将在用户提供材料后检验。

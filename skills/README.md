@@ -4,7 +4,7 @@ Choose the entrypoint for the material/task already available.
 
 | Task | Entrypoint |
 |---|---|
-| Plan a search or import/search bibliographic metadata | [ecology-literature-search](ecology-literature-search/SKILL.md) |
+| Plan a search, import/register bibliographies, record supplied screening decisions, or hand selected reports to extraction | [ecology-literature-search](ecology-literature-search/SKILL.md) |
 | Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |
 
 Local files do not require prior online search, DOI or download history. A

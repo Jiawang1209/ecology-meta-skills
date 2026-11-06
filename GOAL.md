@@ -5,7 +5,7 @@
 完成 S2b 和 S2c 的实现、测试、独立审查、本地提交及集成后暂停。Q0–Q2、B/C、D/F 保留在路线图，暂停期间不自动继续。用户将在阶段结束后提供真实数据，无需现在提供。旧批次记录中的“全路线继续”属于历史安排，以本节为准。S2b 采用显式报告归组、供给筛选决定、冲突提示和可追溯计数；延后任意多代自动裁决与跨模块共享预算改造，复用已验收公开接口并说明各阶段限额。真实科学准确率仍待真实材料与人工参考检验。
 
 
-启动：2026-11-05；更新：2026-11-06。原生 goal：**active**。起点 `80347b9`；当前隔离分支 `codex/research-scale`。用户授权最近几轮方案合并规划并开始实施，按批开发、测试、独立审查和本地 commit，同步 README。
+启动：2026-11-05；更新：2026-11-06。原生 goal：**paused（S2c完成后按用户要求暂停）**。起点 `80347b9`；当前隔离分支 `codex/research-scale`。用户授权最近几轮方案合并规划并开始实施，按批开发、测试、独立审查和本地 commit，同步 README。
 
 目标：从冻结研究/检索协议、保存原始分页/导入、文献去重与筛选审计，到有界批次提取、首稿封存/复核、恢复和工程规模/行为验证。1000 条合成任务用来验证工程，实际研究规模和科学质量另列证据。
 
@@ -19,10 +19,10 @@
 | L0b | 工程完成：显式配对/缺件冲突/独立包迁根，33专项/698全量及独立双审通过；1000独立合成文件只验证清点配对 |
 | K0 | 工程完成：完整前驱登记及原件保护，8+33-S+7-S专项/706全量、独立双审、四实物迁根/23当前child通过；未新增reader |
 | L1a/L1b/L2 | 工程验收通过：L1a已提交e5ad4e8；L1b B2为804双模式、真实PDF合成ZIP包装/迁根/双审；L2a为828双模式/真实provisional字段；L2b为880双模式（无site46可选skip）、真实ZIP/6组合成闭环/76历史重放/完整包迁根及SPEC002/独立QUALITY001通过。本地提交/快进见各批外置收据；后续继续S1b/S2/Q等批次 |
-| S2 | S2a integrated b2a261f; S2b dual118 tests/actual5CLI/1000 synthetic reports/SPEC002/QUALITY001 PASS; local Git receipts authoritative. Next S2c, then pause. |
-| Q0–Q2 | 待实施：项目/有界批次、持久队列/预算/积压/恢复/封存复核，1000 合成规模与有界实际 host 演示 |
-| B/C | 待实施：精简入口/按需加载、完整示例与历史兼容、可重复行为评测 |
-| D/F | 待实施：真实 typed 候选/复核导出工程示例、最终回归/独立审查/本地记录 |
+| S2 | S2a/S2b/S2c engineering acceptance finished. S2b commit2e87d00; S2c local integration receipts authoritative. Pause after this milestone. |
+| Q0–Q2 | 暂缓（用户要求S2c后暂停）：项目/有界批次、持久队列/预算/积压/恢复/封存复核，1000 合成规模与有界实际 host 演示 |
+| B/C | 暂缓（用户要求S2c后暂停）：精简入口/按需加载、完整示例与历史兼容、可重复行为评测 |
+| D/F | 暂缓（用户要求S2c后暂停）：真实 typed 候选/复核导出工程示例、最终回归/独立审查/本地记录 |
 | H | 外部科学门槛：实际研究者方案/检索策略确认、人工参考/裁决和实验独立性；pending，不造标签或准确率 |
 
 [总设计](docs/superpowers/specs/2026-11-05-research-scale-design.md) · [实施台账](docs/superpowers/plans/2026-11-05-research-scale.md) · [首批 S0](docs/superpowers/plans/2026-11-05-search-records.md) · [开发日志](docs/development-log.md)。
@@ -150,3 +150,17 @@ v003新16项、既有S2a66项、search_records/search_skill36项，normal/-S各1
 独立SPEC002和不同fresh QUALITY001通过，无可执行P0/P1/P2；保留SPEC001的输入上限缺陷、RED和修复记录。证据位于work/research-scale-20261105/s2b-implementation-001/。后续本地提交、guardedFF和当前R复验由root-final-local-record-v001.json记录，不在此预造Git结果。
 
 S2a代码不改。当前为仓库CLI；接下来S2c接现有B1并纳入完整包，然后按用户要求暂停。Q/B/C/D/F暂缓，真实材料随后提供。
+
+## S2c 工程验收与阶段暂停（2026-11-06）
+
+S2b 已在 2e87d00 本地提交/集成。本批完成显式 report→job→local source 绑定、不可变筛选交接包和单独 B1 初始化：交接包只证明筛选/供给准备信息，B1 实际冻结并校验正文/附件及协议等依赖。精确核对 manifest job/source 集合、所选 view 的全文 include、来源 SHA/字节，并比较 B1 实际准备内容与封存 manifest；不推断独立 study，不提升 AI/人工标签。
+
+最终冻结源码全量：normal 1016 项通过、0跳过；-S 1016 项中 970 项通过、46 项可选 Pillow 跳过；两模式均无失败/错误。主端核对终态日志、PID/退出、源码/模式和464旧文件保护，所有受测15路径在两轮运行前后不变。最终仅六份ROOT状态文档更新，代码、测试、操作说明、示例不再变化。
+
+独立 SPEC001 与不同 fresh QUALITY001 均 PASS，无可执行P0/P1/P2。实际11条CLI按预期退出：交接build/validate、错误anchor拒绝、实际B1初始化/直接校验、未选job拒绝、80文件完整包（79 payload）构建、整包/交接包/B1 run真正移出仓库、异地当前交付代码验证、完整示例实际B1以及独立run副本claim。Worker仅含本篇protocol/payload/input与39个逐字节核对的可信脚本，无全局筛选/manifest/audit map或原准备目录路径；只领取任务，未调用模型。
+
+保留首失败：availability-only RED不伪称执行了实质语义测试；供给路径限制、子进程关闭流后wait超时、实际B1 manifest临时替换关联错误均有独立RED/修复。初轮双37项各1个旧指南参数解析失败，修复后受影响2项双模式通过，最终全量覆盖全部。主端首轮worker文件名检查把可信evidence_audit.py误判为全局审计，所有11CLI本身通过；精确allowlist/39脚本字节复核纠正，原记录保留。未为抹去失败重写历史证据。
+
+证据：work/research-scale-20261105/s2c-implementation-001/；root-final-matrix-v001.json、minimal-spec-review-001.md、minimal-quality-review-001.md、root-actual-pilot-001/summary.json、worker-isolation-v002.json。后续本地commit/guardedFF/当前R复验见root-final-local-record-v001.json，不在本段预造提交哈希。
+
+S2c结束后按用户要求暂停原生goal；Q0–Q2、B/C、D/F保留规划但不自动继续，用户会在阶段结束后提供真实数据。真实科学准确率、研究者审核、人工参考、实验独立性仍未由本批证明；不是1000篇PDF或1000个B1任务验证。不push、发布、全局安装或删除原资料。

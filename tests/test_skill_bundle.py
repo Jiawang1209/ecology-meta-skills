@@ -32,6 +32,12 @@ SEARCH_ADDITIONS = tuple(Path(name) for name in (
     'skills/ecology-literature-search/scripts/ris_parser.py',
     'skills/ecology-literature-search/scripts/ris_contract.py',
     'skills/ecology-literature-search/scripts/ris_import.py',
+    'skills/ecology-literature-search/scripts/screening_contract.py',
+    'skills/ecology-literature-search/scripts/screening_registry.py',
+    'skills/ecology-literature-search/scripts/screening_decisions.py',
+    'skills/ecology-literature-search/scripts/screening_bridge.py',
+    'skills/ecology-literature-search/references/screening.md',
+    'examples/screening/run_demo.py',
     'examples/search-records/protocol.json',
     'examples/search-records/export.csv',
     'examples/epmc-search/protocol.json',
@@ -147,13 +153,17 @@ class SkillBundleTests(unittest.TestCase):
         for line in guide.splitlines():
             if line.startswith('python3 '):
                 parts = shlex.split(line)
-                script = parts[1]
+                index = 1
+                while parts[index] in ('-B', '-S'):
+                    index += 1
+                script = parts[index]
                 self.assertTrue((out / script).is_file(), 'guide command points outside delivered payload: ' + script)
                 command_scripts.add(script)
         self.assertTrue({str(SKILL / 'scripts/extraction.py'), str(EVALUATOR),
                          str(SEARCH_SKILL / 'scripts/search_records.py'),
                          str(SEARCH_SKILL / 'scripts/epmc_search.py'),
-                         str(SEARCH_SKILL / 'scripts/ris_import.py')}.issubset(command_scripts))
+                         str(SEARCH_SKILL / 'scripts/ris_import.py'),
+                         'examples/screening/run_demo.py'}.issubset(command_scripts))
 
     def test_duplicate_builds_have_identical_payload_bytes(self):
         first = self.build(self.base / 'first')

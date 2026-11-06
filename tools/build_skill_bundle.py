@@ -73,12 +73,17 @@ SEARCH_RESOURCES = (
     'agents/openai.yaml',
     'references/search-workflow.md',
     'references/ris-import.md',
+    'references/screening.md',
     'scripts/search_contract.py',
     'scripts/search_records.py',
     'scripts/epmc_search.py',
     'scripts/ris_parser.py',
     'scripts/ris_contract.py',
     'scripts/ris_import.py',
+    'scripts/screening_contract.py',
+    'scripts/screening_registry.py',
+    'scripts/screening_decisions.py',
+    'scripts/screening_bridge.py',
 )
 # Only these explicitly synthetic operational inputs are delivered.
 SEARCH_EXAMPLES = (
@@ -87,6 +92,7 @@ SEARCH_EXAMPLES = (
     'examples/epmc-search/protocol.json',
     'examples/search-ris/protocol.json',
     'examples/search-ris/export.ris',
+    'examples/screening/run_demo.py',
 )
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
                             + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
@@ -155,7 +161,7 @@ manual intake does not fetch URLs or full text. This bundle includes no model or
 agent execution service. A supplied local paper can go directly to extraction
 without a search, DOI or download-history prerequisite.
 
-The five files under `examples/search-records`, `examples/epmc-search` and
+The five inputs under `examples/search-records`, `examples/epmc-search` and
 `examples/search-ris` are explicitly synthetic engineering inputs, not actual
 vendor exports, completed research strategies or scientific validation data.
 From this whole bundle, create an output parent and choose new output directories:
@@ -177,9 +183,23 @@ scripts use ordinary script-directory sibling imports; absolute script paths
 work from unrelated directories with `python3 -B -S`. No PYTHONPATH, Git checkout,
 network or site packages are needed for offline replay. Preserve raw/protocol
 bytes, failures, unknown search times and repeated occurrences. Coverage remains
-bounded/manual; screening/deduplication and missing/paywalled full text stay
-pending. Import/validation does not create human review, eligibility decisions,
-report/study identity, scientific accuracy or analysis readiness.
+bounded/manual. Missing/paywalled full text remains explicit; supplied screening
+decisions retain actor/layer/origin and reading declarations. Import/validation
+does not create human review, report/study identity, scientific accuracy or
+analysis readiness.
+
+Registry duplicate hints, explicit screening checkpoints and immutable B1
+handoffs are documented in `skills/ecology-literature-search/references/screening.md`.
+The handoff seals declarations; separate current B1 init actually verifies and
+freezes sources and dependencies. Keep both outputs and their external receipts.
+From this complete layout, the invented engineering-only example runs locally:
+
+```sh
+python3 -B -S examples/screening/run_demo.py --out /absolute/new-screening-demo
+```
+
+This example invokes no model. Its metadata_inventory job validates engineering
+admission and provenance only, with no claim of scientific extraction accuracy.
 """
 
 
