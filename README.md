@@ -2,7 +2,7 @@
 
 ## 当前阶段：10篇新论文的分批稳定性试测
 
-已自动取得并核验10篇新论文的原始PDF，登记32个实际科学文件及附件访问缺口；按材料/设计类型分成5篇开发试测、5篇独立验收，选定后不因提取失败换样。案例及来源SHA见[试测清单](benchmarks/ten-paper-reliability/cases.json)，流程见[复现实验说明](benchmarks/ten-paper-reliability/README.md)和[计划](docs/superpowers/plans/2026-11-07-ten-paper-hardening.md)。当前开始开发组原文提取，尚未宣称10篇已完成或科学准确率已验证。结果为独立AI来源复核，人工基准仍待研究者确认。
+已自动取得并核验10篇新论文的原始PDF，登记32个实际科学文件及附件访问缺口；按材料/设计类型分成5篇开发试测、5篇独立验收，选定后不因提取失败换样。案例及来源SHA见[试测清单](benchmarks/ten-paper-reliability/cases.json)，流程见[复现实验说明](benchmarks/ten-paper-reliability/README.md)和[计划](docs/superpowers/plans/2026-11-07-ten-paper-hardening.md)。开发组5篇首稿和独立复核已完成，发现并修正PDF串栏引文与未知图形中心被标为均值两类问题，分别重新从原文试跑验证；后5篇仍等待修正版锁定后验收。尚未宣称10篇已完成或科学准确率已验证。结果为独立AI来源复核，人工基准仍待研究者确认。
 
 ### 上一轮：三项交付修复及两篇原文重跑已完成
 

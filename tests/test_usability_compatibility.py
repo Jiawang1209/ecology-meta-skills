@@ -100,7 +100,7 @@ class UsabilityCompatibilityTests(unittest.TestCase):
     def test_current_instruction_closure_matches_reviewed_semantic_text(self):
         self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS), 14)
         self.assertEqual(hashlib.sha256(canonical(profiles.CURRENT_INSTRUCTION_PINS)).hexdigest(),
-                         '812030c371e60c070ab57f61c5029d8610be0ab7cf9d76caed65807e732574d2')
+                         '787992aff3336b6e29dac35c4a844c7cda1988e6bcd8adb498da8899bc7f35e0')
 
     def test_exact_131_pins_and_previous_whole_authority_are_preserved(self):
         for kind, (count, sha) in COUNTS_HASHES.items():
@@ -115,24 +115,24 @@ class UsabilityCompatibilityTests(unittest.TestCase):
             'ALLOWED_PAIRS', 'COLLECTION_DERIVATION', 'CONTRACTS', 'DERIVATION',
             'LEGACY_ARCHIVES', 'LEGACY_RUNTIMES', 'POLICY', 'V1_CREATOR_PROFILES')}
         for name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES'):
-            old[name] = {k: v for k, v in old[name].items() if not k.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-'))}
-        old['ALLOWED_PAIRS'] = sorted(p for p in old['ALLOWED_PAIRS'] if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-')) for v in p))
-        old['V1_CREATOR_PROFILES'] = [p for p in old['V1_CREATOR_PROFILES'] if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-')) for v in p)]
+            old[name] = {k: v for k, v in old[name].items() if not k.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))}
+        old['ALLOWED_PAIRS'] = sorted(p for p in old['ALLOWED_PAIRS'] if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p))
+        old['V1_CREATOR_PROFILES'] = [p for p in old['V1_CREATOR_PROFILES'] if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)]
         self.assertEqual(hashlib.sha256(canonical(old)).hexdigest(),
                          '870eaa5a20e465c4398f8cdac965ab596e43ccb2f75a213856587d1177940983')
         self.assertEqual(sum(len(v['pins']) for group in (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES)
-                             for name, v in group.items() if not name.startswith(('legacy-semantic-pre-','legacy-delivery-pre-'))), 1415)
-        self.assertEqual(len([p for p in profiles.ALLOWED_PAIRS if not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-')) for v in p)]), 208)
-        self.assertEqual(len([p for p in profiles.V1_CREATOR_PROFILES if not p[0].startswith(('legacy-semantic-pre-','legacy-delivery-pre-'))]), 11)
+                             for name, v in group.items() if not name.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))), 1415)
+        self.assertEqual(len([p for p in profiles.ALLOWED_PAIRS if not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)]), 208)
+        self.assertEqual(len([p for p in profiles.V1_CREATOR_PROFILES if not p[0].startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))]), 11)
 
     def test_exact_pairs_reuse_only_previous_current_outer_boundaries(self):
-        old = {p for p in profiles.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-')) for v in p)}
+        old = {p for p in profiles.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)}
         expected = {(PREFIX + 'runtime' if r == 'current-runtime' else r,
                      a.replace('current-', PREFIX), p, c)
                     for r, a, p, c in old if a.startswith('current-')}
         expected |= {(PREFIX + 'runtime', 'current-collection', 'batch-collection/1', 'b3-replay-index/1'),
                      (PREFIX + 'runtime', 'current-predictions', 'current_attempt_field_assertions/1', 'b4a-current-attempt-assertions/1')}
-        actual = {p for p in profiles.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p) and not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-')) for v in p)}
+        actual = {p for p in profiles.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p) and not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)}
         self.assertEqual(len(expected), 28)
         self.assertEqual(actual, expected)
         for pair in expected:

@@ -14,9 +14,9 @@ User authorized automatic retrieval of ten new papers and completion of existing
 ## Batches
 
 - [x] Acquire/verify candidates with traceable searches/download failures; freeze10case manifest and A/Bassignment.
-- [ ] Capture tested current bundle and clean baseline; run5A cases, seal each source-first attempt and independently review raw-source evidence.
-- [ ] Turn demonstrated failures into regression cases; minimal existing-function fixes with RED/GREEN tests, preserve exact old runtime compatibility if skill bytes change; repeat affected A cases from raw source in new contexts as needed. No success by oldJSON replay alone.
-- [ ] Test/independently review changes and locally commitAfixes; lock complete tool bundle before5Bsource-first cases. No Banswers in implementation contexts before lock.
+- [x] Capture tested current bundle and clean baseline; run5A cases, seal each source-first attempt and independently review raw-source evidence.
+- [x] Turn demonstrated failures into regression cases; minimal existing-function fixes with RED/GREEN tests, preserve exact old runtime compatibility if skill bytes change; repeat affected A cases from raw source in new contexts as needed. No success by oldJSON replay alone.
+- [x] Test/independently review changes and locally commitAfixes; lock complete tool bundle before5Bsource-first cases. No Banswers in implementation contexts before lock.
 - [ ] Run/review5Bwithout replacing failures; preserve all originals and sealed versions. If a critical existing-function failure remains, record it, fix/test separately and retain B's original heldout result (retests labeled exposed, never restored to heldout).
 - [ ] Run appropriate focused and final engineering checks, produce concise ten-paper results, reusable benchmark case manifest/procedure without bundling papers, failure/register + human review questions, README/development record and final local commit/integration.
 

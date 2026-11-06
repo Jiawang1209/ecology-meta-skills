@@ -1,0 +1,31 @@
+{
+  "scope": "Observed development failures; not reference answers for acceptance workers",
+  "issues": [
+    {
+      "id": "A03-Q01",
+      "case_id": "A03",
+      "classification": "provenance_continuity",
+      "severity": "low",
+      "observed": "One dose quotation reused across32fields includes text from the adjacent citation sidebar; actualdosevalues remain source-supported.",
+      "fix": "Verify physical PDF column continuity; use genuine short clauses instead of treating adjacent text-layer output as contiguous source.",
+      "new_source_trial": "A03-r01, separate fork-none original-source extraction",
+      "independent_verdict": "PASS at AI source_checked scope; actual printed medium-dose unit conflict preserved, not silently corrected.",
+      "original_seal_sha256": "523d91395830493f4e479252f03b250d8a5dbcd2b5b05c77e6503f7f1d3f4e93",
+      "retest_seal_sha256": "56c8e0f43354dbae9336354945f87045a64bc420355af1c110096e2aab38d29c"
+    },
+    {
+      "id": "A05-M01",
+      "case_id": "A05",
+      "classification": "mean_label_projection",
+      "severity": "material_projection",
+      "observed": "Worker honestly qualified unknown central identity in handoff, but36V2barheights still populated mean_estimate and concise mean labels. No original V1author-number contamination was found.",
+      "fix": "Existing mean-only mode needs source-confirmed central mean identity independent of error identity; unknown centers remain gaps, not numerical means. Confirmed mean with unknown error remains permitted.",
+      "new_source_trial": "A05-r01, separate fork-none original-source extraction",
+      "independent_verdict": "PASS at AI source_checked scope;96primaryslots preserved,36figurecentralmeans null consistently in JSON/CSV/review.",
+      "original_seal_sha256": "a1f860b579817823d53fdba900c79497d14bed3f2c5d4ed3a88bb36e0d8f90bd",
+      "retest_seal_sha256": "ef8522e6304b38f5130396d536939793c0cbfca0b3f7e86f2df01081456e821b"
+    }
+  ],
+  "human_reference": "pending",
+  "analysis_ready": false
+}
