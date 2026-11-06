@@ -164,6 +164,17 @@ def validate(data, base, check_files=False):
                     errors.append(label + ': evidence requires locator and quote')
                 if 'page' in ev and (type(ev['page']) is not int or ev['page'] <= 0):
                     errors.append(label + ': evidence page must be a positive integer')
+                if 'ref' in ev:
+                    ref = ev['ref']
+                    keys = None
+                    if isinstance(ref, dict):
+                        if ref.get('kind') == 'docx_cell':
+                            keys = {'kind', 'table', 'row', 'physical_cell'}
+                        elif ref.get('kind') == 'docx_block':
+                            keys = {'kind', 'body_child_index'}
+                    if (keys is None or set(ref) != keys or
+                            any(type(ref[k]) is not int or ref[k] <= 0 for k in keys - {'kind'})):
+                        errors.append(label + ': evidence ref must be an exact docx_cell or docx_block object with positive integer indices')
             numeric_fields = NUMERIC if is_v11 else NUMERIC - COUNT_FIELDS
             if key in numeric_fields and value is not None:
                 if not finite_number(value):

@@ -23,6 +23,20 @@ def normalize(text):
 
 def read_source(path):
     """Return physical/form-feed pages and explicit reader/error metadata."""
+    if path.suffix.lower() == '.docx':
+        from attachment_readers import read_docx
+        reading = read_docx(path.read_bytes())
+        units = [dict(ref={'kind': 'docx_block', 'body_child_index': block['body_child_index']},
+                      text=block['text'], locator=block['locator'])
+                 for block in reading['blocks'] if block['kind'] == 'paragraph']
+        units.extend(dict(ref={'kind': 'docx_cell', 'table': table['table_index'],
+                               'row': row['row_index'], 'physical_cell': cell['cell_index']},
+                          text=cell['text'], locator=cell['locator'])
+                     for table in reading['tables'] for row in table['rows'] for cell in row['cells'])
+        return dict(kind='docx', reader='attachment_readers.read_docx', pages=[], units=units,
+                    error=reading.get('error', {}).get('message'),
+                    reader_status=reading['status'], reader_scope=reading['scope'],
+                    reader_warnings=reading['warnings'])
     with path.open('rb') as stream:
         magic = stream.read(5)
     is_pdf = magic == b'%PDF-' or path.suffix.lower() == '.pdf'
@@ -61,6 +75,47 @@ def claimed_page(evidence):
         if match and int(match[1]) > 0:
             return int(match[1]), 'legacy_locator'
     return None, 'unscoped'
+
+
+def claimed_docx_ref(evidence):
+    """Accept explicit refs first, or only these complete historical locators."""
+    if 'ref' in evidence:
+        return evidence['ref'], 'explicit'
+    locator = evidence['locator']
+    match = re.fullmatch(r'DOCX word/document\.xml physical Table ([1-9][0-9]*), row ([1-9][0-9]*), cell ([1-9][0-9]*); no rendered page', locator)
+    if match:
+        return dict(kind='docx_cell', table=int(match[1]), row=int(match[2]), physical_cell=int(match[3])), 'legacy_locator'
+    match = re.fullmatch(r'DOCX word/document\.xml direct body child ([1-9][0-9]*); no rendered page', locator)
+    if match:
+        return dict(kind='docx_block', body_child_index=int(match[1])), 'legacy_locator'
+    return None, 'unscoped'
+
+
+def check_docx_quote(quote, ref, page, source):
+    """Check one physical paragraph/cell, never the concatenated body or table."""
+    if source['error']:
+        return 'source_unreadable', [], None, source['error']
+    units = source['units']
+    normalized_quote = normalize(quote)
+    exact = {i for i, unit in enumerate(units) if quote in unit['text']}
+    normalized = {i for i, unit in enumerate(units) if normalized_quote and normalized_quote in normalize(unit['text'])}
+    matches = [units[i]['locator'] for i in sorted(exact | normalized)]
+    target = next((i for i, unit in enumerate(units) if unit['ref'] == ref), None)
+    locator = units[target]['locator'] if target is not None else None
+    if page is not None:
+        return 'unsupported_page_claim', matches, locator, 'Word pages are not rendered; a page claim cannot be certified by a physical XML ref.'
+    if ref is None:
+        if matches:
+            return 'unscoped_match', matches, None, 'Quote found in a physical paragraph/cell; add an explicit DOCX structural ref to establish its intended location.'
+    elif target is None:
+        return 'locator_out_of_range', matches, None, 'No readable direct body paragraph or physical cell exists at the claimed ref.'
+    elif target in exact:
+        return 'exact_match', matches, locator, 'Quote found literally in the claimed physical paragraph/cell; no rendered page or scientific support is certified.'
+    elif target in normalized:
+        return 'normalized_match', matches, locator, 'Quote found in the claimed physical paragraph/cell after conservative normalization.'
+    elif matches:
+        return 'locator_mismatch', matches, locator, 'Quote found in other physical paragraphs/cells, not the claimed ref.'
+    return 'not_found', [], locator, 'No quote match within any single read paragraph/cell. Unread story parts and cross-cell/body joins cannot establish a match.'
 
 
 def check_quote(quote, page, source):
@@ -106,18 +161,35 @@ def audit(data, base, extra_records=None):
         for field_name, field in record['fields'].items():
             for index, evidence in enumerate(field['evidence']):
                 page, origin = claimed_page(evidence)
-                key = (evidence['source_id'], evidence['quote'], page, origin)
+                source = sources[evidence['source_id']]
+                ref, ref_origin = (claimed_docx_ref(evidence) if source['kind'] == 'docx' else
+                                   (evidence.get('ref'), 'explicit' if 'ref' in evidence else 'unscoped'))
+                key = (evidence['source_id'], evidence['quote'], page, origin,
+                       json.dumps(ref, sort_keys=True), ref_origin)
                 if key not in groups:
-                    source = sources[evidence['source_id']]
-                    status, matches, detail = check_quote(evidence['quote'], page, source)
+                    if source['kind'] == 'docx':
+                        status, locators, locator, detail = check_docx_quote(evidence['quote'], ref, page, source)
+                        matches = []
+                    elif ref is not None and not source['error']:
+                        status, matches, detail = 'unsupported_ref', [], 'DOCX structural refs cannot certify a non-DOCX source.'
+                    else:
+                        status, matches, detail = check_quote(evidence['quote'], page, source)
                     groups[key] = {'group_id': 'Q' + str(len(groups) + 1), 'source_id': evidence['source_id'],
                                    'source_kind': source['kind'], 'reader': source['reader'],
                                    'source_page_count': len(source['pages']), 'quote': evidence['quote'],
                                    'claimed_page': page, 'page_origin': origin, 'matched_pages': matches,
                                    'status': status, 'detail': detail, 'references': []}
-                groups[key]['references'].append({'record_type': kind, 'record_id': record[id_key],
-                                                  'field': field_name, 'evidence_index': index,
-                                                  'locator': evidence['locator']})
+                    if source['kind'] == 'docx' or ref is not None:
+                        groups[key].update(claimed_ref=ref, ref_origin=ref_origin)
+                    if source['kind'] == 'docx':
+                        groups[key].update(claimed_locator=locator, matched_locators=locators,
+                                           source_access=next(s['access'] for s in data['sources'] if s['source_id'] == evidence['source_id']),
+                                           **{k: source[k] for k in ('reader_status', 'reader_scope', 'reader_warnings')})
+                reference = {'record_type': kind, 'record_id': record[id_key],
+                             'field': field_name, 'evidence_index': index, 'locator': evidence['locator']}
+                if 'ref' in evidence:
+                    reference['ref'] = evidence['ref']
+                groups[key]['references'].append(reference)
     groups = list(groups.values())
     counts = Counter(group['status'] for group in groups)
     return {'audit_version': '1.0', 'schema_version': data['schema_version'],
@@ -132,11 +204,16 @@ def write_report(report, out, write_csv):
     out.mkdir(parents=True, exist_ok=False)
     (out / 'audit.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     rows = []
+    structural = any('claimed_ref' in group for group in report['groups'])
+    extra_columns = (['claimed_ref', 'ref_origin', 'claimed_locator', 'matched_locators',
+                      'source_access', 'reader_status', 'reader_scope', 'reader_warnings'] if structural else [])
     for group in report['groups']:
         rows.append({key: group[key] for key in ('group_id', 'source_id', 'quote', 'claimed_page', 'page_origin', 'status', 'detail')})
         rows[-1].update(matched_pages=', '.join(map(str, group['matched_pages'])),
                         reference_count=len(group['references']))
-    write_csv(out / 'evidence-audit.csv', ['group_id', 'source_id', 'quote', 'claimed_page', 'page_origin', 'matched_pages', 'status', 'reference_count', 'detail'], rows)
+        rows[-1].update({key: json.dumps(group[key], ensure_ascii=False) if isinstance(group.get(key), (dict, list))
+                        else group.get(key, '') for key in extra_columns})
+    write_csv(out / 'evidence-audit.csv', ['group_id', 'source_id', 'quote', 'claimed_page', 'page_origin', 'matched_pages', 'status', 'reference_count', 'detail'] + extra_columns, rows)
     summary = report['summary']
     lines = ['# Evidence audit', '', report['limits'], '',
              f"{summary['occurrences']} references grouped into {summary['groups']} source/quote/page checks.",
@@ -148,5 +225,12 @@ def write_report(report, out, write_csv):
     for group in report['groups']:
         if group['status'] not in MATCHED:
             lines.append(f"- {group['group_id']} [{group['status']}], source {group['source_id']}, claimed page {group['claimed_page']}, candidate pages {group['matched_pages']}: {len(group['references'])} references. {group['detail']}")
+    docx_sources = {group['source_id']: group for group in report['groups'] if group['source_kind'] == 'docx'}
+    if docx_sources:
+        lines.extend(['', '## DOCX scope', '',
+                      'Each match covers only one direct body paragraph or physical cell; no rendered pages, complete-document coverage, scientific interpretation or human review is certified.', ''])
+        for source_id, group in docx_sources.items():
+            lines.append(f"- {source_id}: declared access {group['source_access']}; reader status {group['reader_status']}; scope: " + '; '.join(group['reader_scope']))
+            lines.append('  Reader warnings: ' + json.dumps(group['reader_warnings'], ensure_ascii=False))
     lines.extend(['', 'All original locators and affected record/field references are preserved in audit.json.'])
     (out / 'review.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')

@@ -1,13 +1,31 @@
+import csv
 import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 
 from test_extraction import CLI, dataset
+
+
+def minimal_pdf():
+    stream = b'BT /F1 12 Tf 72 720 Td (Known record.) Tj ET'
+    objects = [b'<< /Type /Catalog /Pages 2 0 R >>',
+               b'<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+               b'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+               b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+               b'<< /Length ' + str(len(stream)).encode() + b' >>\nstream\n' + stream + b'\nendstream']
+    pdf, offsets = b'%PDF-1.4\n', []
+    for index, obj in enumerate(objects, 1):
+        offsets.append(len(pdf))
+        pdf += str(index).encode() + b' 0 obj\n' + obj + b'\nendobj\n'
+    xref = len(pdf)
+    pdf += b'xref\n0 6\n0000000000 65535 f \n' + b''.join(('%010d 00000 n \n' % offset).encode() for offset in offsets)
+    return pdf + b'trailer << /Size 6 /Root 1 0 R >>\nstartxref\n' + str(xref).encode() + b'\n%%EOF\n'
 
 
 class EvidenceAuditTests(unittest.TestCase):
@@ -46,6 +64,19 @@ class EvidenceAuditTests(unittest.TestCase):
     def target(self, report):
         return next(g for g in report['groups'] if any(r['record_id'] == 'O1' and r['field'] == 'mean' for r in g['references']))
 
+    def assert_legacy_report_shape(self, report):
+        self.assertEqual(set(self.target(report)), {'group_id', 'source_id', 'source_kind', 'reader',
+            'source_page_count', 'quote', 'claimed_page', 'page_origin', 'matched_pages', 'status', 'detail', 'references'})
+        with (self.folder / 'audit/evidence-audit.csv').open(newline='') as stream:
+            self.assertEqual(csv.DictReader(stream).fieldnames, ['group_id', 'source_id', 'quote',
+                'claimed_page', 'page_origin', 'matched_pages', 'status', 'reference_count', 'detail'])
+        self.assertNotIn('## DOCX scope', (self.folder / 'audit/review.md').read_text())
+
+    def use_readable_pdf(self):
+        pdf = self.folder / 'paper.pdf'
+        pdf.write_bytes(minimal_pdf())
+        self.data['sources'][0].update(path='paper.pdf', sha256=hashlib.sha256(pdf.read_bytes()).hexdigest())
+
     def test_exact_page_match_and_grouped_references(self):
         result, report = self.audit(strict=True)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -56,6 +87,25 @@ class EvidenceAuditTests(unittest.TestCase):
         self.assertEqual(report['groups'][0]['claimed_page'], 1)
         self.assertTrue((self.folder / 'audit/evidence-audit.csv').exists())
         self.assertTrue((self.folder / 'audit/review.md').exists())
+        self.assert_legacy_report_shape(report)
+
+    @unittest.skipUnless(shutil.which('pdftotext'), 'Poppler unavailable')
+    def test_readable_pdf_keeps_page_matching_and_legacy_report_shape(self):
+        self.use_readable_pdf()
+        result, report = self.audit(strict=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.target(report)['source_kind'], 'pdf')
+        self.assertEqual(self.target(report)['status'], 'exact_match')
+        self.assertEqual(self.target(report)['matched_pages'], [1])
+        self.assert_legacy_report_shape(report)
+
+    @unittest.skipUnless(shutil.which('pdftotext'), 'Poppler unavailable')
+    def test_docx_ref_cannot_certify_readable_pdf(self):
+        self.use_readable_pdf()
+        self.data['observations'][0]['fields']['mean']['evidence'][0]['ref'] = {'kind': 'docx_block', 'body_child_index': 1}
+        result, report = self.audit(strict=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(self.target(report)['status'], 'unsupported_ref')
 
     def test_unicode_and_alphabetic_line_wrap_normalization(self):
         self.source.write_text('Known record.\nSoil micro-\nbial ﬂux is 12.5 mg.\fSecond page.')

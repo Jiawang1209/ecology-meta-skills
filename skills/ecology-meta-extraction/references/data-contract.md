@@ -68,6 +68,22 @@ Evidence 可增加 page（正整数），表示物理PDF页或文本form-feed分
 1.1的PDF及分页文本证据应显式记录page；纯单页文本可不填。程序可为旧locator解析页码候选，但标注legacy_locator而非改写原记录。
 table/panel/行/列名称仍写在locator中；引文匹配不验证表格单元格是否解释正确。
 
+DOCX没有固定的渲染页序。引用直接正文段落或物理单元格时可额外提供结构`ref`，例如：
+
+```json
+{"source_id":"S2","locator":"DOCX Table 1, row 3, physical cell 2","quote":"1666b",
+ "ref":{"kind":"docx_cell","table":1,"row":3,"physical_cell":2}}
+```
+
+正文段落使用`{"kind":"docx_block","body_child_index":3}`；索引均从1开始、必须为正整数，bool不接受。
+`physical_cell`是该行实际XML单元格序号，不是合并后的视觉列号；不能传播合并格的值。
+审计仅在指定段落或物理单元格内匹配，不跨格拼接；返回实际XML位置、读取范围及partial告警。
+结构位置不同的引文分别检查。错误位置、Word页码声明或未读notes不能因其他位置出现相同文字而通过。
+无结构位置的全文命中保持待复核。旧记录仅支持完整的窄语法
+`DOCX word/document.xml physical Table 1, row 3, cell 2; no rendered page`
+或`DOCX word/document.xml direct body child 3; no rendered page`，并明确标注legacy定位来源。
+精确位置出现引文不代表该值的统计身份、科学含义或全文完整性已确认；不改变原review状态。
+
 quote 保留足以支持字段的短原文。可保留换行；不要为凑“精确引文”拼写未出现的句子。
 locators 对 PDF 使用物理页码 + 表/图号 + 行列；若阅读的是文字转录，明确标为文本页码标记，
 并说明未回查 PDF。表头、脚注、单位和误差类型需要时分别补证据。

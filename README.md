@@ -47,7 +47,7 @@ GitHub Description：
 | L1b | 本地ZIP来源链、显式附件选择及PDF成员接入 | A+B1及B2工程验收通过：804普通全量/804无site（46可选Pillow skip）、真实PDF合成ZIP包装试跑、迁根及独立双审；typed接入见L2a/L2b |
 | L2a | 直接本地PDF/TXT/DOCX候选、独立AI复核和版本化导出 | 工程验收通过：修复后828普通/828无site（46可选Pillow skip）、1真实候选2provisional数值字段、JSON/CSV/完整包迁根及独立双审；ZIP等扩展见L2b |
 | L2b | ZIP成员、表格/XML typed与跨轮次复用/修正 | 工程验收通过：修复后880普通/880无site（46可选skip）、真实ZIP闭环、6组合成流程、76历史重放、完整包迁根及SPEC002/独立QUALITY001均通过；本地提交/集成收据见验收记录 |
-| 后续 | 效应量换算及统计综合 | 未实现 |
+| 独立分析流程 | 效应量换算及统计综合 | 不属于当前提取skill范围，由研究者后续分析负责 |
 
 V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版本的历史验收，不是每次运行的实时结果。
 真实十篇批量试跑为 **9 partial / 1 needs_input、815 条 AI 未审 notes、0 typed candidates、0 canonical observations**。
@@ -79,6 +79,8 @@ RIS 导入保留原文件、重复字段和字节/行位置，输出来源绑定
 V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
 `extraction.py` 管理、校验、导出提取记录；direct-file 批任务的 PDF 文本读取由 L1a 接入 Poppler，保留物理页/行与原文证据。
 如果全文不可读，必须说明读到的范围。
+
+本轮R2已将现有DOCX物理段落/单元格读取接入`extraction.py audit-evidence`。可用严格结构`ref`定位，错误单元格、跨格拼接、Word页码和未读注释不能因其他位置命中而获认证；partial范围仍保留。见[字段契约](skills/ecology-meta-extraction/references/data-contract.md)及[本轮验收](docs/validation/2026-11-06-real-paper-usability.md)。
 
 本地库目标流程：**只读清点 → 确认正文/附件关系 → 逐篇解析 → 目标取数 → 封存复核 → 新版本导出**。
 原目录保持不变，结果写到独立工作目录；无 DOI/检索历史时保留未知字段，不伪造来源 URL、HTTP 状态或下载时间。

@@ -47,12 +47,12 @@ INSTRUCTIONS = [{'bytes': 15381,
 
 class L2bCompatibilityTests(unittest.TestCase):
     def test_frozen_instructions(self):
-        self.assertEqual(profiles.CURRENT_INSTRUCTION_PINS,INSTRUCTIONS)
+        self.assertEqual([p for p in profiles.LEGACY_RUNTIMES['legacy-pilot-pre-runtime']['pins'] if not p['path'].endswith('.py')],INSTRUCTIONS)
 
     def test_exact_whole_parent_profiles_and_finite_authority(self):
-        self.assertEqual(sum(len(v["pins"]) for v in profiles.LEGACY_RUNTIMES.values())+sum(len(v["pins"]) for v in profiles.LEGACY_ARCHIVES.values()),1284)
-        self.assertEqual(len(profiles.ALLOWED_PAIRS),180)
-        self.assertEqual(len(profiles.V1_CREATOR_PROFILES),10)
+        self.assertEqual(sum(len(v["pins"]) for v in profiles.LEGACY_RUNTIMES.values())+sum(len(v["pins"]) for v in profiles.LEGACY_ARCHIVES.values()),1415)
+        self.assertEqual(len(profiles.ALLOWED_PAIRS),208)
+        self.assertEqual(len(profiles.V1_CREATOR_PROFILES),11)
         expected={'runtime': (49, '0102b1dcb1793aa9bdf000c85d8c6bdfd56738ad848edbe83f0c95f34b4eee3f'), 'collection': (36, 'c130bdf0cf26d3ab919df728418be233d7067656fd76d32c4ac4cd9c85e6e322'), 'predictions': (37, '07c9499f01b58ed3cae11a3d8d322a1c601c68eb983ceacbc542c4a9ed23c253')}
         for kind,(count,sha) in expected.items():
             p=(profiles.LEGACY_RUNTIMES if kind=="runtime" else profiles.LEGACY_ARCHIVES)["legacy-l2b-pre-"+kind]
@@ -165,6 +165,6 @@ class L2bCompatibilityTests(unittest.TestCase):
   'legacy-l2b-pre-predictions',
   'current_attempt_field_assertions/1',
   'b4a-current-attempt-assertions/1')])
-        actual={p for p in profiles.ALLOWED_PAIRS if any(v.startswith("legacy-l2b-pre-") for v in p)}
+        actual={p for p in profiles.ALLOWED_PAIRS if any(v.startswith("legacy-l2b-pre-") for v in p) and not any(v.startswith("legacy-pilot-pre-") for v in p)}
         self.assertEqual(actual,expected)
         with self.assertRaises(ValueError):profiles.admit_pair("legacy-l2b-pre-runtime","legacy-a0-collection","batch-collection/1","b3-replay-index/1")

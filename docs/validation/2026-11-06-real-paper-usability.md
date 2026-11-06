@@ -26,7 +26,9 @@
 
 19项新测试先出现54个预期断言失败；最终相关普通和无site各78项通过（约10秒），另有18项兼容普通和无site均通过。七类反例包括错误单元格、越界、跨格、缺定位、Word页码和notes只读范围，均保留未通过状态。普通PDF/TXT原报告行为有回归检查。
 
-并行R3模块临时进入skill目录而未完成发布allowlist时，包测试出现2项失败；完整保留日志，不将其改写为通过。R2独立提交前移出未提交R3模块，最终R3发布验收再次覆盖完整包。R2独立需求/质量审查结论待补齐。
+并行R3模块临时进入skill目录而未完成发布allowlist时，包测试出现2项失败；完整保留日志，不将其改写为通过。R2独立提交前移出未提交R3模块，主控重跑10项完整包测试全部通过。独立SPEC普通84项通过、无site70通过/14可选Pillow跳过；独立QUALITY普通/无site各42项通过并补充header/读取失败反例，均PASS。当前R2指令13项/完整runtime52项与实际闭包一致。
+
+主控用修改后的可信CLI重新验证原两篇pilot的physical-run与physical-collection，均`validated=true`，旧包识别为`legacy-pilot-pre-runtime/collection`，未执行保存的旧Python。所有旧status与科学pending状态保留。R0兼容和R2可共同本地提交；R1提交为`150db3f`。最终R3发布验收继续覆盖新增文件后的完整包。
 
 ## 后续验收
 
