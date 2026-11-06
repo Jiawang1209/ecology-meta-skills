@@ -813,3 +813,8 @@ S2b 已在 2e87d00 本地提交/集成。本批完成显式 report→job→local
 证据：work/research-scale-20261105/s2c-implementation-001/；root-final-matrix-v001.json、minimal-spec-review-001.md、minimal-quality-review-001.md、root-actual-pilot-001/summary.json、worker-isolation-v002.json。后续本地commit/guardedFF/当前R复验见root-final-local-record-v001.json，不在本段预造提交哈希。
 
 S2c结束后按用户要求暂停原生goal；Q0–Q2、B/C、D/F保留规划但不自动继续，用户会在阶段结束后提供真实数据。真实科学准确率、研究者审核、人工参考、实验独立性仍未由本批证明；不是1000篇PDF或1000个B1任务验证。不push、发布、全局安装或删除原资料。
+
+
+## 2026-11-07 review-workspace P0
+
+Native goal active; user approved review closure and scoped checks. Parent8951b16, isolated codex/review-closure. Baseline concise review11 passed. Design/plan recorded. Original raw/drafts/retests and extraction runtime remain protected. Direct transcription receipts do not replace candidate acceptance/correction. Initial controller stdin encoding failure retained as operational failure, not a product test; docs completed with patch. No push.
