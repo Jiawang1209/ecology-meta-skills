@@ -1,12 +1,22 @@
-> **2026-11-07 新目标进行中：** 人工复核闭环与统计身份/来源冲突检查。分批实现、测试、本地提交，使用既有10篇作为已暴露回归集；不伪造人审，不改封存原稿。见[本轮计划](docs/superpowers/plans/2026-11-07-review-workspace.md)。
+> **2026-11-07 本轮进展：** 人工复核闭环和有范围约束的统计身份/来源冲突检查已实现，既有10篇流程回归通过；最终全量测试正在运行，尚不声明终验完成。见[本轮目标](GOAL.md)、[计划](docs/superpowers/plans/2026-11-07-review-workspace.md)和[验收记录](docs/validation/2026-11-07-review-workspace.md)。
 
-P1检查引擎已通过12项专项及11项摘要/13项交付回归：新增 `python3 -B -m research_pipeline.review_checks EXTRACTION --out NEW_DIR`，可选 `--claims` 显式范围的替代主张、`--figure` 现有图配置。仅产生问题和带物理匹配状态的证据提示，不自动确认统计含义或解决冲突。复核表回读与10篇验证仍在后续批次。
+新增[复核表使用指南](research_pipeline/review-workflow.md)：
 
-P2直接提取复核表已通过12项往返/迁移/失效/原件保护测试：`python3 -B -m research_pipeline.review_workspace build EXTRACTION --out NEW_DIR` 生成 `review.md`、原件副本、固定问题及 `answers.csv`；填写后用 `import WORKSPACE_JSON --answers RETURNED_CSV --out NEW_RESULT` 生成新回执。只支持确认原文转录、拒绝、延期、提出更正；不会借回读改数值或补齐未知统计身份。候选账本接入及完整包随后交付。
+- **直接提取记录**：生成含原件副本、证据位置、问题和 `answers.csv` 的复核包；回读形成新版本回执。确认转录不改变统计身份，数值更正保留为建议，并沿用现有候选/更正流程。
+- **既有候选账本**：复核表回写原决定账本，继续现有物化/导出；字段与关联、AI与实际研究者确认分开。
+- **检查**：提示中心值/误差身份、单位、分析n、显式冲突和带完整范围的替代主张；定义提示只保留在自己的引文上下文，不跨表或跨指标继承。
 
-P3候选账本接入已通过6项往返/字段与关联分离/事务回滚测试，以及现有决定23、数据版本17、更正22项回归。`build-ledger REVIEW_JSON --out NEW_DIR` 生成账本复核表，回读仍调用原 `review_decisions` 追加决定，结果中的 `ledger-final/review.json` 可继续交给既有物化/导出工具。空表不批准字段；实际人工记录仍待研究者提供，测试人审记录均为合成。
+```sh
+python3 -B -m research_pipeline.review_workspace build /data/extraction.json --out /results/review-001
+python3 -B -m research_pipeline.review_workspace import /results/review-001/workspace.json --answers /data/returned.csv --out /results/replies-001
+python3 -B -m research_pipeline.review_workspace validate /results/replies-001/result.json
+```
 
-独立审查后，CI上下界证据和跨版本更正引用已补齐：最新检查14/账本往返7通过。P4完整包含90个载荷pins/91文件，无site交付13项及入口12项通过；新增模块只在 `research_pipeline`，旧提取skill运行时和指令不变。[复核表使用指南](research_pipeline/review-workflow.md)说明固定/可编辑列、实际人工记录、直接回执与候选物化的区别。10篇实物回归仍在进行。
+使用完整仓库或完整可移动包，并从包根运行。实际人工记录应由研究者提供，Agent可整理来源与元数据，不能代造决定。新工作流是 `research_pipeline` 中的可选补充；旧提取skill的56个文件和历史运行时保持不变。新完整包90个载荷pins/91文件，已通过无site迁移测试。
+
+**10篇验证的含义：** 746条覆盖记录、51条作者均值、93条身份未定中心值、16条独立图估值及36个图中心空值均未改变。10次回读均明确标为AI：8次延期、2次未应用的更正建议，实际人工确认0。3528个细粒度条目包含大量重复上下文和转录检查，不是独立错误数量；尚未测量人工工时减少。[公开工程结果](benchmarks/review-workspace/latest-results.json)及[复现说明](benchmarks/review-workspace/README.md)不含论文原件或作者科学数值。
+
+本机交付在 `work/review-closure-20261107/results-v002/`：先读 `REVIEW_PRIORITY.md` 与 `README.md`，再查看各篇空白填写表。原数值、统计未知、缺失附件、来源冲突和科学判断继续保留，不自动生成可直接分析的数据集。
 
 # ecology-meta-skills
 

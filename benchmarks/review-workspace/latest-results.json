@@ -1,0 +1,283 @@
+{
+  "benchmark_version": "review-workspace-ten/1",
+  "source_commit": "a8e7275ec1673473d48eb5f826526c9e98944cc8",
+  "module_pins": [
+    {
+      "path": "research_pipeline/review_checks.py",
+      "sha256": "90d2c46ed77b6c4284c446ee7e1de63add5a3ac499434a14346c5f6e39c96cf9"
+    },
+    {
+      "path": "research_pipeline/review_support.py",
+      "sha256": "75f6c547562916db3104103a23479daac81101d9f4b8b6dcd1bfceb6db4e7445"
+    },
+    {
+      "path": "research_pipeline/review_workspace.py",
+      "sha256": "adae109f3346da0b39badacb0194fb89101dab5889c8d8ddcbcb3b4315c38bdc"
+    }
+  ],
+  "baseline_summary_sha256": "63e269564aeb84ced659a606aeb8e9d3579e0657fee71bd5e5d9c2ab788320e8",
+  "cases": [
+    {
+      "case_id": "A01",
+      "doi": "10.1371/journal.pone.0223026",
+      "original_extraction_sha256": "6929b04828c8470006138eec5654dfdb966b676334e56d16865c672d08c681c6",
+      "original_seal_sha256": "62585989be680667827e0830e56761f061d8e6367de549231354cfd4abf7ae38",
+      "observations": 48,
+      "reported_mean_records": 12,
+      "untyped_central_records": 0,
+      "figure_means": 6,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "target_unavailable": 36
+      },
+      "question_count": 301,
+      "definition_hint_count": 78,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 300,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "A02",
+      "doi": "10.1371/journal.pone.0061188",
+      "original_extraction_sha256": "c61408f959436c952878b780ea100f43641764433cdc67458f0d76458244b0be",
+      "original_seal_sha256": "ce5efb3f62ced4f799816cc75dec40d227f0c737a9f66a9ae9dcf7df5f28ce24",
+      "observations": 34,
+      "reported_mean_records": 4,
+      "untyped_central_records": 0,
+      "figure_means": 6,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "target_unavailable": 30
+      },
+      "question_count": 185,
+      "definition_hint_count": 40,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 184,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "A03",
+      "doi": "10.1371/journal.pone.0204661",
+      "original_extraction_sha256": "a298e5ebfab3131074336d547157d351a33397168a5064b3d73efa6991b036c5",
+      "original_seal_sha256": "56c8e0f43354dbae9336354945f87045a64bc420355af1c110096e2aab38d29c",
+      "observations": 33,
+      "reported_mean_records": 2,
+      "untyped_central_records": 0,
+      "figure_means": 4,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "analysis_n": 1,
+        "declared_claim_difference": 8,
+        "error_identity": 1,
+        "source_conflict": 8,
+        "target_unavailable": 31
+      },
+      "question_count": 173,
+      "definition_hint_count": 17,
+      "claim_quote_status": {
+        "exact_match": 16
+      },
+      "reply_actions": {
+        "propose_correction": 1
+      },
+      "pending_count": 172,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "A04",
+      "doi": "10.3389/fpls.2022.829381",
+      "original_extraction_sha256": "a4df021c8cba0e7934ba856d5166e5c3b313c9f0b7a14c63ce184ebf4fc53aff",
+      "original_seal_sha256": "f7a106dbba22d1be5ec135f6ba7e36452728f6c124e5717553c7fdd1260336be",
+      "observations": 56,
+      "reported_mean_records": 0,
+      "untyped_central_records": 0,
+      "figure_means": 0,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "target_unavailable": 56
+      },
+      "question_count": 275,
+      "definition_hint_count": 28,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 274,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "A05",
+      "doi": "10.1038/s41598-025-87327-7",
+      "original_extraction_sha256": "307dbe6e42f1b9a8bfc1cecb73782e391062bf7ceb0a75f8cdf3e22a3a92cde4",
+      "original_seal_sha256": "ef8522e6304b38f5130396d536939793c0cbfca0b3f7e86f2df01081456e821b",
+      "observations": 96,
+      "reported_mean_records": 0,
+      "untyped_central_records": 0,
+      "figure_means": 0,
+      "figure_gaps": 36,
+      "risk_counts": {
+        "figure_mean_unresolved": 3,
+        "target_unavailable": 96
+      },
+      "question_count": 238,
+      "definition_hint_count": 180,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 237,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "B01",
+      "doi": "10.1371/journal.pone.0242643",
+      "original_extraction_sha256": "281d9434e8ca315f2ab47f9d8e25975b0abb97c56cf51256e7a760f9c3ec2420",
+      "original_seal_sha256": "128e9be2df04ddd7b98a4bdf7128f9c342ee6e9827f1b9175195bf60d7607467",
+      "observations": 80,
+      "reported_mean_records": 8,
+      "untyped_central_records": 24,
+      "figure_means": 0,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "analysis_n": 32,
+        "central_identity": 24,
+        "declared_claim_difference": 2,
+        "error_identity": 24,
+        "source_conflict": 2,
+        "target_unavailable": 46
+      },
+      "question_count": 344,
+      "definition_hint_count": 38,
+      "claim_quote_status": {
+        "exact_match": 2,
+        "source_unreadable": 2
+      },
+      "reply_actions": {
+        "propose_correction": 1
+      },
+      "pending_count": 343,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "B02",
+      "doi": "10.1371/journal.pone.0153415",
+      "original_extraction_sha256": "74e49b7cbc64884e7e8ba9c7ee1efafeab24ba1eb09b0535ea96dd25d6219f32",
+      "original_seal_sha256": "c27585c129f5ef3e99d6fbc9cc64adf67e54483e5f6ca2c829f6823cff90340d",
+      "observations": 170,
+      "reported_mean_records": 10,
+      "untyped_central_records": 0,
+      "figure_means": 0,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "target_unavailable": 160
+      },
+      "question_count": 719,
+      "definition_hint_count": 40,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 718,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "B03",
+      "doi": "10.1371/journal.pone.0191403",
+      "original_extraction_sha256": "6ed7533439034759916424b3d4606bb3f6ed3527e48dc9e90d951e0d9ffb02db",
+      "original_seal_sha256": "1c07ceb04f49d36558fa1ada004676a342f172b6d2b0aca1eaae7cfa51280c5d",
+      "observations": 162,
+      "reported_mean_records": 0,
+      "untyped_central_records": 54,
+      "figure_means": 0,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "analysis_n": 54,
+        "central_identity": 54,
+        "error_identity": 54,
+        "target_unavailable": 108
+      },
+      "question_count": 927,
+      "definition_hint_count": 0,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 926,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "B04",
+      "doi": "10.3389/fenvs.2023.1298027",
+      "original_extraction_sha256": "ea02567a019a3b58cb3c39b67b6e752e442be8b543bdd35cd1a1b8703d495f38",
+      "original_seal_sha256": "da025fc22b75a7541663448bba9aa72a97cee96b486684b758303e8cc41d4d69",
+      "observations": 40,
+      "reported_mean_records": 0,
+      "untyped_central_records": 15,
+      "figure_means": 0,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "analysis_n": 15,
+        "central_identity": 15,
+        "error_identity": 15,
+        "target_unavailable": 25,
+        "unit_identity": 15
+      },
+      "question_count": 176,
+      "definition_hint_count": 0,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 175,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    },
+    {
+      "case_id": "B05",
+      "doi": "10.1038/s41598-020-68163-3",
+      "original_extraction_sha256": "60f7f7bada641c9dabca93ad7f9ee6a3f35e1c45a650d90c9ba9e5d90d31918e",
+      "original_seal_sha256": "d91c36d42b2317db2e3883d8716eb799837698bdeb196176b9797c0cf8ae30f0",
+      "observations": 27,
+      "reported_mean_records": 15,
+      "untyped_central_records": 0,
+      "figure_means": 0,
+      "figure_gaps": 0,
+      "risk_counts": {
+        "target_unavailable": 12
+      },
+      "question_count": 190,
+      "definition_hint_count": 75,
+      "claim_quote_status": {},
+      "reply_actions": {
+        "defer": 1
+      },
+      "pending_count": 189,
+      "human_confirmed_decisions": 0,
+      "numeric_values_changed": 0
+    }
+  ],
+  "totals": {
+    "observations": 746,
+    "questions": 3528,
+    "AI_decisions": 10,
+    "human_confirmed_decisions": 0,
+    "numeric_values_changed": 0
+  },
+  "human_reviewed": false,
+  "analysis_ready": false,
+  "limits": "Exposed regression over original canonical extractions; no fresh blind extraction, human reference, numerical recovery claim, elapsed-time speedup or token-cost estimate."
+}

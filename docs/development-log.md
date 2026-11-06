@@ -846,3 +846,8 @@ Independent followup found Decimal.normalize rounded distinct valid29digit integ
 ## 2026-11-07 actual figure-path regression
 
 First actual ten-paper workspace attempt stopped on A01 before publication: new checker passed figures positionally to the existing keyword-only summary API. Independent source reviewer reproduced it. Added actual image positive/null-mean and copied-asset/moved-result regressions: both fail before the one-keyword fix; final checker16/direct13PASS with Pillow. Original mean50 remains separate; null stays null. Two incomplete full-suite runs are retained with actual exit130 and not accepted. First partial campaign directory retained; complete ten-paper retry uses results-v002. Full final suite will run only after all ten real workflows pass this code.
+
+
+## 2026-11-07 review-workspace P5 real regression
+
+Ten selected original-source deliveries replay through new workspaces and returned forms under results-v002.746rows/51means/93untyped/16graphmeans/36nullgraphcentres unchanged;10AI-only readbacks(8defer/2unapplied proposals),0human/0numeric changes.3528granular rows=2527transcription+600no-direct-centre+74existingissues+327other risk rows; not independent errors or measured minutes. Five high-risk source rereads independently confirm actual raw PDF/XLSX/DOCX ambiguities. Actual movedA05reply validates using current full bundle with instrumented denial of original roots/network. First incomplete results retained. Public metadata/procedure and detailed validation written; final full test still pending.
