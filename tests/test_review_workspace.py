@@ -159,3 +159,17 @@ class ReviewWorkspaceTests(unittest.TestCase):
         self.assertIn('sources/',review)
         self.assertIn('Analysis readiness: false',review)
         self.assertIn('questions.json',review)
+
+    def test_actual_figure_assets_are_copied_and_replay_after_move(self):
+        from test_review_summary import ReviewSummaryTests
+        fixture=ReviewSummaryTests('test_figures_remain_unlinked_estimates_and_do_not_replace_reported_values')
+        fixture.setUp();self.addCleanup(fixture.doCleanups)
+        figure,_=fixture.figure()
+        manifest=self.api().build_workspace(fixture.path,self.root/'with-figure',figures=[figure])
+        result=self.api().import_answers(manifest,manifest.parent/'answers.csv',self.root/'figure-reply')
+        moved=self.root/'figure-moved';shutil.move(result.parent,moved)
+        shutil.rmtree(fixture.root)
+        self.api().validate_result(moved/'result.json')
+        report=json.loads((moved/'workspace/checks.json').read_text())
+        self.assertEqual(report['figures'][0]['results'][0]['mean_estimate'],50)
+        self.assertEqual(report['figures'][0]['linkage_status'],'not_assessed')

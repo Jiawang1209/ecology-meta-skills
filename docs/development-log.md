@@ -842,3 +842,7 @@ Explicit complete-bundle allowlist adds only3review modules and1workflow referen
 ## 2026-11-07 exact claim precision
 
 Independent followup found Decimal.normalize rounded distinct valid29digit integers under the default context, suppressing an alternative-value difference. Retained failing15th checker test, switched to exact Decimal equality without normalize, all15PASS no-site. The in-progress full suite was intentionally interrupted with actual exit130 and its partial log retained; a fresh full suite starts only after this final code change. Neither interrupted run nor old full1100 is counted as this release's full result. Ten-paper outputs will use the final exact comparison implementation.
+
+## 2026-11-07 actual figure-path regression
+
+First actual ten-paper workspace attempt stopped on A01 before publication: new checker passed figures positionally to the existing keyword-only summary API. Independent source reviewer reproduced it. Added actual image positive/null-mean and copied-asset/moved-result regressions: both fail before the one-keyword fix; final checker16/direct13PASS with Pillow. Original mean50 remains separate; null stays null. Two incomplete full-suite runs are retained with actual exit130 and not accepted. First partial campaign directory retained; complete ten-paper retry uses results-v002. Full final suite will run only after all ten real workflows pass this code.

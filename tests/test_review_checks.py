@@ -173,3 +173,16 @@ class ReviewChecksTests(unittest.TestCase):
         claims['claims'][0]['value']=a;claims['claims'][1]['value']=b
         p.write_text(json.dumps(claims))
         self.assertIn('declared_claim_difference',{q['code'] for q in self.api().check_extraction(self.path,p)['findings']})
+
+    def test_actual_optional_figure_positive_and_unknown_mean_paths(self):
+        from test_review_summary import ReviewSummaryTests
+        fixture=ReviewSummaryTests('test_figures_remain_unlinked_estimates_and_do_not_replace_reported_values')
+        fixture.setUp();self.addCleanup(fixture.doCleanups)
+        figure,config=fixture.figure()
+        positive=self.api().check_extraction(fixture.path,figures=[figure])
+        self.assertEqual(positive['figures'][0]['results'][0]['mean_estimate'],50)
+        config['points'][0]['mean_pixel']=None
+        figure.write_text(json.dumps(config))
+        unknown=self.api().check_extraction(fixture.path,figures=[figure])
+        self.assertIn('figure_mean_unresolved',{q['code'] for q in unknown['findings']})
+        self.assertIsNone(unknown['figures'][0]['results'][0]['mean_estimate'])

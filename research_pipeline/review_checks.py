@@ -144,7 +144,7 @@ def check_extraction(extraction_path, claims_path=None, figures=()):
     figure_summary = None
     if figures:
         import review_summary
-        figure_summary = review_summary.build_summary(path,figures)['figures']
+        figure_summary = review_summary.build_summary(path,figures=figures)['figures']
         for i, fig in enumerate(figure_summary):
             if any(p['mean_estimate'] is None for p in fig['results']):
                 findings.append(dict(question_id='Q-'+fingerprint(['figure',i,fig['input_receipt']['sha256']])[:24],
