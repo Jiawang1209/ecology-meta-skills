@@ -19,6 +19,12 @@ EVALUATOR = Path('benchmarks/evaluate_extraction.py')
 OPERATIONAL_REFERENCES = (Path('benchmarks/reference-contract.md'),
                           Path('tests/fixtures/batch/contract.json'))
 SEARCH_SKILL = Path('skills/ecology-literature-search')
+LOCAL_ADDITIONS = tuple(Path(name) for name in (
+    'research_pipeline/__init__.py',
+    'research_pipeline/library_contract.py',
+    'research_pipeline/local_library.py',
+    'research_pipeline/library_triage.py',
+))
 # Independent exact expected additions; not read from the builder under test.
 SEARCH_ADDITIONS = tuple(Path(name) for name in (
     'skills/README.md',
@@ -100,7 +106,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in OPERATIONAL_REFERENCES:
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, root / name)
-        for name in SEARCH_ADDITIONS:
+        for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, root / name)
         return root
@@ -117,12 +123,12 @@ class SkillBundleTests(unittest.TestCase):
         originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
                      for p in (ROOT / SKILL).rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(len(originals), 53)
-        self.assertEqual(sum(p.endswith('.py') for p in originals), 39)
+        self.assertEqual(len(originals), 55)
+        self.assertEqual(sum(p.endswith('.py') for p in originals), 40)
         originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
         for name in OPERATIONAL_REFERENCES:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
-        for name in SEARCH_ADDITIONS:
+        for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
@@ -196,7 +202,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = tuple(sorted(
             [p.relative_to(ROOT) for p in (ROOT / SKILL).rglob('*')
              if p.is_file() and '__pycache__' not in p.parts]
-            + [EVALUATOR, *OPERATIONAL_REFERENCES, *SEARCH_ADDITIONS]))
+            + [EVALUATOR, *OPERATIONAL_REFERENCES, *SEARCH_ADDITIONS, *LOCAL_ADDITIONS]))
         for index, name in enumerate(expected):
             with self.subTest(source=name):
                 source = root / name
@@ -211,6 +217,56 @@ class SkillBundleTests(unittest.TestCase):
                     self.assertFalse(out.parent.exists(), 'missing source must fail before any output-parent creation')
                 finally:
                     source.write_bytes(raw)
+
+    def test_moved_local_triage_and_review_views_need_no_repository_or_site_packages(self):
+        bundle = self.build(self.base / 'before-move')
+        moved = self.base / 'moved-bundle'
+        bundle.rename(moved)
+        missing = [str(n) for n in LOCAL_ADDITIONS if not (moved / n).is_file()]
+        self.assertFalse(missing, 'Local intake package missing from portable bundle')
+        source = self.base / 'input-files'
+        source.mkdir()
+        (source / '.DS_Store').write_bytes(b'local metadata fixture')
+        (source / '.hidden-paper.pdf').write_bytes(b'%PDF-1.4\nSynthetic header hint only')
+        index, triage = self.base / 'index', self.base / 'triage'
+        for module, args in (
+            ('research_pipeline.local_library', ['scan', '--root', str(source), '--library-id', 'synthetic', '--out', str(index)]),
+            ('research_pipeline.library_triage', [str(index), '--source-root', str(source), '--out', str(triage)]),
+        ):
+            result = subprocess.run([sys.executable, '-B', '-S', '-m', module, *args],
+                                    cwd=moved, env=self.env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        counts = json.loads((triage / 'triage.json').read_text())['counts']
+        self.assertEqual(counts['system_metadata_file_count'], 1)
+        self.assertEqual(counts['candidate_file_count'], 1)
+        from test_v11 import v11_dataset
+        from test_docx_audit import word_document, paragraph, cell
+        raw = word_document(paragraph('Known record.') + '<w:tbl><w:tr>' + cell('Mean 210.') + '</w:tr></w:tbl>')
+        docx = self.base / 'supplied.docx'
+        docx.write_bytes(raw)
+        data = v11_dataset()
+        data['sources'][0].update(path=str(docx), sha256=hashlib.sha256(raw).hexdigest())
+        for kind in ('studies', 'observations'):
+            for record in data[kind]:
+                for field in record['fields'].values():
+                    for evidence in field['evidence']:
+                        evidence.update(quote='Known record.', locator='Direct body paragraph',
+                                        ref=dict(kind='docx_block', body_child_index=1))
+                        evidence.pop('page', None)
+        data['observations'][0]['fields']['mean']['evidence'][0].update(
+            quote='Mean 210.', locator='Physical table cell',
+            ref=dict(kind='docx_cell', table=1, row=1, physical_cell=1))
+        draft = self.base / 'extraction.json'
+        write_json(draft, data)
+        audit = self.command(moved / SKILL / 'scripts/extraction.py', 'audit-evidence', draft,
+                             '--out', self.base / 'docx-audit', '--strict', isolated=False)
+        self.assertEqual(audit.returncode, 0, audit.stdout + audit.stderr)
+        view = self.command(moved / SKILL / 'scripts/review_summary.py', draft,
+                            '--out', self.base / 'review-view', isolated=False)
+        self.assertEqual(view.returncode, 0, view.stdout + view.stderr)
+        summary = json.loads((self.base / 'review-view/summary.json').read_text())
+        self.assertEqual(summary['counts']['reported_mean_records'], 1)
+        self.assertFalse(summary['analysis_ready'])
 
     def test_symlink_sources_and_resource_directories_leave_no_output(self):
         root = self.source_copy()
@@ -253,7 +309,7 @@ class SkillBundleTests(unittest.TestCase):
         out = self.build(self.base / 'bundle', root=root)
         self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
                              for data in payload(out).values()))
-        self.assertEqual(len(payload(out)), 58 + len(SEARCH_ADDITIONS))
+        self.assertEqual(len(payload(out)), 60 + len(SEARCH_ADDITIONS) + len(LOCAL_ADDITIONS))
 
     def test_moved_bundle_pdf_helper_is_stdlib_only_and_uses_frozen_absence(self):
         built=self.build(self.base/'pdf-bundle');moved=self.base/'moved-pdf';shutil.move(str(built),moved)
@@ -322,7 +378,7 @@ class SkillBundleTests(unittest.TestCase):
                             if p['path'].startswith(SKILL.as_posix() + '/')
                             and Path(p['path']).suffix in ('.py', '.md', '.json')]
         self.assertEqual(runtime['skill']['module_pins'], runtime_expected)
-        self.assertEqual(len(runtime_expected), 52)
+        self.assertEqual(len(runtime_expected), 54)
         profile_check = self.cwd / 'check-profile.py'
         profile_check.write_text(
             'import json, pathlib, sys\n'

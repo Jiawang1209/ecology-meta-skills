@@ -20,6 +20,7 @@ SKILL_RESOURCES = (
     'references/data-contract.md',
     'references/ecology-coding.md',
     'references/figure-digitization.md',
+    'references/real-paper-review.md',
     'references/review-bundle.md',
     'references/review-decisions.md',
     'references/reviewed-datasets.md',
@@ -54,6 +55,7 @@ SKILL_RESOURCES = (
     'scripts/review_corrections.py',
     'scripts/review_decisions.py',
     'scripts/reviewed_dataset.py',
+    'scripts/review_summary.py',
     'scripts/supplement_bundle.py',
     'scripts/supplement_candidates.py',
     'scripts/supplement_content_bundle.py',
@@ -94,12 +96,18 @@ SEARCH_EXAMPLES = (
     'examples/search-ris/export.ris',
     'examples/screening/run_demo.py',
 )
+LOCAL_RESOURCES = (
+    'research_pipeline/__init__.py',
+    'research_pipeline/library_contract.py',
+    'research_pipeline/local_library.py',
+    'research_pipeline/library_triage.py',
+)
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
                             + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
                             + ['benchmarks/evaluate_extraction.py',
                                'benchmarks/reference-contract.md',
                                'tests/fixtures/batch/contract.json', 'skills/README.md']
-                            + list(SEARCH_EXAMPLES)))
+                            + list(SEARCH_EXAMPLES) + list(LOCAL_RESOURCES)))
 
 PORTABLE = """# Portable ecology search and extraction bundle
 
@@ -150,6 +158,26 @@ materials and must preserve unknowns, evidence and review scope. AI agreement,
 passing validation or a synthetic test never establishes human_reviewed status,
 independent human reference data, scientific correctness or analysis readiness.
 Actual human review and study-specific protocol decisions remain with researchers.
+
+## Supplied local materials and concise review
+
+The exact local-inventory/triage dependency set is included under
+`research_pipeline/`. From this bundle root, run
+`python3 -B -S -m research_pipeline.local_library scan --help` and
+`python3 -B -S -m research_pipeline.library_triage --help`.
+The separate mapping module is not included. Inventory/triage only classify
+captured file hints and verify optional source hashes; they do not read papers
+or assign scientific identity. No metadata files are deleted.
+
+For an existing source-bound V1 extraction, use
+`python3 skills/ecology-meta-extraction/scripts/review_summary.py INPUT --out NEW_DIRECTORY`.
+An absolute script path works from another directory with `-B -S`.
+This provisional view distinguishes reported means, separate central values,
+coverage-only records and explicitly supplied figure estimates. It does not
+align historical Excel rows, calculate effect sizes or grant acceptance.
+The focused instructions are `references/real-paper-review.md` within the
+extraction skill. Optional figure inputs require Pillow and remain unlinked
+unless a separate existing linkage workflow establishes scientific context.
 
 ## Search and bibliography route
 

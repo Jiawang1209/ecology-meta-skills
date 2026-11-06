@@ -30,6 +30,18 @@
 
 主控用修改后的可信CLI重新验证原两篇pilot的physical-run与physical-collection，均`validated=true`，旧包识别为`legacy-pilot-pre-runtime/collection`，未执行保存的旧Python。所有旧status与科学pending状态保留。R0兼容和R2可共同本地提交；R1提交为`150db3f`。最终R3发布验收继续覆盖新增文件后的完整包。
 
-## 后续验收
+## R3：简明复核交付与渐进加载
 
-R3简明复核交付、移动包及R4两篇版本化回归尚未验收。数字记录数、覆盖槽位、图像估读和未知统计身份分开；工程命令退出0、AI引文匹配或历史表接近度均不代表人工科学批准。
+新增`review_summary.py`，对已有V1做来源hash校验后生成`review.md`、`review.csv`和`summary.json`，显式图配置通过现有converter复验后另列为unlinked估读。原值/统计身份/三层n不换算，覆盖空槽不算成功数值；原始验证警告、记录ID与证据定位保留，不产生accepted或human_reviewed。
+
+独立SPEC先发现raw central与mean共存时身份问题漏列，以及n超采样警告被缩成数量；分别用失败测试复现后修复。独立QUALITY随后发现既有CI边界/level与q1/q3未投影、预览误显示未知；新增反例RED后恢复全部原统计字段。最终SPEC、QUALITY均PASS。11项摘要测试普通全通过，无site9通过/2可选Pillow跳过；主控11项完整包复测通过。全部初始失败和修正留存，不删除旧证据。
+
+新完整包显式加入4个local inventory/triage依赖、新摘要和指南，总86个payload文件（含PORTABLE/manifest）；配对模块仍仓库专用。迁移测试从无关cwd用绝对脚本执行DOCX审计/摘要，无site、无Git/PYTHONPATH；模块清点/triage从移动包根执行。不递归加入其他仓库文件或真实数据。
+
+入口从原15,381字节按任务路由精简，保留关键科学约束和高级合同链接，单篇可直接V1/V2，多篇/显式队列仍走完整batch。当前指令闭包14项、runtime54项，旧131 pins和有限配对不变。skill-creator结构校验通过。
+
+另有fresh-context代理只见一份新合成正文/DOCX/系统元数据，完成实际提取、严格审计、导出和摘要，8次原生命令退出0，19组/79引用全部exact_match；源文件未变，21产物封存。主控核对其2组mean/SE/三层n与合成输入一致，未将系统元数据登记为科学来源。此使用测试暴露Markdown缺数值预览，现已增加前12条原统计角色与独立图估读预览，详细状态/全精度仍在CSV/JSON，原封存输出保留。合成使用测试不是新的真实论文科学准确率评测。
+
+## R4：待完成的固定真实回归与最终全量
+
+两篇原材料/封存首稿的新版核验与交付回归、普通/无site全量及最终本地集成尚未验收。数字记录数、覆盖槽位、图像估读和未知统计身份分开；工程命令退出0、AI引文匹配或历史表接近度均不代表人工科学批准。

@@ -52,7 +52,7 @@ class ZipParentAuthorityTests(unittest.TestCase):
         preceding_creators=tuple(p for p in profiles.V1_CREATOR_PROFILES if not any(v.startswith(('legacy-l1b-b2-pre-','legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-')) for v in p))
         self.assertEqual(preceding_creators,old['V1_CREATOR_PROFILES']+(('legacy-l1b-pre-runtime','legacy-l1b-pre-predictions'),))
         self.assertEqual(sum(len(x['pins']) for g in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,x in g.items() if not name.startswith(('legacy-l1b-b2-pre-','legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-'))),924)
-        self.assertEqual(len(profiles._current_runtime(Path(readings.__file__).parent)),52)
+        self.assertEqual(len(profiles._current_runtime(Path(readings.__file__).parent)),54)
 
 
 class ZipBridgeTests(unittest.TestCase):

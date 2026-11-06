@@ -82,6 +82,15 @@ V1 依赖 agent 所在环境实际可用的 PDF/文本/表格阅读能力。
 
 本轮R2已将现有DOCX物理段落/单元格读取接入`extraction.py audit-evidence`。可用严格结构`ref`定位，错误单元格、跨格拼接、Word页码和未读注释不能因其他位置命中而获认证；partial范围仍保留。见[字段契约](skills/ecology-meta-extraction/references/data-contract.md)及[本轮验收](docs/validation/2026-11-06-real-paper-usability.md)。
 
+R3增加[真实材料与简明复核指南](skills/ecology-meta-extraction/references/real-paper-review.md)，单篇可直接走V1/V2，不因输入是本地文件就强制增加队列；多篇隔离/恢复和正式候选仍走各自完整合同。已有提取JSON时可生成优先交给研究者查看的摘要：
+
+```bash
+python3 skills/ecology-meta-extraction/scripts/review_summary.py /absolute/extraction.json \
+  --out /absolute/new-review
+```
+
+输出`review.md`、`review.csv`和`summary.json`，区分明确作者均值、独立中心数字、覆盖空槽和三层n；显式`--figure /absolute/digitization.json`另列经过现有converter复验的估读值。图值不自动关联或覆盖正文值；摘要不产生accepted/human_reviewed，不计算效应量，也不自动对齐历史Excel。
+
 本地库目标流程：**只读清点 → 确认正文/附件关系 → 逐篇解析 → 目标取数 → 封存复核 → 新版本导出**。
 原目录保持不变，结果写到独立工作目录；无 DOI/检索历史时保留未知字段，不伪造来源 URL、HTTP 状态或下载时间。
 现有 V1 可借实际 PDF/视觉工具读取正文，附件 PDF 也有既有读取路径；L1a direct-file PDF worker已通过新版真实接入、最终两full和独立双审。
@@ -124,7 +133,7 @@ python3 -B -S -m research_pipeline.library_triage work/local-demo/index \
 
 `triage.json`和`review.md`是advisory视图，不修改原清点或配对结果。隐藏论文不一概排除，名称/内容冲突及未知文件继续待复核；候选文件数不是论文数或已确认科学材料数。旧配对包中的未分配系统文件也不被静默改为已解决。验收见[真实使用改进记录](docs/validation/2026-11-06-real-paper-usability.md)。
 
-该 CLI 目前仅在完整仓库提供，尚未加入已有可移动发布包。见[L0a验收](docs/validation/2026-11-05-local-library-inventory.md)；
+清点与triage已纳入本轮完整可移动包；模块命令从仓库/包根目录运行。独立配对模块仍仅在仓库提供。历史L0a验收见[L0a验收](docs/validation/2026-11-05-local-library-inventory.md)；
 配对用法见下节及[实施计划](docs/superpowers/plans/2026-11-05-local-library-mapping.md)。
 
 ### 正文与附件显式配对（L0b）

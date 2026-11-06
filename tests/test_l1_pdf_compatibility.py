@@ -38,14 +38,14 @@ class L1PdfCompatibilityTests(unittest.TestCase):
             unique.update(p['sha256'] for p in actual['pins'])
         self.assertEqual(len(unique),47)
 
-    def test_current_complete_closure_and_13_instruction_pins_are_actual(self):
+    def test_current_complete_closure_and_14_instruction_pins_are_actual(self):
         scripts=Path(k0.batch.__file__).resolve().parent
         runtime=profiles._current_runtime(scripts)
         expected=[k0.batch._pin(scripts.parent,p.relative_to(scripts.parent).as_posix()) for p in sorted(scripts.parent.rglob('*')) if p.is_file() and p.suffix in ('.py','.md','.json') and '__pycache__' not in p.parts]
         expected=sorted([dict(p,path='runtime/skill/'+p['path']) for p in expected],key=lambda p:p['path'])
-        self.assertEqual(runtime,expected);self.assertEqual(len(runtime),52)
+        self.assertEqual(runtime,expected);self.assertEqual(len(runtime),54)
         self.assertEqual([p for p in runtime if not p['path'].endswith('.py')],profiles.CURRENT_INSTRUCTION_PINS)
-        self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS),13)
+        self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS),14)
 
     def test_old_695_70_5_values_preserved_and_exact_18_new_pairs(self):
         old=k0.profile_snapshot(PARENT)
