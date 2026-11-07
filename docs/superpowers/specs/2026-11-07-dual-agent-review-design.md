@@ -10,7 +10,7 @@ The controller compares missing targets, missing fields/marks, direct values/sta
 
 ## Bounded implementation
 
-Add a concise default route and source-first instruction to the existing extraction skill, with a progressively loaded dual-agent reference and existing geometry/source-yield routes. Keep all old runtime scripts unchanged. Change only the approved skill resources; no global installation, scheduler, OCR backend or effect-size engine.
+Add a concise default route and source-first instruction to the existing extraction skill, with a progressively loaded dual-agent reference and existing geometry/source-yield routes. Preserve extraction/runtime algorithms. The bundle test exposed a mandatory instruction-profile integration change: register the exact new instruction closure and exact pre-dual runtime/archive inventories in a separate reviewed family, preserving prior authority constants. No global installation, scheduler, OCR backend or effect-size engine.
 
 Add a small host-side module for immutable source-bound sessions, independent draft seals, deterministic comparison and a separate AI-reviewed selection view. Reuse V1 validation and figure_geometry_io validation. The helper never calls a model, evaluates quotation meaning or asserts process isolation. Real worker prompts, identities and timing substantiate process claims; declarations and hashes are not an OS sandbox.
 

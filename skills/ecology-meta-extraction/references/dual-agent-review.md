@@ -38,4 +38,21 @@ Record the selected complete observation/group, actual resolver identity, reason
 
 The complete repository/portable bundle includes `research_pipeline.dual_agent_review` for frozen session, draft seal, comparison and a separate selection view. Use `python3 -B -m research_pipeline.dual_agent_review --help` for the concrete API. This helper does not invoke models or turn selections into approved V1 fields. If only this skill directory is installed, use its existing scripts and preserve equivalent explicit source/draft/comparison records; the sibling host helper and current geometry/raw recovery modules require the complete bundle.
 
+### Complete-bundle helper
+
+Freeze before dispatch. A plan uses `schema_version: dual-agent-plan@1`, `question`, `sources: [{source_id, path}]`, existing V1 `coverage` entries, `figure_panels: [{panel_id, source_id, group_ids}]` and `pixel_tolerance: 2`. Either coverage or panels may be empty, but not both. Coverage entries have exactly `observation_id, study_id, group_id, timepoint_id, target_outcome`. Paths are relative to their input JSON file.
+
+Each completed worker supplies `{role, actor, source_only: true, extraction_path, figures}`: role is `extractor` or `reviewer`, extraction_path is its existing V1 JSON or null, and figures maps the shared neutral panel IDs to its own validated geometry `manifest.json` files. Both drafts register the frozen source set. Seal only after that worker stops. Use different actor identities and keep actual dispatch/first-output records alongside the run.
+
+```sh
+python3 -B -m research_pipeline.dual_agent_review freeze plan.json --out session
+python3 -B -m research_pipeline.dual_agent_review seal session/manifest.json extractor/submission.json --out extractor-sealed
+python3 -B -m research_pipeline.dual_agent_review seal session/manifest.json reviewer/submission.json --out reviewer-sealed
+python3 -B -m research_pipeline.dual_agent_review compare extractor-sealed/manifest.json reviewer-sealed/manifest.json --out comparison
+python3 -B -m research_pipeline.dual_agent_review resolve comparison/manifest.json decisions.json --out ai-selection-v001
+python3 -B -m research_pipeline.dual_agent_review validate ai-selection-v001/manifest.json
+```
+
+Use a new output directory each time. Read `comparison/report.md`, `comparison.csv` and full alternatives in `records.json`. A decision file has `comparison_id` from that manifest, actual resolver `actor`, and `decisions`: each entry has `record_id`, `choice` (`extractor`, `reviewer`, `pending`), `reason`, and `evidence: [{source_id, locator, quote}]`. Choosing a disputed/unknown alternative requires source evidence; omissions/default unknowns remain pending. Select whole observations/groups to retain their context. `ai-selection-v001/selections.json` is a separate AI review view; canonical author data and geometry packages remain retained and unchanged. The helper validates retained source bytes and typed artifacts, not quote applicability or whether every original mark was found.
+
 Deliver: source-bound extraction/figure artifacts; concise comparison CSV/report; AI-consistent, AI-resolved, unknown and unresolved entries; selection view and retained alternatives; scoped timing and source limitations. Report actual usable-value gains and omissions separately from file/coverage counts. Keep `human_reviewed=false` without actual researcher review and `analysis_ready=false` in AI comparison views. No human action is required merely to finish this AI stage.

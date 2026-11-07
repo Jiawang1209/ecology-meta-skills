@@ -28,15 +28,17 @@
 
 **Files:** new `research_pipeline/dual_agent_review.py`, `tests/test_dual_agent_review.py`; optional compact internal adapter only if independently necessary.
 
-- [ ] Test-first API: `freeze(plan_path,out)`, `seal(session,submission,out)`, `compare(extractor,reviewer,out)`, `resolve(comparison,decisions,out)`, `validate(path)`. Preserve retained RED logs.
-- [ ] Add source/typed validation and portable snapshots. Unit fixtures use real synthetic V1 and geometry validators, not mocks of the comparison.
-- [ ] Cover one-sided and both-missing coverage, untyped roles, metadata/value disagreement, incomparable frames, exact source/session binding, distinct declared actors, altered snapshot/replay, duplicate/stale decisions and atomic no-overwrite.
-- [ ] CLI examples use `python3 -B -m research_pipeline.dual_agent_review --help` and the explicit new output directory. No automatic external model invocation.
-- [ ] Independent spec review then quality review; fix demonstrated failures with retained regressions. Update guide/README and commit.
+- [x] Test-first API: `freeze(plan_path,out)`, `seal(session,submission,out)`, `compare(extractor,reviewer,out)`, `resolve(comparison,decisions,out)`, `validate(path)`. Preserve retained RED logs.
+- [x] Add source/typed validation and portable snapshots. Unit fixtures use real synthetic V1 and geometry validators, not mocks of the comparison.
+- [x] Cover one-sided and both-missing coverage, untyped roles, metadata/value disagreement, incomparable frames, exact source/session binding, distinct declared actors, altered snapshot/replay, duplicate/stale decisions and atomic no-overwrite.
+- [x] CLI examples use `python3 -B -m research_pipeline.dual_agent_review --help` and the explicit new output directory. No automatic external model invocation.
+- [x] Independent spec review then quality review; fix wrong-outcome/related-scope/unknown-unit agreement and type-confused replay. Final 30 tests and fresh independent repros PASS. Update guide/README and commit.
 
 ## D3 — portable delivery and actual three-paper run
 
 **Files:** `tools/build_skill_bundle.py`, `tests/test_skill_bundle.py`, validation report, README/GOAL/log/this plan.
+
+Required integration discovered by the retained bundle failure: `skills/ecology-meta-extraction/scripts/trusted_artifact_profiles.py` needs the exact new instruction pins plus a separate pre-dual profile family. Add `tests/test_dual_agent_compatibility.py`; update current-closure expectations in the three existing compatibility tests while retaining historical hashes and authority assertions. Do not relax unknown-runtime rejection or execute saved code.
 
 - [ ] Add only explicit reference/helper files to allowlists; run impacted bundle/router/legacy figure/direct-field tests, and no-site pure-contract checks.
 - [ ] Dispatch two fresh independent workers on frozen H03/H04/H05 sources using current skill; share only original sources, research question and neutral scope keys. Seal each before revealing alternatives.
