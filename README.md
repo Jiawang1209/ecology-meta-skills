@@ -1,5 +1,7 @@
 > 2026-11-07 [双 Agent 提取与独立复核](docs/superpowers/plans/2026-11-07-dual-agent-review.md) 开发中。原件先独立读取、首稿先封存，再比较覆盖与读数；无需等待人工审查，AI 状态与人工确认分开。
 
+默认入口已接入[双读工作流](skills/ecology-meta-extraction/references/dual-agent-review.md)，并区分控制者与单个取数 worker。小型合成任务中，两名新上下文读者分别封存后再比较，26 项字段一致；该试跑只验证行为，不代表真实论文准确率。比较工具、指令版本兼容与三篇新材料正在验收。
+
 上一阶段[真实粗选对照与逐点复核](docs/validation/2026-11-07-figure-review-loop.md)已完成。A01/A02 回归结果一致；另用两篇新论文的四个原图面板实测。
 
 逐点复核已接入[完整便携包](skills/README.md)和[使用指南](research_pipeline/figure-geometry-workflow.md)。可在 Excel 或 CSV 逐点选择采用、保留或待定；导出带来源和决策的可回放新版本。42 点的实际 Excel 已验证回读和移位重放，空表不会导出。原图包、未决定点及统计身份保留。

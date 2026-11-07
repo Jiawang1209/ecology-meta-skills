@@ -4,6 +4,10 @@
 
 User-approved source-first two-reader workflow; native goal created, parent6c07176, isolated codex/dual-agent-review. Baseline23 geometry/review checks pass. A fresh old-skill natural-language extraction used one serial AI, preserving a draft seal but no independent reader; baseline behavior retained. Three held-out original PDF scopes selected before implementation (H03 Table1 MBC, H04 Fig4 Annual, H05 Fig3 MBC). Design/plan and local material-selection receipts define bounded coverage. No human approval is fabricated; no push, installation or broad scheduler/OCR work.
 
+## 2026-11-07 dual-agent review D1
+
+Default entry now routes source-first independent two-reader extraction and separates controller/worker duties. Adds current horizontal/neutral geometry and raw/legacy recovery routes, with complete-package dependency disclosed. New no-history controller performed the same synthetic task with two actual fresh workers, sequentially to fit host slots. Both stopped/sealed before answer exposure, 26 compared fields consistent; observed wall258.63s. This is behavior evidence, not scientific accuracy or a timing comparison with baseline. Concurrent skill edits, unavailable earlier skill hash and late persisted synthetic target declaration are explicitly retained in process.json. Quick validator,24local routes and12router checks pass. Bundle test caught the existing fixed current-instruction profile gate; D3 will explicitly register the new instruction version and preserve old replays rather than weaken that check.
+
 ## 本轮终点调整（2026-11-06，用户最新要求）
 
 完成 S2b 和 S2c 的实现、测试、独立审查、本地提交及集成后暂停。Q0–Q2、B/C、D/F 保留在路线图，暂停期间不自动继续。用户将在阶段结束后提供真实数据，无需现在提供。旧批次记录中的“全路线继续”属于历史安排，以本节为准。S2b 采用显式报告归组、供给筛选决定、冲突提示和可追溯计数；延后任意多代自动裁决与跨模块共享预算改造，复用已验收公开接口并说明各阶段限额。真实科学准确率仍待真实材料与人工参考检验。

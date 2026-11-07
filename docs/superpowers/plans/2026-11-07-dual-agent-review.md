@@ -19,10 +19,10 @@
 
 **Files:** `skills/ecology-meta-extraction/SKILL.md`, new `references/dual-agent-review.md`, `skills/README.md`; existing figure reference may link the optional current geometry route.
 
-- [ ] Write the shortest default two-reader route; link instructions for actual no-history dispatch, independent full-scope reading, seals, source adjudication and honest fallback.
-- [ ] Link horizontal/unknown-centre geometry and raw/legacy attachment workflows; explain complete-package requirement.
-- [ ] Run a new no-history worker with the identical synthetic natural-language task and updated skill. Inspect actual worker outputs and timing, not a wording-matching test.
-- [ ] Quick-validate skill; inspect local links; update README/GOAL/log and commit.
+- [x] Write the shortest default two-reader route; link instructions for actual no-history dispatch, independent full-scope reading, seals, source adjudication and honest fallback.
+- [x] Link horizontal/unknown-centre geometry and raw/legacy attachment workflows; explain complete-package requirement.
+- [x] Run a new no-history worker with the identical synthetic natural-language task and updated skill. Two fresh source-only workers sealed before controller exposure, 26 matching fields. Observe actual behavior and timing; concurrent instruction epochs/late coverage declaration remain disclosed.
+- [x] Quick-validate skill; inspect 24 local links; 12 router checks pass. Update README/GOAL/log and commit.
 
 ## D2 — sealed comparison and new selection view
 

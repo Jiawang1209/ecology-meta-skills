@@ -1,11 +1,15 @@
 ---
 name: ecology-meta-extraction
-description: Use when extracting ecological study context and statistics, auditing paper evidence, digitizing clear vertical linear mean/error plots, reading DOCX/PDF or supplied ZIP supplements, or recording source-bound review decisions and versioned field exports. Keeps author values, estimates and uncertain claims separate; does not perform effect-size conversion or statistical synthesis.
+description: Use when extracting or independently checking ecological paper data, reading local PDF/Word/spreadsheet supplements, digitizing clear linear figures, or reviewing source-bound values and missing coverage. Not for effect-size conversion or statistical synthesis.
 ---
 
 # Ecology Meta Extraction
 
 Extract research-guided ecological data that can be checked against supplied sources. Keep author-reported values, graph estimates and historical processing separate. Unknown statistics, units, grouping and sample counts stay unknown. This skill does not calculate effect sizes or statistical synthesis.
+
+For ordinary extraction, use the [dual-agent workflow](references/dual-agent-review.md): a source-only extractor and a fresh source-first independent reader each seal their complete scoped reading before either sees the other's answers. Compare coverage as well as values, then resolve differences against the originals. Actual human review is optional and is not a prerequisite for an AI-reviewed delivery. AI agreement does not identify unknown statistics or confer human approval. If the host cannot dispatch fresh agents, disclose the actual serial/assisted fallback.
+
+When already assigned an extractor or independent-reader role, perform only that source-only reading and stop; the controller dispatches the other role and reconciles. Do not recursively create another reader pair.
 
 ## Choose the task
 
@@ -13,10 +17,13 @@ Read only the references needed for the current task; follow their detailed cont
 
 | Task | Read next |
 | --- | --- |
+| Extract and independently check supplied papers; handle omissions or reading disagreements | [Dual-agent workflow](references/dual-agent-review.md) |
 | Local folder of papers/attachments; concise researcher handoff; historical Excel comparison | [Real-paper review](references/real-paper-review.md) |
 | Multiple papers, isolated workers, resumable queues or explicit direct-file physical-reading jobs | [Batch workflow](references/batch-workflow.md) |
 | V1 text/table observations | [Data contract](references/data-contract.md), then [counts and evidence](references/counts-and-evidence.md) |
 | Clear linear vertical mean/error graph | [Figure digitization](references/figure-digitization.md) |
+| Horizontal/vertical linear figures, unknown centre identity, visible endpoints or per-point review | [Current geometry workflow](../../research_pipeline/figure-geometry-workflow.md) (complete bundle) |
+| Raw spreadsheet summaries or legacy Word attachment graphics | [Source-yield workflow](../../research_pipeline/source-yield-workflow.md) (complete bundle) |
 | Discover/download/register supplements | [Supplement discovery](references/supplements.md) |
 | Read supplied/downloaded attachments; create cell-bound candidates | [Supplement contents](references/supplement-contents.md) |
 | Explicitly associate original observations and figure estimates | [Review bundles](references/review-bundle.md) |
@@ -52,7 +59,7 @@ CSV/TSV/XLSX typed candidates require the explicit version 1.1 contents/reading/
 
 ### Figures
 
-Use digitize.py prepare/convert for a clear vertical linear graph. The reader selects panel, ticks, groups, means and visible error endpoints; the script converts coordinates and creates an overlay. Preserve the original image and recheck the overlay.
+Choose the current geometry workflow for horizontal/vertical linear graphs, neutral centres or independent point comparisons; keep its packages separate from legacy V2 mean-only configs. The older digitize.py prepare/convert remains available for clear vertical mean/error graphs. Readers select panel, ticks, groups and visible endpoints; scripts convert coordinates and create overlays. Preserve the original image and independently recheck the full panel, labels and caption.
 
 Do not use this mode for log/broken/rotated axes or unresolved overlaps. Record per-side visibility; a shaft obscured by lettering or a hidden lower endpoint stays null. Genuine uncapped endpoints require style evidence. Error identity needs caption/method evidence; unknown stays unknown. CI levels use percent units (90 for 90%, not 0.9) and an explicit level quote. Picking allowance is not a statistical confidence interval or total uncertainty.
 

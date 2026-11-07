@@ -6,6 +6,7 @@ Choose the entrypoint for the material/task already available.
 |---|---|
 | Plan a search, import/register bibliographies, record supplied screening decisions, or hand selected reports to extraction | [ecology-literature-search](ecology-literature-search/SKILL.md) |
 | Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |
+| Extract with a separate source-first reader, compare missing targets/readings and handle disagreements | [Dual-agent workflow](ecology-meta-extraction/references/dual-agent-review.md) |
 | Prepare or read back source-pinned review forms; inspect statistical identity and source conflicts | [Review workspace workflow](../research_pipeline/review-workflow.md) |
 | Recover raw spreadsheet observations, derive explicitly conditional summaries, or inspect legacy Word attachment figures | [Source-yield workflow](../research_pipeline/source-yield-workflow.md) |
 | Read or refine figure positions, or review each suggestion and export a separate version | [Figure geometry workflow](../research_pipeline/figure-geometry-workflow.md) |
