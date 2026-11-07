@@ -1,3 +1,11 @@
+# /goal: A01/A02 actual source-yield enhancement
+
+2026-11-07 native goal active; user approved batched implementation, tests, local commits, README updates and source reruns. Parent58c8085; branch codex/source-yield-a01-a02.
+
+Y0 source assessment/freeze/design complete; Y1 raw summaries; Y2 legacy media; Y3 portable workflow; Y4 fresh raw-source reruns/comparison/full tests/integration. See [plan](docs/superpowers/plans/2026-11-07-a01-a02-yield.md) and [design](docs/superpowers/specs/2026-11-07-a01-a02-yield-design.md). Original sources/first drafts unchanged; conditional SE is not author SE; no inferred analysed_n, no PHOS-to-acid mapping, no PLFA-to-MBC substitution. Report zero gains honestly. Other paused work stays paused.
+
+---
+
 # /goal：人工复核闭环与统计身份/来源冲突检查
 
 2026-11-07 用户授权，本轮P0–P5工程验收完成，原生 goal 在实际本地集成后关闭。独立分支 `codex/review-closure`，前驱 `8951b16`。此前暂停的千篇调度、OCR和统计综合继续暂缓；实际人工科学确认仍pending。

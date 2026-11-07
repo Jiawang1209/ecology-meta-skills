@@ -1,3 +1,5 @@
+> **2026-11-07 A01/A02 source-yield goal active:** inspect actual original raw/legacy attachments, implement bounded raw summaries and legacy assets, rerun originals in fresh contexts, and report actual new values. Prior review goal is complete; numerical recovery remains the current priority. See [plan](docs/superpowers/plans/2026-11-07-a01-a02-yield.md). No human confirmation or push.
+
 > **2026-11-07 本轮工程完成：** 人工复核闭环和有范围约束的统计身份/来源冲突检查已实现，既有10篇流程回归及独立审查通过；最终普通模式 **1137项全部通过，963.438秒**。见[本轮目标](GOAL.md)、[计划](docs/superpowers/plans/2026-11-07-review-workspace.md)和[验收记录](docs/validation/2026-11-07-review-workspace.md)。实际人工科学确认仍待完成。
 
 新增[复核表使用指南](research_pipeline/review-workflow.md)：

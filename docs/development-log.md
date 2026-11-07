@@ -855,3 +855,8 @@ Ten selected original-source deliveries replay through new workspaces and return
 ## 2026-11-07 review-workspace final engineering acceptance
 
 Final normal full1137PASS963.438s, actual exit0, zero skips;139Python file pins unchanged. Focused no-site checker16/1skip, workspace13/1skip, ledger7 and portable13PASS; no full-S or remoteCI claim. Independent final artifact review replays20workspace/result manifests and confirms source observations/issues/studies/protocol and exact figures unchanged; public projection matches. Integrity1059protected files/oldskill56/newpayload90/result310/independentreview36, zero mismatches. ReceiptSHA7131b07b1a9363fff09cda6a68da29dda90c9191207541a14df424c167ea6521. Final operational guide link check initially used a relative root unsupported by the test helper, corrected caller to absolute root and both links pass; no product source change. Final docs and local expected-parent integration complete this finite engineering goal; scientific human decisions remain pending, no push or original cleanup.
+
+
+## 2026-11-07 A01/A02 yield Y0
+
+Native finite goal active; clean58c8085/isolated branch,249protected files. Baseline XLSX16PASS. Two independent raw-only audits: A01 stored raw cells and36target descriptive group summaries possible, no plot/block IDs; conditional independence only and source SOC SE conflicts retained. A02 all four legacy DOCs converted/read,3vector images recovered; PLFA/PCA/RDA/ANOVA add0requested target group summaries. Original7+5source hashes unchanged. Design/plan recorded before code. No installs/push/human promotion.
