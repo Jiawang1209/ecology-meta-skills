@@ -1,0 +1,46 @@
+# Dual-Agent Review Implementation Plan
+
+> **For agentic workers:** Use superpowers:subagent-driven-development for isolated implementation and source-only readers. Each batch ends with evidence review, tests and a local commit.
+
+**Goal:** Deliver the approved two-reader skill workflow, source-bound comparison/selection views and a three-paper real pilot.
+
+**Architecture:** Existing V1 and geometry retain their meaning. A host helper snapshots the sources/drafts and reports their differences; instructions perform actual model dispatch and source adjudication.
+
+**Tech Stack:** Python standard library, optional existing Pillow/Poppler, existing extraction/geometry validators, host subagents.
+
+## D0 — freeze baseline and scope
+
+- [x] Create ignored isolated worktree `work/dual-agent-20261107/worktree`, branch `codex/dual-agent-review`, parent `6c07176`; create native goal.
+- [x] Run `PYTHONPATH=tests python3 -B -m unittest -q test_figure_pick_review test_figure_geometry`: 23 pass.
+- [x] Run old-skill synthetic behavior in a fresh worker. Inspect `baseline/result/process.json`: single AI source check, no independent reader; preserve all outputs.
+- [x] Freeze spec plus three unused paper scopes and selection evidence; commit plan/README/goal before product edits.
+
+## D1 — default skill and independent behavior
+
+**Files:** `skills/ecology-meta-extraction/SKILL.md`, new `references/dual-agent-review.md`, `skills/README.md`; existing figure reference may link the optional current geometry route.
+
+- [ ] Write the shortest default two-reader route; link instructions for actual no-history dispatch, independent full-scope reading, seals, source adjudication and honest fallback.
+- [ ] Link horizontal/unknown-centre geometry and raw/legacy attachment workflows; explain complete-package requirement.
+- [ ] Run a new no-history worker with the identical synthetic natural-language task and updated skill. Inspect actual worker outputs and timing, not a wording-matching test.
+- [ ] Quick-validate skill; inspect local links; update README/GOAL/log and commit.
+
+## D2 — sealed comparison and new selection view
+
+**Files:** new `research_pipeline/dual_agent_review.py`, `tests/test_dual_agent_review.py`; optional compact internal adapter only if independently necessary.
+
+- [ ] Test-first API: `freeze(plan_path,out)`, `seal(session,submission,out)`, `compare(extractor,reviewer,out)`, `resolve(comparison,decisions,out)`, `validate(path)`. Preserve retained RED logs.
+- [ ] Add source/typed validation and portable snapshots. Unit fixtures use real synthetic V1 and geometry validators, not mocks of the comparison.
+- [ ] Cover one-sided and both-missing coverage, untyped roles, metadata/value disagreement, incomparable frames, exact source/session binding, distinct declared actors, altered snapshot/replay, duplicate/stale decisions and atomic no-overwrite.
+- [ ] CLI examples use `python3 -B -m research_pipeline.dual_agent_review --help` and the explicit new output directory. No automatic external model invocation.
+- [ ] Independent spec review then quality review; fix demonstrated failures with retained regressions. Update guide/README and commit.
+
+## D3 — portable delivery and actual three-paper run
+
+**Files:** `tools/build_skill_bundle.py`, `tests/test_skill_bundle.py`, validation report, README/GOAL/log/this plan.
+
+- [ ] Add only explicit reference/helper files to allowlists; run impacted bundle/router/legacy figure/direct-field tests, and no-site pure-contract checks.
+- [ ] Dispatch two fresh independent workers on frozen H03/H04/H05 sources using current skill; share only original sources, research question and neutral scope keys. Seal each before revealing alternatives.
+- [ ] Compare coverage/fields/marks; re-open original pages to handle real disagreements. If none occur, report none and rely on separate synthetic tests for disputed pathways.
+- [ ] Export AI selection view with unresolved fields visible; move and replay actual complete result without original run paths or PDF tools.
+- [ ] Publish aggregate measured results and timing boundaries, keep original sources/full values private. Verify prior protected data, unchanged legacy runtime, scoped checks and worker trace receipts.
+- [ ] Commit final report/README, guarded fast-forward only from clean expected parent, run root CLI smoke, record local integration and close native goal. No push or global install.
