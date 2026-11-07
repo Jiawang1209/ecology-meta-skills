@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-07 adaptive dual-agent scheduler — approved kickoff
+
+用户批准开启原生goal并开始S0–S3；父提交ada8010，独立工作树codex/adaptive-dual-scheduler。先冻结按篇E/R/A生命周期与真实宿主接口，旧B1封闭产物合同不放宽；新比较产物复用dual_agent_review。接口审计确认停止证据/自身attempt路径/actor/session fencing需要协调层补充，原子发布不等于fsync持久性，0pending selection不代表无科学未知。独立材料选择者冻结10篇范围且不记录答案。基线、计划、测试和后续每批真实结果保留在work/adaptive-dual-20261107；不推送或全局安装。
+
 ## 2026-11-07 adaptive dual-agent scheduler — design proposal
 
 用户要求先综合500篇处理、灵活派发subagent及取消固定3并发，设计后再开发。审阅b29f570现有双读和旧B1claim/retry/recover：旧B1闭合产物枚举不接收新geometry/dual artifacts，不能直接改名复用。保存设计提案，推荐按篇session＋轻量持久协调层＋真实宿主执行器；额度全局准入、配对优先、公平调度、启动窗口恢复、来源判读有界和AI/人审分开。提出S0–S3批次、500合成/10真实分别验收；没有运行这些未来测试。此批只改设计/README/日志，未新建原生goal、修改runtime/skill、派发真实论文或推送。
