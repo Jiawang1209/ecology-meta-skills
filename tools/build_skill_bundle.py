@@ -106,6 +106,9 @@ LOCAL_RESOURCES = (
     'research_pipeline/review_checks.py',
     'research_pipeline/review_workspace.py',
     'research_pipeline/review-workflow.md',
+    'research_pipeline/raw_summaries.py',
+    'research_pipeline/legacy_assets.py',
+    'research_pipeline/source-yield-workflow.md',
 )
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
                             + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
@@ -202,6 +205,21 @@ External researcher records are declarations, not authenticated identities.
 The original scientific skill runtime and archive closures remain unchanged.
 
 ## Search and bibliography commands
+
+Raw spreadsheet data and legacy Word figures have a separate source-yield route:
+`research_pipeline/source-yield-workflow.md`. Raw summaries preserve exact cell
+memberships and remain researcher-derived; conditional SE is not an author SE,
+and selected row count is not analysed_n. Legacy conversion requires an explicit
+existing LibreOffice backend, a disposable profile and original/derived pins;
+the binary is not bundled or installed. Validating retained outputs never runs
+a saved converter. No original author field is overwritten.
+
+```sh
+python3 -B -S -m research_pipeline.raw_summaries --help
+python3 -B -S -m research_pipeline.legacy_assets --help
+```
+
+## Bibliographic commands
 
 Search protocol freezing, canonical CSV/RIS import and all search replay commands
 use Python 3.9+ standard-library modules. They do not require Pillow or Poppler.

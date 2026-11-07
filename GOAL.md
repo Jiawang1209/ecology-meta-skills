@@ -4,7 +4,7 @@
 
 Y0 source assessment/freeze/design complete; Y1 raw summaries; Y2 legacy media; Y3 portable workflow; Y4 fresh raw-source reruns/comparison/full tests/integration. See [plan](docs/superpowers/plans/2026-11-07-a01-a02-yield.md) and [design](docs/superpowers/specs/2026-11-07-a01-a02-yield-design.md). Original sources/first drafts unchanged; conditional SE is not author SE; no inferred analysed_n, no PHOS-to-acid mapping, no PLFA-to-MBC substitution. Report zero gains honestly. Other paused work stays paused.
 
-Y1 complete:28normal/28no-site,oldXLSX16,spec+qualityPASS. Y2 complete:20normal/20no-site,4real DOC recoveries/moved replays, finalSPEC+QUALITY PASS; malformed PDF/DOCX/version and corrupt-DEFLATE failures retained. Y3/Y4 pending; nativegoal active. No source/value promotion.
+Y1 complete:28normal/28no-site,oldXLSX16,spec+qualityPASS. Y2 complete:20normal/20no-site,4real DOC recoveries/moved replays, finalSPEC+QUALITY PASS; malformed PDF/DOCX/version and corrupt-DEFLATE failures retained. Y3 complete:14portable/12router/skill checkPASS,93payloadpins/94files; old56files unchanged. Y4 fresh runs/review/full suite/integration active; nativegoal active. No source/value promotion.
 
 ---
 

@@ -28,6 +28,9 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/review_checks.py',
     'research_pipeline/review_workspace.py',
     'research_pipeline/review-workflow.md',
+    'research_pipeline/raw_summaries.py',
+    'research_pipeline/legacy_assets.py',
+    'research_pipeline/source-yield-workflow.md',
 ))
 # Independent exact expected additions; not read from the builder under test.
 SEARCH_ADDITIONS = tuple(Path(name) for name in (
@@ -145,6 +148,21 @@ class SkillBundleTests(unittest.TestCase):
             self.assertEqual(r.returncode,0,r.stdout+r.stderr)
         self.assertEqual(json.loads((result_dir/'result.json').read_text())['decisions'],[])
 
+    def test_moved_raw_summary_runs_without_git_site_packages_or_office(self):
+        bundle=self.build(self.base/'yield-bundle');moved=self.base/'yield-moved';bundle.rename(moved)
+        from test_xlsx_reader import workbook
+        folder=self.base/'raw-input';folder.mkdir();source=folder/'raw.xlsx'
+        source.write_bytes(workbook(rows='<row r="1"><c r="A1" t="inlineStr"><is><t>ID</t></is></c><c r="B1" t="inlineStr"><is><t>Crop</t></is></c><c r="C1" t="inlineStr"><is><t>SOC</t></is></c></row><row r="2"><c r="A2" t="inlineStr"><is><t>Control</t></is></c><c r="B2" t="inlineStr"><is><t>Wheat</t></is></c><c r="C2"><v>1</v></c></row><row r="3"><c r="A3" t="inlineStr"><is><t>Control</t></is></c><c r="B3" t="inlineStr"><is><t>Wheat</t></is></c><c r="C3"><v>3</v></c></row>'))
+        config=self.base/'raw-config';config.mkdir();recipe=config/'recipe.json'
+        write_json(recipe,dict(schema_version='raw-summary-recipe@1',sources=[dict(source_id='raw',path=str(source),sha256=hashlib.sha256(source.read_bytes()).hexdigest())],groups=[dict(group_id='G1',context=dict(study='synthetic',treatment='Control',time='Wheat',outcome='SOC',unit='not specified',normalization='not specified; no conversion',scope='target'),source_id='raw',sheet_id='42',value_cells=['C2','C3'],binding_cells=[dict(role='header',cell='C1',text='SOC'),dict(role='group',cell='A2',text='Control'),dict(role='time',cell='B2',text='Wheat'),dict(role='group',cell='A3',text='Control'),dict(role='time',cell='B3',text='Wheat')],value_role='raw_replicate',evidence=[dict(source_id='raw',locator=dict(kind='xlsx_cell',sheet_id='42',cell='C1'),quote='SOC',page=None)],independence=dict(mode='unresolved',rationale='Synthetic rows without independent plot identity',evidence=[]),dependency_context='Synthetic shared condition; no independence inferred')]))
+        target=self.base/'raw-derived'
+        for module,args in [('research_pipeline.raw_summaries',['summarize',str(recipe),'--out',str(target)]),('research_pipeline.raw_summaries',['validate',str(target/'summary.json')]),('research_pipeline.legacy_assets',['--help'])]:
+            result=subprocess.run([sys.executable,'-B','-S','-m',module,*args],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
+            self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        group=json.loads((target/'derived.json').read_text())['groups'][0]
+        self.assertEqual(float(group['mean']),2);self.assertIsNone(group['analysed_n']);self.assertIsNone(group['conditional_se'])
+        self.assertTrue((target/'raw-values.csv').is_file());self.assertFalse(group['analysis_ready'])
+
     def test_manifest_pins_every_payload_and_preserves_full_source_tree(self):
         out = self.build(self.base / 'bundle')
         originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
@@ -158,7 +176,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 91)
+        self.assertEqual(len(actual), 94)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -167,7 +185,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 90)
+        self.assertEqual(len(expected), 93)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
