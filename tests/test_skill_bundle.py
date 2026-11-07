@@ -36,6 +36,9 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/figure_pick_assist.py',
     'research_pipeline/figure_pick_review.py',
     'research_pipeline/dual_agent_review.py',
+    'research_pipeline/adaptive_project.py',
+    'research_pipeline/adaptive_dispatch.py',
+    'benchmarks/adaptive_stress.py',
     'research_pipeline/figure-geometry-workflow.md',
 ))
 # Independent exact expected additions; not read from the builder under test.
@@ -93,6 +96,21 @@ class SkillBundleTests(unittest.TestCase):
         self.env.pop('PYTHONPATH', None)
         # Prove these operations do not invoke Git or external reader programs.
         self.env['PATH'] = str(self.base / 'no-external-programs')
+
+    def test_moved_adaptive_pipeline_uses_real_typed_artifacts_without_site_tools(self):
+        built=self.build(self.base/'adaptive-before')
+        moved=self.base/'adaptive-moved';built.rename(moved)
+        out=self.base/'adaptive-simulation'
+        result=self.command(moved/'benchmarks/adaptive_stress.py','--out',out,
+                            '--papers','2','--capacity','8','--dispute-every','2')
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        report=json.loads((out/'summary.json').read_text())
+        self.assertEqual(report['execution_mode'],'simulation')
+        self.assertEqual(report['completed_papers'],2)
+        self.assertEqual(report['adjudication_tasks'],1)
+        self.assertEqual(report['real_model_invocations'],0)
+        self.assertFalse(report['human_reviewed'])
+        self.assertFalse(report['analysis_ready'])
 
     def command(self, script, *args, isolated=True):
         # B1's existing sibling imports require the ordinary script directory.
@@ -174,7 +192,7 @@ class SkillBundleTests(unittest.TestCase):
         originals = {p.relative_to(ROOT).as_posix(): p.read_bytes()
                      for p in (ROOT / SKILL).rglob('*')
                      if p.is_file() and '__pycache__' not in p.parts}
-        self.assertEqual(len(originals), 57)
+        self.assertEqual(len(originals), 58)
         self.assertEqual(sum(p.endswith('.py') for p in originals), 41)
         originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
         for name in OPERATIONAL_REFERENCES:
@@ -182,7 +200,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 101)
+        self.assertEqual(len(actual), 105)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -191,7 +209,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 100)
+        self.assertEqual(len(expected), 104)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
@@ -377,7 +395,7 @@ class SkillBundleTests(unittest.TestCase):
         out = self.build(self.base / 'bundle', root=root)
         self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
                              for data in payload(out).values()))
-        self.assertEqual(len(payload(out)), 62 + len(SEARCH_ADDITIONS) + len(LOCAL_ADDITIONS))
+        self.assertEqual(len(payload(out)), 63 + len(SEARCH_ADDITIONS) + len(LOCAL_ADDITIONS))
 
     def test_moved_bundle_pdf_helper_is_stdlib_only_and_uses_frozen_absence(self):
         built=self.build(self.base/'pdf-bundle');moved=self.base/'moved-pdf';shutil.move(str(built),moved)
@@ -446,7 +464,7 @@ class SkillBundleTests(unittest.TestCase):
                             if p['path'].startswith(SKILL.as_posix() + '/')
                             and Path(p['path']).suffix in ('.py', '.md', '.json')]
         self.assertEqual(runtime['skill']['module_pins'], runtime_expected)
-        self.assertEqual(len(runtime_expected), 56)
+        self.assertEqual(len(runtime_expected), 57)
         profile_check = self.cwd / 'check-profile.py'
         profile_check.write_text(
             'import json, pathlib, sys\n'

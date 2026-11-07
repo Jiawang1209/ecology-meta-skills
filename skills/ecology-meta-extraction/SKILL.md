@@ -17,9 +17,10 @@ Read only the references needed for the current task; follow their detailed cont
 
 | Task | Read next |
 | --- | --- |
+| Many papers with durable independent reading, dynamic host concurrency or restart | [Adaptive per-paper workflow](references/adaptive-batch.md) (complete bundle) |
 | Extract and independently check supplied papers; handle omissions or reading disagreements | [Dual-agent workflow](references/dual-agent-review.md) |
 | Local folder of papers/attachments; concise researcher handoff; historical Excel comparison | [Real-paper review](references/real-paper-review.md) |
-| Multiple papers, isolated workers, resumable queues or explicit direct-file physical-reading jobs | [Batch workflow](references/batch-workflow.md) |
+| Explicit legacy B1 physical-reading/candidate jobs and their resumable queues | [Batch workflow](references/batch-workflow.md) |
 | V1 text/table observations | [Data contract](references/data-contract.md), then [counts and evidence](references/counts-and-evidence.md) |
 | Clear linear vertical mean/error graph | [Figure digitization](references/figure-digitization.md) |
 | Horizontal/vertical linear figures, unknown centre identity, visible endpoints or per-point review | [Current geometry workflow](../../research_pipeline/figure-geometry-workflow.md) (complete bundle) |
@@ -45,7 +46,7 @@ Capture the target outcomes, groups, timepoints and eligibility criteria. Preser
 
 ### Multiple papers and physical readings
 
-Freeze each paper's sources, protocol and complete reader plan before B1 init/claim. Use actual host subagents with fork_turns=none, at most three, or honestly labeled serial execution. A worker receives only its own payload/protocol/inputs and trusted scripts; no other paper or manual-reference answers.
+Freeze each paper's sources, protocol and reader scope before dispatch. For persistent per-paper E/R and adjudication use the adaptive workflow; explicit B1 jobs keep the batch reference contract. Use actual host subagents with fork_turns=none within normalized host/configured project limits, or honestly labelled serial execution. Count reservations, running and unknown launches plus external occupancy; no universal fixed worker count. A worker receives only its own payload/protocol/inputs and trusted scripts, never another paper's answers.
 
 batch_hostworker.py read produces physical readings; the AI writes separate source-bound unreviewed notes. The controller finalizes, replays and records the closed graph. Raw readings/notes cannot complete an extraction job requesting typed candidates. Python does not invoke agents or interpret science. Candidate input, field-role evidence and independent field/mapping decisions follow the batch reference; do not substitute free-form JSON or notes for accepted typed artifacts.
 

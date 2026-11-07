@@ -18,6 +18,7 @@ SKILL_RESOURCES = (
     'references/candidate-example.md',
     'references/counts-and-evidence.md',
     'references/data-contract.md',
+    'references/adaptive-batch.md',
     'references/dual-agent-review.md',
     'references/ecology-coding.md',
     'references/figure-digitization.md',
@@ -115,6 +116,9 @@ LOCAL_RESOURCES = (
     'research_pipeline/figure_pick_assist.py',
     'research_pipeline/figure_pick_review.py',
     'research_pipeline/dual_agent_review.py',
+    'research_pipeline/adaptive_project.py',
+    'research_pipeline/adaptive_dispatch.py',
+    'benchmarks/adaptive_stress.py',
     'research_pipeline/figure-geometry-workflow.md',
 )
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
@@ -235,6 +239,8 @@ python3 -B -S -m research_pipeline.figure_geometry_io --help
 python3 -B -S -m research_pipeline.figure_pick_assist --help
 python3 -B -S -m research_pipeline.figure_pick_review --help
 python3 -B -S -m research_pipeline.dual_agent_review --help
+python3 -B -S -m research_pipeline.adaptive_project --help
+python3 -B -S -m research_pipeline.adaptive_dispatch --help
 ```
 
 ## Bibliographic commands

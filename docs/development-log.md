@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-07 adaptive S3 — portable instruction and compatibility checkpoint
+
+Final two ambiguous oldB1 routes corrected before native sources. Current16instruction epoch10f120da92e68ef2b45c228de8f86c762220aa9c359a89b606d4bad3f1ef6212; registrydcbe386d6fdff9d6c7206179efd3f64d09fc7572975b4d58d4cbe90fdf49e03b. Immutable predecessor56runtime/41collection/42prediction pins and finite38pairs registered separately; historical authorities unchanged. Independent profile/routing addendum PASS; six scenario read-only routing audit and56focused tests/2external route regressions/quickvalidator PASS. Stable complete bundle104payloads/105files,15tests PASS24.306s; core/dispatch/stress entrypoints delivered.500paper simulation is running in final bundle; actual source-only fresh native E/R queue started with known3child hostslots, external development occupancy initially2 then0, not a universal cap. Actual firstoutputs not yet scientifically compared; no fullacceptance claim.
+
 ## 2026-11-07 adaptive S2 — independently reviewed recovery checkpoint
 
 Three retained independent RED probes now reject/resolve correctly. Orphan cancellation replays retained intent without admitting a new producer or using stale global counts; direct reserve and legal event replay honor authoritative paper failures; outcomes derive from all current failed stages, including exhausted never-launched attempts. Additional full-capacity/call-budget orphan and peer-failure tests retained. Final66adaptive/33dual PASS; independent stable66 and direct CLI retry/stale fencing PASS, SPEC/QUALITY PASS.22dispatch and2typed-stress tests also PASS without site packages. Only core/project tests in this runtime batch; S3 skill/profile/bundle changes remain for their own acceptance. Native500 simulation and actual10 source readings remain separately pending.

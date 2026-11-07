@@ -4,6 +4,7 @@ Choose the entrypoint for the material/task already available.
 
 | Task | Entrypoint |
 |---|---|
+| Many local papers with adaptive independent readers, durable stages and restart | [Adaptive per-paper workflow](ecology-meta-extraction/references/adaptive-batch.md) |
 | Plan a search, import/register bibliographies, record supplied screening decisions, or hand selected reports to extraction | [ecology-literature-search](ecology-literature-search/SKILL.md) |
 | Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |
 | Extract with a separate source-first reader, compare missing targets/readings and handle disagreements | [Dual-agent workflow](ecology-meta-extraction/references/dual-agent-review.md) |

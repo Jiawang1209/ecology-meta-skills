@@ -24,8 +24,8 @@ class DualInstructionCompatibilityTests(unittest.TestCase):
     def test_current_instruction_closure_is_exact_and_legacy_authorities_unchanged(self):
         actual = profiles._current_runtime(SCRIPTS)
         instructions = [p for p in actual if not p['path'].endswith('.py')]
-        self.assertEqual(len(actual), 56)
-        self.assertEqual(len(instructions), 15)
+        self.assertEqual(len(actual), 57)
+        self.assertEqual(len(instructions), 16)
         self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
         self.assertEqual(sum(len(p['pins']) for group in
                              (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES)
