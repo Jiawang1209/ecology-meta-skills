@@ -1,6 +1,6 @@
 > 2026-11-07 [双 Agent 提取与独立复核](docs/validation/2026-11-07-dual-agent-review.md) 完成。默认从同一原件独立读取、首稿先封存，再比较覆盖与读数；无需等待人工审查，AI 状态与人工确认分开。
 
-已按[多论文自适应双读编排设计](docs/superpowers/specs/2026-11-07-adaptive-dual-agent-scheduler-design.md)与[分批计划](docs/superpowers/plans/2026-11-07-adaptive-dual-agent-scheduler.md)完成S0–S3工程与分开验证。S0按篇任务和S1动态派发已提交；S2恢复/预算及三个独立审查发现的崩溃/失败状态边界已修复，66项自适应和33项既有双读回归通过，独立复审通过。S3新指令与完整包15项检查通过；10篇真实限定双读和整包异地离线回放已完成（36目标行、29对作者均值一致、7图形中心估值，16条分析n仍未知）；500篇合成/1020阶段任务全部完成，模拟峰值16、耗时32.53分钟、0真实模型调用。[当前实测记录](docs/validation/2026-11-07-adaptive-dual-agent-scheduler.md)。当前skill已取消通用固定3规则，实际并发仍受宿主额度约束。
+已按[多论文自适应双读编排设计](docs/superpowers/specs/2026-11-07-adaptive-dual-agent-scheduler-design.md)与[分批计划](docs/superpowers/plans/2026-11-07-adaptive-dual-agent-scheduler.md)完成S0–S3工程与分开验证。S0按篇任务和S1动态派发已提交；S2恢复/预算及三个独立审查发现的崩溃/失败状态边界已修复，66项自适应和33项既有双读回归通过，独立复审通过。S3新指令与完整包15项检查通过；10篇真实限定双读和整包异地离线回放已完成（36目标行、29对作者均值一致、7图形中心估值，16条分析n仍未知）；500篇合成/1020阶段任务全部完成，模拟峰值16、耗时32.53分钟、0真实模型调用。[当前实测记录](docs/validation/2026-11-07-adaptive-dual-agent-scheduler.md)。当前skill已取消通用固定3规则，实际并发仍受宿主额度约束。 已完成本地整合和根目录CLI复验；未推送。
 
 默认入口已接入[双读工作流](skills/ecology-meta-extraction/references/dual-agent-review.md)，并区分控制者与单个取数 worker。小型合成任务中，两名新上下文读者分别封存后再比较，26 项字段一致；该试跑只验证行为，不代表真实论文准确率。
 

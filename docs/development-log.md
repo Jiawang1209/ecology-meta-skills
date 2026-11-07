@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-07 adaptive S0–S3 — verified local integration
+
+Independent finalSPEC/QUALITY artifactPASS retained in code-review/S3-final-artifacts-review.md. Clean rootcodex/v3-completion atada801097e98de903bb776bd421a59da3e059fcc andcleanisolatedworktree verified, actualfastforward tob32069f1b9bec0b3156c47b4b11d8a79b5ef469c. RootcurrentCLI deepvalidates externalwhole10paperproject at140events,0active; quickskillvalidatorPASS,163testedPython exact. Stage1receipt saved. This finaldocumentationrollup changesnoPython/skillinstructions; finalguardedFF,rootCLI andnativegoalclosure are recorded in local-integration.json afteractualexecution. No push/globalinstall/deletion/statisticalexpansion.
+
 ## 2026-11-07 adaptive S3 — terminal500 scale checkpoint
 
 Finalbundle driver actualexit0:500completed,1000E/R+20injectedA=1020simulatedhandles,4600events,peak16fixturecapacity,25scientificunknownn retained,0materialgaps/0realmodel/0PDF.1951.604s/32.527min;46,084files/127,856,918bytes before summary. RealV1/artifact/compare/selection transitions/deep replay ran. Syntheticbudget and throughput do not establish native16modelconcurrency or scientificaccuracy; actual10papers remain separatelymeasured30calls/peak3. Fileevent/revalidationcost scales visibly; initial100probe is a different pre-fixepoch and concurrentload, not a strictperformance ratio. Independent terminalscale SPEC/QUALITY artifactreview PASS: deep500 replay,54runtime/instructionpins equal currentbundle/realpilot,1020capacity/stop transitions,475completed+25unresolved and exactdisk/eventcounts verified. Fresh final45/494/163/104protectioncheck has0mismatches. A review-helper initial assertion expected synthetic: instead of actual simulation:; only helper corrected, deep replay had alreadypassed and retainedlogs disclose it. Guardedlocalintegration follows; no push/install/sourcecleanup.

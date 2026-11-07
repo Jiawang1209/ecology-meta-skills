@@ -70,7 +70,7 @@ Each mutation uses an exclusive writer and crash-safe atomic event publication. 
 - [x] Freeze10real paper scopes before scientific workers run; actual per-paper E/R fresh actors via host tools, count concurrent development/review agents as external occupancy. On a capacity-limited host, demonstrate only its actual available slots.
 - [x] Confirm seals before comparison; adjudicate actual disagreements once per paper or retain unresolved. Report covered/missing rows, author values vs figure estimates, unknowns, actual phase timings and unavailable token metrics.
 - [x] Retain A01/A02 and prior H03–H05 artifacts as regression inputs; source-bound replay/protection and original-byte checks. Move complete actual project outputs and verify without original paths/PDF tools.
-- [ ] Final scoped tests, independent review, README/validation/log and local commit; guarded expected-parent fast-forward, root CLI smoke and private integration receipt before goal completion.
+- [x] Final scoped tests, independent review, README/validation/log and local commit; guarded expected-parent fast-forward, root CLI smoke and private integration receipt before goal completion.
 
 ## Self-review
 

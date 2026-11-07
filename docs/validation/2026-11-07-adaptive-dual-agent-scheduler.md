@@ -64,6 +64,6 @@
 
 当前已检查45份旧科学运行时代码字节不变；498份历史保护清单中494份不变，4份授权更新为入口/指南/profile。163份本轮受测Python、104份交付载荷已核对；A01/A02六个旧图包以及上一轮真实session、E/R seals、比较和最终选择5个闭包均由当前代码重新验证。
 
-已把完整project和104载荷当前bundle复制到仓库外 `/Users/liuyue/Desktop/workspace/meta-skills-validation/adaptive-dual-20261107/`。原件保持；独立复核105个交付文件和2431个project文件相同（不含临时__pycache__）。在禁用外部程序PATH、Python审计钩子拒绝原仓库路径访问/子进程/网络时，root及独立审查者分别深回放10篇/140events通过，38194文件事件/0禁读尝试。这里是Python运行层证据，不是OS沙箱声明。原始首稿路径字符串保留，typed封存件使用内含来源副本回放。最终45/494/163/104保护复核0mismatches；独立终审SPEC/QUALITY PASS，另在当前bundle深回放500篇，核对54项实际项目代码/指令pins、1020次合法容量和停止后验收、475completed与25unresolved。预期父提交下本地集成随后执行，实际结果单列本地回执。集成回执将保存为 `work/adaptive-dual-20261107/evidence/local-integration.json`；只有实际完成后才关闭原生goal。
+已把完整project和104载荷当前bundle复制到仓库外 `/Users/liuyue/Desktop/workspace/meta-skills-validation/adaptive-dual-20261107/`。原件保持；独立复核105个交付文件和2431个project文件相同（不含临时__pycache__）。在禁用外部程序PATH、Python审计钩子拒绝原仓库路径访问/子进程/网络时，root及独立审查者分别深回放10篇/140events通过，38194文件事件/0禁读尝试。这里是Python运行层证据，不是OS沙箱声明。原始首稿路径字符串保留，typed封存件使用内含来源副本回放。最终45/494/163/104保护复核0mismatches；独立终审SPEC/QUALITY PASS，另在当前bundle深回放500篇，核对54项实际项目代码/指令pins、1020次合法容量和停止后验收、475completed与25unresolved。已在干净ada8010父提交上实际快进到b32069f；根目录当前代码CLI深回放仓库外完整10篇/140events通过，skill quick validator通过，163份受测Python逐字节一致。该次回执为local-integration-stage1.json；最终文档收尾不改受测代码，最终head及关闭goal记录在local-integration.json。集成回执将保存为 `work/adaptive-dual-20261107/evidence/local-integration.json`；只有实际完成后才关闭原生goal。
 
 任何AI一致、通过格式检查或来源选择都不代表人工金标准准确率；human_reviewed与analysis_ready保持false。未报告的模型/token信息留空。论文的纳入、独立实验单位、统计身份、隐蔽端点与分析方案仍须按原文和研究协议处理。
