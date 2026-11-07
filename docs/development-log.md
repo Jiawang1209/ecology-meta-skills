@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-07 adaptive S3 — terminal500 scale checkpoint
+
+Finalbundle driver actualexit0:500completed,1000E/R+20injectedA=1020simulatedhandles,4600events,peak16fixturecapacity,25scientificunknownn retained,0materialgaps/0realmodel/0PDF.1951.604s/32.527min;46,084files/127,856,918bytes before summary. RealV1/artifact/compare/selection transitions/deep replay ran. Syntheticbudget and throughput do not establish native16modelconcurrency or scientificaccuracy; actual10papers remain separatelymeasured30calls/peak3. Fileevent/revalidationcost scales visibly; initial100probe is a different pre-fixepoch and concurrentload, not a strictperformance ratio. Independent terminalscale SPEC/QUALITY artifactreview PASS: deep500 replay,54runtime/instructionpins equal currentbundle/realpilot,1020capacity/stop transitions,475completed+25unresolved and exactdisk/eventcounts verified. Fresh final45/494/163/104protectioncheck has0mismatches. A review-helper initial assertion expected synthetic: instead of actual simulation:; only helper corrected, deep replay had alreadypassed and retainedlogs disclose it. Guardedlocalintegration follows; no push/install/sourcecleanup.
+
 ## 2026-11-07 adaptive S3 — actual ten-paper and offline replay checkpoint
 
 Fresh source-only20readers +10assistedA,30unique bound nativehandles/actual stopped returns;140events, hostpeak3 (actual4includingcontroller),1380.551s firstclaim→lastadvance includinghost/control latency. Both36/36rows;29mean/14SD/12SE/20numeric analysed_n pairs same. Q08sampled_n4differences6vs1 also differ in scope; sourcechoice retains perplot1, notautomatic analysed_n.7graphcentres/4knownmean/3unknowncentre,14commonvisiblemarks13within2px,one3px Q09CKlower retained withRchoice;7visible/7hiddenendpoints.0pending choices but16analysed_nnull,7completed_with_unresolved/3completed, allhuman/analysisfalse. All10papers triggerA largely due literalmetadata; not10numericalcorrections or goldaccuracy.

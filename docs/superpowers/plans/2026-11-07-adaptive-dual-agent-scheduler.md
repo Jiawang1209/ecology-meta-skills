@@ -66,7 +66,7 @@ Each mutation uses an exclusive writer and crash-safe atomic event publication. 
 ## S3 — delivery, stress and real pilot
 
 - [x] Add reviewed files to exact complete-bundle inventory and help routes. Update skill progressively, remove operational fixed3 instructions, quick-validate and run fresh skill routing/behavior probe. Register only explicit current instruction and previous closure metadata, preserving old science data/runtime behavior.
-- [ ] Run500synthetic papers/approximately1000E/R tasks, actual current coordinator transitions and typed artifact checks. Measure event/checkpoint time/disk and max slots; simulate larger host caps honestly.
+- [x] Run500synthetic papers/approximately1000E/R tasks, actual current coordinator transitions and typed artifact checks. Measure event/checkpoint time/disk and max slots; simulate larger host caps honestly.
 - [x] Freeze10real paper scopes before scientific workers run; actual per-paper E/R fresh actors via host tools, count concurrent development/review agents as external occupancy. On a capacity-limited host, demonstrate only its actual available slots.
 - [x] Confirm seals before comparison; adjudicate actual disagreements once per paper or retain unresolved. Report covered/missing rows, author values vs figure estimates, unknowns, actual phase timings and unavailable token metrics.
 - [x] Retain A01/A02 and prior H03–H05 artifacts as regression inputs; source-bound replay/protection and original-byte checks. Move complete actual project outputs and verify without original paths/PDF tools.
