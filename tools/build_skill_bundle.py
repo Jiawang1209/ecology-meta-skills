@@ -111,6 +111,7 @@ LOCAL_RESOURCES = (
     'research_pipeline/source-yield-workflow.md',
     'research_pipeline/figure_geometry.py',
     'research_pipeline/figure_geometry_io.py',
+    'research_pipeline/figure_pick_assist.py',
     'research_pipeline/figure-geometry-workflow.md',
 )
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
@@ -228,6 +229,7 @@ retains the original source, crop, selections and replayable estimates.
 
 ```sh
 python3 -B -S -m research_pipeline.figure_geometry_io --help
+python3 -B -S -m research_pipeline.figure_pick_assist --help
 ```
 
 ## Bibliographic commands

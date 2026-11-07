@@ -54,6 +54,27 @@ explicit status/reason. If no errors are shown, set error type none and both
 ends not_applicable. If the centre is missing but an endpoint is visible, keep
 its absolute estimate; the corresponding distance stays null.
 
+For a visible bar tip or capped error endpoint that has already been roughly
+selected, ask for a local position suggestion:
+
+```sh
+python3 -B -m research_pipeline.figure_pick_assist /results/prep/geometry.json --out /results/pick-review
+```
+
+Use the PNG overlay (blue original, orange proposal) and CSV alongside the
+complete source page. The default search extends 6 px on each side along the
+value axis; `--radius` accepts 2–12 px. The other coordinate stays fixed. The
+tool requires supporting dark strokes on both arms, and leaves conflicting,
+weak, clipped, unsupported or invisible marks unchanged. Movements below 1 px
+are suppressed. Overlapping marks and neighboring lines can still make a
+proposal wrong; inspect it before adopting. The tool never assigns a panel,
+treatment, centre statistic, error identity or missing endpoint.
+
+Proposals are saved separately, with source, crop and recipe hashes. After
+review, copy accepted positions into a **new** recipe with valid asset paths,
+then run `convert`. Do not change the archived recipe or treat the advisory
+sidecar as a scientific result. There is no automatic apply step.
+
 Read the CSV with the overlay and review notes. Keep panel, treatment, time,
 outcome and original denominator linked to the actual source. Use related scope
 for a different assay or a contrast/ratio that is outside the target. Pixel

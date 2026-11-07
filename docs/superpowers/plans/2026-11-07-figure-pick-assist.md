@@ -1,0 +1,7 @@
+# Local chart pick assistance
+
+Scope: reduce fine positioning for already visible, reader-identified bar tips and capped endpoints. A standalone sidecar keeps the old geometry package and historical runtime unchanged. An automatic panel/legend detector would require independent labelled examples; wider nearest-ink snapping can select the wrong line in overlapping charts. This batch uses conservative bounded line profiles.
+
+1. Test first: one-axis refinement for horizontal and vertical marks; skip hidden/unsupported marks; abstain for competing strokes, low contrast and crop boundaries; preserve geometry/order through existing validation; write separate source-pinned review output.
+2. Implement `research_pipeline/figure_pick_assist.py`: use paired transverse ink profiles near the supplied mark, require a distinct stroke or supported bar edge, report suggestions and reasons without applying them. CLI takes existing geometry JSON, radius (default 6 px) and a new output directory. Use the existing panel/source checks. Deliver in complete bundle and document limits.
+3. Replay six A01/A02 packages with original seeds and reproducible ±4 px axial perturbations; compare with the prior independent source remeasurement, retain abstentions, per-mark deltas and byte protection checks. Run new tests, existing figure tests, complete bundle/entry tests, update README, and commit locally. No changes to scientific identities or earlier results.

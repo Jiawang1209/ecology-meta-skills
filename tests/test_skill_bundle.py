@@ -33,6 +33,7 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/source-yield-workflow.md',
     'research_pipeline/figure_geometry.py',
     'research_pipeline/figure_geometry_io.py',
+    'research_pipeline/figure_pick_assist.py',
     'research_pipeline/figure-geometry-workflow.md',
 ))
 # Independent exact expected additions; not read from the builder under test.
@@ -159,7 +160,7 @@ class SkillBundleTests(unittest.TestCase):
         config=self.base/'raw-config';config.mkdir();recipe=config/'recipe.json'
         write_json(recipe,dict(schema_version='raw-summary-recipe@1',sources=[dict(source_id='raw',path=str(source),sha256=hashlib.sha256(source.read_bytes()).hexdigest())],groups=[dict(group_id='G1',context=dict(study='synthetic',treatment='Control',time='Wheat',outcome='SOC',unit='not specified',normalization='not specified; no conversion',scope='target'),source_id='raw',sheet_id='42',value_cells=['C2','C3'],binding_cells=[dict(role='header',cell='C1',text='SOC'),dict(role='group',cell='A2',text='Control'),dict(role='time',cell='B2',text='Wheat'),dict(role='group',cell='A3',text='Control'),dict(role='time',cell='B3',text='Wheat')],value_role='raw_replicate',evidence=[dict(source_id='raw',locator=dict(kind='xlsx_cell',sheet_id='42',cell='C1'),quote='SOC',page=None)],independence=dict(mode='unresolved',rationale='Synthetic rows without independent plot identity',evidence=[]),dependency_context='Synthetic shared condition; no independence inferred')]))
         target=self.base/'raw-derived'
-        for module,args in [('research_pipeline.raw_summaries',['summarize',str(recipe),'--out',str(target)]),('research_pipeline.raw_summaries',['validate',str(target/'summary.json')]),('research_pipeline.legacy_assets',['--help']),('research_pipeline.figure_geometry_io',['--help'])]:
+        for module,args in [('research_pipeline.raw_summaries',['summarize',str(recipe),'--out',str(target)]),('research_pipeline.raw_summaries',['validate',str(target/'summary.json')]),('research_pipeline.legacy_assets',['--help']),('research_pipeline.figure_geometry_io',['--help']),('research_pipeline.figure_pick_assist',['--help'])]:
             result=subprocess.run([sys.executable,'-B','-S','-m',module,*args],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         group=json.loads((target/'derived.json').read_text())['groups'][0]
@@ -179,7 +180,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 97)
+        self.assertEqual(len(actual), 98)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -188,7 +189,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 96)
+        self.assertEqual(len(expected), 97)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])

@@ -8,7 +8,7 @@ Choose the entrypoint for the material/task already available.
 | Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |
 | Prepare or read back source-pinned review forms; inspect statistical identity and source conflicts | [Review workspace workflow](../research_pipeline/review-workflow.md) |
 | Recover raw spreadsheet observations, derive explicitly conditional summaries, or inspect legacy Word attachment figures | [Source-yield workflow](../research_pipeline/source-yield-workflow.md) |
-| Read horizontal bars, retain centres of unknown statistical identity, or record visible error endpoints independently | [Figure geometry workflow](../research_pipeline/figure-geometry-workflow.md) |
+| Read horizontal bars, keep unknown centre identities and independent endpoints, or refine a rough visible pick | [Figure geometry workflow](../research_pipeline/figure-geometry-workflow.md) |
 
 Local files do not require prior online search, DOI or download history. A
 bibliography does not supply full text; missing/paywalled material stays pending.
