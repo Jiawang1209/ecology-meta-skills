@@ -66,6 +66,8 @@ Do not use this mode for log/broken/rotated axes or unresolved overlaps. Record 
 
 ## Check and hand off
 
+Finish a reviewed multi-paper delivery with a unified Excel workbook as well as the canonical records. Read the [Excel export section](references/dual-agent-review.md#unified-excel-delivery) for the complete-bundle exporter, actual renderer dependency, checked source links, unknowns and retained alternatives. Do not describe CSV files as an XLSX workbook or edit sealed source readings to populate it.
+
 Run:
 
 ```sh

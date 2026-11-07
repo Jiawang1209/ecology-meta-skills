@@ -56,3 +56,18 @@ python3 -B -m research_pipeline.dual_agent_review validate ai-selection-v001/man
 Use a new output directory each time. Read `comparison/report.md`, `comparison.csv` and full alternatives in `records.json`. A decision file has `comparison_id` from that manifest, actual resolver `actor`, and `decisions`: each entry has `record_id`, `choice` (`extractor`, `reviewer`, `pending`), `reason`, and `evidence: [{source_id, locator, quote}]`. Choosing a disputed/unknown alternative requires source evidence; omissions/default unknowns remain pending. Select whole observations/groups to retain their context. `ai-selection-v001/selections.json` is a separate AI review view; canonical author data and geometry packages remain retained and unchanged. The helper validates retained source bytes and typed artifacts, not quote applicability or whether every original mark was found.
 
 Deliver: source-bound extraction/figure artifacts; concise comparison CSV/report; AI-consistent, AI-resolved, unknown and unresolved entries; selection view and retained alternatives; scoped timing and source limitations. Report actual usable-value gains and omissions separately from file/coverage counts. Keep `human_reviewed=false` without actual researcher review and `analysis_ready=false` in AI comparison views. No human action is required merely to finish this AI stage.
+
+## Unified Excel delivery
+
+Use the complete-bundle `research_pipeline.excel_export` exporter after source-bound selection views are sealed. It accepts a completed adaptive project or named dual selections. Export into a new directory; keep its workbook, retained evidence and source copies together. Do not reconstruct statistics or missingness from old CSV strings.
+
+```sh
+python3 -B -m research_pipeline.excel_export export --project /data/completed-project --out /results/excel-v001 --node /actual/node --modules /actual/node_modules
+python3 -B -m research_pipeline.excel_export validate /results/excel-v001
+```
+
+For an existing selection without an adaptive project, replace `--project` with repeatable `--selection PAPER_ID=/data/selection/manifest.json`. The optional XLSX renderer uses the actual host-supplied `@oai/artifact-tool` Node package; use the host dependency locator or provide its real paths. The complete bundle includes the renderer source, not that external runtime. If unavailable, report the missing dependency and retain canonical/CSV outputs; never claim an Excel workbook was generated.
+
+The workbook separates overview, author statistics, digitized estimates, unknown/missing fields, disagreements, original long-form fields and evidence. Preserve requested rows including pending selections. Display exact source status/reason and count_unit/scope; blank numerical cells remain blank, zero remains zero. Unknown centre identity does not become a mean. Optional absent SD/SE fields are not automatically errors.
+
+Retain both E/R alternatives, selected choices and decision reasons with source locators. Hyperlinks point to files carried in the same export package; preserve relative layout when moving it and run validate again. Workbook edits are edits to an exported view, not accepted corrections to canonical records. Excel export never confers human_reviewed or analysis_ready, and does not compute effects or replace study-specific scientific decisions.

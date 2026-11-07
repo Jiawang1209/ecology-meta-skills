@@ -118,6 +118,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/dual_agent_review.py',
     'research_pipeline/adaptive_project.py',
     'research_pipeline/adaptive_dispatch.py',
+    'research_pipeline/excel_export.py',
+    'research_pipeline/excel_export.mjs',
     'benchmarks/adaptive_stress.py',
     'research_pipeline/figure-geometry-workflow.md',
 )
@@ -241,7 +243,16 @@ python3 -B -S -m research_pipeline.figure_pick_review --help
 python3 -B -S -m research_pipeline.dual_agent_review --help
 python3 -B -S -m research_pipeline.adaptive_project --help
 python3 -B -S -m research_pipeline.adaptive_dispatch --help
+python3 -B -S -m research_pipeline.excel_export --help
 ```
+
+Unified Excel export reads validated dual selections and retains source/evidence
+copies beside results.xlsx. Authoring additionally requires an actual optional
+host-provided Node.js and @oai/artifact-tool runtime, passed as --node/--modules
+or ECOLOGY_XLSX_NODE/ECOLOGY_XLSX_MODULES. This bundle does not include or install
+that external renderer dependency. Validation uses Python standard library;
+geometry evidence replay additionally requires Pillow. See the unified Excel
+section of references/dual-agent-review.md in the extraction skill.
 
 ## Bibliographic commands
 

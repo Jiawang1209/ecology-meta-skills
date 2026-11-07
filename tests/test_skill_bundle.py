@@ -38,6 +38,8 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/dual_agent_review.py',
     'research_pipeline/adaptive_project.py',
     'research_pipeline/adaptive_dispatch.py',
+    'research_pipeline/excel_export.py',
+    'research_pipeline/excel_export.mjs',
     'benchmarks/adaptive_stress.py',
     'research_pipeline/figure-geometry-workflow.md',
 ))
@@ -200,7 +202,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 105)
+        self.assertEqual(len(actual), 107)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -209,7 +211,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 104)
+        self.assertEqual(len(expected), 106)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
