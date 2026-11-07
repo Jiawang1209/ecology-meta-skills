@@ -1,10 +1,10 @@
 # /goal: A01/A02 actual source-yield enhancement
 
-2026-11-07 native goal active; user approved batched implementation, tests, local commits, README updates and source reruns. Parent58c8085; branch codex/source-yield-a01-a02.
+2026-11-07 finite engineering acceptance complete; native goal closes after actual local integration. User approved batched implementation, tests, local commits, README updates and source reruns. Parent58c8085; branch codex/source-yield-a01-a02. Integration authority: work/a01-a02-yield-20261107/evidence/local-integration.json.
 
-Y0 source assessment/freeze/design complete; Y1 raw summaries; Y2 legacy media; Y3 portable workflow; Y4 fresh raw-source reruns/comparison/full tests/integration. See [plan](docs/superpowers/plans/2026-11-07-a01-a02-yield.md) and [design](docs/superpowers/specs/2026-11-07-a01-a02-yield-design.md). Original sources/first drafts unchanged; conditional SE is not author SE; no inferred analysed_n, no PHOS-to-acid mapping, no PLFA-to-MBC substitution. Report zero gains honestly. Other paused work stays paused.
+Y0–Y4 complete: source freeze/design, raw summaries, legacy media, portable workflow, fresh source-only reruns, independent source reviews/immutable errata and actual numerical comparison. Final full1186PASS1021.631s/exit0/no skips; tested145Python unchanged. See [validation](docs/validation/2026-11-07-source-yield-a01-a02.md), [plan](docs/superpowers/plans/2026-11-07-a01-a02-yield.md) and [design](docs/superpowers/specs/2026-11-07-a01-a02-yield-design.md). Originals/first drafts unchanged; rawanalysed_n/SEnull, PHOSrelated, A02relatedstatistics never target means. Other paused work stays paused.
 
-Y1 complete:28normal/28no-site,oldXLSX16,spec+qualityPASS. Y2 complete:20normal/20no-site,4real DOC recoveries/moved replays, finalSPEC+QUALITY PASS; malformed PDF/DOCX/version and corrupt-DEFLATE failures retained. Y3 complete:14portable/12router/skill checkPASS,93payloadpins/94files; old56files unchanged. Y4 fresh runs/review/full suite/integration active; nativegoal active. No source/value promotion.
+Y1:28normal/28no-site,oldXLSX16,SPEC+QUALITYPASS. Y2:20normal/20no-site,4real DOC/moves, finalSPEC+QUALITYPASS; all failure epochs retained. Y3:14portable/12router/skillPASS,93payloadpins/94files. Y4:A01 144targetcells/36derivedgroups/18new unique numeric targetgroups; A02fourvisibleDOCrecoveries/0newtargetgroups/sixoldmeanlabels withdrawn. Firstdrafts289files+errata131files immutable;249protected/old56 unchanged,55independent source-review files pinned. Actual human confirmation0/analysis_readyfalse. Excel4tabs/420typednumericcells verified; no statistical synthesis/push/cleanup.
 
 ---
 

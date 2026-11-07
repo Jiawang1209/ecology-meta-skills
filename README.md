@@ -1,10 +1,21 @@
-> **2026-11-07 A01/A02 source-yield goal active:** inspect actual original raw/legacy attachments, implement bounded raw summaries and legacy assets, rerun originals in fresh contexts, and report actual new values. Prior review goal is complete; numerical recovery remains the current priority. See [plan](docs/superpowers/plans/2026-11-07-a01-a02-yield.md). No human confirmation or push.
+## 最新阶段：A01/A02取数增强及原文重跑完成
 
-Y1/Y2已完成：原始XLSX分组/派生汇总模块28项普通及28项无site测试、原XLSX16项回归通过；旧DOC恢复模块20项普通及20项无site测试、A02四份真实DOC恢复/移动重放通过，两模块独立规格与质量审查通过。逐行来源、原始数值、条件SE假设和转换版本可核验，分析n保持未知。转换需已安装LibreOffice与当前pdfinfo，不自动安装；损坏文件保留明确失败记录。独立原文重跑及最终取数增量验收继续执行，不把试运行计为新增已确认作者均值。
+2026-11-07，按[本轮计划](docs/superpowers/plans/2026-11-07-a01-a02-yield.md)分批实现原始XLSX取数/派生汇总和旧DOC可视内容恢复，再由两个全新上下文从各自原文/附件重跑，封存后独立来源复核。**最终1186项普通测试全部通过，1021.631秒；仅本地提交，不push。** 详见[结果与限制](docs/validation/2026-11-07-source-yield-a01-a02.md)。
 
-Y3已交付[取数增强指南](research_pipeline/source-yield-workflow.md)，从完整仓库/完整可移动包运行。完整包现为93个载荷pins/94文件；14项包/迁移测试、12项入口测试及skill检查通过。原提取skill的56个文件、历史运行时均不变；仅复制旧skill子目录无法获得新增可选模块。
+| 论文 | 实际取数结果 | 相对旧稿的目标数值增量 |
+|---|---|---|
+| A01 | 144个目标原始cell→36组派生mean/sampleSD；另24个PHOS相关cell→6组 | **18组BG/NAG/LAP为新增数值组合**；另18组与已有SOC/TN作者值和MBC图估读重叠 |
+| A02 | 四份DOC可视表图恢复，三幅WMF/EMF缓存图可读 | **0组新增目标数值**；未把F/P、PLFA/PCA/RDA冒充目标均值 |
 
-> **2026-11-07 本轮工程完成：** 人工复核闭环和有范围约束的统计身份/来源冲突检查已实现，既有10篇流程回归及独立审查通过；最终普通模式 **1137项全部通过，963.438秒**。见[本轮目标](GOAL.md)、[计划](docs/superpowers/plans/2026-11-07-review-workspace.md)和[验收记录](docs/validation/2026-11-07-review-workspace.md)。实际人工科学确认仍待完成。
+两篇原16对作者mean/SE保持；A01六MBC图均值重取，两个遮挡下端仍空。A02旧六个图mean标签因原文未明示中心身份而撤回，保留SE/n与未知中心；请求覆盖由34行补至48行，不算新增测定。A01同值MBC副本24cells排除。**派生统计不是新增作者汇总或独立实验，原始行数不等于分析n**；本次raw analysed_n与conditional SE均null，原作者值未被覆盖。
+
+新增[取数增强指南](research_pipeline/source-yield-workflow.md)，从完整仓库/完整可移动包运行。完整包93载荷pins/94文件；原提取skill56文件及历史运行时均不变，单独复制旧skill子目录不含新模块。旧DOC转换需要已安装LibreOffice与当前pdfinfo；缺依赖/损坏失败保留，不自动安装或执行保存的历史转换器。
+
+独立从原XLSX XML重算42/42组一致；两篇引用补齐及缺失范围勘误另建新版本并独立复核通过，封存首稿保留。A02未解析OLE只是包级未知，不再扩散为38个目标都不可访。最终核验249保护文件、145受测Python、93包载荷、420个四版封存文件及55份来源复核文件。原件/实际数值不进Git；本机Excel、CSV、逐篇交接在`work/a01-a02-yield-20261107/`。
+
+实际人工确认0、analysis_ready=false。仍需研究者判断原始行独立性/跨季配对、干鲜或SOM分母、正文与原始汇总差异、PHOS身份、A02图中心身份及OLE访问；不宣称人工金标准准确率，不扩展效应量或千篇调度。
+
+> **上一轮工程完成：** 人工复核闭环和有范围约束的统计身份/来源冲突检查已实现，既有10篇流程回归及独立审查通过；该轮普通模式 **1137项全部通过，963.438秒**。见[本轮目标](GOAL.md)、[计划](docs/superpowers/plans/2026-11-07-review-workspace.md)和[验收记录](docs/validation/2026-11-07-review-workspace.md)。实际人工科学确认仍待完成。
 
 新增[复核表使用指南](research_pipeline/review-workflow.md)：
 

@@ -1,0 +1,16 @@
+{
+  "schema_version": "source-yield-observation@1",
+  "date": "2026-11-07",
+  "cases": [
+    {"case_id": "A01", "doi": "10.1371/journal.pone.0223026", "author_mean_SE_groups_before": 12, "author_mean_SE_groups_after": 12, "target_raw_numeric_cells": 144, "target_derived_groups": 36, "new_unique_numeric_target_groups": 18, "overlapping_target_groups": 18, "related_numeric_cells": 24, "related_groups": 6, "duplicate_MBC_cells_excluded": 24, "figure_means_after": 6, "raw_analysed_n_known": 0, "raw_conditional_SE_count": 0},
+    {"case_id": "A02", "doi": "10.1371/journal.pone.0061188", "author_mean_SE_groups_before": 4, "author_mean_SE_groups_after": 4, "visible_DOC_recoveries": 4, "derived_pages_inspected": 5, "supplementary_target_group_gain": 0, "figure_mean_labels_before": 6, "figure_means_after": 0, "unknown_figure_centres": 6, "coverage_rows_before": 34, "coverage_rows_after": 48, "package_access_unknown": true}
+  ],
+  "independent_AI_recalculation": {"groups": 42, "matching": 42, "raw_members": 168},
+  "normal_full": {"tests": 1186, "seconds": 1021.631, "exit_code": 0, "skipped": 0, "python_pins": 145},
+  "bundle": {"payload_pins": 93, "files": 94, "manifest_sha256": "8dcb0deb7cdbd6dee5f00e61e03c4b57337cf78e77c99aaf747eed6f31a43bb1"},
+  "protected_files_unchanged": 249,
+  "old_extraction_skill_files_unchanged": 56,
+  "human_confirmations": 0,
+  "analysis_ready": false,
+  "scope": "Two known papers; AI source checks and local engineering evidence, not a human gold-standard accuracy or general extraction-rate estimate. No effects or statistical synthesis."
+}

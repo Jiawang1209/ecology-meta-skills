@@ -60,6 +60,8 @@ Media identity follows actual bytes: an `.wmf` filename may contain EMF. Read st
 
 Recovering a graphic or table does not establish that it contains the requested outcome or group summaries. Check its actual axes, caption, rows and statistic role. Do not relabel PLFA, a model coefficient or a significance P value as a target concentration or mean. Record related content separately and preserve actual target gaps.
 
+Keep missingness scoped: `not_reported` means not found in the stated inspected material, not proof of absence from every possible source. An unread embedded object is a separate package-access uncertainty; it does not establish that every missing target field is located inside that object. Use `not_accessible` for an actual unavailable source/scope, explain its connection to the target, and keep unresolved package contents in an issue without inventing their contents.
+
 ## Deliver and count actual gains
 
 Report separately: original author raw numeric cells, new author group summaries, researcher-derived summaries (including their assumptions), separate figure estimates, overlaps with earlier data, related-only outcomes and unresolved fields. Count duplicate MBC columns/borrowed controls once. A newly readable attachment or a repeated estimate is not a new target observation.
