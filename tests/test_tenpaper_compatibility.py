@@ -61,11 +61,11 @@ class TenpaperCompatibilityTests(unittest.TestCase):
         self.assertEqual(len({p['sha256'] for pins in self.inventories.values() for p in pins}), 56)
         instructions = [p for p in self.inventories['runtime'] if not p['path'].endswith('.py')]
         self.assertEqual(len(instructions), 14)
-        changed = [p['path'] for p, current in zip(instructions, profiles.CURRENT_INSTRUCTION_PINS)
+        changed = [p['path'] for p, current in zip(instructions, profiles.PRE_DUAL_INSTRUCTION_PINS)
                    if p != current]
         self.assertEqual(changed, ['runtime/skill/references/counts-and-evidence.md',
                                    'runtime/skill/references/figure-digitization.md'])
-        self.assertEqual(hashlib.sha256(previous.canonical(profiles.CURRENT_INSTRUCTION_PINS)).hexdigest(),
+        self.assertEqual(hashlib.sha256(previous.canonical(profiles.PRE_DUAL_INSTRUCTION_PINS)).hexdigest(),
                          '787992aff3336b6e29dac35c4a844c7cda1988e6bcd8adb498da8899bc7f35e0')
         for pin in profiles.CURRENT_INSTRUCTION_PINS:
             raw = (previous.ROOT / previous.SKILL / pin['path'].removeprefix('runtime/skill/')).read_bytes()

@@ -98,9 +98,9 @@ class UsabilityCompatibilityTests(unittest.TestCase):
         return dict(skill=dict(module_pins=pins), tool=dict(pins=python), reader=dict(pins=python))
 
     def test_current_instruction_closure_matches_reviewed_semantic_text(self):
-        self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS), 14)
+        self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS), 15)
         self.assertEqual(hashlib.sha256(canonical(profiles.CURRENT_INSTRUCTION_PINS)).hexdigest(),
-                         '787992aff3336b6e29dac35c4a844c7cda1988e6bcd8adb498da8899bc7f35e0')
+                         'c4de0bda283c5f1bef0d248998322e7460e0a098e6a17e01ce963257f739b99f')
 
     def test_exact_131_pins_and_previous_whole_authority_are_preserved(self):
         for kind, (count, sha) in COUNTS_HASHES.items():

@@ -40,8 +40,8 @@
 
 Required integration discovered by the retained bundle failure: `skills/ecology-meta-extraction/scripts/trusted_artifact_profiles.py` needs the exact new instruction pins plus a separate pre-dual profile family. Add `tests/test_dual_agent_compatibility.py`; update current-closure expectations in the three existing compatibility tests while retaining historical hashes and authority assertions. Do not relax unknown-runtime rejection or execute saved code.
 
-- [ ] Add only explicit reference/helper files to allowlists; run impacted bundle/router/legacy figure/direct-field tests, and no-site pure-contract checks.
-- [ ] Dispatch two fresh independent workers on frozen H03/H04/H05 sources using current skill; share only original sources, research question and neutral scope keys. Seal each before revealing alternatives.
+- [x] Add only explicit reference/helper files to allowlists; 134 focused +20 compatibility +14 bundle checks pass, and36 no-site direct-contract/router checks pass (image tests excluded).
+- [x] Dispatch two fresh independent workers on frozen H03/H04/H05 sources using current skill; share only original sources, research question and neutral scope keys. Source-only first seals60/58 files verified unchanged before comparing.
 - [ ] Compare coverage/fields/marks; re-open original pages to handle real disagreements. If none occur, report none and rely on separate synthetic tests for disputed pathways.
 - [ ] Export AI selection view with unresolved fields visible; move and replay actual complete result without original run paths or PDF tools.
 - [ ] Publish aggregate measured results and timing boundaries, keep original sources/full values private. Verify prior protected data, unchanged legacy runtime, scoped checks and worker trace receipts.
