@@ -109,6 +109,9 @@ LOCAL_RESOURCES = (
     'research_pipeline/raw_summaries.py',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
+    'research_pipeline/figure_geometry.py',
+    'research_pipeline/figure_geometry_io.py',
+    'research_pipeline/figure-geometry-workflow.md',
 )
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
                             + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
@@ -217,6 +220,14 @@ a saved converter. No original author field is overwritten.
 ```sh
 python3 -B -S -m research_pipeline.raw_summaries --help
 python3 -B -S -m research_pipeline.legacy_assets --help
+```
+
+For horizontal/vertical geometry with separately declared statistical identities,
+see `research_pipeline/figure-geometry-workflow.md`. The geometry package
+retains the original source, crop, selections and replayable estimates.
+
+```sh
+python3 -B -S -m research_pipeline.figure_geometry_io --help
 ```
 
 ## Bibliographic commands

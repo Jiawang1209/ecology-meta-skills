@@ -888,3 +888,7 @@ Delivered actual4tabExcel and4CSVs;420typednumeric/330blank cells and168exactraw
 ## 2026-11-07 figure geometry F0/F1
 
 User approved native goal and batched local changes. Isolated at 6ba1762; 498 original, old output and core pins recorded. Design/plan commit 1b981de. Legacy baseline31PASS. Optional stdlib calculator evaluates horizontal/vertical or reversed axes with separate check ticks, explicit reader marks, numeric ordering and independent missing sides. Unknown centres never populate means. SE/SD distance estimates require source identity; CI keeps endpoints and percent evidence. Retained RED and signed precision/order regression; final13normal/13no-site/31old PASS. Independent SPEC/QUALITY PASS, core history unchanged.
+
+## 2026-11-07 figure geometry F2
+
+Optional prepare/convert/validate retain the source, page, actual crop, selections, replayable numeric/CSV results and overlay. Move without Git or renderer, keep Pillow for image replay. No output replacement or partial publication. Retained RED caught CSV columns missing late uncapped style evidence, oversized prepared PNGs, and re-pinned corrupt overlay. Fixed column union, size checks before publish, PNG format/dimension verification; point semantics remain independently reviewed. 8 scoped IO tests, 14 full-bundle and 12 router tests pass; independent SPEC/QUALITY PASS. Bundle96pins/97files; old56 extraction files unchanged. Actual source reruns use final bundle-v002; retained first epoch's 54 result-package files are byte-identical.
