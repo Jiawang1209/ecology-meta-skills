@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-11-07 adaptive S3 — actual ten-paper and offline replay checkpoint
+
+Fresh source-only20readers +10assistedA,30unique bound nativehandles/actual stopped returns;140events, hostpeak3 (actual4includingcontroller),1380.551s firstclaim→lastadvance includinghost/control latency. Both36/36rows;29mean/14SD/12SE/20numeric analysed_n pairs same. Q08sampled_n4differences6vs1 also differ in scope; sourcechoice retains perplot1, notautomatic analysed_n.7graphcentres/4knownmean/3unknowncentre,14commonvisiblemarks13within2px,one3px Q09CKlower retained withRchoice;7visible/7hiddenendpoints.0pending choices but16analysed_nnull,7completed_with_unresolved/3completed, allhuman/analysisfalse. All10papers triggerA largely due literalmetadata; not10numericalcorrections or goldaccuracy.
+
+Four readableCSVs/summary/index created. Independent artifact review verifies30firstseals848files,50originalreturncopies, exact36+7+10CSVrows/21marks and calibrations;494historical/45runtime/163testedPython/104bundle hashesPASS. Wholeproject2431files and completebundle105files copiedoutsidecheckout; root+independent audit-hook replay10papers/140events/38194filesystemevents/0oldroot,subprocess,network attemptsPASS with PATHnonexistent. PythonIOproof, notOSsandbox.500synthetic stillrunning; finalacceptance/integration pending, no sourceactor repeated or olddraft rewritten.
+
 ## 2026-11-07 adaptive S3 — portable instruction and compatibility checkpoint
 
 Final two ambiguous oldB1 routes corrected before native sources. Current16instruction epoch10f120da92e68ef2b45c228de8f86c762220aa9c359a89b606d4bad3f1ef6212; registrydcbe386d6fdff9d6c7206179efd3f64d09fc7572975b4d58d4cbe90fdf49e03b. Immutable predecessor56runtime/41collection/42prediction pins and finite38pairs registered separately; historical authorities unchanged. Independent profile/routing addendum PASS; six scenario read-only routing audit and56focused tests/2external route regressions/quickvalidator PASS. Stable complete bundle104payloads/105files,15tests PASS24.306s; core/dispatch/stress entrypoints delivered.500paper simulation is running in final bundle; actual source-only fresh native E/R queue started with known3child hostslots, external development occupancy initially2 then0, not a universal cap. Actual firstoutputs not yet scientifically compared; no fullacceptance claim.
