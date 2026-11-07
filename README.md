@@ -1,6 +1,6 @@
 > 2026-11-07 [双 Agent 提取与独立复核](docs/validation/2026-11-07-dual-agent-review.md) 完成。默认从同一原件独立读取、首稿先封存，再比较覆盖与读数；无需等待人工审查，AI 状态与人工确认分开。
 
-当前按[多论文自适应双读编排设计](docs/superpowers/specs/2026-11-07-adaptive-dual-agent-scheduler-design.md)与[分批计划](docs/superpowers/plans/2026-11-07-adaptive-dual-agent-scheduler.md)开发S0–S3。S0按篇任务和S1动态派发已实现，19项生命周期、22项派发检查及独立规格/质量复审通过；S2恢复/预算与S3完整包及规模/真实验证继续。以下最近已交付取数能力保持，skill固定3规则在S3实际接入后更新。
+当前按[多论文自适应双读编排设计](docs/superpowers/specs/2026-11-07-adaptive-dual-agent-scheduler-design.md)与[分批计划](docs/superpowers/plans/2026-11-07-adaptive-dual-agent-scheduler.md)开发S0–S3。S0按篇任务和S1动态派发已提交；S2恢复/预算及三个独立审查发现的崩溃/失败状态边界已修复，66项自适应和33项既有双读回归通过，独立复审通过。S3新指令与完整包15项检查通过，100篇显式合成调度试跑完成；最终500篇规模和10篇真实双读验证尚未完成。当前skill已取消通用固定3规则，实际并发仍受宿主额度约束。
 
 默认入口已接入[双读工作流](skills/ecology-meta-extraction/references/dual-agent-review.md)，并区分控制者与单个取数 worker。小型合成任务中，两名新上下文读者分别封存后再比较，26 项字段一致；该试跑只验证行为，不代表真实论文准确率。
 
@@ -351,18 +351,16 @@ python3 skills/ecology-literature-search/scripts/screening_registry.py validate 
 普通和无 site-packages 模式各176项测试通过；实际六来源包保留38条 occurrence，独立1000条合成书目也完成建库与锚定校验。
 这些是书目工程验证，不代表千篇PDF提取或人工科学评价。显式筛选与计数已由S2b实现，S2a/S2b与交接工具已由S2c纳入80文件完整包。见[S2a验证](docs/validation/2026-11-06-screening-registry.md)、[筛选记录](docs/validation/2026-11-06-screening-decisions.md)和[S2c验收](docs/validation/2026-11-06-screening-bridge.md)。
 
-## 先提取、再复核，可以跨论文并行
+## 按篇独立双读，按宿主额度动态派发
 
-推荐按论文形成流水线：提取者封存论文 A 的首稿后，复核者检查 A，提取者继续论文 B。
-不要让两个 agent 同时修改同一份提取表。协调者收集差异、保留原稿、生成新版本并整合最终清单。
-少量简单文件可以串行；多 agent 会增加 token 消耗，是否更快要实测总耗时和复核负担。
+多篇任务使用[自适应编排工作流](skills/ecology-meta-extraction/references/adaptive-batch.md)：每篇一个session，提取者与复核者可同时从相同原件独立读取，双方封存后才对照。少量单篇仍可直接使用双读工具。协调者保存阶段/attempt，宿主实际派发Agent；脚本不调用虚构的模型SDK。
 
 | 角色 | 输入与输出 | 边界 |
 |---|---|---|
 | 提取者 | 本篇原始材料、冻结的研究协议；独占目录内的候选/证据/未知项 | 首稿先封存，不查看他人答案后冒充独立提取 |
-| 来源核对者（assisted） | 固定来源、协议、已封存首稿；独立差异与复核意见 | 看过首稿后不再称 source-first 独立参考 |
-| 独立二次提取者（按需） | 只给原始材料与协议；封存自己的结果后再比较 | 不提前给首稿、参考答案或裁决结果 |
-| 主 agent | 重放校验、汇总、差异队列与版本写入 | 共享状态单写者；AI 一致不自动成为 human_reviewed |
+| 独立复核者 | 相同原件与协议；独占目录内独立读数 | 不提前给首稿、参考答案或另一侧选点，双方封存后再比较 |
+| 来源判读者（按需assisted） | 本篇原件与已封存的两份备选；来源支持的选择/待定 | 看过备选后不再称独立首读，不靠投票补统计身份 |
+| 主 agent | 持久领取、真实handle、停止后校验、汇总和版本写入 | 共享状态单写者；AI 一致不自动成为 human_reviewed |
 
 **把长期规则写进 skill，把本次研究要求放进任务并冻结为 protocol。**
 来源、统计身份、未知值、不可变首稿、并发目录、AI/人工身份属于长期规则；
@@ -372,16 +370,15 @@ python3 skills/ecology-literature-search/scripts/screening_registry.py validate 
 可使用下面的任务说明：
 
 ```text
-使用 ecology-meta-extraction，先把本次研究目标和纳排标准冻结为 protocol，再按论文拆分任务。
-提取者只读本篇来源和协议，输出到独占目录；每篇首稿封存后才交给来源核对者。
-核对者输出差异和未决项，不直接改首稿；主 agent 统一写新版本和复核队列。
-需要独立二次提取时，只给原始材料和协议，双方封存后再比较。
-最多三个子 agent 同时活动；缺材料/统计身份不明时保留 partial/needs_input。
-AI 核对不得标成人工确认。记录实际执行方式、总耗时、可得的 token 用量和待人工复核数量。
+使用 ecology-meta-extraction，把研究目标和纳排范围冻结为 protocol，每篇单独登记原件。
+为每篇派发新上下文的提取者和独立复核者；只读本篇来源，不共享首稿/选点。
+从宿主实际额度、项目配置和资源预算计算全局名额，计入预留/未知派发及外部占用。
+双方停止并封存后对照，按需把同篇分歧交来源判读，另存AI选择版本。
+中断后核对真实handle与阶段记录继续；未知n/身份、缺材料与不可见点明确保留。
+AI阶段不等待人工表，AI核对不标成人工确认；记录实际并发、耗时及可得的用量。
 ```
 
-现有 V3.4 已支持宿主实际子 agent 的独占 worker、封存和主端验收，见[批处理指南](skills/ecology-meta-extraction/references/batch-workflow.md)。
-上述“提取→复核”流水线是推荐操作方式，**尚无自动复核调度器**；它不改变既有复核状态或人工门槛。
+旧V3.4 B1仍保留其独占worker/产物合同，见[批处理指南](skills/ecology-meta-extraction/references/batch-workflow.md)。新协调层通过宿主拉取任务/返回实际handle运行，旧B1与新geometry/dual产物不混用。当前开发/验收状态见本文顶部，不以指令文字或合成任务量代替实际宿主运行证据。
 
 V2图像工具另提供PDF页面渲染/图片裁切与线性取点换算，依赖可选Pillow、Poppler；取点由AI或研究者阅读图像完成，
 当前不提供全自动图形识别。用法及范围见[图表取数指南](skills/ecology-meta-extraction/references/figure-digitization.md)。

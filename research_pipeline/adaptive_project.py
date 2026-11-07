@@ -13,6 +13,7 @@ from contextlib import contextmanager
 import copy
 from datetime import datetime, timezone
 import fcntl
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -58,14 +59,15 @@ def _time(value):
 
 def _policy(value, papers=1):
     io.require(isinstance(value,dict) and set(value) <= {'max_in_flight','max_agent_calls',
-        'max_attempts_per_stage','max_adjudications_per_paper','resource_limit'},'Invalid policy keys')
+        'max_attempts_per_stage','max_adjudications_per_paper','resource_limit','max_dispatch_attempts_per_stage'},'Invalid policy keys')
     result=dict(max_in_flight=None,max_agent_calls=max(1,papers*3),max_attempts_per_stage=1,
-                max_adjudications_per_paper=1,resource_limit=None)
+                max_adjudications_per_paper=1,resource_limit=None,max_dispatch_attempts_per_stage=3)
     result.update(value)
     _integer(result['max_in_flight'],'max_in_flight',1,True)
     _integer(result['resource_limit'],'resource_limit',0,True)
     _integer(result['max_agent_calls'],'max_agent_calls',1)
     _integer(result['max_attempts_per_stage'],'max_attempts_per_stage',1)
+    _integer(result['max_dispatch_attempts_per_stage'],'max_dispatch_attempts_per_stage',1)
     io.require(type(result['max_adjudications_per_paper']) is int and
                0 <= result['max_adjudications_per_paper'] <= 1,'max adjudications must be 0 or 1')
     return result
@@ -198,6 +200,7 @@ RUNTIME_PATHS = (
 
 def _runtime():
     paths={str(path.relative_to(BASE)) for path in INSTRUCTIONS+TOOLS}
+    paths.update(str(p.relative_to(BASE)) for p in (BASE/'skills/ecology-meta-extraction/references').glob('*.md'))
     paths.update(name for name in RUNTIME_PATHS
                  if name!='research_pipeline/adaptive_dispatch.py' or (BASE/name).is_file())
     return [dict(path=name,sha256=io.ex.digest(BASE/name)) for name in sorted(paths)]
@@ -234,7 +237,7 @@ def init_project(spec_path,out):
             records[p['paper_id']]=dict(paper_id=p['paper_id'],revision=1,session=name,
                 session_id=report['session_id'],session_pin=io.pin(stage,name),material_gaps=p['material_gaps'],
                 has_material_gaps=bool(p['material_gaps']),scientific_unresolved=False,status='reading',
-                comparison=None,selection=None)
+                comparison=None,selection=None,technical_failure=None)
             for role in ('E','R'):
                 t=_task(p['paper_id'],role);tasks[t['task_id']]=t
         manifest=dict(schema_version=SCHEMA,project_id=spec['project_id'],execution_mode=spec.get('execution_mode','host_subagent'),policy=policy,runtime=_runtime(),
@@ -265,7 +268,7 @@ def _pin_shape(pin,name):
 
 def _paper_shape(p,pid):
     io.require(set(p)=={'paper_id','revision','session','session_id','session_pin','material_gaps',
-        'has_material_gaps','scientific_unresolved','status','comparison','selection'} and
+        'has_material_gaps','scientific_unresolved','status','comparison','selection','technical_failure'} and
         p['paper_id']==pid and type(p['revision']) is int and p['revision']==1,'Invalid paper record')
     io.require(type(p['has_material_gaps']) is bool and type(p['scientific_unresolved']) is bool,
                'Paper flags require booleans')
@@ -276,11 +279,15 @@ def _paper_shape(p,pid):
     _pin_shape(p['session_pin'],p['session'])
     io.require(isinstance(p['session_id'],str) and re.fullmatch(r'[a-f0-9]{64}',p['session_id']),'Invalid session_id')
     io.require(p['status'] in {'reading','awaiting_adjudication','completed','completed_with_gaps',
-                            'completed_with_unresolved'},'Invalid paper status')
+                            'completed_with_unresolved','technical_failed','needs_materials','unsupported'},'Invalid paper status')
     if p['comparison'] is not None:
         io.require(p['comparison']==f'papers/{pid}/comparison/manifest.json','Invalid comparison path')
     if p['selection'] is not None:
         io.require(p['selection']==f'papers/{pid}/selection/manifest.json','Invalid selection path')
+    if p['status'] in {'technical_failed','needs_materials','unsupported'}:
+        io.require(isinstance(p['technical_failure'],dict) and p['selection'] is None,'Technical outcome needs failure reason')
+    else:
+        io.require(p['technical_failure'] is None,'Unexpected technical failure flag')
     if p['status'].startswith('completed'):
         expected=('completed_with_unresolved' if p['scientific_unresolved'] else
                   'completed_with_gaps' if p['has_material_gaps'] else 'completed')
@@ -297,16 +304,159 @@ def _task_shape(t,key):
     _integer(t['created_seq'],'created_seq')
     io.require(isinstance(t['attempt_ids'],list) and all(isinstance(x,str) and x for x in t['attempt_ids']) and len(t['attempt_ids'])==len(set(t['attempt_ids'])),
                'Invalid attempt history')
-    io.require(t['status'] in {'ready','reserved','running','launch_unknown','stopped','sealed'},'Invalid task status')
+    io.require(t['status'] in {'ready','reserved','running','launch_unknown','stopped','sealed','failed'},'Invalid task status')
     io.require((t['current_attempt_id'] is None and not t['attempt_ids'] and t['status']=='ready') or
                t['attempt_ids'] and t['current_attempt_id']==t['attempt_ids'][-1],'Invalid current attempt')
+
+
+FAILURES = {'transient_tool','transient_host','invalid_return','unsupported','needs_materials'}
+TRANSIENT = {'transient_tool','transient_host'}
+
+
+def _execution_count(state,task_id):
+    return sum(a['task_id']==task_id and a['status']!='not_launched' for a in state['attempts'].values())
+
+
+def _failure_record(attempt,code,reason):
+    io.require(isinstance(code,str) and code in FAILURES,'Invalid failure reason_code')
+    io.text(reason,'failure reason')
+    return dict(reason_code=code,reason=reason,task_id=attempt['task_id'],attempt_id=attempt['attempt_id'])
+
+
+def _paper_failure_view(state,paper_id,tasks,attempts):
+    """Derive the current paper outcome across all stages, retaining history."""
+    p=copy.deepcopy(state['papers'][paper_id]);failures=[]
+    for key,old in state['tasks'].items():
+        t=tasks.get(key,old)
+        if t['paper_id']==paper_id and t['status']=='failed':
+            aid=t['current_attempt_id'];a=attempts.get(aid,state['attempts'].get(aid))
+            io.require(a is not None and a.get('failure'),'Failed stage lacks explicit failure reason')
+            failures.append(a['failure'])
+    if failures:
+        priority={'needs_materials':0,'unsupported':1}
+        failure=min(failures,key=lambda f:(priority.get(f['reason_code'],2),f['task_id']))
+        p.update(status=failure['reason_code'] if failure['reason_code'] in priority else 'technical_failed',
+                 technical_failure=failure,has_material_gaps=p['has_material_gaps'] or
+                 any(f['reason_code']=='needs_materials' for f in failures))
+    else:
+        p.update(status='awaiting_adjudication' if paper_id+':A' in state['tasks'] else 'reading',technical_failure=None)
+    return p
+
+
+def _recovery_patch(state,attempt_id,observation,reason):
+    io.text(reason,'recovery reason');_observation(observation,allow_not_launched=True)
+    a,t=_attempt(state,attempt_id)
+    io.require(a['status'] in ACTIVE,'Only an active dispatch may be reconciled')
+    name=observation['state'];paper=copy.deepcopy(state['papers'][a['paper_id']])
+    changes={}
+    if name=='not_launched':
+        io.require(a['handle'] is None,'Bound actual invocation cannot be declared never launched')
+        a.update(status='not_launched',observation=observation,recovery_reason=reason)
+        exhausted=len(t['attempt_ids'])>=state['policy']['max_dispatch_attempts_per_stage']
+        t['status']='failed' if exhausted else 'ready'
+        if exhausted:
+            a['failure']=_failure_record(a,'transient_host','Finite dispatch attempt budget exhausted: '+reason)
+            paper=_paper_failure_view(state,a['paper_id'],{t['task_id']:t},{attempt_id:a})
+            changes['papers']={paper['paper_id']:paper}
+        changes['agent_calls_reserved']=state['agent_calls_reserved']-1
+    else:
+        io.require(name!='running' or a['handle'] is not None,'Running reconciliation requires actual bound handle')
+        a.update(status={'running':'running','stopped':'stopped','unknown':'launch_unknown'}[name],
+                 observation=observation,recovery_reason=reason)
+        t['status']=a['status']
+    changes.update(tasks={t['task_id']:t},attempts={attempt_id:a})
+    return changes
+
+
+def _failure_patch(state,attempt_id,code,reason):
+    a,t=_attempt(state,attempt_id)
+    io.require(a['status']=='stopped','Failure requires actual observed producer stopped')
+    failure=_failure_record(a,code,reason);a.update(status='failed',failure=failure);t['status']='failed'
+    io.require(state['papers'][a['paper_id']]['selection'] is None,'Accepted completed stage cannot fail')
+    p=_paper_failure_view(state,a['paper_id'],{t['task_id']:t},{attempt_id:a})
+    return dict(tasks={t['task_id']:t},attempts={attempt_id:a},papers={p['paper_id']:p})
+
+
+def _retry_patch(state,task_id,code,reason):
+    io.require(isinstance(task_id,str) and task_id in state['tasks'],'Unknown retry task')
+    io.require(isinstance(code,str) and code in TRANSIENT,'Only categorized transient execution failures may retry')
+    io.text(reason,'retry reason');t=copy.deepcopy(state['tasks'][task_id])
+    io.require(t['status']=='failed' and t['current_attempt_id'],'Task is not failed')
+    a=state['attempts'][t['current_attempt_id']]
+    io.require(a['status']=='failed' and a.get('failure',{}).get('reason_code')==code,
+               'Retry must match actual stopped transient failure')
+    io.require(_execution_count(state,task_id)<state['policy']['max_attempts_per_stage'] and
+               len(t['attempt_ids'])<state['policy']['max_dispatch_attempts_per_stage'],'Finite attempt budget exhausted')
+    io.require(state['agent_calls_reserved']<state['policy']['max_agent_calls'],'Call budget exhausted')
+    t['status']='ready'
+    p=_paper_failure_view(state,t['paper_id'],{task_id:t},{})
+    return dict(tasks={task_id:t},papers={p['paper_id']:p},
+                retry=dict(reason_code=code,reason=reason,attempt_id=a['attempt_id']))
+
+
+def _orphan_patch(state,attempt_id,intent,observation,reason):
+    """Record a canceled pre-event intent; this grants no new host admission."""
+    _observation(observation,allow_not_launched=True)
+    io.require(observation['state']=='not_launched' and attempt_id not in state['attempts'],
+               'Only an unrecorded confirmed never-launched intent can be recovered')
+    io.require(isinstance(intent,dict) and set(intent)=={'tasks','attempts','agent_calls_reserved'} and
+               set(intent['attempts'])=={attempt_id},'Invalid orphan intent')
+    a=copy.deepcopy(intent['attempts'][attempt_id]);task_id=a.get('task_id')
+    io.require(task_id in state['tasks'],'Unknown orphan task');t=copy.deepcopy(state['tasks'][task_id])
+    io.require(t['status']=='ready' and a.get('number')==len(t['attempt_ids'])+1,'Stale orphan intent')
+    _integer(intent['agent_calls_reserved'],'original intent call count',1)
+    # Replay normal reservation validation against an empty producer accounting
+    # view. The original report/identity remain exact; no live slot is acquired.
+    # Current counts may have reached capacity/budget since this canceled intent.
+    proof=copy.deepcopy(state);proof.update(attempts={},agent_calls_reserved=0)
+    expected=copy.deepcopy(intent);expected['agent_calls_reserved']=1
+    proof['papers'][t['paper_id']]['technical_failure']=None
+    _apply(proof,dict(seq=state.get('event_seq',0)+1,previous_hash=state.get('event_hash',state['project_fingerprint']),kind='reserve',at=_now(),patch=expected,hash=''))
+    io.require(_execution_count(state,task_id)<state['policy']['max_attempts_per_stage'],'Stale orphan execution budget')
+    current=copy.deepcopy(state);current['attempts'][attempt_id]=a
+    current['tasks'][task_id]=copy.deepcopy(intent['tasks'][task_id]);current['agent_calls_reserved']+=1
+    changes=_recovery_patch(current,attempt_id,observation,reason)
+    changes['orphan_intent']=intent
+    return changes
+
+
+def _reconcile_event(state,event):
+    patch=event['patch'];kind=event['kind']
+    if kind=='recover_orphan':
+        io.require(isinstance(patch.get('attempts'),dict) and len(patch['attempts'])==1 and 'orphan_intent' in patch,'Invalid orphan event')
+        aid,a=next(iter(patch['attempts'].items()))
+        expected=_orphan_patch(state,aid,patch['orphan_intent'],a.get('observation'),a.get('recovery_reason'))
+    elif kind=='retry':
+        io.require(set(patch)=={'tasks','papers','retry'} and isinstance(patch['tasks'],dict) and
+                   len(patch['tasks'])==1 and isinstance(patch['retry'],dict) and
+                   set(patch['retry'])=={'reason_code','reason','attempt_id'},'Invalid retry event')
+        task_id=next(iter(patch['tasks']));info=patch['retry']
+        expected=_retry_patch(state,task_id,info['reason_code'],info['reason'])
+    else:
+        io.require(isinstance(patch.get('attempts'),dict) and len(patch['attempts'])==1,'Invalid reconciliation event')
+        aid,a=next(iter(patch['attempts'].items()))
+        if kind=='recover':expected=_recovery_patch(state,aid,a.get('observation'),a.get('recovery_reason'))
+        else:
+            info=a.get('failure',{});expected=_failure_patch(state,aid,info.get('reason_code'),info.get('reason'))
+    io.require(_same(patch,expected),'Illegal reconciliation patch or counter change')
+    for collection in ('papers','tasks','attempts'):
+        for key,value in patch.get(collection,{}).items():
+            if collection=='papers':_paper_shape(value,key)
+            if collection=='tasks':_task_shape(value,key)
+            state[collection][key]=copy.deepcopy(value)
+    if 'agent_calls_reserved' in patch:
+        _integer(patch['agent_calls_reserved'],'agent_calls_reserved')
+        state['agent_calls_reserved']=patch['agent_calls_reserved']
+    return state
 
 
 def _apply(state,event):
     io.require(set(event)=={'seq','previous_hash','kind','at','patch','hash'},'Invalid event shape')
     _integer(event['seq'],'event sequence',1);_time(event['at'])
-    kind=event['kind'];io.require(kind in {'reserve','bind','observe','submit','advance'},'Unsupported event kind')
+    kind=event['kind'];io.require(kind in {'reserve','bind','observe','submit','advance','recover','recover_orphan','fail','retry'},'Unsupported event kind')
     patch=event['patch'];io.require(isinstance(patch,dict),'Invalid event patch')
+    if kind in {'recover','recover_orphan','fail','retry'}:
+        return _reconcile_event(state,event)
     if kind=='advance':
         io.require(set(patch)=={'papers','tasks'} and isinstance(patch['papers'],dict) and
                    len(patch['papers'])==1 and isinstance(patch['tasks'],dict),'Illegal advance patch')
@@ -337,7 +487,7 @@ def _apply(state,event):
         aid,new=next(iter(patch['attempts'].items()));old=state['attempts'].get(aid)
         required={'attempt_id','task_id','paper_id','stage','number','session_id','status','output_dir','payload',
                   'handle','observation','receipt','receipt_pin','return_pins','reserved_at','capacity'}
-        io.require(isinstance(new,dict) and required<=set(new)<=required|{'bound_at','submitted_at'},
+        io.require(isinstance(new,dict) and required<=set(new)<=required|{'bound_at','submitted_at','recovery_reason','failure'},
                    'Invalid attempt record fields')
         _integer(new['number'],'attempt number',1)
         io.require(new['attempt_id']==aid and new['task_id'] in state['tasks'],'Invalid attempt identity')
@@ -349,14 +499,14 @@ def _apply(state,event):
                    'Attempt path/identity mismatch')
         _time(new['reserved_at']);updated=copy.deepcopy(task)
         if kind=='reserve':
-            io.require(old is None and new['number']==len(task['attempt_ids'])+1 and task['status']=='ready',
+            io.require(old is None and new['number']==len(task['attempt_ids'])+1 and task['status']=='ready' and paper['technical_failure'] is None,
                        'Illegal reservation transition')
             io.require(new['status']=='reserved' and new['handle'] is None and new['observation'] is None and
                        new['receipt'] is None and new['receipt_pin'] is None and new['return_pins'] is None
                        and set(new)==required,'Reservation must have no producer/result evidence')
             active=sum(a['status'] in ACTIVE for a in state['attempts'].values())
             cap=capacity_status(state['policy'],new['capacity'],active,state['agent_calls_reserved'])
-            io.require(cap['can_reserve'] and new['number']<=state['policy']['max_attempts_per_stage'],
+            io.require(cap['can_reserve'] and _execution_count(state,task['task_id'])<state['policy']['max_attempts_per_stage'] and new['number']<=state['policy']['max_dispatch_attempts_per_stage'],
                        'Replayed reservation exceeds capacity/budget')
             _integer(patch['agent_calls_reserved'],'agent_calls_reserved')
             io.require(patch['agent_calls_reserved']==state['agent_calls_reserved']+1,'Reservation counter mismatch')
@@ -365,7 +515,7 @@ def _apply(state,event):
             io.require(old is not None and task['current_attempt_id']==aid,'Unknown/stale attempt transition')
             if kind=='bind':
                 _changed(old,new,{'status','handle','bound_at'})
-                io.require(old['status']=='reserved' and new['status']=='running' and old['handle'] is None
+                io.require(old['status'] in {'reserved','launch_unknown','stopped'} and new['status']==('stopped' if old['status']=='stopped' else 'running') and old['handle'] is None
                            and 'bound_at' in new,'Illegal bind transition')
                 io.text(new['handle'],'bound handle');_time(new['bound_at'])
                 io.require(all(x['handle']!=new['handle'] for x in state['attempts'].values()),'Reused host actor')
@@ -399,7 +549,7 @@ def _apply(state,event):
     return state
 
 
-def _load(root):
+def _replay(root):
     manifest=io.load(root/'manifest.json');identity=manifest.pop('project_fingerprint',None)
     io.require(identity==io.fingerprint(manifest) and manifest.get('schema_version')==SCHEMA,
                'Project manifest changed; create a linked new project/version')
@@ -440,12 +590,46 @@ def _load(root):
     return state
 
 
+_VERIFIED = {}
+
+
+def _load(root,full=False):
+    """Byte-verified immutable-prefix cache, never a persisted authority.
+
+    Every cached event's actual bytes are hashed on each read. Changed history
+    forces legal replay; deep reads and process restart always replay from zero.
+    No mtime/size shortcut can hide rewritten history or substitute checkpoints.
+    """
+    key=str(root);manifest_hash=hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest()
+    paths=sorted((root/'events').glob('*.json'));digests=[]
+    for path in paths:
+        io.require(not path.is_symlink(),'Symlink event forbidden')
+        digests.append((path.name,hashlib.sha256(path.read_bytes()).hexdigest()))
+    cached=_VERIFIED.get(key)
+    if not full and cached and cached['manifest']==manifest_hash and digests[:len(cached['events'])]==cached['events']:
+        state=copy.deepcopy(cached['state'])
+        for path in paths[len(cached['events']):]:
+            event=io.load(path);seq=state['event_seq']+1
+            io.require(path.name==f'{seq:08d}.json' and event.get('seq')==seq and
+                       event.get('previous_hash')==state['event_hash'],'Event sequence/hash chain mismatch')
+            io.require(event.get('hash')==io.fingerprint({k:v for k,v in event.items() if k!='hash'}),'Event hash mismatch')
+            _apply(state,event);state.update(event_seq=seq,event_hash=event['hash'])
+    else:
+        state=_replay(root)
+    _VERIFIED[key]=dict(manifest=manifest_hash,events=digests,state=copy.deepcopy(state))
+    return state
+
+
 def _append(root,state,kind,patch):
     event=dict(seq=state['event_seq']+1,previous_hash=state['event_hash'],kind=kind,at=_now(),patch=patch)
     event['hash']=io.fingerprint(event)
     candidate=copy.deepcopy(state);_apply(candidate,event)
     _atomic(root/'events'/f"{event['seq']:08d}.json",event)
     candidate.update(event_seq=event['seq'],event_hash=event['hash'])
+    cache=_VERIFIED.get(str(root))
+    if cache and cache['state']['event_hash']==state['event_hash']:
+        cache['events'].append((f"{event['seq']:08d}.json",hashlib.sha256((io.canonical(event)+'\n').encode()).hexdigest()))
+        cache['state']=copy.deepcopy(candidate)
     return candidate
 
 
@@ -482,33 +666,37 @@ def reserve(project,task_id,capacity):
     with _writer(root):
         s=_load(root);io.require(isinstance(task_id,str) and task_id in s['tasks'],'Unknown task')
         t=copy.deepcopy(s['tasks'][task_id]);io.require(t['status']=='ready','Task is not ready')
+        io.require(s['papers'][t['paper_id']]['technical_failure'] is None,'Paper has unresolved technical stage failures')
         cap=capacity_status(s['policy'],capacity,sum(a['status'] in ACTIVE for a in s['attempts'].values()),
                             s['agent_calls_reserved'])
         io.require(cap['can_reserve'],'No global slot or call budget available')
         _check_selected(root,s,t['paper_id'])
         number=len(t['attempt_ids'])+1
-        io.require(number<=s['policy']['max_attempts_per_stage'],'Attempt budget exhausted')
+        io.require(_execution_count(s,task_id)<s['policy']['max_attempts_per_stage'],'Execution attempt budget exhausted')
+        io.require(number<=s['policy']['max_dispatch_attempts_per_stage'],'Dispatch attempt budget exhausted')
         aid=t['paper_id']+'-'+t['stage']+f'-{number:04d}'
         folder='attempts/'+aid
         io.require(not (root/folder).exists(),'Unreconciled attempt directory exists')
         p=s['papers'][t['paper_id']]
-        with io.publish(root/folder) as stage:
-            shutil.copytree(_path(root,p['session']).parent,stage/'input/session')
-            (stage/'output').mkdir()
-            payload=dict(attempt_id=aid,task_id=task_id,paper_id=t['paper_id'],stage=t['stage'],role=ROLES[t['stage']],
-                session_id=p['session_id'],execution_mode=s['execution_mode'],session_manifest=str(root/folder/'input/session/manifest.json'),
-                output_dir=str(root/folder/'output'),trusted_instructions=[str(x) for x in INSTRUCTIONS],
-                trusted_tools=[str(BASE/x['path']) for x in s['runtime'] if x['path'].endswith('.py')],source_only=t['stage']!='A')
-            if t['stage']=='A':
-                shutil.copytree(_path(root,p['comparison']).parent,stage/'input/comparison')
-                payload['comparison_manifest']=str(root/folder/'input/comparison/manifest.json')
-            io.write_json(stage/'payload.json',payload);_flush_tree(stage)
-        _fsync_dir(root/'attempts')
         a=dict(attempt_id=aid,task_id=task_id,paper_id=t['paper_id'],stage=t['stage'],number=number,
             session_id=p['session_id'],status='reserved',output_dir=folder+'/output',payload=folder+'/payload.json',
             handle=None,observation=None,receipt=None,receipt_pin=None,return_pins=None,
             reserved_at=_now(),capacity=capacity)
         t.update(status='reserved',current_attempt_id=aid,attempt_ids=t['attempt_ids']+[aid])
+        with io.publish(root/folder) as stage:
+            shutil.copytree(_path(root,p['session']).parent,stage/'input/session')
+            (stage/'output').mkdir()
+            payload=dict(attempt_id=aid,task_id=task_id,paper_id=t['paper_id'],stage=t['stage'],role=ROLES[t['stage']],
+                session_id=p['session_id'],execution_mode=s['execution_mode'],session_manifest=str(root/folder/'input/session/manifest.json'),
+                output_dir=str(root/folder/'output'),trusted_instructions=[str(BASE/x['path']) for x in s['runtime'] if x['path'].endswith('.md')],
+                trusted_tools=[str(BASE/x['path']) for x in s['runtime'] if x['path'].endswith('.py')],source_only=t['stage']!='A')
+            if t['stage']=='A':
+                shutil.copytree(_path(root,p['comparison']).parent,stage/'input/comparison')
+                payload['comparison_manifest']=str(root/folder/'input/comparison/manifest.json')
+            io.write_json(stage/'payload.json',payload)
+            io.write_json(stage/'reserve-intent.json',dict(tasks={task_id:t},attempts={aid:a},agent_calls_reserved=s['agent_calls_reserved']+1))
+            _flush_tree(stage)
+        _fsync_dir(root/'attempts')
         _append(root,s,'reserve',dict(tasks={task_id:t},attempts={aid:a},agent_calls_reserved=s['agent_calls_reserved']+1))
         return payload
 
@@ -518,17 +706,17 @@ def bind(project,attempt_id,handle):
     io.text(handle,'actual host handle');root=_root(project)
     with _writer(root):
         s=_load(root);a,t=_attempt(s,attempt_id)
-        io.require(a['status']=='reserved' and a['handle'] is None,'Attempt cannot bind')
+        io.require(a['status'] in {'reserved','launch_unknown','stopped'} and a['handle'] is None,'Attempt cannot bind')
         io.require(all(x['handle']!=handle for x in s['attempts'].values()),'Fresh host actor required')
-        a.update(handle=handle,status='running',bound_at=_now());t['status']='running'
+        a.update(handle=handle,status='stopped' if a['status']=='stopped' else 'running',bound_at=_now());t['status']=a['status']
         _append(root,s,'bind',dict(tasks={t['task_id']:t},attempts={attempt_id:a},
                                  agent_calls_observed=s['agent_calls_observed']+1))
     return status(project)
 
 
-def _observation(observation):
+def _observation(observation,allow_not_launched=False):
     io.require(isinstance(observation,dict) and set(observation)=={'state','source','observed_at'} and
-        observation['state'] in {'running','stopped','unknown'},'Invalid host observation')
+        observation['state'] in ({'running','stopped','unknown','not_launched'} if allow_not_launched else {'running','stopped','unknown'}),'Invalid host observation')
     io.text(observation['source'],'observation source');_time(observation['observed_at'])
 
 
@@ -581,7 +769,31 @@ def submit(project,attempt_id,result_path):
         _check_selected(root,s,a['paper_id'])
         folder=Path(a['payload']).parent;session=root/folder/'input/session/manifest.json'
         receipt=root/folder/'accepted/manifest.json'
-        if a['stage']=='A':
+        intent_path=root/folder/'accept-intent.json'
+        intent=dict(attempt_id=attempt_id,return_pins=pins,session_id=a['session_id'],handle=a['handle'])
+        if intent_path.exists():io.require(_same(io.load(intent_path),intent),'Changed return after intake intent')
+        else:_atomic(intent_path,intent)
+        if receipt.exists():
+            report=dual.validate(receipt)
+            original=receipt.parent/('decisions.original.json' if a['stage']=='A' else 'submission.original.json')
+            io.require(original.read_bytes()==Path(result_path).read_bytes(),'Published artifact differs from exact return')
+            io.require(report['actor']==a['handle'],'Published artifact actor mismatch')
+            if a['stage']=='A':
+                comparison=root/folder/'input/comparison/manifest.json'
+                io.require(report['comparison_id']==dual.validate(comparison)['comparison_id'],'Published adjudication mismatch')
+            else:
+                io.require(report['role']==ROLES[a['stage']] and report['session_id']==a['session_id'],
+                           'Published reader artifact identity mismatch')
+                if data.get('extraction_path'):
+                    io.require((receipt.parent/'extraction.original.json').read_bytes()==
+                               (Path(result_path).parent/data['extraction_path']).read_bytes(),'Published draft differs from return')
+                for index,(_,path) in enumerate(sorted(data['figures'].items())):
+                    dual.geometry.validate(Path(result_path).parent/path)
+                    dual.geometry.validate(receipt.parent/f'figures/{index:04d}/manifest.json')
+                    # Geometry manifests carry an exact source/config/output closure.
+                    io.require(io.load(receipt.parent/f'figures/{index:04d}/manifest.json')==io.load(Path(result_path).parent/path),
+                               'Published geometry differs from returned package')
+        elif a['stage']=='A':
             comparison=root/folder/'input/comparison/manifest.json'
             io.require(data.get('comparison_id')==dual.validate(comparison)['comparison_id'],'Stale comparison decisions')
             dual.resolve(comparison,result_path,receipt.parent)
@@ -596,33 +808,48 @@ def submit(project,attempt_id,result_path):
 
 
 def _science(selection,comparison):
-    by_id={r['record_id']:r for r in comparison['records']}
-    pending=any(s['status']=='pending' and by_id[s['record_id']]['status']!='agreed_unknown'
-                for s in selection['selections'])
-    gaps=any(r['expected'] and r['status'] in {'one_sided','both_missing'} for r in comparison['records'])
-    unknown=False
-    for row in comparison['records']:
-        if row['kind']=='observation':
-            for side in ('extractor','reviewer'):
-                alternative=row[side]
-                if not alternative:continue
-                fields=alternative['observation']['fields']
-                critical=['outcome','group','unit','timepoint','experimental_unit','mean']
-                critical+=['analysed_n' if 'analysed_n' in fields else 'n']
-                # sd is optional when another declared uncertainty measure is known.
+    rows={r['record_id']:r for r in comparison['records']}
+    chosen=selection['selections'];gaps=False;unknown=False
+    graph_means=set();known_n=set()
+    for item in chosen:
+        if item['kind']=='observation':
+            alternatives=([item['selected']] if item['selected'] is not None else
+                          [rows[item['record_id']][side] for side in ('extractor','reviewer')])
+            for alt in filter(None,alternatives):
+                fields=alt['observation']['fields'];n=fields.get('analysed_n',fields.get('n',{}))
+                if n.get('status')=='reported' and type(n.get('value')) is int and n['value']>0:
+                    known_n.add(alt['observation']['observation_id'])
+    for item in chosen:
+        alternatives=([item['selected']] if item['selected'] is not None else
+                      [rows[item['record_id']][side] for side in ('extractor','reviewer')])
+        if item['kind']!='observation':
+            for alt in filter(None,alternatives):
+                if alt['point']['centre']['status']=='visible' and alt['centre_statistic']['type']=='mean':
+                    graph_means.add(alt['point'].get('observation_id'))
+    for item in chosen:
+        row=rows[item['record_id']]
+        alternatives=([item['selected']] if item['selected'] is not None else [row[side] for side in ('extractor','reviewer')])
+        gaps |= row['expected'] and row['status'] in {'one_sided','both_missing'}
+        # Pending disagreement remains unresolved; optional agreed-unknown fields
+        # alone do not make supported data unusable. Original differences remain.
+        unknown |= item['status']=='pending' and row['status']!='agreed_unknown'
+        for alt in filter(None,alternatives):
+            if item['kind']=='observation':
+                observation=alt['observation'];fields=observation['fields']
+                critical=['outcome','group','unit','timepoint','experimental_unit',
+                          'analysed_n' if 'analysed_n' in fields else 'n']
+                if observation['observation_id'] not in graph_means:critical.append('mean')
                 for key in critical:
-                    field=fields.get(key,{})
-                    unknown |= field.get('status')!='reported' or field.get('value') in (None,'unknown','uncertain','')
-        else:
-            for side in ('extractor','reviewer'):
-                alternative=row[side]
-                if not alternative:continue
-                point=alternative.get('point',alternative)
+                    f=fields.get(key,{})
+                    unknown |= f.get('status')!='reported' or f.get('value') in (None,'unknown','uncertain','')
+            else:
+                point=alt['point'];target=alt['target']
+                unknown |= point.get('observation_id') not in known_n
+                unknown |= not point.get('unit',target.get('unit')) or alt['centre_statistic']['type']=='unknown'
+                unknown |= alt['error']['type']=='unknown'
                 for mark in ('centre','lower','upper'):
-                    value=point.get(mark,{})
-                    if value:unknown |= value.get('status')!='visible'
-    # Unknown comparison facts remain visible even if A selected a whole side.
-    return gaps,bool(pending or unknown)
+                    unknown |= point[mark]['status'] not in {'visible','not_applicable'}
+    return bool(gaps),bool(unknown)
 
 
 def advance(project,paper_id=None):
@@ -633,13 +860,18 @@ def advance(project,paper_id=None):
         io.require(paper_id is None or paper_id in s['papers'],'Unknown paper')
         for pid in ([paper_id] if paper_id else list(s['papers'])):
             p=copy.deepcopy(s['papers'][pid]);tasks={};paper_tasks=[s['tasks'][pid+':'+role] for role in ('E','R')]
-            if p['selection'] or any(t['status']!='sealed' for t in paper_tasks):continue
+            if p['selection'] or p['technical_failure'] or any(t['status']!='sealed' for t in paper_tasks):continue
             if not p['comparison']:
                 receipts=[_path(root,s['attempts'][t['current_attempt_id']]['receipt']) for t in paper_tasks]
-                cmp=root/'papers'/pid/'comparison/manifest.json';dual.compare(*receipts,cmp.parent)
+                cmp=root/'papers'/pid/'comparison/manifest.json'
+                if not cmp.exists():dual.compare(*receipts,cmp.parent)
                 _flush_tree(cmp.parent);_fsync_dir(cmp.parent.parent)
                 p['comparison']=cmp.relative_to(root).as_posix()
             comparison=dual.validate(_path(root,p['comparison']))
+            io.require(comparison['session_id']==p['session_id'],'Comparison session mismatch')
+            for task,key in zip(paper_tasks,('extractor_seal_id','reviewer_seal_id')):
+                accepted=dual.validate(_path(root,s['attempts'][task['current_attempt_id']]['receipt']))
+                io.require(comparison[key]==accepted['seal_id'],'Published comparison differs from sealed readings')
             disputed=any(r['status'] not in {'agreed','agreed_unknown'} for r in comparison['records'])
             at=s['tasks'].get(pid+':A')
             if disputed and s['policy']['max_adjudications_per_paper'] and at is None:
@@ -650,14 +882,20 @@ def advance(project,paper_id=None):
                 dest=root/'papers'/pid/'selection'
                 if at:
                     source=_path(root,s['attempts'][at['current_attempt_id']]['receipt'])
-                    with io.publish(dest) as stage:
-                        for child in source.parent.iterdir():
-                            if child.is_dir():shutil.copytree(child,stage/child.name)
-                            else:shutil.copyfile(child,stage/child.name)
+                    if not dest.exists():
+                        with io.publish(dest) as stage:
+                            for child in source.parent.iterdir():
+                                if child.is_dir():shutil.copytree(child,stage/child.name)
+                                else:shutil.copyfile(child,stage/child.name)
+                    io.require(dual.validate(dest/'manifest.json')['selection_id']==dual.validate(source)['selection_id'],
+                               'Published selection differs from accepted adjudication')
                 else:
                     decisions=root/'papers'/pid/'default-decisions.json'
-                    _atomic(decisions,dict(comparison_id=comparison['comparison_id'],actor='deterministic-controller',decisions=[]))
-                    dual.resolve(_path(root,p['comparison']),decisions,dest)
+                    expected=dict(comparison_id=comparison['comparison_id'],actor='deterministic-controller',decisions=[])
+                    if decisions.exists():io.require(_same(io.load(decisions),expected),'Changed automatic decisions')
+                    else:_atomic(decisions,expected)
+                    if not dest.exists():dual.resolve(_path(root,p['comparison']),decisions,dest)
+                    io.require(_same(io.load(dest/'decisions.original.json'),expected),'Published default selection differs')
                 selection=dual.validate(dest/'manifest.json');_flush_tree(dest);_fsync_dir(dest.parent)
                 gaps,unresolved=_science(selection,comparison)
                 p.update(selection=(dest/'manifest.json').relative_to(root).as_posix(),
@@ -668,7 +906,7 @@ def advance(project,paper_id=None):
 
 
 def status(project,deep=False):
-    io.require(type(deep) is bool,'deep must be boolean');root=_root(project);s=_load(root)
+    io.require(type(deep) is bool,'deep must be boolean');root=_root(project);s=_load(root,full=deep)
     if deep:
         for p in s['papers'].values():
             io.check_pin(root,p['session_pin']);dual.validate(_path(root,p['session']))
@@ -708,23 +946,100 @@ def status(project,deep=False):
         papers=list(s['papers'].values()),tasks=list(s['tasks'].values()),attempts=list(s['attempts'].values()),
         active_count=sum(a['status'] in ACTIVE for a in s['attempts'].values()),
         agent_calls_reserved=s['agent_calls_reserved'],agent_calls_observed=s['agent_calls_observed'],
-        ready_actions=[t['task_id'] for t in s['tasks'].values() if t['status']=='ready'],
+        ready_actions=[t['task_id'] for t in s['tasks'].values() if t['status']=='ready' and
+                       s['papers'][t['paper_id']]['technical_failure'] is None],
         event_seq=s['event_seq'],event_hash=s['event_hash'],human_reviewed=False,analysis_ready=False)
 
 
 def checkpoint(project):
     root=_root(project)
     with _writer(root):
-        s=_load(root);_atomic(root/'checkpoint.json',dict(schema_version='adaptive-checkpoint@1',
+        s=_load(root,full=True);_atomic(root/'checkpoint.json',dict(schema_version='adaptive-checkpoint@1',
                  event_seq=s['event_seq'],event_hash=s['event_hash'],state=s),replace=True)
     return root/'checkpoint.json'
 
 
 def recover(project,attempt_id,observation,reason):
-    """S2 explicit host reconciliation; implementation intentionally staged after S0 review."""
-    raise NotImplementedError('S2 host reconciliation is not implemented')
+    """Reconcile actual host evidence, retaining unknown launches as occupied slots.
+
+    ``not_launched`` is an explicit host confirmation only for unbound dispatches.
+    It refunds reserved model-call budget, preserves the allocated directory/ID,
+    and still consumes the finite per-stage dispatch attempt budget (default 3).
+    """
+    root=_root(project);_observation(observation,allow_not_launched=True);io.text(reason,'recovery reason')
+    with _writer(root):
+        s=_load(root)
+        if attempt_id not in s['attempts']:
+            io.require(observation['state']=='not_launched','Unrecorded reservation requires confirmed no launch')
+            _identifier(attempt_id,'attempt_id')
+            intent=dual._file(root/'attempts'/attempt_id/'reserve-intent.json')
+            changes=io.load(intent)
+            io.require(set(changes.get('attempts',{}))=={attempt_id},'Orphan intent identity mismatch')
+            a=changes['attempts'][attempt_id]
+            _check_selected(root,s,a['paper_id'])
+            reconciled=_orphan_patch(s,attempt_id,changes,observation,reason)
+            _append(root,s,'recover_orphan',reconciled)
+            return status(project)
+        a=s['attempts'][attempt_id]
+        if a['status']=='not_launched' and _same(a['observation'],observation) and a.get('recovery_reason')==reason:
+            return status(project)
+        changes=_recovery_patch(s,attempt_id,observation,reason)
+        _append(root,s,'recover',changes)
+    return status(project)
+
+
+def fail(project,attempt_id,reason_code,reason):
+    """Record a stopped technical failure; no scientific absence is auto-retried."""
+    root=_root(project)
+    with _writer(root):
+        s=_load(root);_append(root,s,'fail',_failure_patch(s,attempt_id,reason_code,reason))
+    return status(project)
 
 
 def retry(project,task_id,reason_code,reason):
-    """S2 finite categorized retry; never automatic scientific guessing."""
-    raise NotImplementedError('S2 retry is not implemented')
+    """Make a stopped transient failed stage ready within both finite budgets."""
+    root=_root(project)
+    with _writer(root):
+        s=_load(root);changes=_retry_patch(s,task_id,reason_code,reason)
+        _check_selected(root,s,changes['tasks'][task_id]['paper_id'])
+        _append(root,s,'retry',changes)
+    return status(project)
+
+
+def main(argv=None):
+    """Small local host protocol CLI; it launches no model processes."""
+    import argparse
+    import json
+    parser=argparse.ArgumentParser(description=__doc__)
+    commands=parser.add_subparsers(dest='command',required=True)
+    p=commands.add_parser('init');p.add_argument('spec');p.add_argument('--out',required=True)
+    for name in ('status','bind','observe','recover','submit','advance','fail','retry','checkpoint'):
+        p=commands.add_parser(name);p.add_argument('project')
+        if name in ('bind','observe','recover','submit','fail'):p.add_argument('attempt')
+        if name=='retry':p.add_argument('task')
+        if name=='status':p.add_argument('--deep',action='store_true')
+        if name=='bind':p.add_argument('--handle',required=True)
+        if name in ('observe','recover'):p.add_argument('--observation',required=True,help='JSON object or JSON file path')
+        if name in ('recover','fail','retry'):p.add_argument('--reason',required=True)
+        if name in ('fail','retry'):p.add_argument('--reason-code',required=True)
+        if name=='submit':p.add_argument('result')
+        if name=='advance':p.add_argument('--paper')
+    args=parser.parse_args(argv)
+    if args.command=='init':result=init_project(args.spec,args.out)
+    elif args.command=='status':result=status(args.project,args.deep)
+    elif args.command=='bind':result=bind(args.project,args.attempt,args.handle)
+    elif args.command in ('observe','recover'):
+        observation=(json.loads(args.observation) if args.observation.lstrip().startswith('{') else io.load(args.observation))
+        result=(observe(args.project,args.attempt,observation) if args.command=='observe' else
+                recover(args.project,args.attempt,observation,args.reason))
+    elif args.command=='submit':result=submit(args.project,args.attempt,args.result)
+    elif args.command=='advance':result=advance(args.project,args.paper)
+    elif args.command=='fail':result=fail(args.project,args.attempt,args.reason_code,args.reason)
+    elif args.command=='retry':result=retry(args.project,args.task,args.reason_code,args.reason)
+    else:result=checkpoint(args.project)
+    print(json.dumps(str(result) if isinstance(result,Path) else result,ensure_ascii=False,indent=2))
+    return 0
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

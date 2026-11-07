@@ -59,9 +59,9 @@ Each mutation uses an exclusive writer and crash-safe atomic event publication. 
 
 ## S2 — recovery and budgets
 
-- [ ] Test first fault windows: reserved/no-launch, launch-without-handle, bound/running, stopped-before-return, artifact-published-before-event, event-before-checkpoint, repeated/late return, changed sources.
-- [ ] Implement explicit reconciliation, finite categorized retry, call-budget accounting, progress/checkpoint restore. Confirm stopped production before retry; old attempt dirs retained.
-- [ ] Test budget boundaries and absence/semantic conflict not auto-retried, no rerun of valid stages, source revisions isolated. Exercise subprocess restart and actual writer-lock release/unknown producer evidence; review and commit.
+- [x] Test first fault windows: reserved/no-launch, launch-without-handle, bound/running, stopped-before-return, artifact-published-before-event, event-before-checkpoint, repeated/late return, changed sources.
+- [x] Implement explicit reconciliation, finite categorized retry, call-budget accounting, progress/checkpoint restore. Confirm stopped production before retry; old attempt dirs retained.
+- [x] Test budget boundaries and absence/semantic conflict not auto-retried, no rerun of valid stages, source revisions isolated. Exercise subprocess restart and actual writer-lock release/unknown producer evidence; review and commit.
 
 ## S3 — delivery, stress and real pilot
 

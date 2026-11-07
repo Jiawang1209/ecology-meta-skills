@@ -251,6 +251,244 @@ class AdaptiveProjectTests(unittest.TestCase):
             # Offline validation is independent of original installed runtime paths.
             self.api().status(p,deep=True)
 
+    def test_recover_unknown_launch_is_counted_and_never_freed_by_timeout(self):
+        p=self.project();a=self.api().reserve(p,'P1:E',dict(CAP,host_limit=1))
+        self.api().recover(p,a['attempt_id'],dict(STOP,state='unknown',source='host lost launch response'),'launch response lost')
+        self.assertEqual(self.api().status(p)['active_count'],1)
+        self.assertRaises(ValueError,self.api().reserve,p,'P2:E',dict(CAP,host_limit=1))
+        self.api().bind(p,a['attempt_id'],'/root/P1:E')
+        self.api().recover(p,a['attempt_id'],STOP,'host confirmed stopped')
+        self.api().submit(p,a['attempt_id'],self.result(a))
+        self.assertEqual(self.api().status(p)['agent_calls_observed'],1)
+
+    def test_never_launched_refunds_call_but_finite_dispatch_attempts_bound_loop(self):
+        self.spec['policy']=dict(max_agent_calls=1,max_dispatch_attempts_per_stage=3)
+        p=self.project();ids=[]
+        for number in range(3):
+            a=self.api().reserve(p,'P1:E',CAP);ids.append(a['attempt_id'])
+            self.api().recover(p,a['attempt_id'],dict(STOP,state='not_launched',source='host rejected before creating process'),
+                               'native host did not launch')
+            self.assertEqual(self.api().status(p)['agent_calls_reserved'],0)
+        self.assertEqual(len(set(ids)),3)
+        self.assertRaises(ValueError,self.api().reserve,p,'P1:E',CAP)
+        self.assertEqual(self.api().status(p)['active_count'],0)
+
+    def test_finite_transient_retry_preserves_outputs_and_fences_old_return(self):
+        self.spec['policy']=dict(max_attempts_per_stage=2)
+        p=self.project();a=self.start(p);self.result(a)
+        self.assertRaises(ValueError,self.api().fail,p,a['attempt_id'],'transient_tool','tool crashed')
+        self.api().observe(p,a['attempt_id'],STOP)
+        self.api().fail(p,a['attempt_id'],'transient_tool','renderer process failed')
+        self.api().retry(p,'P1:E','transient_tool','rerun after stopped renderer failure')
+        b=self.start(p,handle='/root/new-reader')
+        self.assertNotEqual(a['attempt_id'],b['attempt_id'])
+        self.assertTrue((Path(a['output_dir'])/'v1.json').is_file())
+        self.assertRaises(ValueError,self.api().submit,p,a['attempt_id'],Path(a['output_dir'])/'submission.json')
+        self.api().observe(p,b['attempt_id'],STOP)
+        self.api().fail(p,b['attempt_id'],'transient_tool','second renderer failure')
+        self.assertRaises(ValueError,self.api().retry,p,'P1:E','transient_tool','attempt budget exhausted')
+
+    def test_material_and_unsupported_failure_finish_technically_without_scientific_retry(self):
+        p=self.project();a=self.start(p);self.api().observe(p,a['attempt_id'],STOP)
+        self.api().fail(p,a['attempt_id'],'needs_materials','attachment is unavailable')
+        s=self.api().status(p,deep=True)
+        paper=s['papers'][0];self.assertEqual(paper['status'],'needs_materials')
+        self.assertTrue(paper['has_material_gaps']);self.assertIsNotNone(paper['technical_failure'])
+        self.assertNotIn('P1:R',s['ready_actions'])
+        self.assertIn('P2:E',s['ready_actions'])
+        self.assertRaises(ValueError,self.api().retry,p,'P1:E','needs_materials','do not blindly reread')
+
+    def test_orphan_never_launched_reconciles_after_other_reservation_changed_global_count(self):
+        p=self.project();original=self.api()._append
+        def crash(root,state,kind,changes):
+            if kind=='reserve':raise RuntimeError('crash before reservation event')
+            return original(root,state,kind,changes)
+        with patch.object(self.api(),'_append',side_effect=crash):
+            self.assertRaises(RuntimeError,self.api().reserve,p,'P1:E',CAP)
+        other=self.api().reserve(p,'P2:E',CAP)
+        self.api().recover(p,'P1-E-0001',dict(STOP,state='not_launched',source='host confirms no invocation'),
+                           'orphan reservation never reached native host')
+        state=self.api().status(p,deep=True)
+        self.assertEqual(state['agent_calls_reserved'],1)
+        self.assertEqual(state['active_count'],1)
+        self.assertEqual(next(a for a in state['attempts'] if a['attempt_id']==other['attempt_id'])['status'],'reserved')
+
+    def test_orphan_cancellation_needs_no_new_slot_or_call_budget(self):
+        self.spec['policy']=dict(max_agent_calls=1)
+        p=self.project();original=self.api()._append
+        def crash(root,state,kind,changes):
+            if kind=='reserve':raise RuntimeError('crash before event')
+            return original(root,state,kind,changes)
+        with patch.object(self.api(),'_append',side_effect=crash):
+            self.assertRaises(RuntimeError,self.api().reserve,p,'P1:E',dict(CAP,host_limit=1))
+        self.api().reserve(p,'P2:E',dict(CAP,host_limit=1))
+        self.api().recover(p,'P1-E-0001',dict(STOP,state='not_launched',source='host confirms orphan never invoked'),
+                           'canceled orphan consumes no new capacity')
+        state=self.api().status(p,deep=True)
+        self.assertEqual(state['agent_calls_reserved'],1)
+        self.assertEqual(state['active_count'],1)
+
+    def test_retry_preserves_dispatch_exhausted_peer_failure(self):
+        self.spec['policy']=dict(max_attempts_per_stage=2,max_dispatch_attempts_per_stage=3)
+        p=self.project();left=self.start(p)
+        # A running peer remains live while the other stage exhausts its finite
+        # dispatch budget. Retrying that peer later must retain this failure.
+        for index in range(3):
+            right=self.api().reserve(p,'P1:R',CAP)
+            self.api().recover(p,right['attempt_id'],dict(STOP,state='not_launched',source='native host rejected invocation'),
+                               'host quota refused before launch')
+        self.api().observe(p,left['attempt_id'],STOP)
+        self.api().fail(p,left['attempt_id'],'transient_tool','temporary tool failure')
+        self.api().retry(p,'P1:E','transient_tool','tool repaired')
+        state=self.api().status(p,deep=True)
+        self.assertEqual(state['papers'][0]['technical_failure']['attempt_id'],right['attempt_id'])
+        self.assertRaises(ValueError,self.api().reserve,p,'P1:E',CAP)
+
+    def test_direct_reservation_cannot_bypass_authoritative_paper_failure(self):
+        p=self.project();a=self.start(p);self.api().observe(p,a['attempt_id'],STOP)
+        self.api().fail(p,a['attempt_id'],'needs_materials','supplement missing')
+        self.assertRaises(ValueError,self.api().reserve,p,'P1:R',CAP)
+        self.assertEqual(self.api().status(p)['active_count'],0)
+        self.assertFalse((p.parent/'attempts/P1-R-0001').exists())
+
+    def test_retry_of_one_stage_preserves_other_stage_material_failure(self):
+        self.spec['policy']=dict(max_attempts_per_stage=2)
+        p=self.project();left=self.start(p);right=self.start(p,'P1:R')
+        self.api().observe(p,right['attempt_id'],STOP)
+        self.api().fail(p,right['attempt_id'],'needs_materials','required supplement unavailable')
+        self.api().observe(p,left['attempt_id'],STOP)
+        self.api().fail(p,left['attempt_id'],'transient_tool','temporary renderer failure')
+        self.assertEqual(self.api().status(p)['papers'][0]['status'],'needs_materials')
+        self.api().retry(p,'P1:E','transient_tool','renderer repaired')
+        state=self.api().status(p,deep=True);paper=state['papers'][0]
+        self.assertEqual(paper['status'],'needs_materials')
+        self.assertEqual(paper['technical_failure']['attempt_id'],right['attempt_id'])
+        self.assertNotIn('P1:E',state['ready_actions'])
+        self.assertRaises(ValueError,self.api().reserve,p,'P1:E',CAP)
+        self.assertEqual(sum(a['status']=='failed' for a in state['attempts']),2)
+
+    def test_published_seal_before_event_reconciles_exact_return(self):
+        p=self.project();a=self.start(p);self.api().observe(p,a['attempt_id'],STOP);path=self.result(a)
+        original=self.api()._append
+        def crash(root,state,kind,changes):
+            if kind=='submit':raise RuntimeError('injected controller crash after artifact publication')
+            return original(root,state,kind,changes)
+        with patch.object(self.api(),'_append',side_effect=crash):
+            self.assertRaises(RuntimeError,self.api().submit,p,a['attempt_id'],path)
+        receipt=self.api().submit(p,a['attempt_id'],path)
+        self.assertEqual(dual.validate(receipt)['actor'],'/root/P1:E')
+        self.assertEqual(self.api().status(p)['tasks'][0]['status'],'sealed')
+
+    def test_published_comparison_and_selection_before_event_reconcile(self):
+        p=self.project();self.complete(p,'P1:E');self.complete(p,'P1:R')
+        original=self.api()._append
+        def crash(root,state,kind,changes):
+            if kind=='advance':raise RuntimeError('injected crash after selection publication')
+            return original(root,state,kind,changes)
+        with patch.object(self.api(),'_append',side_effect=crash):
+            self.assertRaises(RuntimeError,self.api().advance,p,'P1')
+        self.api().advance(p,'P1');self.api().status(p,deep=True)
+        self.assertEqual(self.api().status(p)['papers'][0]['status'],'completed_with_unresolved')
+
+    def test_attempt_directory_before_reserve_event_can_be_reconciled_never_launched(self):
+        p=self.project();original=self.api()._append
+        def crash(root,state,kind,changes):
+            if kind=='reserve':raise RuntimeError('injected crash before reservation event')
+            return original(root,state,kind,changes)
+        with patch.object(self.api(),'_append',side_effect=crash):
+            self.assertRaises(RuntimeError,self.api().reserve,p,'P1:E',CAP)
+        self.api().recover(p,'P1-E-0001',dict(STOP,state='not_launched',source='host confirms no invocation'),
+                           'controller died before reserve returned')
+        self.assertEqual(self.api().status(p)['active_count'],0)
+        self.assertEqual(self.api().reserve(p,'P1:E',CAP)['attempt_id'],'P1-E-0002')
+
+    def test_restart_releases_writer_lock_and_replays_event_before_checkpoint(self):
+        p=self.project()
+        script="from research_pipeline import adaptive_project as a; import sys,time; r=a._root(sys.argv[1]); lock=a._writer(r); lock.__enter__(); print('locked',flush=True); time.sleep(60)"
+        proc=subprocess.Popen([sys.executable,'-c',script,str(p)],stdout=subprocess.PIPE,text=True)
+        try:
+            self.assertEqual(proc.stdout.readline().strip(),'locked')
+            proc.kill();proc.wait(timeout=10)
+        finally:
+            if proc.poll() is None:proc.kill();proc.wait()
+            proc.stdout.close()
+        self.api().reserve(p,'P1:E',CAP)
+        script="from research_pipeline import adaptive_project as a; import sys,json; print(json.dumps(a.status(sys.argv[1],deep=True)))"
+        result=subprocess.run([sys.executable,'-c',script,str(p)],capture_output=True,text=True,timeout=20)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertIn('P1-E-0001',result.stdout)
+
+    def test_selected_supported_side_owns_scientific_unknowns_after_adjudication(self):
+        p=self.project();right=copy.deepcopy(self.data)
+        right['observations'][0]['fields']['n']=right['observations'][0]['fields']['analysed_n']=count(3)
+        self.complete(p,'P1:E');self.complete(p,'P1:R',right);self.api().advance(p,'P1')
+        a=self.start(p,'P1:A');comparison=dual.validate(a['comparison_manifest'])
+        decisions=[dict(record_id=r['record_id'],choice='reviewer',reason='source checked analysis n',
+                        evidence=[dict(source_id='S1',locator='Table 1',quote='n = 3')]) for r in comparison['records']]
+        path=self.write(Path(a['output_dir'])/'decisions.json',dict(comparison_id=comparison['comparison_id'],
+                   actor='/root/P1:A',decisions=decisions))
+        self.api().observe(p,a['attempt_id'],STOP);self.api().submit(p,a['attempt_id'],path);self.api().advance(p,'P1')
+        paper=self.api().status(p,deep=True)['papers'][0]
+        self.assertFalse(paper['scientific_unresolved'])
+        self.assertEqual(paper['status'],'completed')
+
+    @unittest.skipUnless(Image is not None,'Pillow needed for geometry')
+    def test_geometry_mean_and_no_error_endpoints_do_not_invent_author_mean_deficit(self):
+        from research_pipeline import figure_geometry_io as geometry
+        original=_figure(self.root/'graph');config=io.load(original.parent/'geometry.json')
+        for key in ('source','page_image','panel_image'):
+            config[key]['path']=str(original.parent/config[key]['path'])
+        config['target'].update(outcome=TARGET['target_outcome'],unit='mg C kg-1 dry soil')
+        config['centre_statistic']=dict(type='mean',note='Synthetic caption explicitly states means',
+            evidence=[dict(locator='Figure 1 caption',quote='Bars show means')])
+        config['error']=dict(type='none',evidence=[],confidence_level=None,confidence_level_unit=None)
+        point=config['points'][0];point.update(group_id='control',group_label='Control',observation_id='O1')
+        for mark in ('lower','upper'):
+            point[mark]=dict(pixel=None,basis=None,status='not_applicable',note='No error bars declared')
+        config['points']=[point]
+        figure=geometry.convert(self.write(self.root/'recipe/geometry.json',config),self.root/'mean-figure')
+        self.plan.update(sources=[dict(source_id='S1',path=config['source']['path'])],
+                         figure_panels=[dict(panel_id='A',source_id='S1',group_ids=['control'])])
+        self.write(self.root/'plan.json',self.plan)
+        self.data['sources'][0]['sha256']=config['source']['sha256']
+        fields=self.data['observations'][0]['fields'];fields['mean']=missing()
+        fields['n']=fields['analysed_n']=count(3)
+        self.write(self.root/'figure-only-plan.json',dict(self.plan,coverage=[]))
+        self.spec['papers'][1]['plan_path']='figure-only-plan.json'
+        p=self.project()
+        for task in ('P1:E','P1:R'):
+            a=self.start(p,task);path=self.result(a);out=Path(a['output_dir'])
+            shutil.copytree(figure.parent,out/'figure');sub=io.load(path);sub['figures']={'A':'figure/manifest.json'};self.write(path,sub)
+            self.api().observe(p,a['attempt_id'],STOP);self.api().submit(p,a['attempt_id'],path)
+        self.api().advance(p,'P1');paper=self.api().status(p,deep=True)['papers'][0]
+        self.assertEqual(paper['status'],'completed')
+        self.assertFalse(paper['scientific_unresolved'])
+        for task in ('P2:E','P2:R'):
+            a=self.start(p,task);out=Path(a['output_dir']);shutil.copytree(figure.parent,out/'figure')
+            path=self.write(out/'submission.json',dict(role=a['role'],actor='/root/'+task,source_only=True,
+                            extraction_path=None,figures={'A':'figure/manifest.json'}))
+            self.api().observe(p,a['attempt_id'],STOP);self.api().submit(p,a['attempt_id'],path)
+        self.api().advance(p,'P2')
+        paper=next(x for x in self.api().status(p,deep=True)['papers'] if x['paper_id']=='P2')
+        self.assertTrue(paper['scientific_unresolved'])
+
+    def test_verified_metadata_cache_rechecks_actual_event_bytes_and_never_trusts_mtime(self):
+        import os
+        p=self.project();self.start(p);self.api().status(p)
+        event=sorted((p.parent/'events').glob('*.json'))[-1];metadata=event.stat()
+        data=io.load(event);data['previous_hash']='0'*64;self.write(event,data)
+        os.utime(event,ns=(metadata.st_atime_ns,metadata.st_mtime_ns))
+        self.assertRaises(ValueError,self.api().status,p)
+
+    def test_cli_status_and_help_emit_reliable_json(self):
+        p=self.project()
+        result=subprocess.run([sys.executable,'-m','research_pipeline.adaptive_project','status',str(p),'--deep'],
+                              capture_output=True,text=True,timeout=20)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(__import__('json').loads(result.stdout)['project_id'],'synthetic')
+        result=subprocess.run([sys.executable,'-m','research_pipeline.adaptive_project','--help'],capture_output=True,text=True)
+        self.assertIn('recover',result.stdout)
+
     def test_rehashed_illegal_transition_still_rejects_during_replay(self):
         p=self.project();self.start(p)
         events=sorted((p.parent/'events').glob('*.json'))

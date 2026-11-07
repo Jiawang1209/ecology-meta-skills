@@ -1,5 +1,13 @@
 # 开发日志
 
+## 2026-11-07 adaptive S2 — independently reviewed recovery checkpoint
+
+Three retained independent RED probes now reject/resolve correctly. Orphan cancellation replays retained intent without admitting a new producer or using stale global counts; direct reserve and legal event replay honor authoritative paper failures; outcomes derive from all current failed stages, including exhausted never-launched attempts. Additional full-capacity/call-budget orphan and peer-failure tests retained. Final66adaptive/33dual PASS; independent stable66 and direct CLI retry/stale fencing PASS, SPEC/QUALITY PASS.22dispatch and2typed-stress tests also PASS without site packages. Only core/project tests in this runtime batch; S3 skill/profile/bundle changes remain for their own acceptance. Native500 simulation and actual10 source readings remain separately pending.
+
+## 2026-11-07 adaptive S2/S3 — implementation and first independent checks
+
+S2 first stopped epoch61adaptive/33existingdual PASS; tests exercise actual killed writer/restart, lost launch, finite dispatch/execution attempts, source/output fencing and byte-verified metadata cache. Fresh review found three public-API defects despite green tests: intervening reservations invalidate orphan intent's old global counter; direct reserve bypasses a paper-level needs_materials guard; retry on one side can clear the peer's failure. RED probes retained and fixes in progress; not accepted as S2 completion. S3 exact profile review preserves old authorities and adds finite38 predecessor pairs;6new/26scoped PASS. Broad compatibility109/111 with two identical failures independently reproduced on cleanada8010; not a clean full-suite claim. Complete bundle15PASS. Frozen initialS2 synthetic100paper/204role/920event probe108.793s,25.61MB/9220files, no model calls; final500 and actual10paper runs pending. Historical fixture-producer execution in one reviewer-selected compatibility test disclosed separately; product replay never executes archived producer code.
+
 ## 2026-11-07 adaptive dual-agent scheduler — approved kickoff
 
 用户批准开启原生goal并开始S0–S3；父提交ada8010，独立工作树codex/adaptive-dual-scheduler。先冻结按篇E/R/A生命周期与真实宿主接口，旧B1封闭产物合同不放宽；新比较产物复用dual_agent_review。接口审计确认停止证据/自身attempt路径/actor/session fencing需要协调层补充，原子发布不等于fsync持久性，0pending selection不代表无科学未知。独立材料选择者冻结10篇范围且不记录答案。基线、计划、测试和后续每批真实结果保留在work/adaptive-dual-20261107；不推送或全局安装。
