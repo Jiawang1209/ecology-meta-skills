@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-07 adaptive dual-agent scheduler — design proposal
+
+用户要求先综合500篇处理、灵活派发subagent及取消固定3并发，设计后再开发。审阅b29f570现有双读和旧B1claim/retry/recover：旧B1闭合产物枚举不接收新geometry/dual artifacts，不能直接改名复用。保存设计提案，推荐按篇session＋轻量持久协调层＋真实宿主执行器；额度全局准入、配对优先、公平调度、启动窗口恢复、来源判读有界和AI/人审分开。提出S0–S3批次、500合成/10真实分别验收；没有运行这些未来测试。此批只改设计/README/日志，未新建原生goal、修改runtime/skill、派发真实论文或推送。
+
 ## 2026-11-07 dual-agent review D0
 
 User-approved source-first two-reader workflow; native goal created, parent6c07176, isolated codex/dual-agent-review. Baseline23 geometry/review checks pass. A fresh old-skill natural-language extraction used one serial AI, preserving a draft seal but no independent reader; baseline behavior retained. Three held-out original PDF scopes selected before implementation (H03 Table1 MBC, H04 Fig4 Annual, H05 Fig3 MBC). Design/plan and local material-selection receipts define bounded coverage. No human approval is fabricated; no push, installation or broad scheduler/OCR work.

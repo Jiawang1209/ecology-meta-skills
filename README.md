@@ -1,5 +1,7 @@
 > 2026-11-07 [双 Agent 提取与独立复核](docs/validation/2026-11-07-dual-agent-review.md) 完成。默认从同一原件独立读取、首稿先封存，再比较覆盖与读数；无需等待人工审查，AI 状态与人工确认分开。
 
+下一阶段[多论文自适应双读编排设计提案](docs/superpowers/specs/2026-11-07-adaptive-dual-agent-scheduler-design.md)：按篇持久任务、宿主/配置决定并发、动态分配提取/复核/判读和中断恢复。当前仅完成设计，运行代码及skill中固定3个活跃worker的规则尚未修改。
+
 默认入口已接入[双读工作流](skills/ecology-meta-extraction/references/dual-agent-review.md)，并区分控制者与单个取数 worker。小型合成任务中，两名新上下文读者分别封存后再比较，26 项字段一致；该试跑只验证行为，不代表真实论文准确率。
 
 新增 `research_pipeline.dual_agent_review`：冻结原件和目标、封存两份 typed 读数、比较遗漏及字段/图形差异，再按来源支持的选择输出独立 AI 复核视图。未知字段与未决分歧不自动通过。完整包现为100载荷/101文件，168项普通模式聚焦检查和36项无site选定检查、独立规格/质量复审通过。
