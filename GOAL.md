@@ -2,7 +2,7 @@
 
 2026-11-07 用户授权分批开发、测试、提交、更新 README，并以 A01/A02 从原 PDF 重跑。起点6ba1762；隔离分支 codex/figure-geometry。[设计](docs/superpowers/specs/2026-11-07-figure-geometry-design.md) · [计划](docs/superpowers/plans/2026-11-07-figure-geometry.md)。几何值与中心/误差统计身份分开；不改旧稿和核心历史运行时，不推送、不计算效应量。
 
-F0–F2已完成；13普通/13无site和31旧版测试、8图包专项、14完整包及12入口通过，独立规格与质量审查通过。F3已完成新上下文原图重跑和独立来源复核，最终全量验收进行中。
+F0–F3工程验收完成：13普通/13无site、31旧版、8图包专项、14完整包及12入口通过，最终四分片1207全部通过/0跳过。两篇六图包21行；A01横向目标6、相关PHOS2，A02未知中心6、可见端点及SE距离12。独立来源复测45标记最大1px，所有人工/分析标记false。498保护文件/56旧核心/149受测Python未变。实际本地快进见`work/figure-yield-20261107/evidence/local-integration.json`，完成后关闭原生goal。[验收记录](docs/validation/2026-11-07-figure-geometry.md)。
 
 ---
 

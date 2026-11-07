@@ -1,0 +1,20 @@
+{
+  "schema_version": "figure-geometry-observation@1",
+  "baseline_commit": "6ba1762",
+  "date": "2026-11-07",
+  "cases": {
+    "A01": {"target_horizontal_centres_before": 0, "target_horizontal_centres_after": 6, "related_phos_centres_after": 2, "target_overlaps_prior_raw_groups": 6, "vertical_known_mean_estimates": 6, "vertical_visible_endpoints": 10, "occluded_endpoints_unfilled": 2, "related_horizontal_ci_examples": 1},
+    "A02": {"neutral_centres_before": 0, "neutral_centres_after": 6, "visible_endpoints_before": 0, "visible_endpoints_after": 12, "se_side_distances_after": 12, "known_mean_estimates_after": 0}
+  },
+  "actual_packages": 6,
+  "actual_rows": 21,
+  "independent_ai_review": {"visible_marks": 45, "max_pick_difference_px": 1.0, "max_tick_difference_px": 0.5},
+  "full_normal": {"test_counts_by_shard": [301, 302, 300, 304], "tests": 1207, "errors": 0, "failures": 0, "skipped": 0},
+  "protected_files": 498,
+  "old_skill_files": 56,
+  "tested_python_pins": 149,
+  "bundle_payloads": 96,
+  "human_reviewed": false,
+  "analysis_ready": false,
+  "scope": "Two original PDFs; reader-selected marks and separate statistical identities, no new author statistics or accuracy generalization."
+}
