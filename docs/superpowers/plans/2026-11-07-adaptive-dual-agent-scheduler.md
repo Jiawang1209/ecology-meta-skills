@@ -46,16 +46,16 @@ Each mutation uses an exclusive writer and crash-safe atomic event publication. 
 
 ## S0 — lifecycle and real helper bridge
 
-- [ ] Retain baseline; write failing lifecycle/ownership/typed intake tests before code.
-- [ ] Implement init/status/reserve/bind/observe/submit/advance for two real synthetic papers and per-paper source copies. Reserve in S0 still validates capacity centrally; S1 adds policy selection rather than replacing safety.
-- [ ] Test distinct per-role inputs, simultaneous independent readiness, own-attempt return paths, actor/session mismatches, stopped-before-intake, atomic publication, exact replay and no scientific promotion. Use existing V1 fixtures and actual dual helper, not fake helper return values.
-- [ ] Independent SPEC then QUALITY review; fix demonstrated failures. Update README/GOAL/log and commit.
+- [x] Retain45baseline; write failing lifecycle/ownership/typed intake tests before code.
+- [x] Implement init/status/reserve/bind/observe/submit/advance for two real synthetic papers and per-paper source copies. Reserve validates capacity centrally; S1 adds policy selection rather than replacing safety.
+- [x] Test distinct per-role inputs, simultaneous independent readiness, own-attempt return paths, actor/session mismatches, stopped-before-intake, atomic publication, exact replay and no scientific promotion;19coretests pass using actual V1/geometry helpers.
+- [x] Independent SPEC then QUALITY review; fix illegal completion replay and incomplete runtime closure with retained RED. S0/S1 coupled interfaces reviewed together and saved in one stable commit; no S2 completion claim.
 
 ## S1 — adaptive dispatch
 
-- [ ] Test-first pure `effective_capacity` and `choose_next` over actual project state. Tests use child capacities1/2/4/8/16, external occupancy, configured and resource ceilings; no role-specific hard-coded pools.
-- [ ] Prefer started-paper counterparts, bound open papers and give aged adjudications/new pairs service. Verify deterministic selection and no starvation under finite continuous simulated arrivals.
-- [ ] Integrate `reserve_next`/host pull payload and compact progress. Run host-reservation shrink/unknown/busy tests, review and commit.
+- [x] Test-first pure `effective_capacity` and `choose_next` over actual project state. Tests use child capacities1/2/4/8/16, external occupancy, configured/resource ceilings; no fixed role pools.
+- [x] Prefer started-paper counterparts, bound open papers and give aged adjudications/new pairs service. Actual slow-reviewer tests exposed idle slots with half-sized paper window; window now equals effective slot limit, retaining fairness and bounded openings.
+- [x] Integrate `reserve_next`/host pull payload and compact progress.22dispatch tests and fresh independent41combined checks PASS; no actual native capacity16 claim.
 
 ## S2 — recovery and budgets
 

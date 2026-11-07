@@ -1,6 +1,6 @@
 > 2026-11-07 [双 Agent 提取与独立复核](docs/validation/2026-11-07-dual-agent-review.md) 完成。默认从同一原件独立读取、首稿先封存，再比较覆盖与读数；无需等待人工审查，AI 状态与人工确认分开。
 
-当前按[多论文自适应双读编排设计](docs/superpowers/specs/2026-11-07-adaptive-dual-agent-scheduler-design.md)与[分批计划](docs/superpowers/plans/2026-11-07-adaptive-dual-agent-scheduler.md)开发S0–S3：按篇持久任务、宿主/配置决定并发、动态分配提取/复核/判读和中断恢复。新原生goal已开启；以下最近已交付功能保持，固定3规则将在实际接入及测试后更新。
+当前按[多论文自适应双读编排设计](docs/superpowers/specs/2026-11-07-adaptive-dual-agent-scheduler-design.md)与[分批计划](docs/superpowers/plans/2026-11-07-adaptive-dual-agent-scheduler.md)开发S0–S3。S0按篇任务和S1动态派发已实现，19项生命周期、22项派发检查及独立规格/质量复审通过；S2恢复/预算与S3完整包及规模/真实验证继续。以下最近已交付取数能力保持，skill固定3规则在S3实际接入后更新。
 
 默认入口已接入[双读工作流](skills/ecology-meta-extraction/references/dual-agent-review.md)，并区分控制者与单个取数 worker。小型合成任务中，两名新上下文读者分别封存后再比较，26 项字段一致；该试跑只验证行为，不代表真实论文准确率。
 
