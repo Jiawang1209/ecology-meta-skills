@@ -42,7 +42,7 @@ Required integration discovered by the retained bundle failure: `skills/ecology-
 
 - [x] Add only explicit reference/helper files to allowlists; 134 focused +20 compatibility +14 bundle checks pass, and36 no-site direct-contract/router checks pass (image tests excluded).
 - [x] Dispatch two fresh independent workers on frozen H03/H04/H05 sources using current skill; share only original sources, research question and neutral scope keys. Source-only first seals60/58 files verified unchanged before comparing.
-- [ ] Compare coverage/fields/marks; re-open original pages to handle real disagreements. If none occur, report none and rely on separate synthetic tests for disputed pathways.
-- [ ] Export AI selection view with unresolved fields visible; move and replay actual complete result without original run paths or PDF tools.
-- [ ] Publish aggregate measured results and timing boundaries, keep original sources/full values private. Verify prior protected data, unchanged legacy runtime, scoped checks and worker trace receipts.
-- [ ] Commit final report/README, guarded fast-forward only from clean expected parent, run root CLI smoke, record local integration and close native goal. No push or global install.
+- [x] Compare coverage/fields/marks; third source-first seal then assisted adjudication. No target-row omissions or author numeric errors; metadata/axis/visibility differences handled against originals. Correct four optional-field false reports in newv002.
+- [x] Export AI selection view with unresolved fields visible; move and replay actual complete result without original run paths, network or PDF tools under instrumented Python IO checks.
+- [x] Publish [aggregate measured results](../../validation/2026-11-07-dual-agent-review.md) and timing boundaries, keep original sources/full values private. Verify496protected historical files/44unchanged runtime+geometry/54old package files and all first seals; current profile registration is the explicit legacy-code exception.
+- [x] Final report/README and local commit prepared; guarded clean expected-parent integration, root CLI smoke and final native goal status are recorded by the local integration receipt. No push or global install.
