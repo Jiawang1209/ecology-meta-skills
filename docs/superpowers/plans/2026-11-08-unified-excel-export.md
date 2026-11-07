@@ -10,9 +10,11 @@ Python prepares and validates the source-bound projection and complete output pa
 
 ## Batches
 
-- [ ] X0: freeze original artifacts and source/plan; test-first projection, unknown/alternative/evidence coverage.
-- [ ] X1: native typed multi-sheet XLSX, safe literal strings, source hyperlinks, atomic package/validate and CLI; meaningful roundtrip/movement/tamper tests.
-- [ ] X2: skill instructions, exact predecessor compatibility registration, complete bundle and tests. Keep old authorities immutable and renderer dependency explicit.
-- [ ] X3: export existing ten canonical selections; verify all cells/links/unknowns against originals, visually inspect every sheet, moved replay and independent review; README, validation/log and local commits; guarded integration and current-root smoke.
+- [x] X0: freeze original artifacts and source/plan; test-first projection, unknown/alternative/evidence coverage.
+- [x] X1: native typed multi-sheet XLSX, safe literal strings, source hyperlinks, atomic package/validate and CLI; meaningful roundtrip/movement/tamper tests.
+- [x] X2: skill instructions, exact predecessor compatibility registration, complete bundle and tests. Keep old authorities immutable and renderer dependency explicit.
+- [x] X3: export existing ten canonical selections; verify all cells/links/unknowns against originals, visually inspect every sheet, moved replay and independent review; README, validation/log and local commits; guarded integration and current-root smoke.
 
 First release exports completed selection views. An unfinished project is rejected rather than silently omitting papers; pending records in a valid selection remain represented. Long source text exceeding Excel cell limits is linked to its exact retained JSON rather than silently truncated. No Excel desktop execution claim without actual verification.
+
+Acceptance: 23 focused Excel/profile tests and 15 bundle checks pass; 66 adaptive/33 dual regressions pass. Final v005 has 10/36/7/225/528/2232/3080/10 rows, all eight previews reviewed, independent SPEC/QUALITY PASS, moved replay with denied old paths/process/network PASS. Original 2431 files unchanged. See docs/validation/2026-11-08-unified-excel-export.md; final integration is guarded and recorded in private evidence/local-integration.json.

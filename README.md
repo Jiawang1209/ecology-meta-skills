@@ -4,7 +4,7 @@
 
 主要场景是：**你已有一批论文和附件，希望 Agent 按研究目标提取数据，并安排另一名 Agent 从原件独立复核。** 也可以先使用检索 skill 整理书目，再补齐全文和附件，进入同一取数流程。
 
-当前已具备按篇双读、图形估读、动态并发和中断恢复能力。交付为带来源证据的 AI 复核稿；效应量计算和统计综合由后续研究分析完成。
+当前已具备按篇双读、图形估读、动态并发和中断恢复能力。交付包含分工作表的 Excel 与同包来源证据，属于 AI 复核稿；效应量计算和统计综合由后续研究分析完成。
 
 [两个 skill 的分工](#两个-skill-的分工) · [整体工作流](#整体工作流) · [双-agent-取数与复核](#双-agent-取数与复核) · [skill-起到什么作用](#skill-起到什么作用) · [快速开始](#快速开始) · [当前验证与边界](#当前验证与边界)
 
@@ -29,7 +29,7 @@ flowchart TB
     D -->|本地材料直接取数| L["只读清点本地目录<br/>核验正文与附件关系"]
     F --> L
     L --> E["ecology-meta-extraction<br/>读取正文、表格<br/>图形与附件"]
-    E --> O["带来源的 AI 复核稿<br/>作者统计与图形估值<br/>未知内容单独保留"]
+    E --> O["带来源的 AI 复核稿<br/>作者统计与图形估值<br/>未知内容单独保留<br/>统一 Excel 与证据包"]
     O --> A["后续研究分析<br/>效应量计算与统计综合"]
     classDef default fill:#f8fafc,stroke:#94a3b8,color:#0f172a;
     classDef skill fill:#eef2ff,stroke:#6366f1,color:#1e1b4b;
@@ -108,7 +108,7 @@ flowchart LR
 
 先处理前10篇，明确每篇的提取范围，安排独立提取与独立复核。
 双方封存后比较，分歧回查原文，未知内容保留为空并说明原因。
-输出 CSV/JSON、来源位置、图形估值与未解决问题，保留两份首稿。
+输出统一 Excel 和同包证据，保留 JSON、来源位置、图形估值与未解决问题，保留两份首稿。
 不计算效应量，不将 AI 复核标成人工确认。
 工作结果存入 work/my-ecology-review/，原始材料保持不变。
 ```
@@ -135,19 +135,35 @@ flowchart LR
 | 缺失与分歧 | 未提取目标、未读材料、来源冲突和判读后仍未知的内容 |
 | 来源与版本 | 实际输入、页/表/图/单元格位置、两份首稿、比较及后续选择记录 |
 
-这些记录支持继续整理研究数据；发表所需 Excel 布局可以按项目另行组织。AI 复核不会自动赋予数据 `human_reviewed` 或 `analysis_ready` 状态。
+统一导出包含 **总览、作者统计、图形估值、未知与缺失、分歧记录、逐字段原稿、原文证据、来源索引** 八个工作表。数字保留数值类型，未知数值保持空白并另列状态、原因；两名读者的原稿及后续选择均保留。分歧按字段/图形标记展开，避免只给出难读的整行 JSON。
+
+来源链接指向同包原件、图形面板和证据 JSON。**移动或分享时请保留整个输出目录**；单独发送 XLSX 无法携带外部来源文件。长审计文本可展开单元格或查看对应 JSON；超过 Excel 单元格限制的完整内容保留在证据文件中。AI 复核不会自动赋予数据 `human_reviewed` 或 `analysis_ready` 状态；导出不会计算效应量或把图形中心估值改成作者均值。
+
+已完成的自适应项目可在仓库根目录执行：
+
+```bash
+python3 -B -m research_pipeline.excel_export export \
+  --project /absolute/completed-project --out /absolute/new-excel-delivery \
+  --node /absolute/node --modules /absolute/node_modules --previews
+python3 -B -m research_pipeline.excel_export validate /absolute/new-excel-delivery
+```
+
+生成 `results.xlsx`、`projection.json`、`manifest.json`、`evidence/`、`sources/` 和可选预览。也可用多个 `--selection PAPER_ID=/absolute/selection/manifest.json` 明确选择已封存版本。未完成项目会报错，避免静默漏掉论文；已封存版本内的待定记录仍保留。Excel 为导出视图，直接编辑工作簿不等同于完成复核闭环，校验会拒绝与证据不一致的修改。
+
+生成 XLSX 需要宿主实际提供 Node 与 `@oai/artifact-tool`，通过上面的两个路径显式指定；便携包不内置、不自动安装该运行时。缺少依赖时会明确失败。校验不需要 Node；含图形的证据沿用 Pillow 依赖。详见[统一 Excel 交付规范](skills/ecology-meta-extraction/references/dual-agent-review.md#unified-excel-delivery)。
 
 ## 当前验证与边界
 
-最近一轮自适应双读验证记录于 **2026-11-07**：
+最近一轮统一 Excel 交付验证记录于 **2026-11-08**；真实双读来自已封存的 2026-11-07 批次，本轮没有重新取数：
 
 | 验证 | 实际结果 | 能说明什么 |
 |---|---|---|
 | 10 篇真实论文的限定范围双读 | 36 个目标组合均有两份记录；29 对作者均值一致；另保留 7 个图形中心估值，其中 3 个身份未知；16 条分析 n 未知 | 取数、复核、分歧处理和版本保留已在真实材料中运行；未建立人工金标准准确率 |
 | 500 篇显式合成调度 | 1,000 个 E/R 加 20 个判读任务，全部完成；模拟峰值 16，耗时 32.53 分钟；0 真实模型调用 | 验证持久队列、额度与数据校验流程；不代表 500 篇真实 PDF 的吞吐或准确率 |
-| 工程与交付检查 | 66 项自适应、33 项既有双读回归、15 项交付检查通过；完整包 104 载荷 / 105 文件 | 当前实现和移位回放有验收证据；广兼容矩阵仍有 2 项在父版本已存在的测试失败 |
+| 10 篇统一 Excel 导出 | 36 行作者统计、7 行图形估值、225 行未知/缺失说明；43 个原始差异记录展开为 528 行字段/标记差异；2,232 行逐字段稿、3,080 行证据、10 个来源 | 完整保留现有记录并检查原生单元格与链接；这些行数不是新增可用观测或错误数量 |
+| 工程与交付检查 | 23 项 Excel/兼容检查、66 项自适应、33 项既有双读回归、15 项交付检查通过；完整包 106 载荷 / 107 文件 | 当前实现和移位回放有验收证据；广兼容矩阵仍有 2 项在父版本已存在的测试失败 |
 
-[最新验收与限制](docs/validation/2026-11-07-adaptive-dual-agent-scheduler.md) · [开发日志](docs/development-log.md) · [开发目标](GOAL.md) · [路线图](docs/roadmap.md)
+[Excel 验收与限制](docs/validation/2026-11-08-unified-excel-export.md) · [自适应双读验收](docs/validation/2026-11-07-adaptive-dual-agent-scheduler.md) · [开发日志](docs/development-log.md) · [开发目标](GOAL.md) · [路线图](docs/roadmap.md)
 
 当前适合先在明确研究范围内做真实批次应用。复杂表格、不可读附件、非线性/断轴/旋转图和未能消解的重叠仍需单独处理；不猜测隐藏端点、误差身份或独立实验单位。纯命名差异可能增加来源判读次数，大队列文件事件与校验也存在实测开销。 自适应协调器目前使用本地 POSIX 锁；Windows、网络文件系统持久性及远程 CI 未验收。
 
@@ -159,7 +175,7 @@ flowchart LR
 python3 -B tools/build_skill_bundle.py --out /absolute/new-portable-bundle
 ```
 
-保留整包及其 `PORTABLE.md`。Python 3.9+ 用于记录、校验和调度；图像操作需要可选 Pillow，PDF 阅读/渲染需要实际安装的 Poppler 工具。宿主 Agent 提供模型、视觉和子任务能力，Python 调度器不调用模型 SDK。本仓库不自动安装全局 skill、模型或修改 Agent 配置。
+保留整包及其 `PORTABLE.md`。Python 3.9+ 用于记录、校验和调度；图像操作需要可选 Pillow，PDF 阅读/渲染需要实际安装的 Poppler 工具；Excel 生成另需上述宿主 Node/artifact-tool 运行时。宿主 Agent 提供模型、视觉和子任务能力，Python 调度器不调用模型 SDK。本仓库不自动安装全局 skill、模型或修改 Agent 配置。
 
 ## 历史开发与详细操作记录
 

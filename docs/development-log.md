@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-11-08 — 统一 Excel 交付与 10 篇验证
+
+完成从封存选择生成八表 Excel，保留原件相对链接、未知与分歧、双方逐字段原稿。10 篇交付为 36 行作者统计、7 行图形估值、225 行未知说明、528 行字段分歧（覆盖原 43 个差异记录）、2,232 行字段稿和 3,080 行证据；12,253 个原生链接核对通过。16 条作者分析 n、3 个未知中心身份、7 个遮挡端点仍未知。原项目 2,431 文件逐字节未变，没有重复取数或统计综合。
+
+最终 23 项 Excel/兼容检查、15 项完整包检查通过；既有 66 自适应和 33 双读回归通过。独立 SPEC/QUALITY 复审通过，八表预览已检查；整包迁往仓库外，禁止原仓访问/子进程/网络后实际校验 10 篇通过。完整包现为 106 载荷/107 文件，XLSX 生成的宿主 Node/artifact-tool 依赖明确列出，不自动安装。已分批提交计划、功能及 skill/兼容/交付变更；最终文档提交后守卫本地整合，实际回执见本机 local-integration.json。没有 push；广兼容矩阵父版本的两项失败仍单列。详见[验收记录](validation/2026-11-08-unified-excel-export.md)。
+
 ## 2026-11-07 adaptive S0–S3 — verified local integration
 
 Independent finalSPEC/QUALITY artifactPASS retained in code-review/S3-final-artifacts-review.md. Clean rootcodex/v3-completion atada801097e98de903bb776bd421a59da3e059fcc andcleanisolatedworktree verified, actualfastforward tob32069f1b9bec0b3156c47b4b11d8a79b5ef469c. RootcurrentCLI deepvalidates externalwhole10paperproject at140events,0active; quickskillvalidatorPASS,163testedPython exact. Stage1receipt saved. This finaldocumentationrollup changesnoPython/skillinstructions; finalguardedFF,rootCLI andnativegoalclosure are recorded in local-integration.json afteractualexecution. No push/globalinstall/deletion/statisticalexpansion.
