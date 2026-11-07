@@ -860,3 +860,7 @@ Final normal full1137PASS963.438s, actual exit0, zero skips;139Python file pins 
 ## 2026-11-07 A01/A02 yield Y0
 
 Native finite goal active; clean58c8085/isolated branch,249protected files. Baseline XLSX16PASS. Two independent raw-only audits: A01 stored raw cells and36target descriptive group summaries possible, no plot/block IDs; conditional independence only and source SOC SE conflicts retained. A02 all four legacy DOCs converted/read,3vector images recovered; PLFA/PCA/RDA/ANOVA add0requested target group summaries. Original7+5source hashes unchanged. Design/plan recorded before code. No installs/push/human promotion.
+
+## 2026-11-07 yield Y1
+
+raw_summaries explicit original-cell/row/column/label recipes and source snapshots; stored General/0.00 lexemes without formula/cache/style conversion; Decimal mean/sampleSD and explicitly conditional SE, analysed_nnull. Replayed JSON/CSV/readme and moved outputs.28normal+28-S/oldXLSX16PASS; independent SPEC PASS then QUALITY PASS including precision, CSV, original/rebased tamper and cleanup probes. Source-only original A01preflight42groups(36target+6genericPHOSrelated); MBC duplicates excluded, cross-season row↔plot identities unproven, original SOC SE discrepancies retained. No V1 author-value promotion. Raw rerun/final count stillpending. No push.

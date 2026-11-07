@@ -4,6 +4,8 @@
 
 Y0 source assessment/freeze/design complete; Y1 raw summaries; Y2 legacy media; Y3 portable workflow; Y4 fresh raw-source reruns/comparison/full tests/integration. See [plan](docs/superpowers/plans/2026-11-07-a01-a02-yield.md) and [design](docs/superpowers/specs/2026-11-07-a01-a02-yield-design.md). Original sources/first drafts unchanged; conditional SE is not author SE; no inferred analysed_n, no PHOS-to-acid mapping, no PLFA-to-MBC substitution. Report zero gains honestly. Other paused work stays paused.
 
+Y1 complete:28normal/28no-site,oldXLSX16,spec+qualityPASS; actual A01preflight42groups(36target/6related), no source/value promotion. Y2/Y3/Y4 pending; nativegoal active.
+
 ---
 
 # /goal：人工复核闭环与统计身份/来源冲突检查
