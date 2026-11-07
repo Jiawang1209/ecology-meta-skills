@@ -2,6 +2,8 @@
 
 2026-11-07 用户授权分批开发、测试、提交、更新 README，并以 A01/A02 从原 PDF 重跑。起点6ba1762；隔离分支 codex/figure-geometry。[设计](docs/superpowers/specs/2026-11-07-figure-geometry-design.md) · [计划](docs/superpowers/plans/2026-11-07-figure-geometry.md)。几何值与中心/误差统计身份分开；不改旧稿和核心历史运行时，不推送、不计算效应量。
 
+F0/F1已完成；13普通/13无site和31旧版测试通过，独立规格与质量审查通过。F2/F3待交付记录和最终验收。
+
 ---
 
 # /goal: A01/A02 actual source-yield enhancement
