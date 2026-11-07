@@ -8,5 +8,5 @@
 
 - [x] G0: freeze four new panels, A01/A02 regressions, baseline, design and native goal; commit plan.
 - [x] G1: implement source-pinned workspace and new version. RED/GREEN for decisions, stale/altered rows, geometry conflicts, atomic publication, moved replay and synthetic XLSX. Independent SPEC/QUALITY PASS after repinned-overlay RED/repair; 10 focused/39 figure tests. README and commit.
-- [ ] G2: add portable allowlist/router/usage and actual dropdown XLSX. Run bundle/router/old figure regressions, verify exported workbook rows/values and dropdown import, retain only blank real researcher decisions. README and commit.
+- [x] G2: add portable allowlist/router/usage and actual 42-row dropdown XLSX. Bundle/router/legacy and import checks pass; a test-labelled workbook exports and replays from a moved directory without PDF tools, and the blank workbook is rejected as a decision submission. README and commit.
 - [ ] G3: verify sealed real coarse/reference outputs, compare paired effectiveness and timed phases; rerun A01/A02. Trial the review/export on actual papers using explicitly test-labelled decisions and validate moved outputs. Deliver results/workbook/protection evidence, final tests/README/commit and local integration; close goal.

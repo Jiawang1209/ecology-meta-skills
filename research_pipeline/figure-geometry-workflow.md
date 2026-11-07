@@ -75,6 +75,30 @@ review, copy accepted positions into a **new** recipe with valid asset paths,
 then run `convert`. Do not change the archived recipe or treat the advisory
 sidecar as a scientific result. There is no automatic apply step.
 
+For a checked per-mark review, build from one or more validated geometry
+packages. Each label is a local short panel key, not a new scientific group.
+
+```sh
+python3 -B -m research_pipeline.figure_pick_review build --figure A=/results/estimate/manifest.json --out /results/point-review
+python3 -B -m research_pipeline.figure_pick_review apply /results/point-review/workspace.json --answers /results/returned.xlsx --reviewer "Researcher name" --actor-kind human --out /results/figure-revision
+python3 -B -m research_pipeline.figure_pick_review validate /results/figure-revision/result.json
+```
+
+Use the editable `review.csv` or the matching XLSX with its `点位复核` tab.
+Only change action and note. Each row means one original centre, lower or upper
+mark. **采用** uses its pinned visible suggestion, **保留** confirms the original,
+and **待定** or blank leaves that point pending. No candidate means adoption
+is unavailable. At least one adopt/keep decision is required to export.
+Review all original pages/overlays as needed; use `--actor-kind human` only
+for actual researcher decisions (AI and test receipts are separate).
+
+The returned table can be sorted or filtered, but keep every row and the
+original fixed cells. The result contains the retained review evidence, the
+submitted file, per-mark decisions and new figure packages. Missing positions,
+units and statistic roles are preserved. Coordinate confirmation does not
+authenticate the actor, resolve scientific eligibility or mark a whole figure
+analysis-ready. The original packages remain available unchanged.
+
 Read the CSV with the overlay and review notes. Keep panel, treatment, time,
 outcome and original denominator linked to the actual source. Use related scope
 for a different assay or a contrast/ratio that is outside the target. Pixel
