@@ -1,3 +1,9 @@
+# /goal：真实粗选对照与逐点复核
+
+2026-11-07，用户授权从8d67dc4继续。保留A01/A02回归，冻结两篇新论文四面板，用独立粗选与精读比较位置和分段耗时。逐点采用/保留/待定，确认后生成可回放新版本；原始值、缺失与统计身份保留。分批测试、提交、更新README，实际人工决定留给研究者。 [设计](docs/superpowers/specs/2026-11-07-figure-review-loop-design.md) · [计划](docs/superpowers/plans/2026-11-07-figure-review-loop.md)
+
+---
+
 # /goal：横向图、身份未知中心与可见误差棒
 
 2026-11-07 用户授权分批开发、测试、提交、更新 README，并以 A01/A02 从原 PDF 重跑。起点6ba1762；隔离分支 codex/figure-geometry。[设计](docs/superpowers/specs/2026-11-07-figure-geometry-design.md) · [计划](docs/superpowers/plans/2026-11-07-figure-geometry.md)。几何值与中心/误差统计身份分开；不改旧稿和核心历史运行时，不推送、不计算效应量。
