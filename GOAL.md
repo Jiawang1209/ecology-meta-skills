@@ -1,3 +1,9 @@
+# /goal：横向图、身份未知中心与可见误差棒
+
+2026-11-07 用户授权分批开发、测试、提交、更新 README，并以 A01/A02 从原 PDF 重跑。起点6ba1762；隔离分支 codex/figure-geometry。[设计](docs/superpowers/specs/2026-11-07-figure-geometry-design.md) · [计划](docs/superpowers/plans/2026-11-07-figure-geometry.md)。几何值与中心/误差统计身份分开；不改旧稿和核心历史运行时，不推送、不计算效应量。
+
+---
+
 # /goal: A01/A02 actual source-yield enhancement
 
 2026-11-07 finite engineering acceptance complete; native goal closes after actual local integration. User approved batched implementation, tests, local commits, README updates and source reruns. Parent58c8085; branch codex/source-yield-a01-a02. Integration authority: work/a01-a02-yield-20261107/evidence/local-integration.json.
