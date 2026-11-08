@@ -9,6 +9,12 @@ python3 -B -m research_pipeline.target_table validate new-target-package
 
 The output directory must not exist. Invalid plans and invalid/source-damaged V1 records fail before publication. V1 validation is reused with `check_files=True`; warnings remain visible. Missing mappings and incompatible cells are successful blank cells, with explanations, rather than package errors.
 
+## Freeze identities before dispatch
+
+The controller assigns shared `study_id`, `comparison_id`, `group_id` and `timepoint_id` codes to the agreed source scope and gives the same codes to both source-only readers. The five-key V1 `protocol.coverage` does not carry `comparison_id`; include that code in the separate task brief rather than inventing a sixth coverage key. Codes express the declared scope, not proof of an independent study. Different arbitrary comparison codes can trigger metadata conflicts even when the source readings agree.
+
+If this was missed, preserve both first drafts and the original conflict report. Verify the actual contrast from the originals and document an explicit project correspondence/selection; do not rewrite the first seals or count the naming difference as a numeric transcription error. Keep the exact helper submission limited to `role`, `actor`, `source_only`, `extraction_path`, `figures`; put counts in a separate report. A controller may bind those fields to a verified sealed extraction in a new submission, recording the original hash and discarded extra metadata, without altering scientific values or claiming a new independent reading.
+
 ## Plan
 
 ```json

@@ -1079,3 +1079,10 @@ After G2 `7fff39a`, verified the independently sealed rough and reference inputs
 目标表在逐格准入后检查同显示行/指标的观测ID：混用的可填Mean/SD/SE/n整套留空，保留原候选和证据；已拒绝候选不污染同源可填组，同ID跨表/方法来源仍允许，科学cohort需另核。TDD25项通过，RED/旧合法字节回放/旧混组只读拒绝均保留。独立SPEC与fresh QUALITY/入口复核无P0/P1/P2。
 
 核心说明变更只增加有限WORKFLOW_PRE兼容epoch（57/41/42、48pairs），38旧authority/107旧定义字节不变，无旧producer执行；静态normal/-S各55、current bundle各19通过。受影响目标/原始/双读/交付/图形/提取/路由/完整包选定矩阵158项全部通过（不是全量或科研准确率）。3篇真实论文已冻结120目标槽位/10原件，当前读者实际执行，B2/B3尚未完成。
+
+
+## 2026-11-08 B2 — 三篇未开发论文的真实首轮结果
+
+[验证记录](validation/2026-11-08-workflow-delivery.md)保留选样、6份独立首稿、10原件、120目标及失败。新增Mean/SD/数值SE/图估/raw summary均0，10图注n字段可保留；P02 32组390格与原件全同（186格可对应目标）仍不能经现有raw工具汇总，P03 10中心/±身份和单位未知。来源复核纠正潜在另深度unit展示，保留E whole observations而非拼字段。
+
+控制器未统一comparisonID造成120metadata标记，不等同科学错误；reader submission额外counts/路径以及控制器自封格式假定均有真实失败与保留后的适配记录。只在README/目标指南澄清四ID和精确交接，不加parser/framework，原首封不改，不将这3篇重复称新测试。当前新target360cell中10n可填、350空格；原Chen/Ullah四目标包41文件只读回放成功且SHA不变。B3成品与整合尚未完成。
