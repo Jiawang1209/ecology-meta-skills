@@ -29,11 +29,11 @@ Files: skills/ecology-meta-analysis/scripts/analyze.R; tests/test_meta_analysis_
 Files: private case inputs/readers/outputs only; docs/validation/2026-11-09-end-to-end-meta.md.
 - [x] Freeze identical source-only scopes for E/R. Both read originals under existing extraction skill, record exact table statistics/units/counts/locators and design assumptions, seal separately before comparison. Never supply scout numerical answers or historical Excel.
 - [x] Compare missingness before numbers; resolve sources; prepare coherent analyst input and retain all actual groups and unused alternatives. Run current engine/R, inspect actual figures; no trial selected for sign or desired significance.
-- [ ] Author one XLSX using host artifact-tool, retain builder privately, recalc/export/fresh-import, inspect main/effect/sensitivity ranges and native links, render and visually check. Review saved product independently. Old Excel and originals unchanged.
+- [x] Author one XLSX using host artifact-tool, retain builder privately, recalc/export/fresh-import, inspect main/effect/sensitivity ranges and native links, render and visually check. Review saved product independently. Old Excel and originals unchanged.
 
 ## B4 Skill, documentation, delivery
 Files: new SKILL.md/agents/openai.yaml; README.md; skills/README.md; tools/build_skill_bundle.py; tests/test_skill_bundle.py; docs/validation and GOAL.
-- [ ] Write concise analysis entry/hand-off; keep extraction scoped to original data. Three entrances and complete example documented; update only intended routing references.
-- [ ] Add exact analysis resources/examples to bundle and independent expected inventory; run bundle tests and extraction/target/raw regressions. Do not rewrite old trusted profile matching.
-- [ ] Forward test analysis skill with fresh agent on synthetic rawinput; independently review saved actual deliverable and quantitative report. Move entire output/source/code package and rerun without repo-localimports.
-- [ ] Commit README/validation/batchrecords, cleanworktree and protectedhashchecks. Fast-forward root only if stillclean and expectedparent, rerun selected checks there; record actual receipts and complete nativegoal. No push/globalinstall/cleanup.
+- [x] Write concise analysis entry/hand-off; keep extraction scoped to original data. Three entrances and complete example documented; update only intended routing references.
+- [x] Add exact analysis resources/examples to bundle and independent expected inventory; run bundle tests and extraction/target/raw regressions. Do not rewrite old trusted profile matching.
+- [x] Forward test analysis skill with fresh agent on synthetic rawinput; independently review saved actual deliverable and quantitative report. Move entire output/source/code package and rerun without repo-localimports.
+- [x] Commit README/validation/batchrecords, cleanworktree and protectedhashchecks. Fast-forward root only if stillclean and expectedparent, rerun selected checks there; record actual receipts. Native goal closure is recorded in the private integration receipt after the final local record commit. No push/globalinstall/cleanup.
