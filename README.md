@@ -10,6 +10,8 @@
 
 ## 两个 skill 的分工
 
+2026-11-08当前批次：已开启[Ullah全指标覆盖与Chen酶指标双读goal](GOAL.md)，按[计划](docs/superpowers/plans/2026-11-08-coverage-enzyme.md)先读取与独立复核，再按证据决定最小修补。新增数据量待原件验证，不以重导出旧值充当新取数，继续主表优先。
+
 仓库目前包含两个**并列、各自有入口的 skill**。`ecology-meta-extraction` 是负责取数的核心 skill；它与检索 skill 按任务衔接。仓库名 `ecology-meta-skills` 表示整个集合。
 
 | Skill | 什么时候使用 | 负责什么 | 主要交付 |
