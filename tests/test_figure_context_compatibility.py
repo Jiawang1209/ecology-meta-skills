@@ -104,7 +104,7 @@ class FigureContextInstructionCompatibilityTests(unittest.TestCase):
         self.assertEqual(len(runtime), 57)
         self.assertEqual(len(instructions), 16)
         self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
-        self.assertEqual(hashlib.sha256(previous.canonical(instructions)).hexdigest(),
+        self.assertEqual(hashlib.sha256(previous.canonical(profiles.PRE_WORKFLOW_INSTRUCTION_PINS)).hexdigest(),
                          '52584353aa6a790134b96243fca025f28b01c75918172058f61f824b47f16b02')
         self.assertEqual(profiles.PRE_FIGURE_CONTEXT_INSTRUCTION_PINS, self.authority['CURRENT_INSTRUCTION_PINS'])
         self.assertEqual(len(profiles.PRE_DUAL_INSTRUCTION_PINS), 14)

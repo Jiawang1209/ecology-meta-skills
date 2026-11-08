@@ -1070,3 +1070,12 @@ After G2 `7fff39a`, verified the independently sealed rough and reference inputs
 ## 2026-11-08 B0 — 统一默认工作流
 
 用户批准统一skill入口、来源成套和交付验收，并以未参与开发论文验证。新分支codex/workflow-delivery自35bd5d9创建，旧材料/Excel冻结；[计划](superpowers/plans/2026-11-08-workflow-delivery.md)规定B0–B3，当前仅完成基线/计划。选择任务与兼容审计由独立subagent处理，代码TDD另设所有权；无新框架或推送。
+
+
+## 2026-11-08 B1 — 统一默认路线与成套统计检查
+
+核心入口统一研究主表流程，目标表/raw路线可直接发现，纠正typed candidate禁聚合与独立原始描述汇总的边界；验收细则集中real-paper-review，core15660字节（父15663），没有新增运行时模块/schema/依赖。旧入口独立探查本来能找到原始汇总与主表路线，故此轮不宣称新解析能力。
+
+目标表在逐格准入后检查同显示行/指标的观测ID：混用的可填Mean/SD/SE/n整套留空，保留原候选和证据；已拒绝候选不污染同源可填组，同ID跨表/方法来源仍允许，科学cohort需另核。TDD25项通过，RED/旧合法字节回放/旧混组只读拒绝均保留。独立SPEC与fresh QUALITY/入口复核无P0/P1/P2。
+
+核心说明变更只增加有限WORKFLOW_PRE兼容epoch（57/41/42、48pairs），38旧authority/107旧定义字节不变，无旧producer执行；静态normal/-S各55、current bundle各19通过。受影响目标/原始/双读/交付/图形/提取/路由/完整包选定矩阵158项全部通过（不是全量或科研准确率）。3篇真实论文已冻结120目标槽位/10原件，当前读者实际执行，B2/B3尚未完成。

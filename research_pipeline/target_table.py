@@ -114,11 +114,13 @@ def _reported(fields, key, reasons):
 
 
 def project(data, plan, warnings):
+    """Keep eligible statistics in one observation; its ID alone cannot certify a shared cohort."""
     mapped = _plan(plan, data)
     sources = {s['source_id']: s for s in data['sources']}
     cells, values = [], []
     for row in plan['rows']:
         row_values = []
+        row_start = len(cells)
         for col in plan['columns']:
             obs = mapped.get((row['row_id'], col['column_id']))
             reasons, evidence, links = [], [], []
@@ -174,6 +176,15 @@ def project(data, plan, warnings):
                         value=value, source_unit=source_unit, target_unit=col['unit'], count_scope=count_scope, unit_alias_reason=alias_reason, reason='; '.join(reasons), raw_candidate=raw, source_links=links, evidence=evidence)
             cells.append(cell)
             row_values.append(value)
+        statistic_sets = {}
+        for i, (col, cell) in enumerate(zip(plan['columns'], cells[row_start:])):
+            if cell['value'] is not None:
+                statistic_sets.setdefault(col['outcome'], []).append((i, cell))
+        for candidates in statistic_sets.values():
+            if len({cell['observation_id'] for _, cell in candidates}) > 1:
+                for i, cell in candidates:
+                    cell['value'] = row_values[i] = None
+                    cell['reason'] = 'statistic_set_mismatch: eligible statistics for this row and outcome use multiple observation_id values'
         values.append(row_values)
     populated = sum(cell['value'] is not None for cell in cells)
     return dict(version=VERSION, analysis_ready=False, rows=copy.deepcopy(plan['rows']), columns=copy.deepcopy(plan['columns']),

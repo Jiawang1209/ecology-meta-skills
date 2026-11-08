@@ -72,6 +72,90 @@ class TargetTableTests(unittest.TestCase):
         self.assertFalse(Path(saved['sources'][0]['path']).is_absolute())
         self.assertEqual(saved['observations'], self.data['observations'])
 
+    def test_mixed_observation_statistic_set_blanks_all_candidates(self):
+        first = self.data['observations'][0]
+        second = copy.deepcopy(first)
+        second['observation_id'] = 'O2'
+        second['fields']['sd'] = reported(20)
+        second['fields']['analysed_n'] = dict(reported(4), count_unit='plot', scope='Control final')
+        self.data['observations'].append(second)
+        self.plan['columns'] += [dict(self.plan['columns'][0], column_id='D', statistic='sd'),
+                                 dict(self.plan['columns'][0], column_id='N', statistic='analysed_n', unit='n')]
+        self.plan['mappings'][1]['observation_id'] = 'O2'
+        self.plan['mappings'] += [dict(row_id='R1', column_id=c, observation_id='O2') for c in ['D', 'N']]
+        table = self.build()
+        self.assertEqual(table['values'], [[None, None, None, None]])
+        self.assertEqual(table['summary']['mapped_cells'], 4)
+        self.assertEqual(table['summary']['populated_cells'], 0)
+        for cell, obs, value, statistic in zip(table['cells'], ['O1', 'O2', 'O2', 'O2'],
+                                                [210, 12, 20, 4], ['mean', 'se', 'sd', 'analysed_n']):
+            self.assertIn('statistic_set_mismatch', cell['reason'])
+            self.assertEqual(cell['observation_id'], obs)
+            self.assertEqual(cell['raw_candidate']['fields'][statistic]['value'], value)
+            self.assertTrue(cell['evidence'])
+            self.assertTrue(cell['source_links'])
+        with (self.out / 'gaps.csv').open(encoding='utf-8-sig', newline='') as f:
+            self.assertEqual(len(list(csv.DictReader(f))), 4)
+        self.assertEqual(self.run_cli('validate', self.out).returncode, 0)
+
+    def test_rejected_other_observation_does_not_poison_usable_set(self):
+        second = copy.deepcopy(self.data['observations'][0])
+        second['observation_id'] = 'O2'
+        self.data['observations'].append(second)
+        self.plan['columns'].append(dict(self.plan['columns'][1], column_id='X'))
+        self.plan['mappings'].append(dict(row_id='R1', column_id='X', observation_id='O2'))
+        variants = [('unit', reported('wrong unit'), 'unit: exact value mismatch'),
+                    ('se', missing('unclear'), 'se: unclear')]
+        for field, value, reason in variants:
+            with self.subTest(field=field):
+                old = second['fields'][field]
+                second['fields'][field] = value
+                table = self.build()
+                self.assertEqual(table['values'], [[210, 12, None]])
+                self.assertIn(reason, table['cells'][2]['reason'])
+                self.assertNotIn('statistic_set_mismatch', table['cells'][2]['reason'])
+                shutil.rmtree(self.out)
+                second['fields'][field] = old
+        self.plan['columns'][2]['unit'] = None
+        table = self.build()
+        self.assertEqual(table['values'], [[210, 12, None]])
+        self.assertIn('target_unit_unknown', table['cells'][2]['reason'])
+
+    def test_different_outcomes_and_display_rows_have_independent_statistic_sets(self):
+        second = copy.deepcopy(self.data['observations'][0])
+        second['observation_id'] = 'O2'
+        second['fields']['outcome'] = reported('DON')
+        self.data['observations'].append(second)
+        self.plan['columns'][1]['outcome'] = 'DON'
+        self.plan['mappings'][1]['observation_id'] = 'O2'
+        table = self.build()
+        self.assertEqual(table['values'], [[210, 12]])
+        shutil.rmtree(self.out)
+        second['fields']['outcome'] = reported('Microbial biomass carbon')
+        self.plan['columns'][1]['outcome'] = 'Microbial biomass carbon'
+        self.plan['rows'].append(dict(self.plan['rows'][0], row_id='R2'))
+        self.plan['mappings'][1]['row_id'] = 'R2'
+        table = self.build()
+        self.assertEqual(table['values'], [[210, None], [None, 12]])
+
+    def test_one_observation_may_use_table_and_methods_evidence_from_different_sources(self):
+        methods = self.base / 'methods.txt'
+        methods.write_text('Independent experimental replicates are plots: n = 3 per treatment.')
+        self.data['sources'].append(dict(source_id='S2', path=str(methods),
+                                         sha256=hashlib.sha256(methods.read_bytes()).hexdigest(),
+                                         access='full_text', notes='Synthetic methods evidence.'))
+        self.data['studies'][0]['source_ids'].append('S2')
+        fields = self.data['observations'][0]['fields']
+        fields['analysed_n'] = dict(reported(3), count_unit='plot', scope='Control final')
+        fields['analysed_n']['evidence'] = [dict(source_id='S2', locator='Methods',
+                                                quote='Independent experimental replicates are plots: n = 3 per treatment.')]
+        self.plan['columns'].append(dict(self.plan['columns'][0], column_id='N', statistic='analysed_n', unit='n'))
+        self.plan['mappings'].append(dict(row_id='R1', column_id='N', observation_id='O1'))
+        table = self.build()
+        self.assertEqual(table['values'], [[210, 12, 3]])
+        self.assertEqual({ev['source_id'] for ev in table['cells'][2]['evidence']}, {'S1', 'S2'})
+        self.assertEqual(self.run_cli('validate', self.out).returncode, 0)
+
     def test_semantic_conflicts_stay_blank_and_keep_raw_candidate(self):
         changes = [('statistic', 'sd', 'sd: not_reported'), ('outcome', 'DON', 'outcome'),
                    ('unit', 'g kg-1', 'unit')]

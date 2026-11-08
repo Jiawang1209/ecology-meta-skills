@@ -98,8 +98,13 @@ class UsabilityCompatibilityTests(unittest.TestCase):
         return dict(skill=dict(module_pins=pins), tool=dict(pins=python), reader=dict(pins=python))
 
     def test_current_instruction_closure_matches_reviewed_semantic_text(self):
-        self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS), 16)
-        self.assertEqual(hashlib.sha256(canonical(profiles.CURRENT_INSTRUCTION_PINS)).hexdigest(),
+        runtime = profiles._current_runtime(ROOT / SKILL / 'scripts')
+        instructions = [p for p in runtime if not p['path'].endswith('.py')]
+        self.assertEqual(len(runtime), 57)
+        self.assertEqual(len(instructions), 16)
+        self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
+        self.assertEqual(len(profiles.PRE_WORKFLOW_INSTRUCTION_PINS), 16)
+        self.assertEqual(hashlib.sha256(canonical(profiles.PRE_WORKFLOW_INSTRUCTION_PINS)).hexdigest(),
                          '52584353aa6a790134b96243fca025f28b01c75918172058f61f824b47f16b02')
 
     def test_exact_131_pins_and_previous_whole_authority_are_preserved(self):

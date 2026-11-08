@@ -5,9 +5,9 @@ description: Use when extracting or independently checking ecological paper data
 
 # Ecology Meta Extraction
 
-Extract research-guided ecological data that can be checked against supplied sources. Keep author-reported values, graph estimates and historical processing separate. Unknown statistics, units, grouping and sample counts stay unknown. This skill does not calculate effect sizes or statistical synthesis.
+Extract research-guided ecological data that can be checked against supplied sources. Keep author-reported statistics, graph estimates, raw-observation descriptive summaries and historical processing distinct. Unknown statistics, units, grouping and sample counts stay unknown. This skill does not calculate effect sizes or statistical synthesis.
 
-For ordinary extraction, use the [dual-agent workflow](references/dual-agent-review.md): a source-only extractor and a fresh source-first independent reader each seal their complete scoped reading before either sees the other's answers. Compare coverage as well as values, then resolve differences against the originals. Actual human review is optional and is not a prerequisite for an AI-reviewed delivery. AI agreement does not identify unknown statistics or confer human approval. If the host cannot dispatch fresh agents, disclose the actual serial/assisted fallback.
+For ordinary extraction, follow the default sequence below and the [dual-agent workflow](references/dual-agent-review.md). Two fresh source-only readers seal scoped readings before comparison. Compare omissions and values, then resolve against originals. Human review is optional for AI delivery; AI agreement does not establish unknown roles or human approval. Disclose any serial/assisted fallback when fresh dispatch is unavailable.
 
 When already assigned an extractor or independent-reader role, perform only that source-only reading and stop; the controller dispatches the other role and reconciles. Do not recursively create another reader pair.
 
@@ -21,9 +21,9 @@ Check paper/study identity, indicator/assay, denominator, group/summary level, t
 
 For a researcher-facing handoff, the controller starts from the research question and intended table. With a supplied template, preserve its column order, metric definitions and unit rows; share only blank headers/definitions with source-only readers, not historical values or formulas. Without a template, choose a concise table for the requested variables. Do not hardcode one project's indicators or row count into other projects.
 
-The first visible result is a readable research table with explicit indicator, unit, actual group/summary level, time/depth and statistic meaning. Original author values and labelled graph estimates may appear together in this **derived presentation**; their canonical records remain separate and unchanged. Unknown identities or incompatible units/groups stay blank with readable reasons and retained raw values. A template's Mean/SD/n labels never establish those roles in a paper.
+The first visible result is a readable research table with explicit indicator, unit/denominator, actual group/summary level, time/depth, source class and statistic meaning. Author statistics, labelled graph estimates and supported raw descriptive summaries may share this **derived presentation** while their canonical records stay separate. A raw sample SD describes the retained rows; it does not establish analysed_n or independence. Unknown identities and incompatible mappings stay blank with reasons and retained original values. Template Mean/SD/n labels never establish source roles.
 
-Read [research-table handoff](references/real-paper-review.md#3-deliver-a-research-table-before-audit-views) before organizing that workbook. Usually a primary table, concise comparison/gaps and original-value/source view suffice; do not force a fixed sheet count. A standard audit export or JSON file list alone does not complete this handoff. Source-only workers still stop at their sealed reading.
+Default sequence: **confirm targets and row identity → inventory originals and freeze coverage → independent readings and seals → compare omissions before numbers/meaning → select coherent source sets and map → reopen/render the research workbook and check delivery**. Read [research-table handoff and acceptance](references/real-paper-review.md#3-deliver-a-research-table-before-audit-views) for this common controller workflow. Source-only workers stop at their sealed reading. A JSON list or audit export alone does not complete researcher delivery.
 
 ## Choose the task
 
@@ -33,7 +33,7 @@ Read only the references needed for the current task; follow their detailed cont
 | --- | --- |
 | Many papers with durable independent reading, dynamic host concurrency or restart | [Adaptive per-paper workflow](references/adaptive-batch.md) (complete bundle) |
 | Extract and independently check supplied papers; handle omissions or reading disagreements | [Dual-agent workflow](references/dual-agent-review.md) |
-| Project table/template, unit and group harmonization; local papers; historical Excel comparison | [Real-paper review](references/real-paper-review.md) |
+| Local papers, research template, coverage, source selection and delivery acceptance | [Real-paper review](references/real-paper-review.md), then [explicit V1 target correspondence](../../research_pipeline/target-table-workflow.md) when using that tool (complete bundle) |
 | Explicit legacy B1 physical-reading/candidate jobs and their resumable queues | [Batch workflow](references/batch-workflow.md) |
 | V1 text/table observations | [Data contract](references/data-contract.md), then [counts and evidence](references/counts-and-evidence.md) |
 | Clear linear vertical mean/error graph | [Figure digitization](references/figure-digitization.md) |
@@ -51,7 +51,7 @@ A single paper can use the source-bound V1/V2 route directly; a queue is not req
 
 ## Extract from the research question
 
-Capture the target outcomes, groups, timepoints and eligibility criteria. Preserve unresolved choices in protocol.decisions_pending; continue clearly scoped extraction without inventing researcher approval.
+Declare the complete agreed target dictionary and actual groups/time/depth before transcribing numbers; an old partial extraction is not the remaining-outcome inventory. Distinguish not inspected, unavailable, inspected but absent, unresolved meaning and out-of-scope. Capture eligibility criteria. Preserve unresolved choices in protocol.decisions_pending; continue clearly scoped extraction without inventing researcher approval.
 
 1. Use scripts/extraction.py init and register-source to create a V1 draft and bind actual readable sources. Verify paper identity from its contents, not author/year or directory name alone. Registration and hashes establish byte identity, not successful parsing or publication completeness.
 2. Read sources with available text/table/visual tools. Record one group × outcome × timepoint per observation. Retain original units, assay, soil compartment/depth, treatment dose, design and experimental unit. Group-level treatment/material fields describe what that group actually received; do not inherit the study-wide intervention into controls or other arms without source support. See [ecology coding](references/ecology-coding.md) for group versus study scope. Record physical PDF pages, table/figure/panel/row/column and short continuous quotes. Do not combine distant text into a fabricated quote.
@@ -63,15 +63,13 @@ Capture the target outcomes, groups, timepoints and eligibility criteria. Preser
 
 Freeze each paper's sources, protocol and reader scope before dispatch. For persistent per-paper E/R and adjudication use the adaptive workflow; explicit B1 jobs keep the batch reference contract. Use actual host subagents with fork_turns=none within normalized host/configured project limits, or honestly labelled serial execution. Count reservations, running and unknown launches plus external occupancy; no universal fixed worker count. A worker receives only its own payload/protocol/inputs and trusted scripts, never another paper's answers.
 
-batch_hostworker.py read produces physical readings; the AI writes separate source-bound unreviewed notes. The controller finalizes, replays and records the closed graph. Raw readings/notes cannot complete an extraction job requesting typed candidates. Python does not invoke agents or interpret science. Candidate input, field-role evidence and independent field/mapping decisions follow the batch reference; do not substitute free-form JSON or notes for accepted typed artifacts.
-
-After producers stop, collect and validate the complete run. Advanced evaluation, archived-runtime compatibility, scoped prediction freezes and blank annotation kits are documented in the batch reference; do not load those modes for an ordinary paper extraction. These tools require the repository or complete trusted bundle. Saved historical code remains inert, and runtime/source/options changes cannot silently rebind old runs.
+For explicit B1 physical-reading/candidate jobs, use the batch reference's typed chain, collection and replay; free-form notes cannot complete a typed job. Python helpers do not invoke agents or interpret science. Advanced evaluation/archived-runtime modes are not ordinary extraction prerequisites. Saved historical code remains inert; changed inputs/runtime never silently rebind old runs.
 
 ### Attachments
 
 Use actual contents and captions to establish association; filenames and HTTP200 responses alone are insufficient. Preserve unavailable materials and observed failures. Inventory/read attachment scope before creating candidates. Images and unsupported Word structures remain explicit gaps, even when direct body tables are readable.
 
-CSV/TSV/XLSX typed candidates require the explicit version 1.1 contents/reading/candidate chain and real cell locators described in the supplement reference. Formula/cache/text/date cells are not author numerical statistics. Do not aggregate rows, infer units or promote row counts into analysed_n. Keep candidate ledgers separate from original observations.
+CSV/TSV/XLSX typed candidates require the explicit version 1.1 contents/reading/candidate chain and real cell locators described in the supplement reference. Formula/cache/text/date cells are not author numerical statistics. Do not aggregate rows **inside the typed-candidate route**, infer units or promote row counts into analysed_n. A separate, explicit [raw descriptive-summary route](../../research_pipeline/source-yield-workflow.md) may retain row membership, formulas, units and independence limitations; derived values do not become reported statistics. Keep candidate ledgers separate from original observations.
 
 ### Figures
 
@@ -95,11 +93,11 @@ python3 <skill-dir>/scripts/review_summary.py extraction.json --out new-review
 
 Use --help for arguments. DOCX evidence uses a physical paragraph/cell ref from the data contract; never invent Word page numbers or flatten table cells. Preserve partial scope. Audit --strict exits 1 for unresolved quotations/pages/locations; default 0 only means the report was generated. Inspect mismatched locations, unscoped matches, needs_visual_review, not_found and source_unreadable. A PDF glyph may require visual review; do not rewrite evidence merely to satisfy the matcher.
 
-For new deliveries, resolve delivery_check findings and inspect its coverage.csv with the canonical export/review: all declared target rows must remain present, and standard error_type must carry known or explicitly unknown identity. This opt-in check does not change legacy validation or interpret science.
+For new deliveries, resolve delivery_check findings and inspect coverage.csv with the canonical export/review: keep every declared target and a known or explicitly unknown error_type. This checks structure/declared coverage, not scientific completeness. Also apply the [source-set and delivery checklist](references/real-paper-review.md#source-sets-and-delivery-acceptance); automated V1 correspondence rejects mixed observation IDs within one displayed group/outcome, but no validator proves the true sampling cohort or cross-class compatibility.
 
-Before handoff or source-first sealing, check scientific support separately from literal matching: each attached quote must support its field at the claimed group/outcome/timepoint/statistic scope. A correct quote elsewhere does not excuse an unrelated extra quote. Put definitions/row labels on outcome, methods on assay/processing fields and units on unit; preserve related information without attaching generic methods/citation fragments as identity evidence. Reopen the source around group exceptions and outcome abbreviations; record the source-only semantic check and unresolved items as described in [counts and evidence](references/counts-and-evidence.md).
+Before sealing, use the [source-only semantic check](references/counts-and-evidence.md): every quote must support its field at the claimed group/outcome/time/statistic scope. Literal matching elsewhere is insufficient; source-only checks and unresolved issues stay beside the draft. Put labels on outcome, methods on assay fields and units on unit, not unrelated citation fragments on identity.
 
-Present the primary research workbook first, explain where to find actual values and remaining gaps, and keep review.md/review.csv/summary.json as supporting records. Explicit --figure inputs add separate validated estimates without automatic scientific linkage. Keep detailed source/observation/evidence ledgers available. Report correct indicator/unit/group mapping and actual numeric completeness, not file counts or coverage rows as successful extraction. A historical reference must match study, group/summary level, outcome, timepoint, unit, error type and n scope before numerical comparison; do not force a match by order or similar values.
+Present the primary workbook, usable value counts by source class and readable gaps first. Keep source/observation/evidence ledgers and immutable alternatives available. Explicit --figure inputs remain separate estimates without automatic scientific linkage. Historical comparisons must match study, actual group level, outcome, time, unit, error and n scope; similar values or row order do not establish a match.
 
 V1/V2 validation and AI source checks do not confer human approval, scientific correctness or analysis readiness. An agent may declare source_checked with its identity; human_reviewed requires actual human review. Accepted fields, accepted mappings and source-backed corrections use the existing review-decision/dataset workflow with complete lineage and current-input-bound human records. New views never create acceptance.
 

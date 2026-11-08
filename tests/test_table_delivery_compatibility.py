@@ -74,7 +74,7 @@ class TableDeliveryInstructionCompatibilityTests(unittest.TestCase):
         self.assertEqual(len(runtime), 57)
         self.assertEqual(len(instructions), 16)
         self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
-        self.assertEqual(hashlib.sha256(previous.canonical(instructions)).hexdigest(),
+        self.assertEqual(hashlib.sha256(previous.canonical(profiles.PRE_WORKFLOW_INSTRUCTION_PINS)).hexdigest(),
                          '52584353aa6a790134b96243fca025f28b01c75918172058f61f824b47f16b02')
         self.assertTrue(hasattr(profiles, 'PRE_TABLE_DELIVERY_INSTRUCTION_PINS'), 'pre-table-delivery instruction boundary is missing')
         self.assertEqual(profiles.PRE_TABLE_DELIVERY_INSTRUCTION_PINS, self.authority['CURRENT_INSTRUCTION_PINS'])
@@ -106,7 +106,7 @@ class TableDeliveryInstructionCompatibilityTests(unittest.TestCase):
         old = definitions(self.sources[REGISTRY])
         new = definitions((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes())
         self.assertEqual(new[:len(old)], old)
-        self.assertEqual(len(new), len(old) + 2)
+        self.assertEqual(len(new), len(old) + 3)
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'TABLE_DELIVERY_PRE_RUNTIMES'), 'pre-table-delivery runtime profile is missing')

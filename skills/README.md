@@ -1,6 +1,6 @@
 # Ecology meta-analysis skills
 
-Choose the entrypoint for the material/task already available.
+Start supplied-paper extraction at [ecology-meta-extraction](ecology-meta-extraction/SKILL.md); start searches at [ecology-literature-search](ecology-literature-search/SKILL.md). The extraction entry routes to source-first dual reading, target coverage, coherent source selection and research-table acceptance. The links below are task-specific references, not additional skills.
 
 | Task | Entrypoint |
 |---|---|
