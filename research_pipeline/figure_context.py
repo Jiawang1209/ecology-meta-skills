@@ -13,6 +13,7 @@ import io as text_io
 import json
 from pathlib import Path
 import shutil
+import warnings
 
 from . import figure_sources as sources
 from . import review_support as io
@@ -75,6 +76,12 @@ def _list(value, label):
     return value
 
 
+def _crop(crop):
+    io.require(isinstance(crop,list) and len(crop)==4 and all(type(v) in (int,float) and
+               0 <= v <= 1 for v in crop) and crop[0] < crop[2] and crop[1] < crop[3],
+               'Crop must be finite normalized [x0,y0,x1,y1]')
+
+
 def _ids(value, allowed, label, ints=False):
     _list(value,label)
     io.require(all((type(v) is int if ints else isinstance(v,str)) and v in allowed for v in value), 'Unknown '+label)
@@ -99,13 +106,46 @@ def _sources(base):
     return packages
 
 
-def _reading(data, packages):
+
+def _decode_visual_asset(base, package, asset):
+    """Verify and load one bounded static image; candidate headers are insufficient."""
+    try:
+        from PIL import Image, ImageFile
+    except ImportError as error:
+        raise ValueError('Pillow is required only for image-region semantic evidence') from error
+    relative=package['path'].rsplit('/',1)[0]+'/'+asset['path']
+    path=io.inventory._file(base,relative)
+    io.require(path.stat().st_size <= sources.MAX_FILE_BYTES, 'Visual evidence image exceeds decode byte budget')
+    expected_format={'png':'PNG','jpeg':'JPEG'}[asset['encoding']]
+    expected_size=(asset['width'],asset['height'])
+    try:
+        io.require(ImageFile.LOAD_TRUNCATED_IMAGES is False, 'Pillow truncated-image decoding must be disabled')
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', Image.DecompressionBombWarning)
+            with Image.open(path) as image:
+                io.require(image.format==expected_format and image.size==expected_size,
+                           'Decoded image format or dimensions differ from pinned source metadata')
+                io.require(image.width>0 and image.height>0 and image.width*image.height <= sources.MAX_PIXELS,
+                           'Visual evidence image exceeds decode pixel budget')
+                io.require(getattr(image,'n_frames',1)==1, 'Visual evidence needs a static image')
+                image.verify()
+            # JPEG verification does not decode pixels; a separate full load is required.
+            with Image.open(path) as image:
+                io.require(image.format==expected_format and image.size==expected_size,
+                           'Image changed between verification and decoding')
+                image.load()
+    except (OSError,ValueError,SyntaxError,ImportError,Image.DecompressionBombError,Image.DecompressionBombWarning) as error:
+        raise ValueError('Visual evidence image is not fully decodable within bounds: '+str(error)) from error
+
+def _reading(data, packages, base):
     _exact(data, ('schema_version','role','actor','source_only','human_reviewed','analysis_ready','scope','panels'), 'reading')
     io.require(data['schema_version']==READING and data['role'] in ('visual','text'), 'Invalid reading schema or role')
     io.text(data['actor'],'actor')
     io.require(data['source_only'] is True, 'source_only must be true')
     io.require(data['human_reviewed'] is False and data['analysis_ready'] is False, 'Semantic declarations cannot promote approval')
     manifests = {p['source_id']:p['manifest'] for p in packages}
+    package_map={p['source_id']:p for p in packages}
+    decoded=set()
     scopes = {}
     for scope in _list(data['scope'],'scope'):
         _exact(scope,('source_id','pages','blocks','assets'),'scope')
@@ -145,9 +185,7 @@ def _reading(data, packages):
                     io.require(assets[ref['asset_id']].get('page') == ref['page'], 'Asset/page mismatch')
             crop=ref['crop']
             if crop is not None:
-                io.require(isinstance(crop,list) and len(crop)==4 and all(type(v) in (int,float) and
-                           0 <= v <= 1 for v in crop) and crop[0] < crop[2] and crop[1] < crop[3],
-                           'Crop must be finite normalized [x0,y0,x1,y1]')
+                _crop(crop)
         _exact(panel['fields'],FIELDS,'semantic fields')
         for name, field in panel['fields'].items():
             _exact(field,('status','value','evidence'),'semantic field')
@@ -161,10 +199,32 @@ def _reading(data, packages):
             else:
                 io.text(field['value'],name)
             evidence=_list(field['evidence'],'evidence')
-            io.require(field['status']!='reported' or evidence, 'Reported semantics require exact quote evidence')
+            io.require(field['status']!='reported' or evidence, 'Reported semantics require exact text or scoped image evidence')
             for e in evidence:
-                _exact(e,('source_id','block_id','start','end','quote'),'evidence')
+                io.require(isinstance(e,dict), 'Evidence must be an object')
+                image='asset_id' in e
+                _exact(e,('source_id','asset_id','crop','note') if image else
+                       ('source_id','block_id','start','end','quote'),'evidence')
                 es=io.text(e['source_id'],'evidence.source_id');io.require(es in scopes,'Unknown evidence source')
+                if image:
+                    asset_id=io.text(e['asset_id'],'evidence.asset_id')
+                    assets={a['id']:a for a in manifests[es]['assets']}
+                    io.require(asset_id in assets, 'Unknown visual evidence asset')
+                    asset=assets[asset_id]
+                    io.require(asset_id in scopes[es]['assets'] or
+                               (asset['kind']=='page_render' and asset.get('page') in scopes[es]['pages']),
+                               'Visual evidence asset was not declared read')
+                    io.require(asset['encoding'] in ('png','jpeg') and
+                               type(asset['width']) is int and type(asset['height']) is int and
+                               asset['width']>0 and asset['height']>0,
+                               'Visual evidence requires supported PNG/JPEG image with known pixel dimensions; opaque media need a separate render')
+                    _crop(e['crop'])
+                    io.text(e['note'],'visual observation note')
+                    cache_key=(es,asset_id)
+                    if cache_key not in decoded:
+                        _decode_visual_asset(base,package_map[es],asset)
+                        decoded.add(cache_key)
+                    continue
                 blocks={b['id']:b for b in manifests[es]['blocks']}
                 io.text(e['block_id'],'evidence.block_id')
                 io.require(e['block_id'] in blocks, 'Unknown block ID')
@@ -180,7 +240,7 @@ def _reading(data, packages):
 
 def _seal_payload(base, check=True):
     packages=_sources(base)
-    reading=_reading(io.load(base/'reading.original.json'),packages)
+    reading=_reading(io.load(base/'reading.original.json'),packages,base)
     if check:
         io.require(io.canonical(io.load(base/'reading.json'))==io.canonical(reading), 'Reading projection does not replay original')
     payload=dict(role=reading['role'],actor=reading['actor'],source_only=True,
@@ -191,6 +251,8 @@ def _seal_payload(base, check=True):
 
 def _receipt(base, kind, payload):
     expected={'reading.original.json','reading.json'} if kind==SEAL else {'records.json','comparison.csv','report.md'}
+    if kind==COMPARISON and 'matching' in payload:
+        expected.add('matching.json')
     children=[p['path'].rsplit('/',1)[0] for p in payload['sources']] if kind==SEAL else ['visual','text']
     for child in children:
         expected.add(child+'/manifest.json')
@@ -221,10 +283,19 @@ def seal(reading_path, source_packages, out):
     return Path(out).absolute()/'manifest.json'
 
 
-def _key(panel):return tuple(panel[k] for k in ('source_id','figure','panel'))
+def _key(panel,panel_casefold=False):
+    label=panel['panel']
+    if panel_casefold and len(label)==1 and label in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz':
+        label=label.lower()
+    return panel['source_id'],panel['figure'],label
 
 
 def _comparison(base):
+    matching=None
+    if (base/'matching.json').exists():
+        matching=io.load(base/'matching.json')
+        _exact(matching,('panel_casefold',),'matching configuration')
+        io.require(matching['panel_casefold'] is True, 'Only explicit panel_casefold=true configuration is valid')
     v=validate(base/'visual/manifest.json');t=validate(base/'text/manifest.json')
     io.require(v['schema_version']==t['schema_version']==SEAL and v['role']=='visual' and t['role']=='text',
                'Comparison requires visual and text seals in role order')
@@ -232,13 +303,24 @@ def _comparison(base):
     identity=lambda seal:{s['source_id']:s['manifest_sha256'] for s in seal['sources']}
     io.require(identity(v)==identity(t),'Comparison sources differ; cannot compare incomparable source bindings')
     drafts={role:io.load(base/role/'reading.json') for role in ('visual','text')}
-    panels={role:{_key(p):p for p in d['panels']} for role,d in drafts.items()}
+    panels={}
+    for role,draft in drafts.items():
+        mapped={}
+        for panel in draft['panels']:
+            key=_key(panel,panel_casefold=matching is not None)
+            io.require(key not in mapped, 'Panel casefold collision within '+role+' reading')
+            mapped[key]=panel
+        panels[role]=mapped
     records=[]
     for key in sorted(set(panels['visual'])|set(panels['text'])):
         left=panels['visual'].get(key);right=panels['text'].get(key)
         common=dict(zip(('source_id','figure','panel'),key))
         coverage='shared' if left and right else ('visual_only' if left else 'text_only')
         records.append(dict(**common,field='__coverage__',status=coverage,visual=bool(left),text=bool(right)))
+        if matching and left and right and left['panel']!=right['panel']:
+            records.append(dict(**common,field='__identity__',status='panel_casefold_match',
+                                visual={k:left[k] for k in ('figure','panel')},
+                                text={k:right[k] for k in ('figure','panel')}))
         for name in FIELDS:
             a=left['fields'][name] if left else None;b=right['fields'][name] if right else None
             if not a or not b:status='incomparable'
@@ -252,7 +334,9 @@ def _comparison(base):
                  read_scope={role:d['scope'] for role,d in drafts.items()},
                  summary=dict(panels=len({tuple(r[k] for k in ('source_id','figure','panel')) for r in records}),
                               coverage=dict(Counter(r['status'] for r in records if r['field']=='__coverage__')),
-                              field_statuses=dict(Counter(r['status'] for r in records if r['field']!='__coverage__'))))
+                              field_statuses=dict(Counter(r['status'] for r in records if r['field'] in FIELDS))))
+    if matching is not None:
+        payload['matching']=matching
     return records,payload
 
 
@@ -277,7 +361,11 @@ def _field_display(field):
         return 'discovered' if field else 'not discovered in declared scope'
     if field is None:
         return 'incomparable (panel not discovered)'
-    anchors=', '.join(e['source_id']+'/'+e['block_id']+f" [{e['start']}:{e['end']}]" for e in field['evidence'])
+    if set(field)=={'figure','panel'}:
+        return io.canonical(field)
+    anchors=', '.join(e['source_id']+'/'+e['asset_id']+' image region '+io.canonical(e['crop'])
+                      if 'asset_id' in e else e['source_id']+'/'+e['block_id']+f" [{e['start']}:{e['end']}]"
+                      for e in field['evidence'])
     return field['status']+': '+io.canonical(field['value'])+(' | evidence '+anchors if anchors else '')
 
 def _report(base,records,payload):
@@ -289,6 +377,8 @@ def _report(base,records,payload):
         lines.append(f"- {role} actor: {_md_escape(receipt['actor'])}; scope: `{_md_escape(io.canonical(payload['read_scope'][role]))}`")
         for source in receipt['sources']:
             lines.append(f"  - [{source['source_id']} retained source]({role}/{source['source_path']}) · [complete package]({role}/{source['path']})")
+    if 'matching' in payload:
+        lines+=['','[Explicit matching configuration](matching.json): only single ASCII panel letters are compared without case; source and figure identities remain literal.']
     lines+=['','## Coverage and semantics','', '|Source / figure / panel|Field|Status|Visual declaration|Text declaration|', '|---|---|---|---|---|']
     for r in records:
         lines.append('|'+ '|'.join(_md_escape(x) for x in (r['source_id']+' / '+r['figure']+' / '+r['panel'],r['field'],r['status'],_field_display(r['visual']),_field_display(r['text'])))+'|')
@@ -320,18 +410,27 @@ def _report(base,records,payload):
                     token=io.canonical(e)
                     if token in seen:continue
                     seen.add(token);s=lookup[e['source_id']]
-                    manifest=io.load(base/role/s['path']);block=next(b for b in manifest['blocks'] if b['id']==e['block_id'])
+                    manifest=io.load(base/role/s['path'])
+                    if 'asset_id' in e:
+                        asset=next(a for a in manifest['assets'] if a['id']==e['asset_id'])
+                        image_path=s['path'].rsplit('/',1)[0]+'/'+asset['path']
+                        lines.append(f"- {role}: unreviewed visual observation in [source image {_md_escape(e['asset_id'])}]({role}/{image_path}), source `{_md_escape(e['source_id'])}`, page `{asset.get('page')}`, pixels `{asset['width']}×{asset['height']}`, normalized crop `{io.canonical(e['crop'])}`: {_md_escape(e['note'])}. This image-region declaration is not a verified text quote or semantic truth.")
+                        continue
+                    block=next(b for b in manifest['blocks'] if b['id']==e['block_id'])
                     lines.append(f"- {role}: [{_md_escape(e['source_id'])}]({role}/{s['path']}), block `{_md_escape(e['block_id'])}`, Unicode [{e['start']}:{e['end']}], physical locator `{_md_escape(io.canonical(block.get('location',{})))}`, page `{block.get('page')}`: {_md_escape(e['quote'])}")
     return '\n'.join(lines)+'\n'
 
 
-def compare(visual_seal,text_seal,out):
+def compare(visual_seal,text_seal,out,panel_casefold=False):
     """Compare only after both complete seals exist; preserve both source closures."""
+    io.require(type(panel_casefold) is bool, 'panel_casefold must be a boolean')
     paths=[_path(p) for p in (visual_seal,text_seal)]
     for path in paths:validate(path)
     _guard(out,paths)
     with io.publish(out) as stage:
         for role,path in zip(('visual','text'),paths):shutil.copytree(path.parent,stage/role)
+        if panel_casefold:
+            io.write_json(stage/'matching.json',{'panel_casefold':True})
         records,payload=_comparison(stage)
         io.write_json(stage/'records.json',records)
         (stage/'comparison.csv').write_bytes(_csv(records).encode('utf-8'))
@@ -371,12 +470,12 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     sub=parser.add_subparsers(dest='command',required=True)
     s=sub.add_parser('seal');s.add_argument('reading');s.add_argument('--source',action='append',required=True);s.add_argument('--out',required=True)
-    c=sub.add_parser('compare');c.add_argument('visual');c.add_argument('text');c.add_argument('--out',required=True)
+    c=sub.add_parser('compare');c.add_argument('visual');c.add_argument('text');c.add_argument('--out',required=True);c.add_argument('--panel-casefold',action='store_true')
     v=sub.add_parser('validate');v.add_argument('manifest');v.add_argument('--expected-id')
     args=parser.parse_args(argv)
     try:
         if args.command=='seal':result=seal(args.reading,args.source,args.out)
-        elif args.command=='compare':result=compare(args.visual,args.text,args.out)
+        elif args.command=='compare':result=compare(args.visual,args.text,args.out,panel_casefold=args.panel_casefold)
         else:result=validate(args.manifest,args.expected_id)
         print(io.canonical(result) if isinstance(result,dict) else str(result))
         return 0

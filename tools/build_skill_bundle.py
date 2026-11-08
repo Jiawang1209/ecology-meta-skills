@@ -257,7 +257,9 @@ installed Poppler tools; it preserves full page renders as well as
 embedded media. DOCX package media are preserved with physical body locations.
 Embedded objects are not necessarily complete published figures. Semantic
 visual/text readings are supplied by the host Agent and sealed separately;
-comparison and moved validation do not invoke models or saved backends. Keep
+comparison and moved validation do not invoke models or saved backends. Image
+semantic evidence requires optional Pillow for bounded actual decoding; source
+preparation and text-only context operations do not. Keep
 unknown roles and one-sided panels explicit. OCR and image extraction from
 XLSX/PPTX are outside this route; old DOC conversion remains a declared derived
 input through the existing legacy workflow. No automatic author-statistic or
