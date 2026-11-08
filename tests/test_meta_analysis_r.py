@@ -146,6 +146,21 @@ class RAnalysisTests(unittest.TestCase):
             self.assertEqual(row['comparison_ids'], ['001', '002'])
             self.assertEqual(row['study_ids'], ['001', '002'])
 
+    def test_declared_analysis_assumptions_follow_results(self):
+        self.data['comparisons'][0]['assumptions'] = ['Same source soil-mass basis within this contrast']
+        self.data['comparisons'][0]['risks'] = ['SOC dry/fresh basis remains unknown']
+        for comparison in self.data['comparisons']:
+            comparison['source_class'] = 'synthetic'
+        self.run_r()
+        result = json.loads((self.base / 'models/results.json').read_text())
+        context = next(row for row in result['analyst_context'] if row['comparison_id'] == 'c1')
+        self.assertEqual(context['assumptions'], ['Same source soil-mass basis within this contrast'])
+        self.assertIn('SOC dry/fresh basis remains unknown', (self.base / 'models/report.md').read_text())
+        self.assertTrue(result['synthetic_demonstration'])
+        if shutil.which('pdftotext'):
+            text = subprocess.check_output(['pdftotext', str(self.base / 'models/forest.pdf'), '-'], text=True)
+            self.assertIn('SYNTHETIC DEMONSTRATION', text)
+
     def test_corruption_rejected_without_creating_model_output(self):
         prepared = self.prepare()
         with (prepared / 'effects.csv').open('a') as f:

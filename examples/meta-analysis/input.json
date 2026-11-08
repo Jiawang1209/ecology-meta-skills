@@ -188,7 +188,7 @@
       "time": "early",
       "depth": "Synthetic same-depth cohort",
       "source_class": "synthetic",
-      "selection_reason": "Last reported sampling time and lowest nonzero dose; fixed independently of results."
+      "selection_reason": "Earlier eligible time for the declared sensitivity scenario; not the primary latest-time selection."
     },
     {
       "id": "B_last",

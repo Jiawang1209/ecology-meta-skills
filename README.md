@@ -1,16 +1,18 @@
 # ecology-meta-skills
 
+本轮完成：**从原文取数到效应量、模型和图表的首条完整流程。** 新的 `ecology-meta-analysis` 支持独立组 ROM（lnRR）/MD、明确的 SE→SD、REML＋Knapp–Hartung、共同效应与替代时点/剂量敏感性、逐研究剔除和代码生成图表。真实SOC试跑来自两项已有试验：10组原Mean/SE/n、5个候选比较，主情景2研究，三表Excel优先交付；宽区间与质量基准/区组协方差假设明确保留。165项选定本地检查、独立代码/科学成品复核及整包移位实际R重跑通过；远程CI与原生Excel应用未运行。[验证与本机成品位置](docs/validation/2026-11-09-end-to-end-meta.md)。
+
 本轮完成：**原文报告与分析采用分开，不把作者回复作为前提。** P02七项土壤指标×两处理在v002主表同页另列14个条件采用N=3，保留来源生物n未知及依据、假设、风险和用途。默认敏感性；N+P资格、浓度可比性及地块内依赖满足统一协议时才可条件主分析。原20Mean/20SD不变，新作者n/统计新增0，酶n不提升。三情景行为、96项选定正常/-S、独立成品108项和整包移动验证完成；2项原有ZIP断言失败仍如实保留。见[验证与本机交付路径](docs/validation/2026-11-09-conditional-adoption.md)及[规则](research_pipeline/source-yield-workflow.md#conditional-analyst-adoption)。
 
 面向生态学 meta 分析的 **Agent Skills 集合**：把研究问题转化为可执行的文献检索、论文取数与独立复核流程，保留每个数值的来源、统计含义和未解决问题。
 
 主要场景是：**你已有一批论文和附件，希望 Agent 按研究目标提取数据，并安排另一名 Agent 从原件独立复核。** 也可以先使用检索 skill 整理书目，再补齐全文和附件，进入同一取数流程。
 
-**主要交付是一张能直接检查的研究数据主表。** 有人工样表时沿用列顺序、指标和单位行；研究者确认的定义澄清另留版本。根据原文整理实际分组、Mean/SD/SE/n及背景信息，标明作者值、图形估计或原始行描述汇总，附简明缺项、差异和来源。原始行的描述性SD不自动成为已确认独立分析样本的SD，来源n未知不补；有依据的分析采用n在明确标记的同页区域另列。按篇双读、图形估读、调度与版本记录服务于这张表，内部日志不作为阅读起点。结果属于 AI 复核稿；效应量和统计综合由后续研究分析完成。
+**主要交付是一张能直接检查的研究数据主表。** 有人工样表时沿用列顺序、指标和单位行；研究者确认的定义澄清另留版本。根据原文整理实际分组、Mean/SD/SE/n及背景信息，标明作者值、图形估计或原始行描述汇总，附简明缺项、差异和来源。原始行的描述性SD不自动成为已确认独立分析样本的SD，来源n未知不补；有依据的分析采用n在明确标记的同页区域另列。按篇双读、图形估读、调度与版本记录服务于这张表，内部日志不作为阅读起点。结果属于 AI 复核稿；有明确分析方案时继续调用分析 skill，派生计算与作者值分开。
 
-[两个 skill 的分工](#两个-skill-的分工) · [整体工作流](#整体工作流) · [双-agent-取数与复核](#双-agent-取数与复核) · [图像与文本双路核对](#图像与文本双路核对) · [skill-起到什么作用](#skill-起到什么作用) · [新论文批次启动模板](#新论文批次启动模板) · [大批次与中断恢复](#大批次与中断恢复) · [当前验证与边界](#当前验证与边界)
+[三个 skill 的分工](#三个-skill-的分工) · [整体工作流](#整体工作流) · [双-agent-取数与复核](#双-agent-取数与复核) · [图像与文本双路核对](#图像与文本双路核对) · [skill-起到什么作用](#skill-起到什么作用) · [新论文批次启动模板](#新论文批次启动模板) · [大批次与中断恢复](#大批次与中断恢复) · [当前验证与边界](#当前验证与边界)
 
-## 两个 skill 的分工
+## 三个 skill 的分工
 
 上一轮完成：[P02原始行描述汇总恢复](docs/validation/2026-11-08-p02-raw-recovery.md)。同一批186目标原格现已生成**20个描述均值＋20个原始行样本SD**，原86列/两实际组主表已交付；作者报告统计新增0，分析n和SE仍未知。两份独立读稿、独立计算、当前producer及保存Excel逐项核对一致，150项相关测试与独立规格/质量/成品验收通过。
 
@@ -24,22 +26,41 @@
 
 用户已确认NO₃⁻-N/NH₄⁺-N按原文N质量保留，β-NAG按名称/底物对应且单列EC差异；v002只改9格目标表头/单位元数据并保留原模板/原作者声明。Chen24组酶中心/括号仍无适用统计身份、单位为每g SOC，酶Mean0新增；LAP季节来源冲突、PHOS类型、原始行独立性和干/鲜基准仍明确待定。154项选定检查、独立来源/成品复核通过，最终本地整合与goal关闭见[当前GOAL](GOAL.md)及本机回执。
 
-仓库目前包含两个**并列、各自有入口的 skill**。`ecology-meta-extraction` 是负责取数的核心 skill；它与检索 skill 按任务衔接。仓库名 `ecology-meta-skills` 表示整个集合。
+仓库目前包含三个**并列、各自有入口的 skill**。`ecology-meta-extraction` 是负责取数的核心 skill；它与检索 skill 按任务衔接。仓库名 `ecology-meta-skills` 表示整个集合。
 
 | Skill | 什么时候使用 | 负责什么 | 主要交付 |
 |---|---|---|---|
 | [ecology-literature-search](skills/ecology-literature-search/SKILL.md) | 准备检索方案、获取或导入书目、登记筛选决定 | 保存研究与检索协议；Europe PMC 有界检索；CSV/RIS 导入；重复提示、显式筛选记录和提取交接 | 检索与书目记录、原始导出/响应、筛选及待补材料记录 |
 | [ecology-meta-extraction](skills/ecology-meta-extraction/SKILL.md) | 已有正文、附件或图表，需要提取与核对数据 | 按目标读取正文/表格/附件；清晰线性图取数；字段证据、独立双读、分歧判读与多篇调度 | 研究主表、简明对照/缺项、原始值和来源；后台保留作者/图形记录与版本 |
+| [ecology-meta-analysis](skills/ecology-meta-analysis/SKILL.md) | 已有带来源的提取数据，需要计算和分析 | 独立组ROM/MD、SE→SD、效应量与方差、R模型/敏感性和图表 | 研究主表、效应量/分析结果、森林图与敏感性图、输入和实际执行代码 |
 
 检索 skill 记录显式提供的筛选决定，研究纳入资格仍按研究协议判断。已有本地论文可以直接使用取数 skill，无须补造 DOI、检索记录或下载历史。[完整入口导航](skills/README.md)
 
 ## Scholar Harness 能力整合方向（规划）
 
-此前[研究对应阶段](docs/validation/2026-11-08-research-alignment.md)已完成检索召回核对、报告/研究身份和目标表工具及验收；之后本轮继续补真实数据覆盖，最新数量以顶部记录为准。新工具用法见下节，统计综合仍属于后续规划。
+此前[研究对应阶段](docs/validation/2026-11-08-research-alignment.md)已完成检索召回核对、报告/研究身份和目标表工具及验收；之后本轮继续补真实数据覆盖，最新数量以顶部记录为准。此前统计综合属于规划；本轮的有限独立组分析支持见顶部及下方分析入口。
 
 项目后续目标覆盖**研究问题 → 文献检索与筛选 → 论文/附件取数 → 独立复核与研究主表 → 效应量与统计综合 → 结果报告**。[Scholar Harness 官网](https://scholarharness.com/)介绍的从 PDF 与目标表头到复核、分析和作图的流程，作为产品方向参考；本地包中的相关方法按生态学任务适配，保持 skill 集合形态。
 
-**当前可用的仍是上面的检索和取数两个入口。** 效应量、统计综合与完整分析报告尚未实现；未来按任务增加分析入口和按需参考，不把规划写成现有能力。高阶 Meta 与文献计量作为可选研究模式。具体借鉴项、已有能力、缺口、实施顺序及本地来源见[能力整合提案](docs/superpowers/specs/2026-11-08-scholar-research-integration-design.md)。
+**当前增加独立分析入口，形成检索、取数和分析三个阶段。** 已实现的分析范围限于同情景每研究一个独立组ROM/MD比较；配对/聚类/共享对照联合方差、通用多层分析、Hedges g和自动偏倚评价尚未实现。高阶 Meta 与文献计量作为可选研究模式。具体借鉴项、已有能力、缺口、实施顺序及本地来源见[能力整合提案](docs/superpowers/specs/2026-11-08-scholar-research-integration-design.md)。
+
+## 从研究主表继续到分析
+
+先明确一个指标、比较和兼容池；每情景每研究选一个比较。保留其他组/时点，事先定义替代情景，不按效应方向挑选。分析输入由Agent根据主表与来源准备，用户无须手写JSON。
+
+```text
+使用本项目的检索、取数和分析 skill。
+研究问题：……；正文和附件目录：……；目标表/指标：……
+先独立取数与复核，交付有指标、单位、实际分组和来源的研究主表。
+再判断哪些比较用于主分析、敏感性或暂不采用；记录理由和分析假设。
+对支持的独立组数据计算效应量和方差，实际运行模型与敏感性分析，
+交付森林图、敏感性图、简明结果和完整可复现代码。
+材料不支持时保留缺项，不拼凑n、误差或独立研究。
+```
+
+技术复现使用[分析输入指南](skills/ecology-meta-analysis/references/analysis-input.md)。Python准备工具为标准库；模型需要R、metafor和jsonlite，依赖放在项目库中，使用`Rscript --vanilla`及明确的库路径。完整便携包携带三个skill和合成例，不携带R环境或真实论文。
+
+首个SOC试跑使用Ullah2019与Liu2013，仅验证已有材料的完整链路：两研究生态系统、土层、施氮时长/剂量不同，SOC干鲜基准未明，区组协方差未报。主要计算显式采用独立组方差近似；另列剔除区组试验后的一研究描述结果。两研究可以运行模型，不能据此宣称充分系统检索或稳定总体结论。
 
 ## 检索、研究身份与目标表对应
 
@@ -76,13 +97,14 @@ flowchart TB
     F --> L
     L --> E["ecology-meta-extraction<br/>读取正文、表格<br/>图形与附件"]
     E --> O["研究数据主表<br/>指标、单位与实际分组<br/>附简明缺项、差异和原值来源"]
-    O --> A["后续研究分析<br/>效应量计算与统计综合"]
+    O --> I["ecology-meta-analysis<br/>分析输入、用途与设计检查"]
+    I --> A["ROM/MD与抽样方差<br/>REML、敏感性和代码图表"]
     classDef default fill:#f8fafc,stroke:#94a3b8,color:#0f172a;
     classDef skill fill:#eef2ff,stroke:#6366f1,color:#1e1b4b;
-    class S,E skill;
+    class S,E,I skill;
 ```
 
-两个 skill 可以衔接，也可以单独使用。书目记录不代表已获得全文；付费正文、缺失附件和无法读取的结构会保留为待补或未读范围，不据此推断论文应被排除。
+三个 skill 可以按阶段衔接，也可以单独使用。书目记录不代表已获得全文；付费正文、缺失附件和无法读取的结构会保留为待补或未读范围，不据此推断论文应被排除。
 
 已有本地正文与附件时，完整流程如下。人工审查可以随后进行，无需先完成手工录数才能启动。
 
@@ -350,7 +372,7 @@ python3 -B -m research_pipeline.excel_export validate /absolute/new-excel-delive
 
 ## 完整便携包说明
 
-完整仓库包含两个 skill 和配套工具；可以构建保持相对布局的便携包：
+完整仓库包含三个 skill 和配套工具；可以构建保持相对布局的便携包：
 
 ```bash
 python3 -B tools/build_skill_bundle.py --out /absolute/new-portable-bundle
@@ -519,7 +541,7 @@ V3 工程终验（2026-11-05）记录了 **552 项测试通过**；这是该版�
 
 ## 使用 skill
 
-按任务选择[两个 skill 入口](skills/README.md)：已有论文和附件使用[ecology-meta-extraction](skills/ecology-meta-extraction/SKILL.md)；研究/检索协议、Europe PMC 或 CSV/RIS 书目登记使用[ecology-literature-search](skills/ecology-literature-search/SKILL.md)。新检索入口已完成本批工程验收。
+按任务选择[三个 skill 入口](skills/README.md)：已有论文和附件使用[ecology-meta-extraction](skills/ecology-meta-extraction/SKILL.md)；研究/检索协议、Europe PMC 或 CSV/RIS 书目登记使用[ecology-literature-search](skills/ecology-literature-search/SKILL.md)。新检索入口已完成本批工程验收。
 
 RIS 导入保留原文件、重复字段和字节/行位置，输出来源绑定的登记包；未知检索时间及命中数保持未知。它不下载全文，也不自动认定去重、研究资格或实验独立性。付费或缺失全文保留待补材料；本地已有论文无需先补检索历史。操作与合成示例见[RIS 指南](skills/ecology-literature-search/references/ris-import.md)，本批证据与限制见[S1b 验证记录](docs/validation/2026-11-06-ris-search-skill.md)。
 可以直接让 agent 阅读仓库内的入口及其引用文件。具体自动发现目录以所用客户端为准。

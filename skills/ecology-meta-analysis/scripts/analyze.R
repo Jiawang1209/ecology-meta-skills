@@ -31,12 +31,18 @@ main <- function() {
     stop('Prepared package validation failed: ', paste(check, collapse = '\n'))
   }
   config <- jsonlite::fromJSON(file.path(prepared, 'analysis.json'), simplifyVector = FALSE)
+  original <- jsonlite::fromJSON(file.path(prepared, config$input_file), simplifyVector = FALSE)
   # IDs such as "001" and literal "NA" are data identities, never inferred numbers/missing values.
   effects <- read.csv(file.path(prepared, 'effects.csv'), colClasses = 'character',
                       na.strings = character(), stringsAsFactors = FALSE, check.names = FALSE)
   numeric_columns <- c('treatment_mean', 'control_mean', 'treatment_error', 'control_error',
     'treatment_sd', 'control_sd', 'treatment_n', 'control_n', 'treatment_report_n', 'control_report_n', 'yi', 'vi')
   for (column in numeric_columns) effects[[column]] <- as.numeric(effects[[column]])
+  selected <- Filter(function(x) x$id %in% effects$comparison_id, original$comparisons)
+  analyst_context <- lapply(selected, function(x) list(comparison_id = x$id,
+    assumptions = as.list(x$assumptions), risks = as.list(x$risks), transformations = x$transformations,
+    source_class = if (is.null(x$source_class)) 'unspecified' else as.character(x$source_class)))
+  synthetic <- length(analyst_context) > 0L && all(vapply(analyst_context, function(x) identical(x$source_class, 'synthetic'), logical(1)))
   warnings <- character()
   add_warning <- function(message) warnings <<- unique(c(warnings, message))
   if (nrow(effects)) {
@@ -121,6 +127,7 @@ main <- function() {
   result <- list(schema_version = 1, question = config$question,
     effect_definition = if (config$question$measure == 'ROM') 'Uncorrected ln(treatment/control); LS independent-group sampling variance' else 'Treatment minus control; LS independent-group sampling variance',
     effect_check_max_abs_difference = difference, models = models, leave_one_study = leave_out,
+    analyst_context = analyst_context, synthetic_demonstration = synthetic,
     warnings = as.list(warnings), limitations = c('One independent comparison per study per scenario; study identity and eligibility are analyst declarations.',
       'Source pins and arithmetic validation do not certify experimental independence, missingness or unit comparability.',
       'No paired/clustered/shared-control joint model, publication-bias test, moderator analysis or automatic scientific approval.'),
@@ -165,7 +172,7 @@ main <- function() {
       metafor::addpoly(x = main_model$estimate, ci.lb = main_model$ci_lower, ci.ub = main_model$ci_upper,
                       row = -1, mlab = 'REML pooled: Knapp-Hartung 95% CI', cex = .8)
     }
-    title(main = paste(config$question$outcome, '-', first$id), sub = 'Selected independent contrasts; original study SE/n retained in research table')
+    title(main = paste(config$question$outcome, '-', first$id), sub = if (synthetic) 'SYNTHETIC DEMONSTRATION - not empirical evidence' else 'Selected contrasts; original values and assumptions retained in the input data')
   })
   plot_devices('sensitivity', function() {
     rows <- Filter(function(x) is.finite(x$estimate) && is.finite(x$ci_lower) && is.finite(x$ci_upper), models)
@@ -175,7 +182,7 @@ main <- function() {
     par(mar = c(5, 12, 4, 2))
     plot(vapply(rows, function(x) x$estimate, numeric(1)), y, xlim = range(c(0, low, high)),
          ylim = c(.5, length(rows)+.5), yaxt = 'n', ylab = '', xlab = if (config$question$measure == 'ROM') 'Log response ratio with 95% CI' else paste('Mean difference with 95% CI (', config$question$unit, ')'),
-         pch = 19, main = paste(config$question$outcome, '- declared sensitivity scenarios'))
+         pch = 19, main = paste(if (synthetic) 'SYNTHETIC:' else '', config$question$outcome, '- declared sensitivity scenarios'))
     segments(low, y, high, y)
     axis(2, at = y, labels = vapply(rows, function(x) paste0(gsub('_', ' ', x$scenario_id), '\n', if (x$status == 'pooled') x$method else 'Individual', ' (k=', x$k, ')'), character(1)), las = 1, cex.axis = .75)
     abline(v = 0, lty = 2, col = '#64748b')
@@ -188,6 +195,9 @@ main <- function() {
     row$test, format(row$df), format(row$estimate, digits = 6), format(row$ci_lower, digits = 6), format(row$ci_upper, digits = 6), row$reason))
   report <- c(report, '', '## Warnings and interpretation', '', paste('-', c(warnings, result$limitations)), '',
     'Study/alternative selections, source interpretation, risk of bias and eligibility must be read alongside the research workbook. No automatic human approval is implied.')
+  report <- c(report, '', '## Declared analyst assumptions and risks (not author-reported facts)', '')
+  for (context in analyst_context) report <- c(report, paste('###', context$comparison_id),
+    paste('- Assumption:', unlist(context$assumptions)), paste('- Risk:', unlist(context$risks)), '')
   writeLines(report, file.path(stage, 'report.md'))
   if (file.exists(output) || dir.exists(output)) stop('Output appeared during execution; refusing replacement')
   # An exclusive creation cannot replace another process's empty directory.

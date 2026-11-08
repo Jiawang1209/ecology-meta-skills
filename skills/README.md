@@ -1,6 +1,6 @@
 # Ecology meta-analysis skills
 
-Start supplied-paper extraction at [ecology-meta-extraction](ecology-meta-extraction/SKILL.md); start searches at [ecology-literature-search](ecology-literature-search/SKILL.md). The extraction entry routes to source-first dual reading, target coverage, coherent source selection and research-table acceptance. The links below are task-specific references, not additional skills.
+Start supplied-paper extraction at [ecology-meta-extraction](ecology-meta-extraction/SKILL.md); start searches at [ecology-literature-search](ecology-literature-search/SKILL.md). For evidence-backed effect sizes and models, use [ecology-meta-analysis](ecology-meta-analysis/SKILL.md). The extraction entry routes to source-first dual reading, target coverage, coherent source selection and research-table acceptance. The links below are task-specific references, not additional skills.
 
 | Task | Entrypoint |
 |---|---|
@@ -8,6 +8,7 @@ Start supplied-paper extraction at [ecology-meta-extraction](ecology-meta-extrac
 | Bind source observations to requested table cells, retain mismatches and gaps | [Target table workflow](../research_pipeline/target-table-workflow.md) (complete bundle) |
 | Many local papers with adaptive independent readers, durable stages and restart | [Adaptive per-paper workflow](ecology-meta-extraction/references/adaptive-batch.md) |
 | Plan a search, import/register bibliographies, record supplied screening decisions, or hand selected reports to extraction | [ecology-literature-search](ecology-literature-search/SKILL.md) |
+| Prepare independent-group ROM/MD effects, run R models/sensitivity and deliver code-generated plots | [ecology-meta-analysis](ecology-meta-analysis/SKILL.md) |
 | Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |
 | Extract with a separate source-first reader, compare missing targets/readings and handle disagreements | [Dual-agent workflow](ecology-meta-extraction/references/dual-agent-review.md) |
 | Prepare or read back source-pinned review forms; inspect statistical identity and source conflicts | [Review workspace workflow](../research_pipeline/review-workflow.md) |
@@ -17,6 +18,6 @@ Start supplied-paper extraction at [ecology-meta-extraction](ecology-meta-extrac
 Local files do not require prior online search, DOI or download history. A
 bibliography does not supply full text; missing/paywalled material stays pending.
 Keep each complete skill/resource directory. The full portable bundle preserves
-both entrypoints and operational examples without a Git checkout or global
+all three entrypoints and operational examples without a Git checkout or global
 installation. Researcher approval, scientific eligibility/independence and actual
 human reference data remain explicit external decisions.

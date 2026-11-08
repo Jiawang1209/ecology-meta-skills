@@ -92,6 +92,19 @@ SEARCH_RESOURCES = (
     'scripts/screening_decisions.py',
     'scripts/screening_bridge.py',
 )
+ANALYSIS_SKILL = 'skills/ecology-meta-analysis/'
+ANALYSIS_RESOURCES = (
+    'SKILL.md',
+    'agents/openai.yaml',
+    'references/analysis-input.md',
+    'references/methods.md',
+    'scripts/prepare.py',
+    'scripts/analyze.R',
+)
+ANALYSIS_EXAMPLES = (
+    'examples/meta-analysis/input.json',
+    'examples/meta-analysis/synthetic-source.txt',
+)
 # Only these explicitly synthetic operational inputs are delivered.
 SEARCH_EXAMPLES = (
     'examples/search-records/protocol.json',
@@ -132,17 +145,26 @@ LOCAL_RESOURCES = (
 )
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
                             + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
+                            + [ANALYSIS_SKILL + name for name in ANALYSIS_RESOURCES]
                             + ['benchmarks/evaluate_extraction.py',
                                'benchmarks/reference-contract.md',
                                'tests/fixtures/batch/contract.json', 'skills/README.md']
-                            + list(SEARCH_EXAMPLES) + list(LOCAL_RESOURCES)))
+                            + list(SEARCH_EXAMPLES) + list(LOCAL_RESOURCES) + list(ANALYSIS_EXAMPLES)))
 
-PORTABLE = """# Portable ecology search and extraction bundle
+PORTABLE = """# Portable ecology meta-analysis skills
 
 Keep this whole directory and its relative layout together. The skill entrypoint
 is selected through `skills/README.md`: `skills/ecology-literature-search/SKILL.md`
 for protocols and bibliographic metadata, or `skills/ecology-meta-extraction/SKILL.md`
 for supplied papers/attachments. Each skill has `agents/openai.yaml` host metadata. Give the entrypoint to your skill-capable host or follow it manually.
+For evidence-backed continuous treatment/control analysis, use
+`skills/ecology-meta-analysis/SKILL.md`. Its self-contained Python preparation
+supports independent-group ROM/MD, with an explicit R/metafor runner. R and its
+packages are external dependencies; install them in a project library, then use
+`Rscript --vanilla .../analyze.R PREPARED NEW_OUTPUT --library LIBRARY`.
+The included `examples/meta-analysis/input.json` is synthetic, not research data.
+The first runner selects one contrast per independent study per scenario;
+paired/clustered/shared-control joint analyses remain unsupported.
 Copying only the skill folder is not a complete installation: B4 uses the sibling
 `benchmarks/evaluate_extraction.py`. This delivery needs no Git checkout/history.
 It does not install or activate a skill globally.
