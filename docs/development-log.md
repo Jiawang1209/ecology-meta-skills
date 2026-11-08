@@ -1093,3 +1093,8 @@ After G2 `7fff39a`, verified the independently sealed rough and reference inputs
 最终三表工作簿83,003B，SHA a03a1a9d41a81b4c49084a611c21e885537d46607d33408388018731d58e3b12；86列/6实际组、0Mean/0SD/10适用n、120缺项，10中性原数对和390raw格原词面保留。展示改普通中文但数字/源串不变，旧文案检查和14预览保留21文件；单一builder/一次mark，无新产品模块。fresh回读/重算/OOXML、172表头/540链接、独立SPEC22/QUALITY通过；source未定身份不因一致转Mean，native Excel未测。
 
 current113payload包对真正外移的400常规文件输出执行3target+3selection+6V1共12重放通过，开发依赖链接不属载荷；原输出/旧966case/6读者271文件SHA不变。修订指南的fresh纯准备探针找到共享四ID与精确交接，但不算第四篇或重做未见科学测试。本批没有完整mean/error/n组，护栏收益不能从3篇推准确率；186目标raw格仍待后续针对性增强。最终文档/本地整合与goal关闭实际回执在work/workflow-delivery-20261108/evidence/local-integration.json。
+
+
+## 2026-11-08 P02 raw恢复 B0
+
+用户批准优先解决186目标格未能汇总的问题，分组/时间显式来源绑定和普通格式识别最小扩展，保留全局xlsx读取器。原生goal已开；原600 tracked/1411历史文件冻结，隔离worktree自ca5073b，旧raw28项通过。来源独读/接口只读审计并行，尚无新统计产出或产品代码。设计与计划已落盘，保持86列主表优先。
