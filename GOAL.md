@@ -9,7 +9,9 @@
 |B1a|共享对照效应与V，v1兼容|完成：12共享对照+18原输入检查；独立SPEC/QUALITY复验通过|
 |B2|实际协方差模型/敏感性/图件|完成：4新实际R+9原R检查，独立SPEC/QUALITY复验通过；小k限制保留|
 |D/H|研究身份/质量记录及锁定材料完整试跑|完成原件验证：182槽位/64作者Mean/12图Mean；D与H科学SPEC通过；主分析0，17比较仅明确假设敏感性；三表成品SPEC/QUALITY复验通过|
-|F|主表、README、便携包、提交整合|成品与664文件最终快照通过；根目录整合/回归待最终回执|
+|F|主表、README、便携包、提交整合|完成：三表SPEC/QUALITY、664文件最终快照、本地快进及根80检查通过|
+
+本轮首阶段已完成并本地整合，未push；当前632跟踪文件，旧46文件交付及6份来源首稿264文件未变。所有17比较为明确假设敏感性/描述，严格自动primary为0；不是500–1000篇科学能力或人工金标准认证。最终提交、根80项检查及原生goal回执见本机`work/real-batch-dependent-20261109/evidence/`。
 
 [设计](docs/superpowers/specs/2026-11-09-real-batch-and-dependent-analysis-design.md) · [计划](docs/superpowers/plans/2026-11-09-real-batch-dependent.md)。以下旧目标保持完成状态。
 

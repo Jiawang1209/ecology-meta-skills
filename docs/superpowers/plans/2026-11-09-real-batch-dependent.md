@@ -48,4 +48,4 @@ Files: existingskillrefs/README and privatecase protocol/screening/identity/appr
 Files: skillentry/references, README, skillsREADME, tools/build_skill_bundle.py+exactbundle tests, validationdoc/GOAL.
 - [x] Expand the exact analysis resource inventory only as needed, preserve legacyprofiles/extraction code; examples synthetic and explicitlylabelled. Newformats selfcontainedwithcompanions.
 - [x] Run appropriate v1/v2/conversion/R/bundle/source regressions and actualoldSOCreplay; completebundle/delivery moved outsideRepoactualrerun. Record failures and scientific limits separately.
-- [ ] Perbatch test/review/commit+README updates; guardrootparent/knownuntrackeddesignbytecopy then localFF, rootchecks, finalrecord and nativegoalclosure onlywhen finiteobjectivefulfilled. No push/globalinstall/oldartifactcleanup.
+- [x] Perbatch test/review/commit+README updates; guardrootparent/knownuntrackeddesignbytecopy then localFF, rootchecks, finalrecord and nativegoalclosure onlywhen finiteobjectivefulfilled. No push/globalinstall/oldartifactcleanup.

@@ -1,6 +1,6 @@
 # 新论文与共享对照首轮验收
 
-状态：开发代码、D/H真实原件与分析、三表成品SPEC及QUALITY、整包外移验证通过；待本地根目录最终整合回执。父版d70eab2；隔离分支codex/real-batch-dependent。本轮是12篇目的性方法试跑，不是完整系统综述，也不验证500–1000篇的科学处理准确率。
+状态：开发代码、D/H真实原件与分析、三表成品SPEC及QUALITY、整包外移验证通过；已本地快进并完成根目录80项回归。父版d70eab2；隔离分支codex/real-batch-dependent。本轮是12篇目的性方法试跑，不是完整系统综述，也不验证500–1000篇的科学处理准确率。
 
 ## 已完成开发
 
@@ -55,4 +55,4 @@ D01原文与旧Ullah2019同Dahe站点、2009、精确坐标和45m²地块强疑�
 
 38个原输入（含12元数据）、冻结的补源版本、六份独立读本合计264个封存文件及旧SOC46文件交付均逐hash保持；原根目录621文件在整合前未变。旧SOC实际R重跑完整parsed结果与旧结果相同。187项选定本地检查与21项无site便携检查通过；不是声称重跑全仓或消除历史已记录ZIP兼容问题。
 
-剩余收尾仅为本地守卫快进与根回归；实际最终提交、根检查及原生goal关闭见`work/real-batch-dependent-20261109/evidence/local-integration.json`、`root-regressions.txt`和`goal-completion.json`。远程CI未运行、不push，R及包沿用已有项目依赖，无全局安装。配对/区组调整、重复时间和更广方法按设计另批验收，不作为本轮已支持能力。
+本地已守卫快进至codex/v3-completion，根目录80项转换/输入/实际R/便携包检查全部通过（46.014秒）。此前唯一未跟踪设计原稿核hash后另存备份，再纳入已批准版本；无用户文件覆盖。实际最终记录提交、根检查及原生goal关闭见`work/real-batch-dependent-20261109/evidence/local-integration.json`、`root-regressions.txt`和`goal-completion.json`。远程CI未运行、不push，R及包沿用已有项目依赖，无全局安装。配对/区组调整、重复时间和更广方法按设计另批验收，不作为本轮已支持能力。
