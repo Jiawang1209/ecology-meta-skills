@@ -1108,3 +1108,10 @@ current113payload包对真正外移的400常规文件输出执行3target+3select
 ## 2026-11-08 P02 raw恢复 B2
 
 20组186格由两份fresh原件读取/独立算术及current producer核对，成员词面无差，mean/SD相对容差1e-45一致；新增20描述均值/20样本SD，非作者报告，analysisn/SE未供。方法p5实际时间行精确匹配，单位header与原DOCX酶assay逐cell保留；NAG EC差异/干鲜分母/酶3×8层级/年份未知不覆盖。source evidence v002加强而数值和成员不变，首次AP子串误匹配LAP的控制器断言保留并精确token修复，无产品数字错误。新P02主表制作中，尚未claimB3/native Excel。
+
+
+## 2026-11-08 P02 raw恢复 B3
+
+新三表Excel46,193B/SHA e21fdccb161f94fb680fe3266c12d7a43f10c4beaa89486eeb6b13d32631b8ae；172header、20mean+20raw-row SD、40n空、40全精度字符串/186词面、254文件+40内部链接核对通过，独立成品308SPEC+7QUALITY通过。独立90位重算相对误差最高6.39e-50，不当科学精度；主表说明可读、n/SE无依据不供。一次mark/单builder，PNG文本精度限制记录，酶nheader预览用独立Nodefresh实例恢复，文件数据未改；native Excel未跑。
+
+完整103文件输出真实外移，用current113payload包-S重放raw-v00220组，双方首封hash匹配，原输出字节不变；旧case1411与本轮reader76保护。原作者均值0新增，描述派生20+20；数据此前已发现，新增的是正确绑定/可复算汇总，不计186新均值。根目录本地整合/复验和goal关闭实际回执见work/p02-raw-recovery-20261108/evidence/local-integration.json。

@@ -1,6 +1,6 @@
 # P02 186目标原始格恢复验证（2026-11-08）
 
-本轮按[设计](../superpowers/specs/2026-11-08-p02-raw-recovery-design.md)和[分批计划](../superpowers/plans/2026-11-08-p02-raw-recovery.md)完成现有raw adapter的组块/正文时间与普通格式支持。父ca5073b，B0=66c72de，B1=bd70a56。B2实际产出已完成；B3主表/外移/最终成品验收仍进行中，不提前宣称其完成。
+本轮按[设计](../superpowers/specs/2026-11-08-p02-raw-recovery-design.md)和[分批计划](../superpowers/plans/2026-11-08-p02-raw-recovery.md)完成现有raw adapter的组块/正文时间与普通格式支持。父ca5073b，B0=66c72de，B1=bd70a56。B0–B3的数据恢复、独立验证和主表验收已完成。最终本地提交/快进与原生goal状态以本机evidence/local-integration.json实际回执为准，不在本文预造提交hash。
 
 来源：[Short-time response of soil ecological stoichiometry on aboveground biomass under fertilizer application of mixed grass pasture in the Northern Tibetan Plateau](https://doi.org/10.1371/journal.pone.0326265)。复用上轮已获取的正文PDF/XML和全部6附件；8原件不变，无新下载/新检索。不把该已开发论文的复验称未见论文测试。
 
@@ -49,4 +49,20 @@ DC按正文明确dissolved organic carbon对应DOC，单位不换算。AP正文/
 
 选定矩阵150通过：raw45、xlsx16、attachment15、bundle19、target25、dual30。旧真实Ullah两套summary和两inspection当前只读validate成功，24文件SHA前后不变。未执行封存producer；核心SKILL/全局xlsx reader/历史信任registry均未变，无新模块/依赖/schema家族。
 
-本机证据：work/p02-raw-recovery-20261108下readers两首封、controller/reader-comparison-v001.json、recovery-recipe-v001/v002、project-mapping-v001、yield-summary-v001，results/raw-v001/v002及evidence中的RED/GREEN/SPEC/QUALITY/矩阵/旧包回放。科研原件和大中间产物不提交Git。成品检查与本地整合回执将在实际完成后记录。
+本机证据：work/p02-raw-recovery-20261108下readers两首封、controller/reader-comparison-v001.json、recovery-recipe-v001/v002、project-mapping-v001、yield-summary-v001，results/raw-v001/v002及evidence中的RED/GREEN/SPEC/QUALITY/矩阵/旧包回放。科研原件和大中间产物不提交Git。成品检查见下节，本地整合/goal最终实际状态见evidence/local-integration.json。
+
+## B3 研究主表与交付验收
+
+最终本机首交付为`work/p02-raw-recovery-20261108/outputs/P02_原始数据恢复_研究主表_v001.xlsx`，46,193B，SHA256 `e21fdccb161f94fb680fe3266c12d7a43f10c4beaa89486eeb6b13d32631b8ae`。三个工作表：研究主表、简明增量与缺项、原值与来源。原86列/172表头单位格及两个实际组保留，20Mean+20SD数值类型正确，所有40个Sample size格空。另20目标组合保持明确缺项。
+
+主表同页直接说明“原始行描述均值/样本SD（研究者派生）”，每组3/24行不是分析n，不能直接认作生物重复SD。原值页保存20组40个完整Decimal字符串、186完整词面、真实header/单位/组锚/时间和原文件链接；NAG原名/底物/EC差异及AP alkaline明确保留。
+
+宿主artifact-tool生成、fresh import/recalculate、全矩阵回读、OOXML类型/172header/完整数字和源XLSX逐格检查通过。254原生相对文件链接＋40内部链接可解析且无越界，100白名单保全文件哈希核对，8原件与两reader input/output布局完整；raw-v002是完整11文件包，没有仅平铺JSON。单builder与一次create mark保留。
+
+新的独立成品复核直接对原XLSX、物理PDF p5、S1 DOCX和保存工作簿核验：308项SPEC＋7项QUALITY=315项通过，无P0/P1/P2。自行90位Decimal重算20组，与E/R/producer最大相对误差6.39e-50；这是数值重算一致性，不是科学精度或人工准确率。主端另逐172表头/40数值/40空n回读及亲看多个主表/说明/绑定/assay预览。
+
+完整输出103常规文件复制后真实整包移动，使用current完整工具包（113payload）、Python -S、移除repo PYTHONPATH重放raw-v002，得到20组/3保留来源；双方首封文件也核对，原输出与移动副本前后字节集合相同。此验收仍需现有Poppler PDF读取依赖，不声称工具包自带它。
+
+原生Excel没有实际启动。PNG对纯数字文本约显示10位，但文件内40个完整Decimal字符串和186原词面逐字保持；酶表最初多次render漏绘重复Sample size/n，独立Node进程fresh import/recalculate已得到完整新预览，最终XLSX从未因此改表头/列宽/数值。保留旧预览与同字节新路径核验。
+
+最后保护：上轮case1411文件全部不变，当前E/R 76文件首封及输入保留；旧3篇主表仍在，不用新派生值改旧首稿或作者报告。仅改现有raw模块/测试/按需指南和项目文档，核心skill/全局reader/历史信任profile未变，无新框架/模块/依赖/统计综合，不push。后续仍需解决生物重复对应、酶循环层级、干鲜基准/采样年份及其余指标对应，不能把本次恢复称完整meta就绪。

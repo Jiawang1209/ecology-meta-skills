@@ -321,3 +321,8 @@ S2c结束后按用户要求暂停原生goal；Q0–Q2、B/C、D/F保留规划但
 ### P02 raw B2实际验证完成
 
 同原8原件两名fresh独读各先封存20序列/186格与独立Decimal统计，成员/原词面同原件，均值/SD及producer在relative1e-45内一致。实际新增20原始行描述均值+20样本SD；42General+144对齐custom接受但原reader警示保留，n/SE均null。v002补单位header与原名/EC/底物证据，v001保留且数值不变。别把24行当独立n或SD当生物重复SD；其他20组合继续缺口/待定。B3主表验收与整合仍active。
+
+
+### P02 raw B3成品验收完成
+
+原86列两组新Excel完成：20描述均值+20原始行SD、40个n格空；46,193B/SHA e21fdccb161f94fb680fe3266c12d7a43f10c4beaa89486eeb6b13d32631b8ae。40完整Decimal/186原词面与source一致，254文件+40内部链接、fresh回读重算、主端目视与新独立315成品检查通过，无P0/P1/P2。103常规文件完整输出实际外移，current113payload包-S重放20组及首封验证通过；旧1411case和本轮76reader/输入文件不变。n/SE/独立生物重复、3×8层级、干鲜基准和年份未知，未跑native Excel。无新模块/框架或核心SKILL/runtime变更，后续根目录复验/快进和原生goal关闭由本机evidence/local-integration.json实际记录；不push。
