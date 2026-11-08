@@ -53,7 +53,7 @@ Files: README.md; docs/development-log.md; docs/validation/2026-11-08-figure-con
 - [x] Compare discovered panels, field semantics and anchored citations; inspect page renders and embedded objects, retain conflict and missingness; do not call cross-reader agreement gold accuracy or claim new author statistics.
 - [x] Move complete source/context packages and final portable tools outside checkout; validate without original paths, network or subprocess, using Python audit hooks. Record limits.
 - [x] Run changed-module tests, required old regression and independent final review; verify original/source pins and protected runtime. README includes capability, copied commands and real acceptance counts/limits. Commit docs.
-- [ ] Guard root expected parent/clean state, fast-forward locally, root CLI/skill smoke and clean status. Only then mark native goal complete with actual receipt; no push.
+- [x] Guard root expected parent/clean state, fast-forward locally, root CLI/skill smoke and clean status. Only then mark native goal complete with actual receipt; no push.
 
 ## C2b — Actual-source visual-evidence correction before final closure
 
@@ -66,3 +66,5 @@ Files: research_pipeline/figure_context.py; tests/test_figure_context.py; guide/
 - [x] C2c: explicitly opt in to panel-letter casefold only, pin matching.json, retain raw identities and reject collisions; default comparison receipts stay unchanged. Real first-pair false one-sided keys inform this correction, so that pair's final results are regression evidence.
 - [x] C2d: require bounded actual PNG/JPEG decoding with conditional Pillow for image semantic evidence; header inventory alone is insufficient. Preserve source/text-only no-Pillow operation. Reviewer synthetic truncated-media probe is the regression, not a holdout-paper answer.
 - [x] Freeze one additional Q06/H04 original after C2bc, run two fresh independent route readers. Record decoder-only synthetic correction separately; no semantic code repair is based on this paper. Preserve real internal source ambiguities and report agreement without gold accuracy claims.
+
+Acceptance: C0-C4 complete. Final source16/context18/profile6/bundle17 checks pass; old geometry21/legacy20/dual30 regressions and old10Excel replay pass. Independent final SPEC/QUALITY PASS for bundle-v005-final. Outside-checkout replay9sourcepackages/2comparisons/801deliveryfiles/11117filesystemevents/0forbiddenattempts. Root guarded fast-forward0ea1b55 and expected-ID9panel replay/skill validator/bundle109payload bytes verified before this closure-only commit. Final documentation SHA and native goal completion remain recorded in evidence/local-integration.json. No push.

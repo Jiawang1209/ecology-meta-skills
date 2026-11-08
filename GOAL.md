@@ -2,7 +2,7 @@
 
 2026-11-08 用户批准开始。本轮在独立 codex/figure-context 工作树完成 C0–C4：从本地正文/附件保留可得内嵌图、完整页渲染与文本物理锚点，独立检查图形覆盖、图例/组别与统计语义，衔接现有几何取数和统一Excel。原件、首稿与科学未知保持；不把PDF对象或渲染图冒充出版方原图，不推送、不新增效应量或复杂坐标取数。首版PDF/DOCX，旧DOC经已有恢复作为明确派生输入，其他附件内嵌图专项保留限制。
 
-当前：C0–C3工程与C4实际试跑/迁移验收完成；98页/51内嵌对象/2668文本块，另篇5图9面板，原统计不改。分批提交39cac20/24100c3/168bdb8/40db22e；保留源内矛盾和2处裁剪问题。最后文档提交及守卫本地整合待执行，原生goal仍以实际回执关闭。按[设计](docs/superpowers/specs/2026-11-08-figure-context-design.md)与[分批计划](docs/superpowers/plans/2026-11-08-figure-context.md)开发、测试、独立复审、本地提交和README更新；实际范围与收益由原件试跑报告，不用新增文件数代替可用数据增量。
+当前：C0–C4工程、试跑、独立复审及本地整合验收完成；98页/51内嵌对象/2668文本块，另篇5图9面板，原统计不改。已守卫快进0ea1b55，根目录9面板expected-ID重放、skill校验及109载荷字节核验通过；源内矛盾和2处裁剪问题保留。最终文档SHA与原生goal关闭记录见本机work/figure-context-20261108/evidence/local-integration.json；不推送。按[设计](docs/superpowers/specs/2026-11-08-figure-context-design.md)与[分批计划](docs/superpowers/plans/2026-11-08-figure-context.md)开发、测试、独立复审、本地提交和README更新；实际范围与收益由原件试跑报告，不用新增文件数代替可用数据增量。
 
 ---
 
