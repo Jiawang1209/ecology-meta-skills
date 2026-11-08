@@ -52,3 +52,7 @@ V1/raw/strict target的未知生物n仍未知，不自动SE或接受标记；明
 控制器构建前置断言曾拒绝项目DOC/来源DC键差异及错误假定模板指标列连续；按原文保留DC→DOC身份说明、按实际Mean_<指标>表头绑定后通过。这是展示控制器修正，不是新解析能力，未改原件/首封/数值。科学比较最大相对数值差约2.26e-76，仅反映高精度重算一致。
 
 本机证据：p02-reader-comparison.json、workbook-spec/review-p2-corrected.md、workbook-quality-p2-recheck.md、moved-delivery-check.json、archive-check.json及完整读稿。本轮323个科学原件/旧表/首封均受保护；源码最终保全和本地根复验见整合回执。不宣称未见论文、大批次准确率或远程CI通过，不push。
+
+## B3 本地整合
+
+原根HEAD确认仍为002ddd8且干净后，已ff-only整合B0–B2。根目录raw45/bundle19/新兼容7共71项通过（约31秒）；Python -S真实raw20组/3来源验证通过。最终提交及严格源码白名单、608跟踪文件/323科学文件和输出字节保全以本机evidence/local-integration.json实际回执为准。工作树、旧首封和旧主表保留，原生goal在收尾完成后关闭。
