@@ -40,12 +40,12 @@ Files: analyze.R, tests/test_meta_shared_control_r.py; existingR9regression.
 
 ## D Minimum review chain and H acceptance
 Files: existingskillrefs/README and privatecase protocol/screening/identity/appraisal/readingoutputs.
-- [ ] Compose existing search/identity/screening utilities wherevalid; record actualstudyeligibility and source-backed quality items. No fake researcher approval/independence, no invented totalqualityscore.
-- [ ] Freeze finaltoolchain before H extraction; E/R independently read heldoutoriginals, seal and compare. Report all cases/access/scope failures and familyuncertainty; any already exposednewpaper becomes regression not unseenbenchmark. Select compatiblepools withoutcherry-pick; unsupportedcasesretained.
-- [ ] MainExcel includes everypaper's outcome/group/unit/source/error/n or clear missingness, analystnormalization, sharedcontrolusage, model/sensitivity and readable quality/coverage. Artifact-tool savedfile/import/recalc/render/nativechecks + independent finalartifactreview. Humanreferences notavailable => no humangoldaccuracyclaims.
+- [x] Compose existing search/identity/screening utilities wherevalid; record actualstudyeligibility and source-backed quality items. No fake researcher approval/independence, no invented totalqualityscore.
+- [x] Freeze finaltoolchain before H extraction; E/R independently read heldoutoriginals, seal and compare. Report all cases/access/scope failures and familyuncertainty; any already exposednewpaper becomes regression not unseenbenchmark. Select compatiblepools withoutcherry-pick; unsupportedcasesretained.
+- [x] MainExcel includes everypaper's outcome/group/unit/source/error/n or clear missingness, analystnormalization, sharedcontrolusage, model/sensitivity and readable quality/coverage. Artifact-tool savedfile/import/recalc/render/nativechecks + independent finalartifactreview. Humanreferences notavailable => no humangoldaccuracyclaims.
 
 ## Final integration
 Files: skillentry/references, README, skillsREADME, tools/build_skill_bundle.py+exactbundle tests, validationdoc/GOAL.
-- [ ] Expand exact8analysisresourcesonlyasneeded, preserve legacyprofiles/extraction code; examples synthetic and explicitlylabelled. Newformats selfcontainedwithcompanions.
-- [ ] Run appropriate v1/v2/conversion/R/bundle/source regressions and actualoldSOCreplay; completebundle/delivery moved outsideRepoactualrerun. Record failures and scientific limits separately.
+- [x] Expand the exact analysis resource inventory only as needed, preserve legacyprofiles/extraction code; examples synthetic and explicitlylabelled. Newformats selfcontainedwithcompanions.
+- [x] Run appropriate v1/v2/conversion/R/bundle/source regressions and actualoldSOCreplay; completebundle/delivery moved outsideRepoactualrerun. Record failures and scientific limits separately.
 - [ ] Perbatch test/review/commit+README updates; guardrootparent/knownuntrackeddesignbytecopy then localFF, rootchecks, finalrecord and nativegoalclosure onlywhen finiteobjectivefulfilled. No push/globalinstall/oldartifactcleanup.
