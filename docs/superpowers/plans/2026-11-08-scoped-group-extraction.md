@@ -35,9 +35,9 @@ Files: research_pipeline/figure_pick_assist.py; tests/test_figure_pick_assist.py
 
 ## B3 Chen source validation and delivery
 
-- [ ] Two fresh no-history readers receive only own original PDF/DOCX, blank target definitions and current tools. Inspect full source/attachments and TP/AVP figures, seal then stop.
-- [ ] Controller reopens originals, resolves actual differences and tests shared backgrounds on explicitly selected groups in a separate draft; retain old records and counterexamples. Never infer the 8 joint groups from 6 marginal columns.
-- [ ] Compare previous source version only after seals. Independently test proposals against source pages; record adopted/retained/pending marks, numeric changes and unknowns. No promised usable-value gain.
-- [ ] Create one 86-column primary research workbook plus concise comparison/raw-source views using existing host tools; numeric types, blank SD/n, full requested coverage explanation, links, saved-file readback and visual checks.
-- [ ] Record actual numeric result, coverage gaps, tests and limitations in docs/validation/2026-11-08-scoped-group-extraction.md; update README/development log/GOAL.
-- [ ] Final independent artifact review, meaningful scoped regressions and exact source/history protection checks; commit B3, fast-forward clean original checkout, root smoke and native goal completion. No push or worktree cleanup.
+- [x] Two fresh no-history readers receive only own original PDF/DOCX, blank target definitions and current tools. Inspect full source/attachments and TP/AVP figures, seal then stop.
+- [x] Controller reopens originals, resolves actual differences and tests shared backgrounds on explicitly selected groups in a separate draft; retain old records and counterexamples. Never infer the 8 joint groups from 6 marginal columns.
+- [x] Compare previous source version only after seals. Independently test proposals against source pages; record adopted/retained/pending marks, numeric changes and unknowns. No promised usable-value gain.
+- [x] Create one 86-column primary research workbook plus concise comparison/raw-source views using existing host tools; numeric types, blank SD/n, full requested coverage explanation, links, saved-file readback and visual checks.
+- [x] Record actual numeric result, coverage gaps, tests and limitations in docs/validation/2026-11-08-scoped-group-extraction.md; update README/development log/GOAL.
+- [x] Final independent artifact review, meaningful scoped regressions and exact source/history protection checks; commit B3, fast-forward clean original checkout, root smoke and native goal completion. No push or worktree cleanup.
