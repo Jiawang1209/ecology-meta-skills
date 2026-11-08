@@ -1065,3 +1065,8 @@ Optional review command ships in the complete portable bundle (98 payloads/99 fi
 ## 2026-11-07 figure review G3
 
 After G2 `7fff39a`, verified the independently sealed rough and reference inputs and actual comparison/export. 42/42 within 2 px before assistance, with all suggestions and after blind AI review. Value-axis mean deviation 0.286 → 0.310 → 0.262 px. One adoption, two keeps and 39 pending in AI replay. Timed scopes in the [validation report](validation/2026-11-07-figure-review-loop.md) do not establish human time savings. A01/A02 regression summary byte-identical; 498 historical pins, 56 legacy core paths and 54 prior package files intact. 125 focused tests, no full-suite rerun. User workbook blank; actor provenance and analysis status retained. Scripts and receipts remain under `work/figure-review-20261107/`. Local integration receipt lives outside Git.
+
+
+## 2026-11-08 B0 — 统一默认工作流
+
+用户批准统一skill入口、来源成套和交付验收，并以未参与开发论文验证。新分支codex/workflow-delivery自35bd5d9创建，旧材料/Excel冻结；[计划](superpowers/plans/2026-11-08-workflow-delivery.md)规定B0–B3，当前仅完成基线/计划。选择任务与兼容审计由独立subagent处理，代码TDD另设所有权；无新框架或推送。

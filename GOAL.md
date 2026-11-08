@@ -286,3 +286,8 @@ S2b 已在 2e87d00 本地提交/集成。本批完成显式 report→job→local
 证据：work/research-scale-20261105/s2c-implementation-001/；root-final-matrix-v001.json、minimal-spec-review-001.md、minimal-quality-review-001.md、root-actual-pilot-001/summary.json、worker-isolation-v002.json。后续本地commit/guardedFF/当前R复验见root-final-local-record-v001.json，不在本段预造提交哈希。
 
 S2c结束后按用户要求暂停原生goal；Q0–Q2、B/C、D/F保留规划但不自动继续，用户会在阶段结束后提供真实数据。真实科学准确率、研究者审核、人工参考、实验独立性仍未由本批证明；不是1000篇PDF或1000个B1任务验证。不push、发布、全局安装或删除原资料。
+
+
+## 当前goal：统一入口、来源成套与交付验收（2026-11-08）
+
+按用户批准的[分批计划](docs/superpowers/plans/2026-11-08-workflow-delivery.md)执行。B0已冻结父35bd5d9、旧跟踪文件和上一轮成品/封存；B1统一入口并最小检查防统计量拼接，B2至少3篇新论文独立双读，B3主表验收/回归/本地整合。当前goal active，不预称测试或交付完成；不扩展解析/调度框架，不push。
