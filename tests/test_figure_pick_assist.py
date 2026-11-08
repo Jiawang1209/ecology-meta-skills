@@ -37,6 +37,74 @@ class PickAssistTests(unittest.TestCase):
         self.draw.rectangle((25, 36, 59, 64), fill='black')
         self.assertEqual(self.locate('horizontal', mark([55, 50], 'bar_tip'))['candidate_pixel'], [59, 50])
 
+    def test_narrow_vertical_bar_tip_ignores_central_stem(self):
+        self.draw.rectangle((47, 42, 53, 80), fill='black')
+        self.draw.line((50, 20, 50, 65), fill='black')
+        point = mark([50, 46], 'bar_tip')
+        original = json.loads(json.dumps(point))
+        self.assertEqual(self.locate('vertical', point)['candidate_pixel'], [50, 42])
+        self.assertEqual(point, original)
+
+    def test_narrow_horizontal_bar_tip_ignores_central_stem(self):
+        self.draw.rectangle((20, 47, 58, 53), fill='black')
+        self.draw.line((35, 50, 80, 50), fill='black')
+        self.assertEqual(self.locate('horizontal', mark([54, 50], 'bar_tip'))['candidate_pixel'], [58, 50])
+
+    def test_narrow_support_requires_both_arms(self):
+        self.draw.rectangle((47, 42, 48, 80), fill='black')
+        self.draw.line((50, 20, 50, 65), fill='black')
+        self.assertIsNone(self.locate('vertical', mark([50, 46], 'bar_tip'))['candidate_pixel'])
+
+    def test_narrow_support_accepts_consistent_partial_wide_support(self):
+        self.draw.rectangle((42, 42, 53, 80), fill='black')
+        self.draw.line((50, 20, 50, 65), fill='black')
+        self.assertEqual(self.locate('vertical', mark([50, 46], 'bar_tip'))['candidate_pixel'], [50, 42])
+
+    def test_narrow_support_does_not_invent_edges(self):
+        for case in ('stem', 'weak', 'multiple', 'isolated', 'conflicting'):
+            with self.subTest(case=case):
+                self.setUp()
+                self.draw.line((50, 20, 50, 65), fill='black')
+                if case == 'weak':
+                    self.draw.rectangle((47, 42, 53, 80), fill=(230, 230, 230))
+                elif case in ('multiple', 'isolated'):
+                    self.draw.line((47, 42, 53, 42), fill='black')
+                    if case == 'multiple':
+                        self.draw.line((47, 48, 53, 48), fill='black')
+                elif case == 'conflicting':
+                    self.draw.rectangle((47, 42, 48, 80), fill='black')
+                    self.draw.rectangle((52, 46, 53, 80), fill='black')
+                self.assertIsNone(self.locate('vertical', mark([50, 46], 'bar_tip'))['candidate_pixel'])
+
+    def test_narrow_support_does_not_override_wide_evidence(self):
+        for case in ('supported', 'multiple', 'broad', 'conflicting', 'one_arm'):
+            with self.subTest(case=case):
+                self.setUp()
+                self.draw.rectangle((47, 46, 53, 80), fill='black')
+                if case in ('supported', 'one_arm'):
+                    self.draw.rectangle((42, 42, 46, 80), fill='black')
+                    if case == 'supported':
+                        self.draw.rectangle((54, 42, 58, 80), fill='black')
+                elif case == 'multiple':
+                    for y in (42, 48):
+                        self.draw.line((42, y, 58, y), fill='black')
+                elif case == 'broad':
+                    self.draw.rectangle((42, 42, 58, 46), fill='black')
+                else:
+                    self.draw.rectangle((42, 42, 46, 80), fill='black')
+                    self.draw.rectangle((54, 46, 58, 80), fill='black')
+                result = self.locate('vertical', mark([50, 45], 'bar_tip'))
+                self.assertEqual(result['candidate_pixel'], [50, 42] if case == 'supported' else None)
+
+    def test_narrow_support_preserves_caps_hidden_roles_and_window_limits(self):
+        self.draw.rectangle((47, 42, 53, 80), fill='black')
+        self.assertIsNone(self.locate('vertical', mark([50, 46]))['candidate_pixel'])
+        self.assertEqual(self.locate('vertical', hidden())['reason'], 'not_visible')
+        self.draw.rectangle((4, 42, 10, 80), fill='black')
+        result = self.locate('vertical', mark([7, 46], 'bar_tip'))
+        self.assertEqual(result['reason'], 'incomplete_window')
+        self.assertIsNone(result['candidate_pixel'])
+
     def test_ambiguous_parallel_caps_do_not_choose_nearest(self):
         for y in (41, 47):
             self.draw.line((44, y, 56, y), fill='black')

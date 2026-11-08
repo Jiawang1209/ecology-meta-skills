@@ -28,10 +28,10 @@ Files: skills/ecology-meta-extraction/scripts/extraction.py; tests/test_shared_f
 
 Files: research_pipeline/figure_pick_assist.py; tests/test_figure_pick_assist.py; existing geometry workflow; trusted_artifact_profiles.py and exact predecessor/current-epoch test assertions.
 
-- [ ] Reproduce a narrow visible bar tip missed by the existing wide support arms; add horizontal/vertical, stem/neighbor/weak/multiple-stroke and unchanged seed/source cases. Retain RED.
-- [ ] Add a bounded narrow support fallback without changing geometry schema or promoting unknown roles; original wide-arm path wins when supported. Test existing helper/review/geometry regressions.
-- [ ] Freeze final instruction files once. Capture exact d16df8b runtime/archive closures as data, preserve all older authorities, register finite predecessor pairs, and update only current digest assertions. Test rejection of changed/mixed/subset/extra closures.
-- [ ] Independent SPEC then QUALITY review of code/rules and negative cases; repair concrete findings; rerun affected checks, update README/log and commit B2.
+- [x] Reproduce a narrow visible bar tip missed by the existing wide support arms; add horizontal/vertical, stem/neighbor/weak/multiple-stroke and unchanged seed/source cases. Retain RED.
+- [x] Add a bounded narrow support fallback without changing geometry schema or promoting unknown roles; original wide-arm path wins when supported. Test existing helper/review/geometry regressions.
+- [x] Freeze final instruction files once. Capture exact d16df8b runtime/archive closures as data, preserve all older authorities, register finite predecessor pairs, and update only current digest assertions. Test rejection of changed/mixed/subset/extra closures.
+- [x] Independent SPEC then QUALITY review of code/rules and negative cases; repair concrete findings; rerun affected checks, update README/log and commit B2.
 
 ## B3 Chen source validation and delivery
 

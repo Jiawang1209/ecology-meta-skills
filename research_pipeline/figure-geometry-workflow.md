@@ -70,6 +70,14 @@ are suppressed. Overlapping marks and neighboring lines can still make a
 proposal wrong; inspect it before adopting. The tool never assigns a panel,
 treatment, centre statistic, error identity or missing endpoint.
 
+For a narrow filled bar, the tool may check inner support 2–3 pixels from the
+selected centre line when the wider support is weak. Both inner arms must show
+the same filled edge and agree with any supported wide edge; ambiguous wide
+strokes cannot be overridden. This excludes the central error shaft but is still
+a local advisory position, not full figure recognition. Caps keep their existing
+rule. Outlined/very faint bars and unresolved nearby marks can remain without a
+proposal; keep the original page, first picks and review evidence.
+
 Proposals are saved separately, with source, crop and recipe hashes. After
 review, copy accepted positions into a **new** recipe with valid asset paths,
 then run `convert`. Do not change the archived recipe or treat the advisory

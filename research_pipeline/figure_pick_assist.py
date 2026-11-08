@@ -57,11 +57,23 @@ def refine_mark(panel, orientation, mark, radius=6):
     if not (0 <= lo < hi < panel.size[axis] and outer <= transverse < panel.size[1-axis]-outer):
         return reply('incomplete_window')
     pixels = (panel if panel.mode == 'L' else panel.convert('L')).load()
-    profiles = []
-    for direction in (-1, 1):
-        arm = [transverse + direction*k for k in range(inner, outer+1)]
-        profiles.append([median(pixels[(a,b) if axis == 0 else (b,a)] for b in arm) for a in range(lo, hi+1)])
-    a, b = (_band(p, basis) for p in profiles)
+
+    def bands(inner, outer):
+        profiles = []
+        for direction in (-1, 1):
+            arm = [transverse + direction*k for k in range(inner, outer+1)]
+            profiles.append([median(pixels[(a,b) if axis == 0 else (b,a)] for b in arm) for a in range(lo, hi+1)])
+        return tuple(_band(p, basis) for p in profiles)
+
+    a, b = bands(inner, outer)
+    # Narrow arms exclude the stem and cannot override conflicting wide evidence.
+    wide = (a, b)
+    if (basis == 'bar_tip' and any(band[1] == 'weak_contrast' for band in wide)
+            and all(band[1] in ('weak_contrast', 'filled_bar_edge') for band in wide)):
+        narrow = bands(2, 3)
+        if (all(band[1] == 'filled_bar_edge' for band in narrow)
+                and all(abs(w[0]-n[0]) <= 1 for w in wide if w[0] is not None for n in narrow)):
+            a, b = narrow
     if a[0] is None or b[0] is None:
         return reply(a[1] if a[0] is None else b[1])
     if a[1] != b[1] or abs(a[0] - b[0]) > 1:
