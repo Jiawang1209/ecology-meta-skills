@@ -24,6 +24,7 @@ Read only the references needed for the current task; follow their detailed cont
 | V1 text/table observations | [Data contract](references/data-contract.md), then [counts and evidence](references/counts-and-evidence.md) |
 | Clear linear vertical mean/error graph | [Figure digitization](references/figure-digitization.md) |
 | Horizontal/vertical linear figures, unknown centre identity, visible endpoints or per-point review | [Current geometry workflow](../../research_pipeline/figure-geometry-workflow.md) (complete bundle) |
+| Extract embedded images and anchored text from PDF/DOCX; compare figure discovery, legends and statistical semantics | [Image and text figure context](../../research_pipeline/figure-context-workflow.md) (complete bundle) |
 | Raw spreadsheet summaries or legacy Word attachment graphics | [Source-yield workflow](../../research_pipeline/source-yield-workflow.md) (complete bundle) |
 | Discover/download/register supplements | [Supplement discovery](references/supplements.md) |
 | Read supplied/downloaded attachments; create cell-bound candidates | [Supplement contents](references/supplement-contents.md) |

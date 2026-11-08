@@ -40,6 +40,9 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/adaptive_dispatch.py',
     'research_pipeline/excel_export.py',
     'research_pipeline/excel_export.mjs',
+    'research_pipeline/figure_sources.py',
+    'research_pipeline/figure_context.py',
+    'research_pipeline/figure-context-workflow.md',
     'benchmarks/adaptive_stress.py',
     'research_pipeline/figure-geometry-workflow.md',
 ))
@@ -88,6 +91,56 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_source_context_route_is_in_complete_delivery(self):
+        from tools import build_skill_bundle as delivery
+        required = {'research_pipeline/figure_sources.py',
+                    'research_pipeline/figure_context.py',
+                    'research_pipeline/figure-context-workflow.md'}
+        self.assertTrue(required <= set(delivery.SOURCE_FILES),
+                        'Source/context workflow is missing from the complete delivery')
+
+    def test_moved_source_context_cli_roundtrip_without_site_or_originals(self):
+        from test_figure_sources import docx
+        moved = self.build(self.base / 'source-context-bundle')
+        source_folder = self.base / 'context-inputs'
+        source_folder.mkdir()
+        original = source_folder / 'paper.docx'
+        original.write_bytes(docx())
+        source = self.base / 'source-package'
+        def run(module, *args):
+            result = subprocess.run([sys.executable, '-B', '-S', '-m', module, *map(str,args)],
+                                    cwd=moved, env=self.env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        run('research_pipeline.figure_sources', 'prepare', original, '--out', source)
+        manifest = json.loads((source/'manifest.json').read_text())
+        sid = manifest['source']['source_id'];block = manifest['blocks'][0]
+        quoted = dict(source_id=sid,block_id=block['block_id'],start=0,
+                      end=len(block['text']),quote=block['text'])
+        field = dict(status='reported',value='SE',evidence=[quoted])
+        unknown = dict(status='unknown',value=None,evidence=[])
+        readings = []
+        for role in ('visual','text'):
+            reading = dict(schema_version='figure-context-reading@1',role=role,actor='synthetic-'+role,
+                           source_only=True,human_reviewed=False,analysis_ready=False,
+                           scope=[dict(source_id=sid,pages=[],blocks=[b['block_id'] for b in manifest['blocks']],
+                                       assets=[a['asset_id'] for a in manifest['assets']])],
+                           panels=[dict(source_id=sid,figure='Figure 2',panel='whole',
+                                        visual_refs=[dict(source_id=sid,page=None,asset_id=manifest['assets'][0]['asset_id'],crop=None)],
+                                        fields=dict(group_order=unknown,outcome=unknown,unit=unknown,
+                                                    centre_statistic=unknown,error_type=field))])
+            path = self.base/(role+'-reading.json');write_json(path,reading)
+            seal = self.base/(role+'-sealed')
+            run('research_pipeline.figure_context','seal',path,'--source',source/'manifest.json','--out',seal)
+            readings.append(seal/'manifest.json')
+        comparison = self.base/'context-comparison'
+        run('research_pipeline.figure_context','compare',*readings,'--out',comparison)
+        original.unlink();shutil.rmtree(source)
+        relocated = self.base/'relocated-context';comparison.rename(relocated)
+        run('research_pipeline.figure_context','validate',relocated/'manifest.json')
+        result = json.loads((relocated/'manifest.json').read_text())
+        self.assertEqual(result['summary']['field_statuses'],{'agreed':1,'both_unknown':4})
+        self.assertFalse(result['human_reviewed']);self.assertFalse(result['analysis_ready'])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -202,7 +255,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 107)
+        self.assertEqual(len(actual), 110)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -211,7 +264,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 106)
+        self.assertEqual(len(expected), 109)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])

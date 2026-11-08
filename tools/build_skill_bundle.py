@@ -120,6 +120,9 @@ LOCAL_RESOURCES = (
     'research_pipeline/adaptive_dispatch.py',
     'research_pipeline/excel_export.py',
     'research_pipeline/excel_export.mjs',
+    'research_pipeline/figure_sources.py',
+    'research_pipeline/figure_context.py',
+    'research_pipeline/figure-context-workflow.md',
     'benchmarks/adaptive_stress.py',
     'research_pipeline/figure-geometry-workflow.md',
 )
@@ -244,7 +247,21 @@ python3 -B -S -m research_pipeline.dual_agent_review --help
 python3 -B -S -m research_pipeline.adaptive_project --help
 python3 -B -S -m research_pipeline.adaptive_dispatch --help
 python3 -B -S -m research_pipeline.excel_export --help
+python3 -B -S -m research_pipeline.figure_sources --help
+python3 -B -S -m research_pipeline.figure_context --help
 ```
+
+For PDF/DOCX image objects and exact text locations, see
+`research_pipeline/figure-context-workflow.md`. PDF preparation requires actual
+installed Poppler tools; it preserves full page renders as well as
+embedded media. DOCX package media are preserved with physical body locations.
+Embedded objects are not necessarily complete published figures. Semantic
+visual/text readings are supplied by the host Agent and sealed separately;
+comparison and moved validation do not invoke models or saved backends. Keep
+unknown roles and one-sided panels explicit. OCR and image extraction from
+XLSX/PPTX are outside this route; old DOC conversion remains a declared derived
+input through the existing legacy workflow. No automatic author-statistic or
+Excel row is generated merely by extracting an image.
 
 Unified Excel export reads validated dual selections and retains source/evidence
 copies beside results.xlsx. Authoring additionally requires an actual optional

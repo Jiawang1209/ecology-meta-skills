@@ -24,6 +24,8 @@ The controller should confirm both first-output receipts exist and the workers h
 
 ## Compare completeness before coordinates
 
+For figure-heavy sources, first prepare the [image and text evidence routes](../../../research_pipeline/figure-context-workflow.md). Give each independent reader its own source packages. Embedded PDF objects may omit vector marks, labels or masks; inspect the full page too. Bind figure/panel identity and semantic claims to exact text locations, then compare coverage and roles as well as points. Cross-route agreement is supporting evidence, not scientific acceptance; retain source/legend conflicts and unknowns.
+
 1. Compare each requested group × outcome × timepoint and each scoped panel with both inventories. Distinguish extractor-only, reviewer-only, both missing, explicit source absence and unsupported/unavailable material. A one-sided record is a candidate omission until source inspection confirms it. Extra discovered groups remain visible.
 2. Compare original values, field status, units/denominators, group/time scope, centre/error roles, confidence levels, and count units/independence. Exact transcription agreement with unknown identity is still incomplete. Compare source quotes for applicability, not merely matching words.
 3. For figures, verify same original, physical page, axis/legend and render frame. Translate different crops to common page coordinates before pixel differences, or mark the comparison incomparable. Check centre and both error ends separately; do not infer a hidden endpoint. Position agreement cannot establish mean/median or SD/SE/CI identity. A pixel allowance is not a confidence interval.
