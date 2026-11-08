@@ -200,7 +200,10 @@ This provisional view distinguishes reported means, separate central values,
 coverage-only records and explicitly supplied figure estimates. It does not
 align historical Excel rows, calculate effect sizes or grant acceptance.
 The focused instructions are `references/real-paper-review.md` within the
-extraction skill. Optional figure inputs require Pillow and remain unlinked
+extraction skill. For a researcher handoff, use its research-table-first rules:
+organize the supplied template/target units and actual group levels with the
+host spreadsheet tools; this provisional CLI view is supporting evidence, not
+an automatic project-table mapper. Optional figure inputs require Pillow and remain unlinked
 unless a separate existing linkage workflow establishes scientific context.
 
 ## Search and bibliography route
@@ -265,7 +268,9 @@ XLSX/PPTX are outside this route; old DOC conversion remains a declared derived
 input through the existing legacy workflow. No automatic author-statistic or
 Excel row is generated merely by extracting an image.
 
-Unified Excel export reads validated dual selections and retains source/evidence
+Research-table-first handoff is guided by references/real-paper-review.md.
+The fixed eight-sheet evidence exporter does not itself produce that project
+table. Unified Excel export reads validated dual selections and retains source/evidence
 copies beside results.xlsx. Authoring additionally requires an actual optional
 host-provided Node.js and @oai/artifact-tool runtime, passed as --node/--modules
 or ECOLOGY_XLSX_NODE/ECOLOGY_XLSX_MODULES. This bundle does not include or install

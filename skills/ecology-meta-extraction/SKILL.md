@@ -11,6 +11,14 @@ For ordinary extraction, use the [dual-agent workflow](references/dual-agent-rev
 
 When already assigned an extractor or independent-reader role, perform only that source-only reading and stop; the controller dispatches the other role and reconciles. Do not recursively create another reader pair.
 
+## Deliver the research table first
+
+For a researcher-facing handoff, the controller starts from the research question and intended table. With a supplied template, preserve its column order, metric definitions and unit rows; share only blank headers/definitions with source-only readers, not historical values or formulas. Without a template, choose a concise table for the requested variables. Do not hardcode one project's indicators or row count into other projects.
+
+The first visible result is a readable research table with explicit indicator, unit, actual group/summary level, time/depth and statistic meaning. Original author values and labelled graph estimates may appear together in this **derived presentation**; their canonical records remain separate and unchanged. Unknown identities or incompatible units/groups stay blank with readable reasons and retained raw values. A template's Mean/SD/n labels never establish those roles in a paper.
+
+Read [research-table handoff](references/real-paper-review.md#3-deliver-a-research-table-before-audit-views) before organizing that workbook. Usually a primary table, concise comparison/gaps and original-value/source view suffice; do not force a fixed sheet count. A standard audit export or JSON file list alone does not complete this handoff. Source-only workers still stop at their sealed reading.
+
 ## Choose the task
 
 Read only the references needed for the current task; follow their detailed contracts before creating that artifact.
@@ -19,7 +27,7 @@ Read only the references needed for the current task; follow their detailed cont
 | --- | --- |
 | Many papers with durable independent reading, dynamic host concurrency or restart | [Adaptive per-paper workflow](references/adaptive-batch.md) (complete bundle) |
 | Extract and independently check supplied papers; handle omissions or reading disagreements | [Dual-agent workflow](references/dual-agent-review.md) |
-| Local folder of papers/attachments; concise researcher handoff; historical Excel comparison | [Real-paper review](references/real-paper-review.md) |
+| Project table/template, unit and group harmonization; local papers; historical Excel comparison | [Real-paper review](references/real-paper-review.md) |
 | Explicit legacy B1 physical-reading/candidate jobs and their resumable queues | [Batch workflow](references/batch-workflow.md) |
 | V1 text/table observations | [Data contract](references/data-contract.md), then [counts and evidence](references/counts-and-evidence.md) |
 | Clear linear vertical mean/error graph | [Figure digitization](references/figure-digitization.md) |
@@ -67,7 +75,7 @@ Do not use this mode for log/broken/rotated axes or unresolved overlaps. Record 
 
 ## Check and hand off
 
-Finish a reviewed multi-paper delivery with a unified Excel workbook as well as the canonical records. Read the [Excel export section](references/dual-agent-review.md#unified-excel-delivery) for the complete-bundle exporter, actual renderer dependency, checked source links, unknowns and retained alternatives. Do not describe CSV files as an XLSX workbook or edit sealed source readings to populate it.
+Finish the requested researcher delivery with the research table first and retain canonical records behind it. Read the [Excel export section](references/dual-agent-review.md#unified-excel-delivery) for the existing audit exporter, actual renderer dependency, checked source links and retained alternatives. Its eight-sheet projection is an evidence view, not an automatic template mapper. Use available host spreadsheet tools to organize the project table; do not add a new generic exporter just to finish one paper. Do not describe CSV files as an XLSX workbook or edit sealed source readings to populate it.
 
 Run:
 
@@ -85,7 +93,7 @@ For new deliveries, resolve delivery_check findings and inspect its coverage.csv
 
 Before handoff or source-first sealing, check scientific support separately from literal matching: each attached quote must support its field at the claimed group/outcome/timepoint/statistic scope. A correct quote elsewhere does not excuse an unrelated extra quote. Put definitions/row labels on outcome, methods on assay/processing fields and units on unit; preserve related information without attaching generic methods/citation fragments as identity evidence. Reopen the source around group exceptions and outcome abbreviations; record the source-only semantic check and unresolved items as described in [counts and evidence](references/counts-and-evidence.md).
 
-Present the concise review.md/review.csv first, with summary.json for record IDs, source locations, input receipts and unresolved reasons. Explicit --figure inputs add separate validated estimates without automatic scientific linkage. Keep detailed source/observation/evidence ledgers available. Counts of coverage rows or output files are not counts of successfully extracted statistics. A historical reference must match study, group/stratum, outcome, timepoint, unit, error type and n scope before numerical comparison; do not force a match by order or similar values.
+Present the primary research workbook first, explain where to find actual values and remaining gaps, and keep review.md/review.csv/summary.json as supporting records. Explicit --figure inputs add separate validated estimates without automatic scientific linkage. Keep detailed source/observation/evidence ledgers available. Report correct indicator/unit/group mapping and actual numeric completeness, not file counts or coverage rows as successful extraction. A historical reference must match study, group/summary level, outcome, timepoint, unit, error type and n scope before numerical comparison; do not force a match by order or similar values.
 
 V1/V2 validation and AI source checks do not confer human approval, scientific correctness or analysis readiness. An agent may declare source_checked with its identity; human_reviewed requires actual human review. Accepted fields, accepted mappings and source-backed corrections use the existing review-decision/dataset workflow with complete lineage and current-input-bound human records. New views never create acceptance.
 

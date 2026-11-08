@@ -61,7 +61,9 @@ Deliver: source-bound extraction/figure artifacts; concise comparison CSV/report
 
 ## Unified Excel delivery
 
-Use the complete-bundle `research_pipeline.excel_export` exporter after source-bound selection views are sealed. It accepts a completed adaptive project or named dual selections. Export into a new directory; keep its workbook, retained evidence and source copies together. Do not reconstruct statistics or missingness from old CSV strings.
+For the researcher's first view, follow [research-table handoff](real-paper-review.md#3-deliver-a-research-table-before-audit-views): organize the supplied template or a concise project table with mapped indicators/units and actual group levels. The controller can assemble this derived view with host spreadsheet tools from retained source-bound records, without changing their author/graph identities or review states. No automatic template mapping tool is added by these instructions.
+
+The complete-bundle `research_pipeline.excel_export` exporter remains available **for the engineering evidence view** after source-bound selections are sealed. It accepts a completed adaptive project or named dual selections. Its fixed eight-sheet output does not itself satisfy a requested primary research table. Export into a new directory; keep retained evidence and source copies together. Do not reconstruct statistics or missingness from old CSV strings.
 
 ```sh
 python3 -B -m research_pipeline.excel_export export --project /data/completed-project --out /results/excel-v001 --node /actual/node --modules /actual/node_modules

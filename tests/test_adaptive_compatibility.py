@@ -86,7 +86,7 @@ class AdaptiveInstructionCompatibilityTests(unittest.TestCase):
         self.assertEqual(len(instructions), 16)
         self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
         self.assertEqual(hashlib.sha256(previous.canonical(instructions)).hexdigest(),
-                         '17a6b52ba6349b73050601d149b82d043bc7e529defdd431b539408403213dc0')
+                         'bb323c51bffacab691ffb4fcf2cb1fb36fe5cc36d60e3af6a4ab03694569f59e')
         self.assertEqual(profiles.PRE_ADAPTIVE_INSTRUCTION_PINS, self.authority['CURRENT_INSTRUCTION_PINS'])
         self.assertEqual(len(profiles.PRE_DUAL_INSTRUCTION_PINS), 14)
         self.assertEqual(len(profiles.PRE_ADAPTIVE_INSTRUCTION_PINS), 15)

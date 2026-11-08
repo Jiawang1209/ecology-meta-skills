@@ -27,7 +27,34 @@ Before sealing, perform the source-only semantic check from [counts and evidence
 
 Each fresh-context extraction worker reads its own sources/target only, then seals first outputs before reference access. The controller can use a separate reviewer while another paper is being read, but it must not send historical numbers or corrections back into an unsealed source-first draft. AI verification is not human review.
 
-## 3. Audit and prepare one concise view
+## 3. Deliver a research table before audit views
+
+### Define the visible table and row identity
+
+The controller uses the research question and supplied blank template to record target indicator code/name, definition or assay, target unit/denominator, required statistics and row identity. Preserve supplied column order and unit rows unless the user requests a change; template EC codes and field labels are targets, not author evidence. Another project may use different indicators or a long table. Keep study/site, actual treatment/stratum, sampling time/depth and **summary level** distinguishable. Marginal lithology, marginal land-use and joint groups are different rows, not interchangeable versions of the same group. Shared-control contrast copies need an explicit link to one source control, not extra independent observations.
+
+Give independent readers the blank field definitions, originals and scope. Keep historical filled values/formulas out of their first readings. Do not begin a second search, batch queue or new parser merely to organize a supplied single paper.
+
+### Map without changing scientific meaning
+
+- Bind each project indicator to the actual source name, assay and compartment. Preserve an alias decision; similar acronyms, total versus organic analytes, plant versus soil values, or acid versus alkaline assays do not automatically merge. New source outcomes outside the template can remain visible in the original-value view.
+- Keep original value/unit and a separate target-unit value with factor/formula, source inputs and scope. Apply only supported dimensional conversions on the same analyte, denominator and sampling basis. SOC-normalized activity cannot be relabelled per gram soil; unmatched aggregate SOC means do not automatically authorize that conversion. Unresolved mappings stay blank in the target cells, with their raw values visible.
+- A known unit does not identify a mean or error. Do not put an unknown centre into Mean, an undefined parenthesis into SD, or SE into SD. A requested deterministic SE-to-SD calculation needs supported SE, corresponding analysed n and an explicit project rule; it remains a labelled derived value outside canonical reported fields. No default imputation or effect calculation is introduced here.
+- Keep known design/sampling counts visible even when analysis n is unknown. Do not use cores, assay wells, marginal sample totals or historical n to fill a different outcome/group's analysed n.
+
+### Assemble a readable project workbook
+
+Use available host spreadsheet authoring to organize retained source-bound records. This is a presentation workflow, not a newly implemented automatic mapping CLI. One workbook will usually contain:
+
+1. **Research table first**: the requested headers/units, readable group labels and actual values. Verified author means and source-checked graph mean estimates may share a derived table when origin, uncertainty and source association remain inspectable. This never rewrites canonical V1/V2 values or promotes acceptance. Unidentified centres remain in the original-value view, not falsely labelled Mean.
+2. **Concise gaps/comparison**: missing targets, unsupported or unread material, incompatible units/groups, source conflicts and pending statistics, with specific reasons. Keep requested unknown rows/cells visible, or explicitly enumerate why requested combinations are outside the displayed source-group table; never silently filter them. Historical comparisons require matching row identity, denominator and statistic role. Repeated controls and non-comparable records are explained separately.
+3. **Original values and sources**: literal reported values, raw undefined centres/dispersion, graph estimates and precision, source unit, any adopted conversion, page/table/figure/cell and usable links. Source-only drafts, rejected alternatives and long audit JSON remain available behind this concise view, not as the researcher's starting point.
+
+These are roles, not a mandatory three-tab format. Preserve user layouts, keep numbers numeric and unknowns blank rather than zero, freeze useful identifiers/headers, and show precision appropriate to the source. If original values and normalized values differ, make both and the reason easy to find. A standard eight-tab evidence export alone is insufficient when a project research table is requested.
+
+Before delivery, reopen the saved workbook: verify headers/unit rows, actual group levels, indicator and denominator mappings, mean/SD/SE/n roles, missingness, formulas, numeric types and source links; inspect the rendered primary and explanation views. Report how many source-supported target values were organized, which were estimates/derived, what was not comparable and what remains to do. A complete read with honest gaps is different from a complete numeric dataset. Tool tests, agreement and file counts are not scientific accuracy or proof of reduced manual work.
+
+### Supporting audit views
 
 ```sh
 python3 skills/ecology-meta-extraction/scripts/extraction.py validate /results/paper/extraction.json --check-files
@@ -42,7 +69,7 @@ The view checks registered source byte hashes, not their scientific interpretati
 
 Before sealing, inspect delivery-check.json/coverage.csv alongside observations.csv and review.csv: all declared targets, including missing combinations, must remain present with the same identifiers and target labels. Resolve contract findings from own sources, retaining earlier attempts. Unknown error identities remain valid unknowns; do not fill them to reduce question counts.
 
-Default handoff:
+Supporting records:
 
 - `coverage.csv` from delivery_check: one row per declared target, including missing author statistics; `target_outcome` is the requested label, not an author-reported value. Keep the canonical extraction and its protocol.coverage with all other views.
 
@@ -51,7 +78,7 @@ Default handoff:
 - `summary.json`: input SHA/byte receipts, exact record IDs, evidence locations, source/review states and question reasons. Keep the original extraction and sources for full quotations; the summary is not a self-contained accepted dataset.
 - `figure-estimates.csv`, when supplied: separate approximate values and one-sided geometry, never copied into V1 reported means or SD/SE.
 
-Show these view files first; retain the detailed ledgers, evidence audits, raw reads and immutable originals for drill-down. Do not turn a large work directory file count into a success count. The view adds no accepted decisions; creating a new accepted/provisional scientific data version still uses the existing [reviewed-dataset workflow](reviewed-datasets.md).
+Keep these view files behind the primary workbook; retain the detailed ledgers, evidence audits, raw reads and immutable originals for drill-down. Do not turn a large work directory file count into a success count. The view adds no accepted decisions; creating a new accepted/provisional scientific data version still uses the existing [reviewed-dataset workflow](reviewed-datasets.md).
 
 ## 4. Compare only after scope is clear
 
