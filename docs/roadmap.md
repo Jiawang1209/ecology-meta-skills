@@ -1,6 +1,8 @@
 # ecology-meta-skills 开发路线
 
-最新进展：2026-11-08已完成检索、研究身份与目标表对应第一阶段的开发和两篇真实材料验收，见[当前README](../README.md#检索研究身份与目标表对应)、[计划](superpowers/plans/2026-11-08-research-alignment.md)与[验证](validation/2026-11-08-research-alignment.md)。效应量/统计综合仍未实现。
+最新进展：2026-11-08完成Ullah20指标覆盖与Chen酶指标独立双读，主表114Mean（72作者/12图估/30原始描述）、30描述SD、36n；与前表相比+54Mean，其中首次结构化36组。现有工具足够，仅澄清按需指南，见[验证与剩余问题](validation/2026-11-08-coverage-enzyme.md)。效应量/统计综合仍未实现。
+
+前阶段检索、研究身份与目标表对应的工具/两篇基线验收见[计划](superpowers/plans/2026-11-08-research-alignment.md)与[验证](validation/2026-11-08-research-alignment.md)，该基线60Mean不作为最新成品数量。
 
 以下历史基线核对日期为2026-11-06。状态来自Git及对应计划/验收，不把计划勾选等同于科学准确性证明。
 
