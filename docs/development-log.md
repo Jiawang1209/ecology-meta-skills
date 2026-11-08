@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-08 — 研究对应 B1
+
+新增search_audit离线召回/身份检查，复用CSV/RIS/EPMC原捕获回放，保留实际失败/截断与外部回执。显式报告/研究多对多、possible/unresolved和来源副本，不按DOI自动认定实验。19项新测试及CSV24/RIS25/EPMC39既有回归通过，独立规格与质量审查无开放阻断。真实60条历史有界结果中两篇未收到；一次定向DOI查询2条命中仅作元数据见证，不宣称主题检索充分。真实题名末尾单个句点曾触发两处误冲突，保留初稿并TDD修复为0冲突；原题名不变。旧producer与历史产物不改。[操作](../skills/ecology-literature-search/references/search-audit.md)。
+
 ## 2026-11-08 — 研究对应 B0
 
 用户批准能力提案第一阶段并要求原生goal、分批开发/测试/提交及真实材料验证。起点76f0a47，独立codex/research-alignment工作树，冻结587跟踪文件与前次Chen716文件哈希。现有search_records24项基线通过，计划限定两个小工具与现有skill按需接入，不改旧producer/信任表、不增加统计模型。[分批计划](superpowers/plans/2026-11-08-research-alignment.md)。尚无本轮新数值或检索充分性结论。

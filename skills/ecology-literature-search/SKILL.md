@@ -26,6 +26,10 @@ which studies are eligible for a meta-analysis.
   Read that reference only for these tasks. The complete
   [synthetic example](../../examples/screening/run_demo.py) exercises the tools
   without a network, model or real research data.
+- To check whether supplied known papers appear in retained searches, or record
+  evidence-backed report/study links, read [search and identity audit](references/search-audit.md).
+  DOI matches and title candidates are different; neither certifies scientific
+  eligibility or independent studies. Retain misses and bounded/failed search status.
 
 Use Python 3.9+ and the standard-library tools in this skill directory. Command
 examples assume the repository

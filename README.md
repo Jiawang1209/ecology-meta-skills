@@ -21,7 +21,7 @@
 
 ## Scholar Harness 能力整合方向（规划）
 
-2026-11-08：已启动[第一阶段goal](GOAL.md)与[分批计划](docs/superpowers/plans/2026-11-08-research-alignment.md)，先完善检索召回核对、报告/研究身份和目标表对应。当前处于开发期，新工具以各批验收为准；保留主表优先、来源和未知项，不提前宣布统计分析功能。
+2026-11-08：已启动[第一阶段goal](GOAL.md)与[分批计划](docs/superpowers/plans/2026-11-08-research-alignment.md)，先完善检索召回核对、报告/研究身份和目标表对应。B1检索召回与报告/研究身份工具已实现，支持已知DOI/题名核对及来源支持的显式研究关联；19项新检查及既有CSV24/RIS25/EPMC39回归通过。目标表对应和完整包验证继续进行。详见[检索/身份操作](skills/ecology-literature-search/references/search-audit.md)。
 
 项目后续目标覆盖**研究问题 → 文献检索与筛选 → 论文/附件取数 → 独立复核与研究主表 → 效应量与统计综合 → 结果报告**。[Scholar Harness 官网](https://scholarharness.com/)介绍的从 PDF 与目标表头到复核、分析和作图的流程，作为产品方向参考；本地包中的相关方法按生态学任务适配，保持 skill 集合形态。
 
