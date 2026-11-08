@@ -1086,3 +1086,10 @@ After G2 `7fff39a`, verified the independently sealed rough and reference inputs
 [验证记录](validation/2026-11-08-workflow-delivery.md)保留选样、6份独立首稿、10原件、120目标及失败。新增Mean/SD/数值SE/图估/raw summary均0，10图注n字段可保留；P02 32组390格与原件全同（186格可对应目标）仍不能经现有raw工具汇总，P03 10中心/±身份和单位未知。来源复核纠正潜在另深度unit展示，保留E whole observations而非拼字段。
 
 控制器未统一comparisonID造成120metadata标记，不等同科学错误；reader submission额外counts/路径以及控制器自封格式假定均有真实失败与保留后的适配记录。只在README/目标指南澄清四ID和精确交接，不加parser/framework，原首封不改，不将这3篇重复称新测试。当前新target360cell中10n可填、350空格；原Chen/Ullah四目标包41文件只读回放成功且SHA不变。B3成品与整合尚未完成。
+
+
+## 2026-11-08 B3 — 主表成品与可移动来源验收
+
+最终三表工作簿83,003B，SHA a03a1a9d41a81b4c49084a611c21e885537d46607d33408388018731d58e3b12；86列/6实际组、0Mean/0SD/10适用n、120缺项，10中性原数对和390raw格原词面保留。展示改普通中文但数字/源串不变，旧文案检查和14预览保留21文件；单一builder/一次mark，无新产品模块。fresh回读/重算/OOXML、172表头/540链接、独立SPEC22/QUALITY通过；source未定身份不因一致转Mean，native Excel未测。
+
+current113payload包对真正外移的400常规文件输出执行3target+3selection+6V1共12重放通过，开发依赖链接不属载荷；原输出/旧966case/6读者271文件SHA不变。修订指南的fresh纯准备探针找到共享四ID与精确交接，但不算第四篇或重做未见科学测试。本批没有完整mean/error/n组，护栏收益不能从3篇推准确率；186目标raw格仍待后续针对性增强。最终文档/本地整合与goal关闭实际回执在work/workflow-delivery-20261108/evidence/local-integration.json。

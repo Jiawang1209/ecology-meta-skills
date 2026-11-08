@@ -2,7 +2,7 @@
 
 ## 本轮范围与状态
 
-按[分批计划](../superpowers/plans/2026-11-08-workflow-delivery.md)统一现有取数入口、同组统计来源检查和主表验收。父35bd5d9；B0计划3a99c44、B1实现1c36648。没有新解析器、调度框架、schema、依赖或统计综合；不push。B2真实双读与来源复核已完成，主表制作/成品验收仍进行中，以下不预称B3完成。
+按[分批计划](../superpowers/plans/2026-11-08-workflow-delivery.md)统一现有取数入口、同组统计来源检查和主表验收。父35bd5d9；B0计划3a99c44、B1实现1c36648。没有新解析器、调度框架、schema、依赖或统计综合；不push。B0–B3科学整理、工程检查与成品验收已完成。本地最终提交/快进与原生goal状态由本机evidence/local-integration.json记录，不在本文预造提交hash。
 
 ## 改了什么
 
@@ -51,4 +51,20 @@ P02逐原始XLSX XML格核验：E/R相同32组/390格/390个stored lexemes，原
 
 ## 本机证据
 
-工作区`work/workflow-delivery-20261108/`保存selection查询/失败/排除索引、frozen-inputs、6 first seals、controller各篇typed seals/comparison/selection/target、source-resolution-v001及evidence内RED/GREEN/静态兼容/矩阵/旧包回放。私有论文/大中间件不提交Git，公开文档不替代本机完整证据。B3成品检查和整合回执将在实际完成后补记。
+工作区`work/workflow-delivery-20261108/`保存selection查询/失败/排除索引、frozen-inputs、6 first seals、controller各篇typed seals/comparison/selection/target、source-resolution-v001及evidence内RED/GREEN/静态兼容/矩阵/旧包回放。私有论文/大中间件不提交Git，公开文档不替代本机完整证据。B3成品检查见上节；Git和goal最终实际状态见本机local-integration.json。
+
+## B3 最终主表与交付验收（已执行）
+
+本机首交付为`work/workflow-delivery-20261108/outputs/三篇新论文_工作流验证_v001.xlsx`，83,003B，SHA256 `a03a1a9d41a81b4c49084a611c21e885537d46607d33408388018731d58e3b12`。三表分别为研究主表、简明缺项与说明、原值与来源。原86列/172表头单位格、6实际组保持；0Mean/0SD/10个整数n4。第一表另区明确显示P03的10个中性中心/±及未定身份、单位、analysisn，未混入Mean区域。原值400行保留10对中性原数与390个raw格，120缺项逐条可查。
+
+说明文案经科研可读性检查改为普通中文，保留原表头、计量术语与必要来源定位；修改前的检查/预览21文件归档，全部科学数字/原串不变。第一次mark只执行一次。单一builder保存；artifact-tool导出、fresh import/recalculate、所有相关矩阵回读和OOXML类型检查通过，540原生相对链接目标存在且无越界，10原件/397保全文件SHA核对。原始长数字文本在PNG渲染中约显示10位，但保存XLSX字符串及全部390个原词面与原件精确一致；不为预览改数。
+
+主端亲看主表/数值/n/说明/原值多个区域；新的独立成品复核逐源检查，SPEC22/22与QUALITY通过、P0/P1/P2=0，997个固定保护文件前后不变。没有实际启动native Excel；回读/重算/渲染不能替代该项。
+
+完整输出400个常规文件复制到临时目录后实际整包移动；用最新113payload完整工具包、Python -S、无repo PYTHONPATH执行3target＋3selection＋6V1来源校验共12条，均通过，移动前后及原输出SHA不变。开发用node_modules链接不属于科研证据载荷，未打入副本。原件、六份reader input/output、完整selection/target按布局保留，不能单独移动XLSX后期待来源文件仍在。
+
+最后新增的纯任务准备行为探针只读当前skill入口/按需参考，正确共享四ID、保留coverage五键与submission五键、把未提供定义留待绑定，4段JSON可解析；没有读新论文或发模型读者，不算第四篇真实验证。本文三篇仍是首次试读＋封存后辅助选择，不重称修订指导的未见重测。
+
+当前3篇没有一套真实mean/error/n数值组，未触发科学完整组的实际拼接反例；护栏收益由手写RED/GREEN与旧真实合法包保持证明，不能从本批推算降低错误率。图像未供也未实测其图形取数能力。当前最明确取数缺口仍是P02可对应目标186格的来源绑定/保守格式/条件汇总，以及其余原数的统计身份、单位与材料获取；本轮没有扩展这些能力。
+
+最后保全核对：上一轮966个case文件（含114Mean旧主表SHA `0e38f3604f5ac8f41822a9d73347abbd41266ba8f27e849c70ea63636a19d918`）和本轮六读者271个文件均不变。没有重写首封、旧Excel或历史工作树，也没有push/安装。
