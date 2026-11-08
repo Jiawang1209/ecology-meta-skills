@@ -110,7 +110,7 @@ class ScopeGroupsInstructionCompatibilityTests(unittest.TestCase):
         old = definitions(self.sources[REGISTRY])
         new = definitions((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes())
         self.assertEqual(new[:len(old)], old)
-        self.assertEqual(len(new), len(old) + 2)
+        self.assertEqual(len(new), len(old) + 3)
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'SCOPE_GROUPS_PRE_RUNTIMES'), 'pre-scope-groups runtime profile is missing')

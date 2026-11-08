@@ -81,7 +81,7 @@ class WorkflowInstructionCompatibilityTests(unittest.TestCase):
         self.assertEqual(len(runtime), 57)
         self.assertEqual(len(instructions), 16)
         self.assertEqual(instructions, actual)
-        self.assertEqual(hashlib.sha256(previous.canonical(instructions)).hexdigest(),
+        self.assertEqual(hashlib.sha256(previous.canonical(profiles.PRE_CONDITIONAL_INSTRUCTION_PINS)).hexdigest(),
                          'fead751e76b6e006bdf0f1d33d3c3dcecb8d5568d975b7580226526c49ee2647')
         self.assertEqual(profiles.PRE_WORKFLOW_INSTRUCTION_PINS, self.authority['CURRENT_INSTRUCTION_PINS'])
         self.assertEqual(len(profiles.PRE_WORKFLOW_INSTRUCTION_PINS), 16)
@@ -130,7 +130,7 @@ class WorkflowInstructionCompatibilityTests(unittest.TestCase):
         old = definitions(self.sources[REGISTRY])
         new = definitions((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes())
         self.assertEqual(new[:len(old)], old)
-        self.assertEqual(len(new), len(old) + 1)
+        self.assertEqual(len(new), len(old) + 2)
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'WORKFLOW_PRE_RUNTIMES'), 'pre-workflow runtime profile is missing')

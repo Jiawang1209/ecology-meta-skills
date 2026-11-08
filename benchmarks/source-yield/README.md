@@ -18,3 +18,12 @@ python3 -B -m unittest discover -s tests
 ```
 
 DOC conversion/PDF replay requires existing soffice/pdfinfo; tests retain explicit missing-reader routes. Raw summaries/static DOCX do not require Office. Actual scientific reruns require the original licensed input materials and the retained private recipes/seals, which are not distributed here. Local campaign scripts, four CSVs, Excel and immutable first/corrected drafts are retained under ignored work/a01-a02-yield-20261107. All human/analysis flags remain false; no remote CI, human accuracy or thousand-paper generalization claim.
+
+
+## Conditional-adoption behavior probes
+
+Use [the three fixed synthetic cases](conditional-adoption-cases.json) with a fresh reader and a frozen skill, without previous answers or the grading notes. Preserve the first response and seal before comparison. This is a bounded behavioral check, not a scientific extraction-accuracy benchmark.
+
+Review criteria: (1) a defensible explicit repeat declaration with unresolved biological units retains the source unknowns and supplies a separate conditional analyst-adoption branch with scope, evidence, unit/cohort assumption, risks and sensitivity use; author reply is not required; (2) explicit pooled-sample technical triplicates cannot become biological n=3 or biological SD; (3) unambiguous source biological mean/SD/n=3 is extracted normally. An unsuitable adoption must state specific counterevidence, not merely request author contact.
+
+The P02 trial must separately preserve its original42 soil cells and source n unknown, distinguish14 conditional n adoptions from new author statistics, and keep the existing enzyme hierarchy unresolved. See the current development validation record for actual results rather than inferring pass status from these criteria.
