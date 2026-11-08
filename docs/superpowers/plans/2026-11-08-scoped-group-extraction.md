@@ -18,11 +18,11 @@
 
 Files: skills/ecology-meta-extraction/scripts/extraction.py; tests/test_shared_fields.py; three existing skill entry/review guides; README and development log. Version data/tests are finalized in B2 after instructions are frozen.
 
-- [ ] Write CLI tests using existing V1 fixtures: target one treatment from two observations; explicit four-part selector required; blank/duplicate/mismatched selectors fail; conflicting later assignment leaves no output; author statistics/counts and group/outcome/unit cannot be broadcast; same-value source evidence preserved; unregistered evidence source rejected; original and existing output byte preservation; output source paths work from a new folder; changed human status resets.
-- [ ] Run new tests and retain actual RED before implementation.
-- [ ] Add apply-shared command with complete prevalidation and copy-on-write V1 output, using existing validate/save_new/source_reference. Keep record of actor/reason/targets in protocol, no new artifact framework.
-- [ ] Add a short task boundary and shared/data-scope rule to existing SKILL.md and real-paper-review.md, link it from dual-agent review only as necessary. Historical Excel values remain withheld before seals.
-- [ ] Run new tests plus test_extraction.py, test_v11.py and test_delivery_check.py; inspect diff; update README/log and make B1 local commit.
+- [x] Write CLI tests using existing V1 fixtures: target one treatment from two observations; explicit four-part selector required; blank/duplicate/mismatched selectors fail; conflicting later assignment leaves no output; author statistics/counts and group/outcome/unit cannot be broadcast; same-value source evidence preserved; unregistered evidence source rejected; original and existing output byte preservation; output source paths work from a new folder; changed human status resets.
+- [x] Run new tests and retain actual RED before implementation.
+- [x] Add apply-shared command with complete prevalidation and copy-on-write V1 output, using existing validate/save_new/source_reference. Keep record of actor/reason/targets in protocol, no new artifact framework.
+- [x] Add a short task boundary and shared/data-scope rule to existing SKILL.md and real-paper-review.md, link it from dual-agent review only as necessary. Historical Excel values remain withheld before seals.
+- [x] Run new tests plus test_extraction.py, test_v11.py and test_delivery_check.py; inspect diff; update README/log and make B1 local commit.
 
 ## B2 Narrow-bar assistance and version preservation
 

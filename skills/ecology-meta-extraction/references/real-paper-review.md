@@ -2,6 +2,8 @@
 
 Use this route for a local folder of papers/attachments and a researcher who needs a short, inspectable result. It composes existing inventory, V1/V2 extraction and evidence auditing. It does not replace typed candidate acceptance, calculate effect sizes or repair a historical reference dataset.
 
+Before starting, record the agreed question, supplied material scope, intended table/row identity, required units/statistics, preservation boundary and completion criteria in a short task brief. Reuse prior decisions still in force; do not restart a finished phase or expand tools merely to fill unsupported cells. Report source reading, structural checks and scientific comparability separately.
+
 ## 1. Inventory and decide what belongs to each paper
 
 From the full repository or complete portable bundle, choose new output paths outside the source directory:
@@ -41,6 +43,33 @@ Give independent readers the blank field definitions, originals and scope. Keep 
 - Keep original value/unit and a separate target-unit value with factor/formula, source inputs and scope. Apply only supported dimensional conversions on the same analyte, denominator and sampling basis. SOC-normalized activity cannot be relabelled per gram soil; unmatched aggregate SOC means do not automatically authorize that conversion. Unresolved mappings stay blank in the target cells, with their raw values visible.
 - A known unit does not identify a mean or error. Do not put an unknown centre into Mean, an undefined parenthesis into SD, or SE into SD. A requested deterministic SE-to-SD calculation needs supported SE, corresponding analysed n and an explicit project rule; it remains a labelled derived value outside canonical reported fields. No default imputation or effect calculation is introduced here.
 - Keep known design/sampling counts visible even when analysis n is unknown. Do not use cores, assay wells, marginal sample totals or historical n to fill a different outcome/group's analysed n.
+
+### Shared descriptions with explicit targets
+
+Distinguish a source report from the experiment it describes; related reports may share a study, while one report can contain multiple studies. Reuse existing explicit identities rather than equating DOI count with independent study count. Compare values only after indicator/assay, denominator, actual group/summary level, time/depth and statistic match; do not force an automatic equivalence key from similar labels.
+
+When a controller needs to materialize a common descriptive field, enumerate the actual observations it applies to. Region/soil background may be common; treatment, dose and sampling time require their own scope evidence. A study-wide mention does not establish that every arm received it. Reopen source exceptions before selecting targets. Keep already complete fields as they are.
+
+The existing V1 CLI can create a separate draft from explicit assignments:
+
+```sh
+python3 skills/ecology-meta-extraction/scripts/extraction.py apply-shared extraction.json assignments.json --out new-draft/extraction.json
+```
+
+The agent prepares this small assignment input, not the researcher:
+
+```json
+{"actor":"actual-controller","assignments":[{
+  "field":"metadata_Region",
+  "field_value":{"value":"Northwest Guangxi","status":"reported","evidence":[{"source_id":"S_MAIN","page":2,"locator":"PDF p2 section 2.1","quote":"northwest of Guangxi"}]},
+  "reason":"Source background applies to this explicitly selected observation.",
+  "targets":[{"observation_id":"O_C01_M01","study_id":"CHEN_STUDY","group_id":"M01","timepoint_id":"T01"}]
+}]}
+```
+
+Use actual IDs and a source-checked continuous quote from the current material. Each assignment is confined to one study with explicit four-part target identities. Empty/duplicate/mismatched targets, conflicting or unresolved existing values and protected statistic/count/group/outcome/unit fields are rejected. Same known values retain their original evidence; new descriptions require valid registered evidence. The tool mechanically checks contracts and source bytes, not whether an arbitrary custom field or quote is scientifically appropriate. Never broadcast statistics through a renamed custom field.
+
+The command prevalidates the whole batch, preserves input and existing output, rebases source paths and records actor/reason/targets in protocol.shared_assignments. Changed observations become unreviewed, never inherited human approval. This is source-backed draft assembly, not a correction of sealed records or an accepted dataset. Use the existing correction/review route for disputed values, and retain the original draft. Source-only readers still seal and stop before the controller combines readings.
 
 ### Assemble a readable project workbook
 

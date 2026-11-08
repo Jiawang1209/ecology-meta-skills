@@ -100,7 +100,7 @@ class UsabilityCompatibilityTests(unittest.TestCase):
     def test_current_instruction_closure_matches_reviewed_semantic_text(self):
         self.assertEqual(len(profiles.CURRENT_INSTRUCTION_PINS), 16)
         self.assertEqual(hashlib.sha256(canonical(profiles.CURRENT_INSTRUCTION_PINS)).hexdigest(),
-                         'bb323c51bffacab691ffb4fcf2cb1fb36fe5cc36d60e3af6a4ab03694569f59e')
+                         '52584353aa6a790134b96243fca025f28b01c75918172058f61f824b47f16b02')
 
     def test_exact_131_pins_and_previous_whole_authority_are_preserved(self):
         for kind, (count, sha) in COUNTS_HASHES.items():

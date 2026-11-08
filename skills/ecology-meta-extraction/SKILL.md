@@ -11,6 +11,12 @@ For ordinary extraction, use the [dual-agent workflow](references/dual-agent-rev
 
 When already assigned an extractor or independent-reader role, perform only that source-only reading and stop; the controller dispatches the other role and reconciles. Do not recursively create another reader pair.
 
+## Keep the current task bounded
+
+Before reading, reuse the agreed question/materials and record a short brief: target table and row identity, required statistics/units, actual material scope, protected originals and observable completion criteria. Follow the latest approved scope; defer unrelated features. Add a new parser, conversion or retry only for a demonstrated need. A source-supported value, a structurally valid record and a scientifically comparable value are different checks.
+
+Check paper/study identity, indicator/assay, denominator, group/summary level, time/depth and statistic before mapping values. A DOI does not establish an independent experiment. Shared descriptions need explicit applicable observations, not study-wide inheritance. Use the existing [shared-field rule and command](references/real-paper-review.md#shared-descriptions-with-explicit-targets) only when that materialization is needed; do not repeat it for already complete records.
+
 ## Deliver the research table first
 
 For a researcher-facing handoff, the controller starts from the research question and intended table. With a supplied template, preserve its column order, metric definitions and unit rows; share only blank headers/definitions with source-only readers, not historical values or formulas. Without a template, choose a concise table for the requested variables. Do not hardcode one project's indicators or row count into other projects.

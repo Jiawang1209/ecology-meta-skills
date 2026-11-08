@@ -221,7 +221,10 @@ Direct forms return annotations/correction proposals without changing original
 values. Candidate forms append through the existing review ledger; use its
 materialize/export commands for new data versions. Blank actions remain pending.
 External researcher records are declarations, not authenticated identities.
-The original scientific skill runtime and archive closures remain unchanged.
+Registered historical closures remain byte-pinned. The current extraction CLI
+also supports apply-shared INPUT ASSIGNMENTS --out NEW_FILE for explicitly
+scoped descriptions. Read the real-paper guide before use; it does not broadcast
+statistics, resolve conflicting values or confer scientific approval.
 
 ## Search and bibliography commands
 

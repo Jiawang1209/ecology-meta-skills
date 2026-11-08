@@ -19,6 +19,21 @@ NUMERIC = {'mean', 'sd', 'se', 'n', 'median', 'q1', 'q3', 'ci_lower', 'ci_upper'
 REQUIRED_FIELDS = {'outcome', 'group', 'unit', 'mean', 'sd', 'se', 'n', 'experimental_unit', 'timepoint'}
 FIELD_STATUSES = {'reported', 'not_reported', 'not_accessible', 'unclear', 'conflicting'}
 REVIEW_STATUSES = {'unreviewed', 'source_checked', 'human_reviewed'}
+# Bounded protection for primary values and scientific/record identities. Custom
+# descriptions still require a reader to establish their semantic scope.
+SHARED_PROTECTED_FIELDS = NUMERIC | REQUIRED_FIELDS | {
+    'outcomes', 'outcome_name', 'outcome_id', 'target_outcome', 'assay',
+    'measurement_method', 'measurement', 'denominator', 'group_name',
+    'treatment', 'treatment_dose', 'stratum', 'sampling_depth', 'depth',
+    'central', 'central_type', 'central_statistic', 'central_statistic_type',
+    'plus_minus', 'error_type', 'dispersion_type', 'ci_level', 'mean_value',
+    'analysis_n', 'sample_count', 'count', 'count_unit', 'scope', 'statistics',
+    'statistic', 'observation_id', 'study_id', 'comparison_id', 'group_id',
+    'timepoint_id', 'experiment_id', 'shared_control', 'shared_control_id',
+    'source', 'sources', 'source_id', 'source_ids', 'sha256', 'path',
+    'coverage', 'review', 'review_status', 'reviewer', 'protocol',
+    'fields', 'evidence', 'eligibility', 'eligibility_reason',
+}
 
 
 def nonempty(value):
@@ -123,7 +138,7 @@ def validate(data, base, check_files=False):
             warnings.append(sid + ': only ' + str(source.get('access')) + ' available')
         if check_files and nonempty(source.get('path')):
             try:
-                actual = digest(base / source['path'])
+                actual = digest((base / source['path']).resolve())
                 if actual != source.get('sha256'):
                     errors.append(sid + ': source SHA-256 mismatch')
             except OSError as exc:
@@ -270,6 +285,94 @@ def checked(path, check_files=False):
     return data, warnings
 
 
+def apply_shared(path, assignments_path, out):
+    """Fill explicitly selected descriptions in a new V1 file, without review approval."""
+    original_hash = digest(path)
+    data, _ = checked(path, check_files=True)
+    payload = load(assignments_path)
+    if not isinstance(payload, dict) or set(payload) != {'actor', 'assignments'}:
+        raise ValueError('Shared assignments require exactly actor and assignments')
+    if not nonempty(payload['actor']):
+        raise ValueError('Shared assignments actor must be nonempty')
+    assignments = payload['assignments']
+    if not isinstance(assignments, list) or not assignments:
+        raise ValueError('assignments must be a nonempty list')
+    # Do not resolve the final component: even a dangling symlink is existing output.
+    out = out.absolute()
+    if os.path.lexists(out):
+        raise ValueError('Output already exists: ' + str(out))
+    snapshot = copy.deepcopy(data)
+    observations = {o['observation_id']: o for o in snapshot['observations']}
+    selector_keys = {'observation_id', 'study_id', 'group_id', 'timepoint_id'}
+    seen_pairs = set()
+    for assignment in assignments:
+        if not isinstance(assignment, dict) or set(assignment) != {'field', 'field_value', 'reason', 'targets'}:
+            raise ValueError('Each assignment requires exactly field, field_value, reason and targets')
+        key, incoming = assignment['field'], assignment['field_value']
+        if not nonempty(key):
+            raise ValueError('Shared field name must be nonempty')
+        normalized = re.sub(r'[\s-]+', '_', key.strip().casefold())
+        if normalized in SHARED_PROTECTED_FIELDS:
+            raise ValueError('Protected field cannot be assigned as a shared description: ' + key)
+        if not nonempty(assignment['reason']):
+            raise ValueError('Shared assignment reason must be nonempty')
+        if not isinstance(incoming, dict) or incoming.get('status') != 'reported':
+            raise ValueError('Shared field_value must be a reported V1 field with evidence')
+        targets = assignment['targets']
+        if not isinstance(targets, list) or not targets:
+            raise ValueError('Shared assignment targets must be a nonempty list')
+        selected = []
+        for target in targets:
+            if (not isinstance(target, dict) or set(target) != selector_keys
+                    or not all(nonempty(target[k]) for k in selector_keys)):
+                raise ValueError('Each target requires exactly four nonempty observation/study/group/timepoint IDs')
+            obs = observations.get(target['observation_id'])
+            if obs is None or any(obs[k] != target[k] for k in selector_keys):
+                raise ValueError('Shared assignment target does not match an existing observation')
+            pair = (target['observation_id'], key)
+            if pair in seen_pairs:
+                raise ValueError('Duplicate shared assignment target/field: ' + str(pair))
+            seen_pairs.add(pair)
+            selected.append(obs)
+        if len({o['study_id'] for o in selected}) != 1:
+            raise ValueError('Each shared assignment must stay within one study')
+        # Validate incoming evidence even when every destination is a same-value
+        # no-op and retains its original Field object. Use the existing V1 checks.
+        probe = copy.deepcopy(snapshot)
+        selected_ids = {o['observation_id'] for o in selected}
+        for obs in probe['observations']:
+            if obs['observation_id'] in selected_ids:
+                obs['fields'][key] = copy.deepcopy(incoming)
+        errors, _ = validate(probe, path.parent)
+        if errors:
+            raise ValueError('Invalid shared field_value:\n' + '\n'.join(errors))
+        for obs in selected:
+            existing = obs['fields'].get(key)
+            if existing is not None:
+                if (existing['status'] == 'reported'
+                        and type(existing['value']) is type(incoming['value'])
+                        and existing['value'] == incoming['value']):
+                    continue
+                if existing['status'] != 'not_reported' or existing['value'] is not None:
+                    raise ValueError('Shared field conflict requires explicit resolution: ' + obs['observation_id'] + '.' + key)
+            obs['fields'][key] = copy.deepcopy(incoming)
+            obs['review'] = {'status': 'unreviewed', 'reviewer': None,
+                             'notes': 'Shared description changed; review required.'}
+    lineage = snapshot['protocol'].setdefault('shared_assignments', [])
+    if not isinstance(lineage, list):
+        raise ValueError('protocol.shared_assignments must be a list')
+    lineage.append(copy.deepcopy(payload))
+    for source in snapshot['sources']:
+        source['path'] = source_reference((path.parent / source['path']).resolve(), out.parent.resolve())
+    errors, _ = validate(snapshot, out.parent.resolve(), check_files=True)
+    if errors:
+        raise ValueError('\n'.join(errors))
+    if digest(path) != original_hash:
+        raise ValueError('Input changed during shared assignment; no output written')
+    save_new(out, snapshot)
+    print('Created ' + str(out) + '; explicit assignment does not certify semantic support or authenticate a human actor.')
+
+
 def csv_cell(value):
     if isinstance(value, str) and value and (value[0] in '=+-@\t\r\n' or (value.lstrip() and value.lstrip()[0] in '=+-@')):
         return "'" + value
@@ -375,6 +478,10 @@ def main():
     export_cli = sub.add_parser('export', help='Create JSON, CSV and a review report in a new directory')
     export_cli.add_argument('input', type=Path)
     export_cli.add_argument('--out', type=Path, required=True)
+    shared_cli = sub.add_parser('apply-shared', help='Fill explicitly scoped descriptions into a new V1 file')
+    shared_cli.add_argument('input', type=Path)
+    shared_cli.add_argument('assignments', type=Path)
+    shared_cli.add_argument('--out', type=Path, required=True)
     audit_cli = sub.add_parser('audit-evidence', help='Check quoted text and page claims; produce an audit without changing records')
     audit_cli.add_argument('input', type=Path)
     audit_cli.add_argument('--out', type=Path, required=True)
@@ -416,6 +523,8 @@ def main():
             checked(args.input, args.check_files)
         elif args.command == 'export':
             export(args.input, args.out)
+        elif args.command == 'apply-shared':
+            apply_shared(args.input, args.assignments, args.out)
         elif args.command == 'audit-evidence':
             import evidence_audit
             data, _ = checked(args.input, check_files=True)
