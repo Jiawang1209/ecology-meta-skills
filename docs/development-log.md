@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-08 — 研究对应 B2
+
+新增目标表工具，来源V1逐格核对四元组、汇总层级、指标、统计键和单位；保留全部请求行列、原始候选、单位等价声明理由及可重放相对来源。SE不转SD、TDN不作DON、边际不填联合；分析n用n显示并保留count_unit/scope。真实Urease目标单位未定触发null支持，保持空列不造单位。独立审查发现负数CSV转文本、n误用指标单位和大证据导致自身回放超限，均保存RED并修复；JSON/CSV统一32MiB发布前限制，超限不发布。21项新测试、18项原提取回归及独立规格/质量复查通过。Chen360格保留48Mean，Ullah48格保留12Mean/12SE/12n；4个明确错误映射留空。数值来自既有来源数据，新增Mean为0，来源抽查及最终Excel另在B4验收。[操作](../research_pipeline/target-table-workflow.md)。
+
 ## 2026-11-08 — 研究对应 B1
 
 新增search_audit离线召回/身份检查，复用CSV/RIS/EPMC原捕获回放，保留实际失败/截断与外部回执。显式报告/研究多对多、possible/unresolved和来源副本，不按DOI自动认定实验。19项新测试及CSV24/RIS25/EPMC39既有回归通过，独立规格与质量审查无开放阻断。真实60条历史有界结果中两篇未收到；一次定向DOI查询2条命中仅作元数据见证，不宣称主题检索充分。真实题名末尾单个句点曾触发两处误冲突，保留初稿并TDD修复为0冲突；原题名不变。旧producer与历史产物不改。[操作](../skills/ecology-literature-search/references/search-audit.md)。

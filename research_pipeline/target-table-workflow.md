@@ -1,0 +1,60 @@
+# Explicit target table correspondence
+
+Use a V1 extraction plus an explicit plan to create a separate, portable table package. This is a projection of already recorded source claims, not extraction, imputation, unit conversion, effect-size calculation, or scientific validation. `analysis_ready` always remains `false`; originals are never modified.
+
+```sh
+python3 -B -m research_pipeline.target_table build --dataset extraction.json --plan target-plan.json --out new-target-package
+python3 -B -m research_pipeline.target_table validate new-target-package
+```
+
+The output directory must not exist. Invalid plans and invalid/source-damaged V1 records fail before publication. V1 validation is reused with `check_files=True`; warnings remain visible. Missing mappings and incompatible cells are successful blank cells, with explanations, rather than package errors.
+
+## Plan
+
+```json
+{
+  "rows": [{
+    "row_id": "R1", "label": "Control, final timepoint",
+    "study_id": "E1", "comparison_id": "C1", "group_id": "control",
+    "timepoint_id": "final", "summary_level": "marginal"
+  }],
+  "columns": [{
+    "column_id": "M", "label": "Reported mean",
+    "outcome": "Microbial biomass carbon", "statistic": "mean",
+    "unit": "mg C kg-1 dry soil"
+  }],
+  "mappings": [{"row_id": "R1", "column_id": "M", "observation_id": "O1"}]
+}
+```
+
+Keys and types are strict. A column may use `"unit": null` when its target unit is unresolved: keep the column, render its CSV unit cell blank, and leave every target cell blank with `target_unit_unknown`; raw reported values remain available. Other unit values must be nonempty text. Rows and columns keep their requested order, including empty rows and columns. IDs must be unique; duplicate cell mappings and unknown mapping IDs fail. The same observation may explicitly supply different statistics or explicitly repeated rows; this does not imply independent replicates. `row_id` and `label` are reserved column IDs. Limits are 2,000 rows, 100 columns, 10,000 cells/mappings, 4,000 characters per plan string, and 100 unit aliases per column. Dataset collections have a 10,000-record limit; each retained candidate field is limited to 16 KiB. Input JSON files have the existing 32 MiB review IO limit. Every serialized package JSON and CSV file also has a 32 MiB limit; repeated evidence can exceed this even when the plan is within row/cell limits. Oversized builds fail before publication and remove their staged files. Copied source originals are not subject to this JSON/CSV limit. Duplicate JSON keys and nonfinite JSON constants fail.
+
+Each mapped cell must match all four IDs. The observation must have a reported, evidence-backed `fields.group_summary_level` exactly equal to the requested `summary_level`, and a reported, evidence-backed outcome exactly equal to the configured outcome. A marginal group cannot fill a joint group. Matching structure does not establish that the scientific interpretation is correct.
+
+`statistic` is one of `mean`, `sd`, `se`, `median`, `central_statistic`, `analysed_n`. The exact field must be reported, evidence-backed and a finite JSON number. SE never fills SD. An unknown central value never fills mean or median. A requested `central_statistic` additionally needs reported, evidence-backed `central_statistic_type` equal to `mean` or `median`; unknown type stays blank while the raw value is retained. `analysed_n` needs its own positive integral value, `count_unit` and `scope`; its known target display unit must be `n`, with no aliases (`null` retains an unresolved blank count column). The underlying outcome concentration unit is not compared to the count display unit. `source_unit` retains the counting unit and `count_scope` retains the source count scope. Legacy `n`, `design_n` and `sampled_n` never substitute for it. Count scope and counting unit remain in raw candidate records for review; the plan does not establish scope equivalence or scientific independence.
+
+## Units
+
+For statistics other than `analysed_n`, `fields.unit` must be reported, evidence-backed and exactly equal to the column unit. There is no inferred unit equivalence or conversion. For source-checked spelling differences only, a column may include:
+
+```json
+"unit_aliases": [{
+  "source_unit": "g kg−1",
+  "reason": "Source checked: identical mass and denominator basis; spelling only."
+}]
+```
+
+This is an explicit declaration by the plan author; the software cannot prove dimensional or denominator equivalence. It must never be used to change a scale, analyte, dry/wet basis, or denominator. No factors are accepted. For example, `g SOC/g soil` cannot fill `g/kg` without a scientifically justified conversion, which this tool does not implement. Cells retain `source_unit`, `target_unit`, `unit_alias_reason`, and unchanged raw source values. Unconfigured mismatches remain blank. The main table's unit line uses requested units.
+
+## Output and replay
+
+- `table.csv`: `row_id`, `label`, then requested column labels; second line contains units. Duplicate labels remain separate ordered columns. Column IDs and full identities are retained in JSON and evidence. CSV strings have formula-prefix protection; JSON preserves their original values.
+- `table.json`: ordered rows, columns and numeric/null matrix, every cell's disposition, separate raw candidate fields, source links, evidence, warnings and limitations. Summary counts mapped, populated and blank cells only.
+- `gaps.csv`: one row per blank cell, with reason, raw candidate fields (including unavailable alternative statistics), original-source links and evidence. Missing mappings remain visible.
+- `evidence.csv`: source/evidence details for every target cell, including accepted cells.
+- `input/plan.json`, `input/dataset.json`, `input/sources/`: copied plan and complete V1 with only source paths rewritten to local relative paths; copied source bytes are checked against registered SHA-256. All source fields and scientific identities remain unchanged.
+- `manifest.json`: hashes and sizes of all package files, with `analysis_ready: false`.
+
+Links in table/gaps/evidence are relative to the package root; V1 source paths are relative to `input/dataset.json`. Move the entire directory together. `validate` checks file pins, local source paths, V1 source integrity and recomputes JSON plus all three CSV outputs against the saved dataset and plan. This detects outputs altered independently of inputs, including re-pinned output values. It is not a signature, provenance authority, or protection against coherently replacing both inputs and outputs. It is read-only and needs neither original input paths nor network access.
+
+No Excel workbook is generated here. The existing spreadsheet delivery workflow can use the validated JSON matrix while keeping blanks and source values separate.
