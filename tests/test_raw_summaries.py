@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -325,6 +327,188 @@ class RawSummaryTests(unittest.TestCase):
             self.assertEqual(result.returncode,0,result.stderr)
         result=subprocess.run([sys.executable,'-S','-m','research_pipeline.raw_summaries','validate',str(self.root/'absent')],cwd=ROOT,capture_output=True,text=True)
         self.assertNotEqual(result.returncode,0)
+
+
+    def block_recipe(self, *, earlier=False):
+        rows='<row r="1">'+text_cell('A1','Grass')+text_cell('B1','SOC g/kg')+'</row>'
+        for n in range(2,6):
+            rows+='<row r="'+str(n)+'">'+(text_cell('D2','Fert') if n==2 else '')+'<c r="B'+str(n)+'"><v>'+str(n)+'</v></c></row>'
+        self.source.write_bytes(fixtures.workbook(rows))
+        data=self.recipe_data();g=data['groups'][0]
+        g['binding_cells']=[dict(role='header',cell='B1',text='SOC g/kg')]
+        g['group_block']=dict(start_row=2,end_row=5,anchors=[dict(cell='D2',text='Fert')],rationale='Explicit physical block only; scientific dimensions require review')
+        if earlier:g['group_block']['anchors'].append(dict(cell='A1',text='Grass'))
+        self.add_document_time(data)
+        return data
+
+    def add_document_time(self, data, *, paragraphs=('Unrelated context','Sampled at Harvest after treatment.')):
+        document=self.inputs/'timing.docx'
+        body=''.join('<w:p><w:r><w:t>'+escape(t)+'</w:t></w:r></w:p>' for t in paragraphs)
+        document.write_bytes(fixtures.fixtures.archive([('[Content_Types].xml',b'<Types/>'),('word/document.xml',('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'</w:body></w:document>').encode())]))
+        data['sources'].append(dict(source_id='timing',path='timing.docx',sha256=digest(document)))
+        g=data['groups'][0];g['binding_cells']=[b for b in g['binding_cells'] if b['role']!='time']
+        g['source_document_time']=dict(source_id='timing',locator=dict(kind='docx_block',body_child_index=2),quote='Sampled at Harvest after treatment.',time_text='Harvest',rationale='Explicit quote; scientific applicability still requires independent review')
+
+    def test_block_and_document_time_restore_sparse_physical_rows_without_filling(self):
+        data=self.block_recipe(earlier=True);path=self.summarize(data);g=self.derived(path)
+        self.assertEqual(Decimal(g['mean']),Decimal('3.5'))
+        self.assertIsNone(g['conditional_se']);self.assertIsNone(g['analysed_n'])
+        self.assertEqual(g['group_block'],data['groups'][0]['group_block'])
+        readings=self.read(path.parent/'readings.json')
+        self.assertEqual(readings['timing']['format'],'docx');self.assertIn('xml_parser',readings['timing']['backend'])
+        self.assertNotIn('A2',{c['cell'] for row in readings['raw']['sheets'][0]['rows'] for c in row['cells']})
+        shutil.rmtree(self.inputs);shutil.move(path.parent,self.root/'moved-block')
+        self.assertTrue(raw.validate_summary(self.root/'moved-block/summary.json')['validated'])
+
+    def test_block_requires_exact_contiguous_rows_unique_columns_and_start_anchor(self):
+        mutations=[lambda g:g['value_cells'].remove('B3'),lambda g:g['group_block'].update(start_row=True),lambda g:g['group_block'].update(end_row=4),lambda g:g['group_block'].update(rationale=''),lambda g:g['group_block']['anchors'].append(dict(cell='D1',text='Grass')),lambda g:g['group_block'].update(anchors=[dict(cell='A1',text='Grass')]),lambda g:g['group_block'].update(anchors=[dict(cell='B2',text='2')]),lambda g:g['group_block']['anchors'][0].update(text='Other'),lambda g:g['group_block']['anchors'][0].update(cell='D3')]
+        for i,mutate in enumerate(mutations):
+            data=self.block_recipe();mutate(data['groups'][0])
+            with self.subTest(i=i),self.assertRaises(ValueError):self.summarize(data,name='invalid-block'+str(i))
+
+    def test_block_cannot_cross_label_formula_or_earlier_anchor_boundary(self):
+        for i,extra in enumerate((text_cell('D3','Other'),'<c r="D3"><f>"Fert"</f><v>Fert</v></c>',text_cell('A3','Other'))):
+            data=self.block_recipe(earlier=True)
+            import io,zipfile
+            with zipfile.ZipFile(io.BytesIO(self.source.read_bytes())) as z:
+                parts=[(n,z.read(n).replace(b'<row r="3">',('<row r="3">'+extra).encode()) if n=='xl/worksheets/unusual7.xml' else z.read(n)) for n in z.namelist()]
+            self.source.write_bytes(fixtures.fixtures.archive(parts));data['sources'][0]['sha256']=digest(self.source)
+            with self.subTest(i=i),self.assertRaises(ValueError):self.summarize(data,name='crossing'+str(i))
+
+    def test_block_scan_budget_is_cumulative_and_checked_before_scan(self):
+        data=self.block_recipe(earlier=True)
+        with patch.object(raw,'MAX_SELECTIONS',8):
+            with self.assertRaisesRegex(ValueError,'scan|span'):self.summarize(data)
+
+    def test_new_role_replacements_conflict_only_with_corresponding_old_role(self):
+        data=self.recipe_data();self.add_document_time(data)
+        self.assertTrue(raw.validate_summary(self.summarize(data,name='document-only'))['validated'])
+        data=self.block_recipe();g=data['groups'][0]
+        for i,role in enumerate(('group','time')):
+            changed=copy.deepcopy(data);changed['groups'][0]['binding_cells'].append(dict(role=role,cell='D2',text='Fert'))
+            with self.subTest(role=role),self.assertRaisesRegex(ValueError,'conflict|Conflict'):self.summarize(changed,name='role-conflict'+str(i))
+        del g['source_document_time'];g['binding_cells'] += [dict(role='time',cell='D2',text='Fert')]
+        g['value_cells']=['B2'];g['group_block']['end_row']=2
+        self.assertTrue(raw.validate_summary(self.summarize(data,name='block-only'))['validated'])
+
+    def test_document_time_rejects_wrong_location_quote_time_kind_and_source(self):
+        mutations=[lambda t:t['locator'].update(body_child_index=1),lambda t:t.update(quote='wrong Harvest quote'),lambda t:t.update(time_text='Later'),lambda t:t.update(source_id='unregistered'),lambda t:t['locator'].update(body_child_index=True),lambda t:t.update(locator=dict(kind='document',location='somewhere')),lambda t:t.update(rationale='')]
+        for i,mutate in enumerate(mutations):
+            data=self.block_recipe();mutate(data['groups'][0]['source_document_time'])
+            with self.subTest(i=i),self.assertRaises(ValueError):self.summarize(data,name='invalid-document'+str(i))
+        data=self.block_recipe();data['groups'][0]['context']['time']='harvest'
+        with self.assertRaises(ValueError):self.summarize(data,name='case-sensitive-time')
+
+    def test_document_conservative_normalization_and_original_evidence_declarations(self):
+        data=self.recipe_data();self.add_document_time(data,paragraphs=('Other','Sampled at  Harvest\n after treatment.'))
+        data['groups'][0]['context']['time']=' Harvest '
+        self.assertTrue(raw.validate_summary(self.summarize(data))['validated'])
+
+    def test_unreadable_document_and_backend_changes_fail_closed(self):
+        data=self.block_recipe();document=self.inputs/'timing.docx';document.write_bytes(b'invalid docx');data['sources'][1]['sha256']=digest(document)
+        with self.assertRaisesRegex(ValueError,'read'):self.summarize(data,name='unreadable')
+        data=self.block_recipe();path=self.summarize(data,name='backend')
+        readings=self.read(path.parent/'readings.json');readings['timing']['backend']['xml_parser']='different backend'
+        raw.io.write_json(path.parent/'readings.json',readings)
+        manifest=self.read(path);manifest['artifacts']['readings.json']=raw.io.pin(path.parent,'readings.json');raw.io.write_json(path,manifest)
+        with self.assertRaisesRegex(ValueError,'readings'):raw.validate_summary(path)
+
+    def test_builtin_integer_and_explicit_simple_custom_formats_preserve_reader_metadata(self):
+        for i,fmt in enumerate(('0','0.0','0.000000000000_ ')):
+            styles='<numFmts><numFmt numFmtId="164" formatCode="'+fmt+'"/></numFmts><cellXfs><xf numFmtId="164" applyNumberFormat="true"/></cellXfs>'
+            self.make_source(styles=styles,explicit=True)
+            g=self.derived(self.summarize(self.recipe_data(),name='custom'+str(i)))
+            self.assertEqual(Decimal(g['mean']),Decimal('2.5'))
+            self.assertFalse(g['values'][0]['numeric_eligible']);self.assertTrue(g['values'][0]['style']['needs_review'])
+            self.assertEqual(g['numeric_adapter_acceptance'][0]['cell'],'B2')
+            self.assertIn('custom',g['numeric_adapter_acceptance'][0]['rule'])
+        self.make_source(styles='<cellXfs><xf numFmtId="1"/></cellXfs>')
+        g=self.derived(self.summarize(self.recipe_data(),name='integer'))
+        self.assertNotIn('numeric_adapter_acceptance',g)
+
+    def test_unsafe_custom_format_grammars_and_missing_explicit_override_rejected(self):
+        formats=('0.00%','0,000','0.0;0.0','[$-409]0.0','0.0 kg',' 0.0','0.0 ','0.############','0.0000000000000','0.00_  ', 'yyyy-mm-dd')
+        for i,fmt in enumerate(formats):
+            self.make_source(styles='<numFmts><numFmt numFmtId="164" formatCode="'+fmt+'"/></numFmts><cellXfs><xf numFmtId="164" applyNumberFormat="1"/></cellXfs>',explicit=True)
+            with self.subTest(fmt=fmt),self.assertRaises(ValueError):self.summarize(self.recipe_data(),name='bad-custom'+str(i))
+        for i,(explicit,apply) in enumerate(((False,'1'),(True,'0'),(True,''))):
+            self.make_source(styles='<numFmts><numFmt numFmtId="164" formatCode="0.00"/></numFmts><cellXfs><xf numFmtId="164"'+(' applyNumberFormat="'+apply+'"' if apply else '')+'/></cellXfs>',explicit=explicit)
+            with self.subTest(explicit=explicit,apply=apply),self.assertRaises(ValueError):self.summarize(self.recipe_data(),name='bad-override'+str(i))
+
+
+
+    def pdf_recipe(self):
+        data=self.block_recipe();data['sources'].pop()
+        # A deterministic two-page PDF, authored by this test, with an xref table.
+        objects=[b'<< /Type /Catalog /Pages 2 0 R >>',b'<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>']
+        for content_id,text in ((4,'Unrelated context'),(6,'Sampled at Harvest after treatment.')):
+            objects.append(('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 7 0 R >> >> /Contents '+str(content_id)+' 0 R >>').encode())
+            stream=('BT /F1 12 Tf 72 720 Td ('+text+') Tj ET').encode()
+            objects.append(b'<< /Length '+str(len(stream)).encode()+b' >>\nstream\n'+stream+b'\nendstream')
+        objects.append(b'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>')
+        payload=b'%PDF-1.4\n';offsets=[0]
+        for n,obj in enumerate(objects,1):
+            offsets.append(len(payload));payload+=str(n).encode()+b' 0 obj\n'+obj+b'\nendobj\n'
+        xref=len(payload);payload+=b'xref\n0 8\n0000000000 65535 f \n'
+        payload+=b''.join(('%010d 00000 n \n'%o).encode() for o in offsets[1:])
+        payload+=b'trailer\n<< /Size 8 /Root 1 0 R >>\nstartxref\n'+str(xref).encode()+b'\n%%EOF\n'
+        pdf=self.inputs/'timing.pdf';pdf.write_bytes(payload)
+        data['sources'].append(dict(source_id='timing',path='timing.pdf',sha256=digest(pdf)))
+        data['groups'][0]['source_document_time']['locator']=dict(kind='pdf_lines',physical_page=2,first_line=1,last_line=1)
+        return data
+
+    def test_pdf_time_requires_selected_physical_page_and_lines_with_real_reader(self):
+        if not all(shutil.which(name) for name in ('pdfinfo','pdftotext')):self.skipTest('Poppler unavailable; dependency failure separately verified')
+        data=self.pdf_recipe();path=self.summarize(data)
+        reading=self.read(path.parent/'readings.json')['timing']
+        self.assertEqual(reading['physical_page_count'],2)
+        self.assertEqual(reading['limits']['max_pages'],100)
+        self.assertEqual(reading['limits']['max_process_output_bytes'],8*1024*1024)
+        self.assertEqual(reading['limits']['process_timeout'],15)
+        self.assertIn('pdfinfo',reading['backend']['tools'])
+        for i,mutate in enumerate((lambda l:l.update(physical_page=1),lambda l:l.update(first_line=2,last_line=2),lambda l:l.update(physical_page=3))):
+            changed=copy.deepcopy(data);mutate(changed['groups'][0]['source_document_time']['locator'])
+            with self.subTest(i=i),self.assertRaisesRegex(ValueError,'physical'):self.summarize(changed,name='wrong-pdf-position'+str(i))
+
+    def test_pdf_time_bounds_and_missing_dependency_never_fallback_to_declaration(self):
+        data=self.pdf_recipe()
+        for i,mutate in enumerate((lambda l:l.update(last_line=41),lambda l:l.update(first_line=2,last_line=1),lambda l:l.update(physical_page=True),lambda l:l.update(first_line=0))):
+            changed=copy.deepcopy(data);mutate(changed['groups'][0]['source_document_time']['locator'])
+            with self.subTest(i=i),self.assertRaisesRegex(ValueError,'PDF'):self.summarize(changed,name='invalid-pdf-range'+str(i))
+        with patch.object(fixtures.readers.shutil,'which',return_value=None):
+            with self.assertRaisesRegex(ValueError,'dependency_missing'):self.summarize(data,name='missing-poppler')
+
+    def test_document_reader_is_cached_per_source_per_derivation(self):
+        data=self.block_recipe();second=copy.deepcopy(data['groups'][0]);second['group_id']='another-outcome';second['context']['outcome']='Other outcome';data['groups'].append(second)
+        with patch.object(fixtures.readers,'read_docx',wraps=fixtures.readers.read_docx) as reader:
+            readings,derived=raw._derive(data,self.inputs)
+        self.assertEqual(reader.call_count,1);self.assertEqual(len(derived['groups']),2)
+        self.assertEqual(set(readings),{'raw','timing'})
+
+    def test_exact_replacement_objects_no_extra_keys_or_missing_header(self):
+        mutations=[lambda g:g['group_block'].update(extra=True),lambda g:g['source_document_time'].update(extra=True),lambda g:g['binding_cells'].clear(),lambda g:g['group_block'].update(anchors=[]),lambda g:g['group_block']['anchors'][0].update(cell=[])]
+        for i,mutate in enumerate(mutations):
+            data=self.block_recipe();mutate(data['groups'][0])
+            with self.subTest(i=i),self.assertRaises(ValueError):self.summarize(data,name='bad-replacement-shape'+str(i))
+
+    def test_docx_block_does_not_match_table_or_fallback_to_other_paragraph(self):
+        data=self.block_recipe();document=self.inputs/'timing.docx'
+        body='<w:tbl><w:tr><w:tc><w:p><w:r><w:t>Sampled at Harvest after treatment.</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:r><w:t>Unrelated</w:t></w:r></w:p>'
+        document.write_bytes(fixtures.fixtures.archive([('[Content_Types].xml',b'<Types/>'),('word/document.xml',('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'</w:body></w:document>').encode())]));data['sources'][1]['sha256']=digest(document)
+        for index in (1,2):
+            data['groups'][0]['source_document_time']['locator']['body_child_index']=index
+            with self.subTest(index=index),self.assertRaises(ValueError):self.summarize(data,name='table-fallback'+str(index))
+
+
+
+    def test_document_reading_cannot_be_reused_as_workbook_evidence(self):
+        data=self.block_recipe();data['groups'][0]['evidence'][0]['source_id']='timing'
+        with self.assertRaisesRegex(ValueError,'Workbook|workbook'):self.summarize(data)
+
+    def test_block_scan_budget_is_cumulative_across_groups(self):
+        data=self.block_recipe();second=copy.deepcopy(data['groups'][0]);second['group_id']='another-outcome';second['context']['outcome']='Other outcome';data['groups'].append(second)
+        with patch.object(raw,'MAX_SELECTIONS',6):
+            with self.assertRaisesRegex(ValueError,'scan span'):self.summarize(data)
 
 
 if __name__=='__main__':unittest.main()

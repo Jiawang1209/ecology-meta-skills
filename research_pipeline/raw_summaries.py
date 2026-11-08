@@ -27,10 +27,24 @@ scope is target/related. Bindings require header, group and time roles (multiple
 per role allowed). Every selected row needs group/time bindings with consistent
 text per role, and the header must cover the single selected value column;
 exact physical cell text is checked, never filled through
-merges. Evidence uses either the xlsx_cell locator above (exact quote replayed)
+merges. Optional group_block={start_row,end_row,anchors:[{cell,text}],rationale}
+replaces only group bindings: selected rows exactly cover the continuous block,
+anchor columns differ from the value column and each other, and at least one
+anchor is on start_row. Other anchors may precede it; each column is scanned
+from its anchor through end_row for blank or identical physical text. This is
+literal boundary validation, not proof all scientific grouping dimensions were
+provided. Optional source_document_time={source_id,locator,quote,time_text,
+rationale} replaces only time bindings. It reads the retained PDF/DOCX source;
+locator is {kind:"pdf_lines",physical_page,first_line,last_line} (at most 40 lines)
+or {kind:"docx_block",body_child_index} (an actual paragraph). Context time and
+time_text conservatively normalize equally; time_text occurs continuously in
+quote, which must match within that physical location. New and old bindings for
+the same role conflict. Reader/backend metadata is retained and replayed exactly.
+Evidence uses either the xlsx_cell locator above (exact quote replayed)
 or {"kind":"document","location":"Table S1"}; page is null or a positive int.
-Document location/quotes and scientific context are declarations, not certified
-by this adapter. Independence is unresolved or assumed_independent_rows; the
+Legacy document evidence location/quotes and scientific context are declarations,
+not certified by this adapter. Physical source_document_time matching likewise
+does not establish scientific applicability. Independence is unresolved or assumed_independent_rows; the
 latter requires a nonempty rationale and nonempty registered evidence. All groups
 require nonempty evidence and dependency_context. No IDs for plots are inferred.
 
@@ -43,8 +57,10 @@ bindings, and recomputes every derived value. Moving the whole directory works;
 original external sources/recipe are never needed to replay. Local hashes prove
 internal consistency, not authenticity against a malicious complete rewrite.
 
-Only stored numeric lexemes with ordinary numFmt0/2 are eligible. Formula/cache,
-boolean/date/text/missing, scaled/custom and row/column inherited styles fail.
+Only stored numeric lexemes with ordinary numFmt0/1/2 or explicit simple custom
+integer 0 or 0 plus a decimal point and one to twelve zeros, optionally ending
+in "_ ", are eligible. Formula/cache,
+boolean/date/text/missing, scaled/other custom and row/column inherited styles fail.
 Explicit local fmt0/2 with applyNumberFormat=1 may retain the old reader's
 uncertain-base-inheritance warning; its metadata/eligibility flag is not changed.
 No display rounding, unit conversion, outlier removal or missing-row omission.
@@ -66,6 +82,8 @@ import sys
 
 from . import review_support as io
 import xlsx_reader as xlsx
+import attachment_readers
+from evidence_audit import normalize
 
 RECIPE_VERSION = 'raw-summary-recipe@1'
 VERSION = 'raw-summaries@1'
@@ -81,6 +99,9 @@ SHA = re.compile(r'[0-9a-f]{64}\Z')
 CONTEXT_KEYS = {'study','treatment','time','outcome','unit','normalization','scope'}
 SUMMARY_ARTIFACTS = {'readings.json','derived.json','derived.csv','raw-values.csv','review.md'}
 CONTEXT_COLUMNS = ['study','treatment','time','outcome','unit','normalization','scope']
+OPTIONAL_GROUP_KEYS = {'group_block','source_document_time'}
+SIMPLE_CUSTOM_FORMAT = re.compile(r'0(?:\.0{1,12})?(?:_ )?')
+DOCUMENT_LIMITS = dict(max_pages=100, max_process_output_bytes=8*1024*1024, process_timeout=15)
 GROUP_KEYS = {'group_id','context','source_id','sheet_id','value_cells','binding_cells',
               'value_role','evidence','independence','dependency_context'}
 
@@ -163,6 +184,7 @@ def _read_workbook(path):
 
 def _sheet(reading, sheet_id):
     _text(sheet_id, 'sheet_id')
+    io.require(reading.get('format') == 'xlsx', 'Workbook locator requires a workbook reading')
     sheets = [s for s in reading['sheets'] if s['sheet_id'] == sheet_id]
     io.require(len(sheets) == 1, 'Missing physical sheet_id: '+sheet_id)
     return {cell['cell']: cell for row in sheets[0]['rows'] for cell in row['cells']}
@@ -197,13 +219,98 @@ def _evidence(records, sources, readings, base):
             _text(locator['location'], 'document evidence location')
 
 
+def _group_block(block, cells, selected_rows, value_column, scanned):
+    """Check literal boundaries only; the caller declares scientific dimensions."""
+    _object(block, {'start_row','end_row','anchors','rationale'}, 'group_block')
+    _text(block['rationale'], 'group_block rationale')
+    start, end = block['start_row'], block['end_row']
+    io.require(type(start) is int and type(end) is int and 1 <= start <= end <= 1048576,
+               'Invalid group_block row bounds')
+    io.require(len(selected_rows) == end-start+1 and min(selected_rows) == start and max(selected_rows) == end,
+               'group_block requires exactly its continuous selected rows')
+    _list(block['anchors'], 'group_block anchors', 1)
+    columns = set(); checked = []; at_start = False
+    for anchor in block['anchors']:
+        _object(anchor, {'cell','text'}, 'group_block anchor')
+        _text(anchor['text'], 'group_block anchor text')
+        row, column = xlsx._address(anchor['cell'])
+        io.require(row <= start, 'group_block anchor is after start_row')
+        io.require(column != value_column and column not in columns,
+                   'group_block anchor columns must be unique and separate from values')
+        columns.add(column); at_start |= row == start
+        cell = _cell(cells,anchor['cell'])
+        io.require(cell['formula'] is None and cell['text'] == anchor['text'],
+                   'group_block anchor differs from source cell')
+        scanned += end-row+1
+        io.require(scanned <= MAX_SELECTIONS, 'group_block cumulative scan span exceeds limit')
+        checked.append((row, re.match(r'[A-Z]+',anchor['cell'])[0], anchor['text']))
+    io.require(at_start, 'group_block requires an anchor at start_row')
+    for row, column, text in checked:
+        for number in range(row,end+1):
+            cell = cells.get(column+str(number))
+            io.require(cell is None or cell['formula'] is None and
+                       (not cell['text'].strip() or cell['text'] == text),
+                       'group_block crosses a different label or formula')
+    return scanned
+
+
+def _document_time(binding, context_time, sources, readings, base):
+    """Check the retained physical location; never search other pages/blocks."""
+    _object(binding, {'source_id','locator','quote','time_text','rationale'}, 'source_document_time')
+    for key in ('source_id','quote','time_text','rationale'):
+        _text(binding[key], 'source_document_time '+key)
+    source_id = binding['source_id']
+    io.require(source_id in sources, 'Unregistered source_document_time source')
+    io.require(normalize(context_time) == normalize(binding['time_text']),
+               'Document time differs from context.time')
+    io.require(binding['time_text'] in binding['quote'], 'time_text is not continuous text within quote')
+    locator = binding['locator']
+    io.require(type(locator) is dict, 'Invalid source_document_time locator')
+    kind = locator.get('kind')
+    if kind == 'pdf_lines':
+        _object(locator, {'kind','physical_page','first_line','last_line'}, 'pdf_lines locator')
+        io.require(all(type(locator[k]) is int and locator[k] > 0 for k in ('physical_page','first_line','last_line')),
+                   'Invalid PDF page/line bounds')
+        io.require(0 <= locator['last_line']-locator['first_line'] < 40, 'PDF quote span exceeds 40 lines or is reversed')
+        suffix = '.pdf'
+    else:
+        _object(locator, {'kind','body_child_index'}, 'docx_block locator')
+        io.require(kind == 'docx_block' and type(locator['body_child_index']) is int and locator['body_child_index'] > 0,
+                   'Invalid DOCX block locator')
+        suffix = '.docx'
+    path = base/sources[source_id]['path']
+    io.require(path.suffix.lower() == suffix, 'Document source format differs from locator')
+    if source_id not in readings:
+        readings[source_id] = (attachment_readers.read_pdf(path, **DOCUMENT_LIMITS) if suffix == '.pdf'
+                               else attachment_readers.read_docx(_bytes(path,SOURCE_LIMIT)))
+    reading = readings[source_id]
+    io.require(reading.get('format') == suffix[1:] and reading.get('status') in ('read','partial'),
+               'Document cannot be read: '+str(reading.get('error',reading.get('status'))))
+    if kind == 'pdf_lines':
+        pages = [p for p in reading['pages'] if p['physical_page'] == locator['physical_page']]
+        io.require(len(pages) == 1, 'Missing physical PDF page')
+        lines = {line['line_number']:line['text'] for line in pages[0]['lines']}
+        io.require(locator['first_line'] in lines and locator['last_line'] in lines, 'Missing physical PDF lines')
+        text = '\n'.join(lines[n] for n in range(locator['first_line'],locator['last_line']+1))
+    else:
+        blocks = [b for b in reading['blocks'] if b['body_child_index'] == locator['body_child_index'] and b['kind'] == 'paragraph']
+        io.require(len(blocks) == 1, 'Missing physical DOCX paragraph block')
+        text = blocks[0]['text']
+    io.require(normalize(binding['quote']) in normalize(text), 'Document time quote differs from selected physical location')
+
+
 def _numeric(cell):
     style = cell['style']
     io.require(cell['storage_type'] == 'n' and cell['formula'] is None and
                cell['cached_value'] is None and cell['raw_numeric'] is not None,
                'Selected value is not an actual stored numeric cell')
-    io.require(style['num_fmt_id'] in (0,2) and style['format_code'] is None and
-               not style['date_format'] and not style.get('context'), 'Unsupported numeric format/inheritance')
+    custom = style['format_code'] is not None
+    ordinary = (type(style['format_code']) is str and SIMPLE_CUSTOM_FORMAT.fullmatch(style['format_code']) is not None
+                if custom else style['num_fmt_id'] in (0,1,2))
+    io.require(ordinary and not style['date_format'] and not style.get('context'), 'Unsupported numeric format/inheritance')
+    if custom:
+        io.require(style['explicit'] and style['attributes'].get('applyNumberFormat') in ('1','true'),
+                   'Custom number format requires explicit local override')
     if style['needs_review']:
         io.require(style['explicit'] and style['attributes'].get('applyNumberFormat') in ('1','true'),
                    'Unresolved local number format inheritance')
@@ -243,9 +350,10 @@ def _recipe_shape(data):
 
 def _derive(data, base):
     sources = _recipe_shape(data)
-    readings = {}; groups = []; seen_ids = set(); reused = set(); selections = 0
+    readings = {}; groups = []; seen_ids = set(); reused = set(); selections = 0; scanned = 0
     for group in data['groups']:
-        _object(group, GROUP_KEYS, 'group')
+        io.require(type(group) is dict, 'Invalid group')
+        _object(group, GROUP_KEYS | (set(group) & OPTIONAL_GROUP_KEYS), 'group')
         group_id = _text(group['group_id'], 'group_id')
         io.require(group_id not in seen_ids, 'Duplicate group_id'); seen_ids.add(group_id)
         context = group['context']; _object(context, CONTEXT_KEYS, 'context')
@@ -282,8 +390,17 @@ def _derive(data, base):
             io.require((binding['role'],binding['cell']) not in bindings, 'Duplicate binding')
             bindings.add((binding['role'],binding['cell']));roles.add(binding['role'])
             io.require(cell['formula'] is None and cell['text'] == binding['text'], 'Binding text differs from source cell')
-        io.require(roles == {'header','group','time'}, 'Header/group/time bindings required')
-        io.require(all(selected_rows <= rows for rows in role_rows.values()), 'Every selected row requires group/time bindings')
+        replaced = set()
+        if 'group_block' in group: replaced.add('group')
+        if 'source_document_time' in group: replaced.add('time')
+        io.require(not roles & replaced, 'New role binding conflicts with old binding_cells role')
+        io.require(roles == {'header','group','time'} - replaced, 'Header/group/time bindings required')
+        io.require(all(selected_rows <= rows for role,rows in role_rows.items() if role not in replaced),
+                   'Every selected row requires group/time bindings')
+        if 'group_block' in group:
+            scanned = _group_block(group['group_block'],cells,selected_rows,value_column,scanned)
+        if 'source_document_time' in group:
+            _document_time(group['source_document_time'],context['time'],sources,readings,base)
         _list(group['evidence'], 'group evidence',1)
         _evidence(group['evidence'],sources,readings,base)
         independence = group['independence']
@@ -297,7 +414,7 @@ def _derive(data, base):
         io.require(all(type(c) is str for c in group['value_cells']) and len(set(group['value_cells'])) == len(group['value_cells']), 'Duplicate/invalid selected cells')
         selections += len(group['value_cells'])
         io.require(selections <= MAX_SELECTIONS, 'Too many selected cells')
-        selected = []; values = []
+        selected = []; values = []; adapter_acceptance = []
         for address in group['value_cells']:
             # Hash identity catches duplicate source registration under another ID.
             identity = (sources[source_id]['sha256'],group['sheet_id'],address,context['outcome'].strip().casefold())
@@ -305,10 +422,15 @@ def _derive(data, base):
             reused.add(identity)
             cell = _cell(cells,address)
             values.append(_numeric(cell)); selected.append(copy.deepcopy(cell))
+            if cell['style']['format_code'] is not None:
+                adapter_acceptance.append(dict(cell=address,rule='raw_adapter_simple_custom_decimal@1',
+                    format_code=cell['style']['format_code'],
+                    basis='Explicit local style with applyNumberFormat=1/true; stored numeric lexeme used without display rounding'))
         result = copy.deepcopy(group)
         result.update(values=selected,observation_count=len(values),analysed_n=None,
                       value_origin='researcher_derived',analysis_ready=False,human_reviewed=False,
                       **_statistics(values,independent))
+        if adapter_acceptance: result['numeric_adapter_acceptance'] = adapter_acceptance
         groups.append(result)
     return readings, dict(schema_version=VERSION,groups=groups,analysis_ready=False,human_reviewed=False)
 

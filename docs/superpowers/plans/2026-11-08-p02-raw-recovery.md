@@ -15,10 +15,10 @@
 - [x] [设计](../specs/2026-11-08-p02-raw-recovery-design.md)确定可选块/文档时间与格式窄识别，README/GOAL/开发记录同步，本地提交。
 
 ## B1 TDD实现和代码复审
-- [ ] 写手工正反例先RED（块标签多层/越组、错页/引文/时间文字、格式padding与缩放拒绝），再最小实现GREEN。
-- [ ] 旧合法summary/inspection逐字节回放；原source/readings警示不改；新结果保留来源绑定/精确词面、analysisn与条件SE不自动补。
-- [ ] new/old raw、XLSX、源读取与完整bundle选定回归，SPEC后fresh QUALITY，必要修改留首失败。
-- [ ] 更新指南/README/日志，B1本地提交。
+- [x] 写手工正反例先RED（块标签多层/越组、错页/引文/时间文字、格式padding与缩放拒绝），再最小实现GREEN。
+- [x] 旧合法summary/inspection逐字节回放；原source/readings警示不改；新结果保留来源绑定/精确词面、analysisn与条件SE不自动补。
+- [x] new/old raw、XLSX、源读取与完整bundle选定回归，SPEC后fresh QUALITY，必要修改留首失败。
+- [x] 更新指南/README/日志，B1本地提交。
 
 ## B2 原件独立验证与真实产出
 - [ ] fresh E/R只见本篇8原件及空白目标，独立发现成员/锚点/方法时间/单位与统计计算；首封后才比较，不称未见论文测试。

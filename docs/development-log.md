@@ -1098,3 +1098,8 @@ current113payload包对真正外移的400常规文件输出执行3target+3select
 ## 2026-11-08 P02 raw恢复 B0
 
 用户批准优先解决186目标格未能汇总的问题，分组/时间显式来源绑定和普通格式识别最小扩展，保留全局xlsx读取器。原生goal已开；原600 tracked/1411历史文件冻结，隔离worktree自ca5073b，旧raw28项通过。来源独读/接口只读审计并行，尚无新统计产出或产品代码。设计与计划已落盘，保持86列主表优先。
+
+
+## 2026-11-08 P02 raw恢复 B1
+
+仅既有raw模块/测试/按需指南：可选多锚块与有物理位置的文档时间，custom零占位+alignment空格严格fullmatch且本地apply=1。旧28测试未删改，新17、normal/-S各45无skip；source type缓存混淆新增RED后显式format守卫解决。150选定矩阵通过，独立SPEC23额外probes、fresh QUALITY11额外probes通过，无P0/P1/P2。旧synthetic当前重产9文件字节完全同，旧Ullah4真实包当前validate/文件SHA不变。源码owner未看P02科学oracle，无新模块/依赖/核心指令或legacy注册变更。

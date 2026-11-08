@@ -12,7 +12,7 @@ python3 -B -m research_pipeline.raw_summaries validate /results/derived-001/summ
 
 First inspect actual sheet IDs, physical headers/row labels, stored cell types and reader warnings. Have the agent construct an explicit recipe from the actual research target and sources, not from old answers or a filename. The recipe version is `raw-summary-recipe@1`. It contains source_id/path/SHA256 source pins and groups with unique group_id, context, source_id, sheet_id, value_cells, binding_cells, value_role, evidence, independence and dependency_context. Source hashes and cell selectors are prepared by the agent, not hand-entered by the researcher.
 
-Context declares study, treatment, time, outcome, original unit/normalization and scope (`target` or related information). Every selected row must have exact physical group/time bindings, and the selected value column must have an actual header binding. One numerical column per group prevents mixing SOC/TN or different enzymes. Sources/evidence establish the retained declarations, not automatic semantic approval. Do not invent a raw plot ID, change the metric to create a match, or silently assume dry/fresh mass normalization.
+Context declares study, treatment, time, outcome, original unit/normalization and scope (`target` or related information). The original mode requires exact physical group/time bindings on every selected row; the optional block/document-time declarations below cover source-supported sparse labels without changing the original sheet. The selected value column always needs an actual header binding. One numerical column per group prevents mixing SOC/TN or different enzymes. Sources/evidence establish the retained declarations, not automatic semantic approval. Do not invent a raw plot ID, change the metric to create a match, or silently assume dry/fresh mass normalization.
 
 Minimal **synthetic** recipe shape (replace all identifiers, cells, labels and hash using actual inspection; this example is not paper evidence):
 
@@ -39,7 +39,44 @@ Minimal **synthetic** recipe shape (replace all identifiers, cells, labels and h
 }
 ```
 
-Only original stored numeric lexemes are eligible. Formula/cache values, date, percent/scaled/custom formats and ambiguous row/column style inheritance are not evaluated or normalized. Ordinary General/0.00 numeric storage can be used without rounding, while original reader flags remain in the output. The old XLSX reader's eligibility is unchanged.
+Only original stored numeric lexemes are eligible. Formula/cache values, dates, percentages, scaling/conditional/locale masks and unresolved inheritance remain ineligible. The adapter accepts built-in General/integer/0.00 and a narrow custom zero-placeholder decimal pattern with optional final `_ ` alignment space, only with explicit local style and `applyNumberFormat=1/true`. It uses the stored number, with no display rounding. Original reader flags, format and lexemes remain unchanged; an adapter acceptance is not a change to typed-candidate eligibility. The old XLSX reader's eligibility is unchanged.
+
+### Sparse group labels and method-bound time
+
+Use these optional fields only when the source actually supports them. Keep `binding_cells` for the physical value-column header. A new `group_block` replaces the per-row group role; `source_document_time` replaces the per-row time role. Do not mix an optional declaration with old bindings for the same role. Either optional field can also be used with the other role's original per-row bindings. No source cells are forward-filled or written.
+
+Synthetic group fields (replace every locator/quote with the actual source, not this example):
+
+```json
+{
+  "group_block": {
+    "start_row": 7,
+    "end_row": 9,
+    "anchors": [
+      {"cell": "B4", "text": "Grass species A"},
+      {"cell": "C7", "text": "Fertilized"}
+    ],
+    "rationale": "Pasture label precedes the fertilization block; both are applicable to these explicitly selected rows."
+  },
+  "source_document_time": {
+    "source_id": "paper",
+    "locator": {"kind": "pdf_lines", "physical_page": 5, "first_line": 12, "last_line": 15},
+    "quote": "Soil was collected after the final harvest at 0-10 cm depth.",
+    "time_text": "after the final harvest",
+    "rationale": "This methods paragraph describes the soil samples represented by the registered raw attachment. The exact calendar year remains unknown."
+  }
+}
+```
+
+`value_cells` must select exactly one value per row throughout the declared continuous block. Anchors are exact physical labels on distinct non-value columns, at or above the start; at least one anchor starts the block. Each anchor column is checked through the end: blank continuation cells or the same label are allowed, another label/formula is rejected. Supply all necessary source strata, such as both pasture and fertilization. The tool cannot discover a missing scientific grouping dimension for the caller. Scan spans are bounded in aggregate; a very distant anchor is not free work.
+
+Document time must reference a registered, retained source. Its `time_text` must match `context.time` after conservative normalization and occur within the actual matched quote. PDF locators refer to cover-inclusive physical page and the existing Poppler layout reader's one-based lines, up to 40 lines. A DOCX locator is `{"kind":"docx_block","body_child_index":17}` for the actual direct-body paragraph; do not invent Word pages. Missing reader dependencies, a quote on another page/paragraph, or unreadable text fail instead of falling back to an unverified declaration. PDF replay requires installed `pdfinfo`/`pdftotext`; DOCX uses existing standard-library readers. This new check does not change old descriptive document evidence into automatically verified science.
+
+The quote check proves literal position, not that the methods apply to that attachment, endpoint or every selected group. Independent source-only readers must check that relationship, units/assays and sample dependencies before the controller prepares the recipe. A final-harvest quote does not supply an unreported calendar year.
+
+### Preserve raw measurement level
+
+A sheet's design repetitions, a header such as N=3 or N=8, and 24 physical rows formed by three cycles of 1-8 are different information. When plot/technical/batch correspondence is unresolved, summarize only the explicitly retained raw rows and label that level. Never silently average cycles into biological replicates or claim the row SD is a biological-replicate SD. Unknown analysis n and SE stay blank. Retain identity-pending and related-only variables outside the selected target summaries.
 
 Descriptive mean and sample SD are **researcher-derived** values. `observation_count` counts selected raw rows, not independent plots. `conditional_se` is produced only under the explicit `assumed_independent_rows` assessment, with evidence and rationale; `analysed_n` remains null. With `unresolved` independence no SE is supplied. A singleton has no sample SD/SE. Unknown row pairing, blocks, repeated samples/shared controls and denominators must remain visible. These outputs never overwrite V1 author means/errors or convert generic PHOS into acid phosphatase.
 

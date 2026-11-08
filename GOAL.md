@@ -311,3 +311,8 @@ S2c结束后按用户要求暂停原生goal；Q0–Q2、B/C、D/F保留规划但
 ## 当前goal：P02 186原始目标格恢复（2026-11-08）
 
 按[计划](docs/superpowers/plans/2026-11-08-p02-raw-recovery.md)分批执行。B0已冻结600 tracked/1411历史case并复制8原件；B1仅raw adapter显式组块、正文时间与安全格式，B2独立原件/计算oracle验证实际新增，B3新研究主表验收/本地提交整合。派生SD仅行级描述、analysisn和SE无依据未知，原件/旧首封/Excel不改，无新解析框架/统计综合/push。goal active。
+
+
+### P02 raw B1实现验收
+
+在既有raw_summaries中增加可选显式group_block/source_document_time和普通无缩放custom格式窄识别；草种/处理多锚点防越组，PDF物理页行/DOCX段落引文绑定，字面匹配不认证科学适用。保留global reader警示及既有契约模式，核心SKILL/脚本不动。原28+新17=45 normal/-S无skip，原始读取/包/目标/双读选定矩阵150通过。独立SPEC和fresh QUALITY无P0/P1/P2；旧synthetic9文件全字节相同，旧真实Ullah两套summary及两inspection当前只读回放成功且字节不变。B2/B3仍active，派生n/SE不自动补。
