@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-08 — 研究对应 B0
+
+用户批准能力提案第一阶段并要求原生goal、分批开发/测试/提交及真实材料验证。起点76f0a47，独立codex/research-alignment工作树，冻结587跟踪文件与前次Chen716文件哈希。现有search_records24项基线通过，计划限定两个小工具与现有skill按需接入，不改旧producer/信任表、不增加统计模型。[分批计划](superpowers/plans/2026-11-08-research-alignment.md)。尚无本轮新数值或检索充分性结论。
+
 ## 2026-11-08 — Scholar Harness 全流程能力盘点（提案）
 
 按用户补充方向查看官网并对照本地包和现有两个 skill，形成[能力整合提案](superpowers/specs/2026-11-08-scholar-research-integration-design.md)，覆盖检索、研究身份、取数、复核、偏倚/可比性、效应量、统计综合及报告；高阶 Meta、文献计量和语义检索按需纳入。区分方法规则、依赖 DSH 的业务代码和未验证产品介绍，保留当前主表优先与独立双读。README 明确当前能力与后续规划；本次仅文档盘点，无新功能、新原生 goal 或新论文取数，不修改既有运行产物。
