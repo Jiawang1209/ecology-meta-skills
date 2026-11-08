@@ -17,26 +17,26 @@
 ## A0 Plan, preserve, acquire
 Files: this plan/spec, GOAL.md; private case acquisition/inputs/evidence.
 - [x] Preserve root621tracked and previous46-fileSOCdeliverable hashes; create ignored isolatedcodex/real-batch-dependent worktree.
-- [ ] Commit approved spec/plan/goal. Record true metadata queries/candidates/failures and freeze D/H by available family evidence; unknownfamiliesstayunknown.
-- [ ] Two fresh reader roles independently read D originals with existing skill, seal before exchange; keep H numerical contents unavailable to code owners.
+- [x] Commit approved spec/plan/goal. Record true metadata queries/candidates/failures and freeze D/H by available family evidence; unknownfamiliesstayunknown.
+- [x] Two fresh reader roles independently read D originals with existing skill, seal before exchange; keep H numerical contents unavailable to code owners.
 
 ## A1+C1/C2 Normalization helper
 Files: skills/ecology-meta-analysis/scripts/conversions.py; tests/test_meta_conversions.py.
-- [ ] Write/runred normal/unit/CI/refusal tests. `normalize_group(group,target_unit,n_used, rscript=None)` returns sanitized v1-compatible group and auditable notes; original untouched. v2 groups add native `unit`, `unit_evidence`, optional normalization{source_basis,target_basis,rationale}. Identity units allowed; conversion only exact supported mass-concentration scales with same declared denominator. No dry/fresh/SOC-to-soil inference.
-- [ ] SD/SE as before; `error.type=CI` requires mean CI, raw scale, explicitlevel/distribution/method basis and matching evidence; t additionallyexplicitdf. Center/symmetry checked with explicit source-rounding allowance; no1.96fallback. Fixed template stats::qt via explicit R executable for t quantiles (no arbitrary expression). Preserve original interval, q/df/formula/native/target values and roles. Unknown/asymmetric/otherstatisticCI rejects.
-- [ ] Green tests incl authoritative normal/t quantiles, %x10bothmean/error, rejectincompatiblebasis, n/CIroles, inputimmutable; independent review then localcommit.
+- [x] Write/runred normal/unit/CI/refusal tests. `normalize_group(group,target_unit,n_used, rscript=None)` returns sanitized v1-compatible group and auditable notes; original untouched. v2 groups add native `unit`, `unit_evidence`, optional normalization{source_basis,target_basis,rationale}. Identity units allowed; conversion only exact supported mass-concentration scales with same declared denominator. No dry/fresh/SOC-to-soil inference.
+- [x] SD/SE as before; `error.type=CI` requires mean CI, raw scale, explicitlevel/distribution/method basis and matching evidence; t additionallyexplicitdf. Center/symmetry checked with explicit source-rounding allowance; no1.96fallback. Fixed template stats::qt via explicit R executable for t quantiles (no arbitrary expression). Preserve original interval, q/df/formula/native/target values and roles. Unknown/asymmetric/otherstatisticCI rejects.
+- [x] Green tests incl authoritative normal/t quantiles, %x10bothmean/error, rejectincompatiblebasis, n/CIroles, inputimmutable; independent review then localcommit.
 
 ## B1a Shared-control v2 input and V
 Files: prepare.py, shared_control.py ifneeded, tests/test_meta_shared_control.py; existingv1tests unchanged.
-- [ ] Red tests explicitmultipleNsameC permitted onlyv2 scenario `dependence:{type:shared_control,rationale,evidence}`. Each contrast's treatment/control groups themselves independent; same-time/depth independent treatment cohorts share one identical control cohort perstudy. Duplicated/cohortcrossstudy/time/ctrlstat conflicts reject; multipleunknownrelations never inferred from values.
-- [ ] Preserve v1derive bytes; v2 normalizes via helper then reuses validated biologicaln/mean/error; write effects, conversions audit and full scenario V keyed bycomparison IDs. ROMcov=Var(shared C mean)/meanC²; MDcov=Var(shared C mean), only exact supporteddesign. Vdiag=vi, offdiag0across declaredindependentstudies, validatefinitePD. Scenario supportneverrelaxesv1 bydefault. Conditionaln remains sensitivityonly.
-- [ ] Validate completeportable closure including V/audit by re-deriving. Test sort/subset/duplicateid/contradictorycohort/independentlimit/nonPD and tamper. Independent spec+quality then commit.
+- [x] Red tests explicitmultipleNsameC permitted onlyv2 scenario `dependence:{type:shared_control,rationale,evidence}`. Each contrast's treatment/control groups themselves independent; same-time/depth independent treatment cohorts share one identical control cohort perstudy. Duplicated/cohortcrossstudy/time/ctrlstat conflicts reject; multipleunknownrelations never inferred from values.
+- [x] Preserve v1derive bytes; v2 normalizes via helper then reuses validated biologicaln/mean/error; write effects, conversions audit and full scenario V keyed bycomparison IDs. ROMcov=Var(shared C mean)/meanC²; MDcov=Var(shared C mean), only exact supporteddesign. Vdiag=vi, offdiag0across declaredindependentstudies, validatefinitePD. Scenario supportneverrelaxesv1 bydefault. Conditionaln remains sensitivityonly.
+- [x] Validate completeportable closure including V/audit by re-deriving. Test sort/subset/duplicateid/contradictorycohort/independentlimit/nonPD and tamper. Independent spec+quality then commit.
 
 ## B2 Covariance-aware R
 Files: analyze.R, tests/test_meta_shared_control_r.py; existingR9regression.
-- [ ] Red tests read V by IDs, allowmultipleeffectsonlydeclaredsharedcontrolv2, verify inverse-V FE against independent linearalgebra and directmetafor, whole-studyLOO, independentlimit and unsafeinputrefusal.
-- [ ] v1 numerical resultsunchanged. v2 generalized FE and study-levelrandom RE usingmetafor::rma.mv, explicitly chosen inference/df based on independentstudies, no fakeknha argument to rma.mv. Keep effectcount/independentstudycount separate. Report V/IDs/method/warnings/analystbasis; ifinsufficientindependentinfo keepdescriptive/no false inference. NoCR2unlessseparatelyvalidated.
-- [ ] Preserve overwrite/racefail protections and plots, represent allsourceeffects without countingsharedC asnewstudies. ActualRtests/directmanualV checks, review and commit.
+- [x] Red tests read V by IDs, allowmultipleeffectsonlydeclaredsharedcontrolv2, verify inverse-V FE against independent linearalgebra and directmetafor, whole-studyLOO, independentlimit and unsafeinputrefusal.
+- [x] v1 numerical resultsunchanged. v2 generalized FE and study-levelrandom RE usingmetafor::rma.mv, explicitly chosen inference/df based on independentstudies, no fakeknha argument to rma.mv. Keep effectcount/independentstudycount separate. Report V/IDs/method/warnings/analystbasis; ifinsufficientindependentinfo keepdescriptive/no false inference. NoCR2unlessseparatelyvalidated.
+- [x] Preserve overwrite/racefail protections and plots, represent allsourceeffects without countingsharedC asnewstudies. ActualRtests/directmanualV checks, review and commit.
 
 ## D Minimum review chain and H acceptance
 Files: existingskillrefs/README and privatecase protocol/screening/identity/appraisal/readingoutputs.
