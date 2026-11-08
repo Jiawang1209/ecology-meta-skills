@@ -1,5 +1,7 @@
 # Independent-group analysis input v1
 
+This reference describes unchanged schema1. For native unit/identified mean-CI conversion or explicitly evidenced same-time shared-control effects, use [schema2](analysis-input-v2.md); its companion modules must accompany prepare.py.
+
 `prepare.py` is a self-contained Python 3 standard-library program. It performs
 no search, source extraction, unit conversion, model fitting, or automatic
 scientific identity certification. All numbers in `examples/meta-analysis/`

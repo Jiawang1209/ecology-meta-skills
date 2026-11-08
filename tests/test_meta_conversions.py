@@ -3,6 +3,7 @@ import copy
 import importlib.util
 import math
 import os
+import shutil
 from pathlib import Path
 import statistics
 import subprocess
@@ -18,6 +19,7 @@ if SCRIPT.exists():
     SPEC.loader.exec_module(CONV)
 
 EV = {"source_id": "synthetic", "locator": "Table S1", "quote": "Synthetic mean and uncertainty, independent plots."}
+RSCRIPT = os.environ.get("ECOLOGY_META_RSCRIPT") or ("/usr/local/bin/Rscript" if Path("/usr/local/bin/Rscript").is_file() else shutil.which("Rscript"))
 
 
 def group(unit="%", kind="SD"):
@@ -211,13 +213,13 @@ class ConversionTests(unittest.TestCase):
         out, _ = self.normalize(g, n=17)
         self.assertEqual(out["n"], g["n"])
 
-    @unittest.skipUnless(Path("/usr/local/bin/Rscript").exists(), "explicit local base R unavailable")
+    @unittest.skipUnless(RSCRIPT and Path(RSCRIPT).is_file(), "base R unavailable via explicit environment/local default/PATH")
     def test_t_quantile_matches_actual_base_r_and_never_uses_n_as_df(self):
         g = ci(distribution="t")
-        raw = subprocess.run(["/usr/local/bin/Rscript", "--vanilla", "-e", "cat(sprintf('%.17g', stats::qt(0.975, df=5)))"],
+        raw = subprocess.run([RSCRIPT, "--vanilla", "-e", "cat(sprintf('%.17g', stats::qt(0.975, df=5)))"],
                              capture_output=True, text=True, check=True)
         q = float(raw.stdout)
-        out, notes = self.normalize(g, n=29, rscript="/usr/local/bin/Rscript")
+        out, notes = self.normalize(g, n=29, rscript=RSCRIPT)
         self.assertAlmostEqual(notes["q"], q, places=14)
         self.assertAlmostEqual(out["error"]["value"], .5 / q, places=14)
         self.assertEqual(notes["df"], 5)

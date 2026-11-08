@@ -97,13 +97,18 @@ ANALYSIS_RESOURCES = (
     'SKILL.md',
     'agents/openai.yaml',
     'references/analysis-input.md',
+    'references/analysis-input-v2.md',
     'references/methods.md',
     'scripts/prepare.py',
+    'scripts/conversions.py',
+    'scripts/shared_control.py',
     'scripts/analyze.R',
 )
 ANALYSIS_EXAMPLES = (
     'examples/meta-analysis/input.json',
     'examples/meta-analysis/synthetic-source.txt',
+    'examples/meta-analysis/shared-input.json',
+    'examples/meta-analysis/shared-source.txt',
 )
 # Only these explicitly synthetic operational inputs are delivered.
 SEARCH_EXAMPLES = (
@@ -158,13 +163,18 @@ is selected through `skills/README.md`: `skills/ecology-literature-search/SKILL.
 for protocols and bibliographic metadata, or `skills/ecology-meta-extraction/SKILL.md`
 for supplied papers/attachments. Each skill has `agents/openai.yaml` host metadata. Give the entrypoint to your skill-capable host or follow it manually.
 For evidence-backed continuous treatment/control analysis, use
-`skills/ecology-meta-analysis/SKILL.md`. Its self-contained Python preparation
-supports independent-group ROM/MD, with an explicit R/metafor runner. R and its
+`skills/ecology-meta-analysis/SKILL.md`. Its Python preparation supports ROM/MD,
+with an explicit R/metafor runner. Keep prepare.py and both v2 companion modules
+together. R and its
 packages are external dependencies; install them in a project library, then use
 `Rscript --vanilla .../analyze.R PREPARED NEW_OUTPUT --library LIBRARY`.
-The included `examples/meta-analysis/input.json` is synthetic, not research data.
-The first runner selects one contrast per independent study per scenario;
-paired/clustered/shared-control joint analyses remain unsupported.
+The included `examples/meta-analysis/input.json` and `shared-input.json` are
+synthetic, not research data. V1 selects one contrast per study per scenario.
+V2 adds explicit same-time/depth independent treatment arms sharing one identical
+control, full sampling V, same-basis concentration scaling and identified mean
+CIs. Read `skills/ecology-meta-analysis/references/analysis-input-v2.md` for exact
+scope and inference assumptions. Paired/blocked/clustered/repeated-time and
+arbitrary correlated effects remain unsupported. Conditional n is sensitivity-only.
 Copying only the skill folder is not a complete installation: B4 uses the sibling
 `benchmarks/evaluate_extraction.py`. This delivery needs no Git checkout/history.
 It does not install or activate a skill globally.

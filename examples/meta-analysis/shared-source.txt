@@ -1,0 +1,9 @@
+SYNTHETIC v2 example. These are invented source facts, not research results.
+Outcome: SOC concentration on the same dry-soil mass basis; analysis unit g/kg soil.
+Independent field experiments A, B and C have distinct plots, no shared sites or reports.
+All observations are latest sampling, depth 0-10 cm. Means, errors and biological n describe the same independent treatment plots.
+A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4.
+A low and high are distinct independent treatment cohorts sharing exactly the same control cohort at that time and depth.
+B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5.
+C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6.
+Protocol: retain both A doses jointly; one comparison in each other experiment. No paired, block or repeated-time effects.

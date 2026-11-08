@@ -1,0 +1,488 @@
+{
+  "schema_version": 2,
+  "question": {
+    "text": "SYNTHETIC N addition versus control: explicit shared-control example",
+    "outcome": "SOC concentration",
+    "unit": "g/kg soil",
+    "measure": "ROM"
+  },
+  "sources": [
+    {
+      "id": "shared",
+      "path": "shared-source.txt",
+      "sha256": "50727e809d3040b412b0544daa2b12da4d8b6d05a8b8235094e7b9bfb60e8d33"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "A_low",
+      "study_id": "A",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "shared",
+        "locator": "line 2",
+        "quote": "Outcome: SOC concentration on the same dry-soil mass basis; analysis unit g/kg soil."
+      },
+      "treatment": {
+        "label": "low N",
+        "cohort": {
+          "id": "A_low",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 1.2,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "error": {
+          "type": "SD",
+          "value": 0.2,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "unit": "%",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 5",
+          "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+        },
+        "human_reviewed": false,
+        "normalization": {
+          "source_basis": "dry soil mass",
+          "target_basis": "dry soil mass",
+          "rationale": "Same original denominator; percent multiplied by ten gives g/kg soil for mean and SD."
+        }
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "A_C",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 1,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "error": {
+          "type": "SD",
+          "value": 0.2,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "unit": "%",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 5",
+          "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+        },
+        "human_reviewed": false,
+        "normalization": {
+          "source_basis": "dry soil mass",
+          "target_basis": "dry soil mass",
+          "rationale": "Same original denominator; percent multiplied by ten gives g/kg soil for mean and SD."
+        }
+      },
+      "time": "latest",
+      "depth": "0-10 cm",
+      "human_reviewed": false,
+      "source_class": "synthetic",
+      "selection_reason": "All eligible A doses with their common control; one comparison per other experiment, fixed in synthetic protocol.",
+      "assumptions": [
+        "Invented independent experimental identities and same dry-soil basis."
+      ],
+      "risks": [
+        "Synthetic example demonstrates execution only."
+      ]
+    },
+    {
+      "id": "A_high",
+      "study_id": "A",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "shared",
+        "locator": "line 2",
+        "quote": "Outcome: SOC concentration on the same dry-soil mass basis; analysis unit g/kg soil."
+      },
+      "treatment": {
+        "label": "high N",
+        "cohort": {
+          "id": "A_high",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 1.4,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "error": {
+          "type": "SD",
+          "value": 0.2,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "unit": "%",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 5",
+          "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+        },
+        "human_reviewed": false,
+        "normalization": {
+          "source_basis": "dry soil mass",
+          "target_basis": "dry soil mass",
+          "rationale": "Same original denominator; percent multiplied by ten gives g/kg soil for mean and SD."
+        }
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "A_C",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 1,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "error": {
+          "type": "SD",
+          "value": 0.2,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 5",
+            "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+          }
+        },
+        "unit": "%",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 5",
+          "quote": "A control: mean 1.0%, SD 0.2%, n=4. A low N: mean 1.2%, SD 0.2%, n=4. A high N: mean 1.4%, SD 0.2%, n=4."
+        },
+        "human_reviewed": false,
+        "normalization": {
+          "source_basis": "dry soil mass",
+          "target_basis": "dry soil mass",
+          "rationale": "Same original denominator; percent multiplied by ten gives g/kg soil for mean and SD."
+        }
+      },
+      "time": "latest",
+      "depth": "0-10 cm",
+      "human_reviewed": false,
+      "source_class": "synthetic",
+      "selection_reason": "All eligible A doses with their common control; one comparison per other experiment, fixed in synthetic protocol.",
+      "assumptions": [
+        "Invented independent experimental identities and same dry-soil basis."
+      ],
+      "risks": [
+        "Synthetic example demonstrates execution only."
+      ]
+    },
+    {
+      "id": "B_N",
+      "study_id": "B",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "shared",
+        "locator": "line 2",
+        "quote": "Outcome: SOC concentration on the same dry-soil mass basis; analysis unit g/kg soil."
+      },
+      "treatment": {
+        "label": "N",
+        "cohort": {
+          "id": "B_N",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 8,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 7",
+            "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+          }
+        },
+        "error": {
+          "type": "SE",
+          "value": 0.5,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 7",
+            "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 5,
+          "biological_n": 5,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 7",
+            "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+          }
+        },
+        "unit": "g/kg soil",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 7",
+          "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "B_C",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 10,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 7",
+            "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+          }
+        },
+        "error": {
+          "type": "SE",
+          "value": 0.5,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 7",
+            "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 5,
+          "biological_n": 5,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 7",
+            "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+          }
+        },
+        "unit": "g/kg soil",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 7",
+          "quote": "B control: mean 10 g/kg soil, SE 0.5 g/kg soil, n=5. B N: mean 8 g/kg soil, SE 0.5 g/kg soil, n=5."
+        },
+        "human_reviewed": false
+      },
+      "time": "latest",
+      "depth": "0-10 cm",
+      "human_reviewed": false,
+      "source_class": "synthetic",
+      "selection_reason": "All eligible A doses with their common control; one comparison per other experiment, fixed in synthetic protocol.",
+      "assumptions": [
+        "Invented independent experimental identities and same dry-soil basis."
+      ],
+      "risks": [
+        "Synthetic example demonstrates execution only."
+      ]
+    },
+    {
+      "id": "C_N",
+      "study_id": "C",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "shared",
+        "locator": "line 2",
+        "quote": "Outcome: SOC concentration on the same dry-soil mass basis; analysis unit g/kg soil."
+      },
+      "treatment": {
+        "label": "N",
+        "cohort": {
+          "id": "C_N",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 15,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 8",
+            "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+          }
+        },
+        "error": {
+          "type": "SD",
+          "value": 3,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 8",
+            "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 6,
+          "biological_n": 6,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 8",
+            "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+          }
+        },
+        "unit": "g/kg soil",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 8",
+          "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "C_C",
+          "statement": "Same source plot cohort for mean, error and reported biological n at the latest time and 0-10 cm depth."
+        },
+        "mean": {
+          "value": 12,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 8",
+            "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+          }
+        },
+        "error": {
+          "type": "SD",
+          "value": 2,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 8",
+            "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 6,
+          "biological_n": 6,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "shared",
+            "locator": "line 8",
+            "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+          }
+        },
+        "unit": "g/kg soil",
+        "unit_evidence": {
+          "source_id": "shared",
+          "locator": "line 8",
+          "quote": "C control: mean 12 g/kg soil, SD 2 g/kg soil, n=6. C N: mean 15 g/kg soil, SD 3 g/kg soil, n=6."
+        },
+        "human_reviewed": false
+      },
+      "time": "latest",
+      "depth": "0-10 cm",
+      "human_reviewed": false,
+      "source_class": "synthetic",
+      "selection_reason": "All eligible A doses with their common control; one comparison per other experiment, fixed in synthetic protocol.",
+      "assumptions": [
+        "Invented independent experimental identities and same dry-soil basis."
+      ],
+      "risks": [
+        "Synthetic example demonstrates execution only."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "all_doses",
+      "kind": "primary",
+      "comparison_ids": [
+        "A_low",
+        "A_high",
+        "B_N",
+        "C_N"
+      ],
+      "rationale": "Synthetic fixed protocol; retain both A doses, count A once.",
+      "dependence": {
+        "type": "shared_control",
+        "rationale": "Independent treatment plots sharing the same A control, time and depth; other studies independent.",
+        "evidence": {
+          "source_id": "shared",
+          "locator": "line 6",
+          "quote": "A low and high are distinct independent treatment cohorts sharing exactly the same control cohort at that time and depth."
+        }
+      }
+    }
+  ]
+}

@@ -8,7 +8,7 @@ Start supplied-paper extraction at [ecology-meta-extraction](ecology-meta-extrac
 | Bind source observations to requested table cells, retain mismatches and gaps | [Target table workflow](../research_pipeline/target-table-workflow.md) (complete bundle) |
 | Many local papers with adaptive independent readers, durable stages and restart | [Adaptive per-paper workflow](ecology-meta-extraction/references/adaptive-batch.md) |
 | Plan a search, import/register bibliographies, record supplied screening decisions, or hand selected reports to extraction | [ecology-literature-search](ecology-literature-search/SKILL.md) |
-| Prepare independent-group ROM/MD effects, run R models/sensitivity and deliver code-generated plots | [ecology-meta-analysis](ecology-meta-analysis/SKILL.md) |
+| Prepare ROM/MD, normalize identified source units/mean CIs, handle finite shared-control V, run R models/sensitivity and deliver plots | [ecology-meta-analysis](ecology-meta-analysis/SKILL.md) |
 | Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |
 | Extract with a separate source-first reader, compare missing targets/readings and handle disagreements | [Dual-agent workflow](ecology-meta-extraction/references/dual-agent-review.md) |
 | Prepare or read back source-pinned review forms; inspect statistical identity and source conflicts | [Review workspace workflow](../research_pipeline/review-workflow.md) |

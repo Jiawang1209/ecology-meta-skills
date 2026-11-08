@@ -79,11 +79,16 @@ ANALYSIS_ADDITIONS = tuple(Path(name) for name in (
     'skills/ecology-meta-analysis/SKILL.md',
     'skills/ecology-meta-analysis/agents/openai.yaml',
     'skills/ecology-meta-analysis/references/analysis-input.md',
+    'skills/ecology-meta-analysis/references/analysis-input-v2.md',
     'skills/ecology-meta-analysis/references/methods.md',
     'skills/ecology-meta-analysis/scripts/prepare.py',
+    'skills/ecology-meta-analysis/scripts/conversions.py',
+    'skills/ecology-meta-analysis/scripts/shared_control.py',
     'skills/ecology-meta-analysis/scripts/analyze.R',
     'examples/meta-analysis/input.json',
     'examples/meta-analysis/synthetic-source.txt',
+    'examples/meta-analysis/shared-input.json',
+    'examples/meta-analysis/shared-source.txt',
 ))
 
 
@@ -106,6 +111,22 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_moved_shared_control_example_is_closed_and_rederives_without_site(self):
+        moved = self.build(self.base / 'shared-bundle')
+        script = moved / 'skills/ecology-meta-analysis/scripts/prepare.py'
+        prepared = self.base / 'shared-prepared'
+        for args in [[str(moved / 'examples/meta-analysis/shared-input.json'), '--out', str(prepared)],
+                     ['validate', str(prepared)]]:
+            result = subprocess.run([sys.executable, '-B', '-S', str(script)] + args,
+                                    cwd=self.cwd, env=self.env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue((prepared / 'conversions.json').is_file())
+        import csv
+        with (prepared / 'covariance.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        shared = next(r for r in rows if r['row_id'] == 'A_low' and r['col_id'] == 'A_high')
+        self.assertAlmostEqual(float(shared['covariance']), .01)
+
     def test_moved_analysis_example_prepares_and_replays_without_site(self):
         moved = self.build(self.base / 'analysis-bundle')
         script = moved / 'skills/ecology-meta-analysis/scripts/prepare.py'
@@ -304,7 +325,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 122)
+        self.assertEqual(len(actual), 127)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -313,7 +334,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 121)
+        self.assertEqual(len(expected), 126)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
