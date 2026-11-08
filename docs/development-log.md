@@ -1103,3 +1103,8 @@ current113payload包对真正外移的400常规文件输出执行3target+3select
 ## 2026-11-08 P02 raw恢复 B1
 
 仅既有raw模块/测试/按需指南：可选多锚块与有物理位置的文档时间，custom零占位+alignment空格严格fullmatch且本地apply=1。旧28测试未删改，新17、normal/-S各45无skip；source type缓存混淆新增RED后显式format守卫解决。150选定矩阵通过，独立SPEC23额外probes、fresh QUALITY11额外probes通过，无P0/P1/P2。旧synthetic当前重产9文件字节完全同，旧Ullah4真实包当前validate/文件SHA不变。源码owner未看P02科学oracle，无新模块/依赖/核心指令或legacy注册变更。
+
+
+## 2026-11-08 P02 raw恢复 B2
+
+20组186格由两份fresh原件读取/独立算术及current producer核对，成员词面无差，mean/SD相对容差1e-45一致；新增20描述均值/20样本SD，非作者报告，analysisn/SE未供。方法p5实际时间行精确匹配，单位header与原DOCX酶assay逐cell保留；NAG EC差异/干鲜分母/酶3×8层级/年份未知不覆盖。source evidence v002加强而数值和成员不变，首次AP子串误匹配LAP的控制器断言保留并精确token修复，无产品数字错误。新P02主表制作中，尚未claimB3/native Excel。

@@ -316,3 +316,8 @@ S2c结束后按用户要求暂停原生goal；Q0–Q2、B/C、D/F保留规划但
 ### P02 raw B1实现验收
 
 在既有raw_summaries中增加可选显式group_block/source_document_time和普通无缩放custom格式窄识别；草种/处理多锚点防越组，PDF物理页行/DOCX段落引文绑定，字面匹配不认证科学适用。保留global reader警示及既有契约模式，核心SKILL/脚本不动。原28+新17=45 normal/-S无skip，原始读取/包/目标/双读选定矩阵150通过。独立SPEC和fresh QUALITY无P0/P1/P2；旧synthetic9文件全字节相同，旧真实Ullah两套summary及两inspection当前只读回放成功且字节不变。B2/B3仍active，派生n/SE不自动补。
+
+
+### P02 raw B2实际验证完成
+
+同原8原件两名fresh独读各先封存20序列/186格与独立Decimal统计，成员/原词面同原件，均值/SD及producer在relative1e-45内一致。实际新增20原始行描述均值+20样本SD；42General+144对齐custom接受但原reader警示保留，n/SE均null。v002补单位header与原名/EC/底物证据，v001保留且数值不变。别把24行当独立n或SD当生物重复SD；其他20组合继续缺口/待定。B3主表验收与整合仍active。
