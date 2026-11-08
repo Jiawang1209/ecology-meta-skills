@@ -26,6 +26,7 @@ main <- function() {
   if (length(invocation) != 1L) stop('Run this file with Rscript, not source()')
   script <- normalizePath(sub('^--file=', '', invocation), mustWork = TRUE)
   prepare_script <- file.path(dirname(script), 'prepare.py')
+  Sys.setenv(ECOLOGY_META_RSCRIPT = file.path(R.home('bin'), 'Rscript'))
   check <- suppressWarnings(system2(python, c(shQuote(prepare_script), 'validate', shQuote(prepared)), stdout = TRUE, stderr = TRUE))
   if (!is.null(attr(check, 'status')) && attr(check, 'status') != 0L) {
     stop('Prepared package validation failed: ', paste(check, collapse = '\n'))
@@ -38,6 +39,21 @@ main <- function() {
   numeric_columns <- c('treatment_mean', 'control_mean', 'treatment_error', 'control_error',
     'treatment_sd', 'control_sd', 'treatment_n', 'control_n', 'treatment_report_n', 'control_report_n', 'yi', 'vi')
   for (column in numeric_columns) effects[[column]] <- as.numeric(effects[[column]])
+  dependent_mode <- identical(config$schema_version, 2L) || identical(config$schema_version, 2)
+  covariance <- if (dependent_mode) read.csv(file.path(prepared, config$covariance_file),
+    colClasses = 'character', na.strings = character(), check.names = FALSE) else NULL
+  scenario_matrix <- function(d, scenario) {
+    rows <- covariance[covariance$scenario_id == scenario, , drop = FALSE]
+    ids <- d$comparison_id
+    rows <- rows[rows$row_id %in% ids & rows$col_id %in% ids, , drop = FALSE]
+    if (nrow(rows) != length(ids)^2 || anyDuplicated(paste(rows$row_id, rows$col_id, sep = ':'))) stop('Covariance identities/inventory invalid')
+    V <- matrix(NA_real_, length(ids), length(ids), dimnames = list(ids, ids))
+    V[cbind(match(rows$row_id, ids), match(rows$col_id, ids))] <- as.numeric(rows$covariance)
+    if (any(!is.finite(V)) || !isTRUE(all.equal(V, t(V), tolerance = 1e-12)) ||
+        any(abs(diag(V)-d$vi) > 1e-12*pmax(1, abs(d$vi)))) stop('Invalid covariance symmetry/diagonal')
+    tryCatch(chol(V), error = function(e) stop('Covariance is not positive definite'))
+    V
+  }
   selected <- Filter(function(x) x$id %in% effects$comparison_id, original$comparisons)
   analyst_context <- lapply(selected, function(x) list(comparison_id = x$id,
     assumptions = as.list(x$assumptions), risks = as.list(x$risks), transformations = x$transformations,
@@ -73,12 +89,46 @@ main <- function() {
     }
   }, add = TRUE)
   fits <- list()
+  fit_dependent <- function(d, scenario, method) {
+    k <- length(unique(d$study_id)); m <- nrow(d)
+    row <- list(scenario_id = scenario, method = if (k < 2L) 'none' else method,
+      test = if (method == 'FE') 'z' else 't_study_df', status = 'not_estimable', k = k, n_effects = m,
+      comparison_ids = as.list(d$comparison_id), study_ids = as.list(unique(d$study_id)),
+      estimate = NA_real_, se = NA_real_, ci_lower = NA_real_, ci_upper = NA_real_, p_value = NA_real_,
+      tau2 = NA_real_, Q = NA_real_, I2 = NA_real_, df = if (k > 1L && method != 'FE') k-1 else NA_real_,
+      engine = 'rma.mv', reason = '')
+    if (k < 2L) {
+      row$status <- 'single_study_correlated_effects'
+      row$test <- 'none'
+      row$reason <- 'Only one independent study with multiple correlated effects: show effects individually; no cross-study pooled estimate'
+      return(row)
+    }
+    V <- scenario_matrix(d, scenario)
+    if (k == 2L) add_warning('Only two independent studies in a covariance-aware scenario; very limited inference.')
+    model <- tryCatch(withCallingHandlers({
+      if (method == 'FE') metafor::rma.mv(yi = d$yi, V = V, data = d, method = 'FE', test = 'z')
+      else metafor::rma.mv(yi = yi, V = V, random = ~1 | study_id/comparison_id, data = d,
+                          method = 'REML', test = 't', dfs = k-1)
+    }, warning = function(w) { add_warning(paste(scenario, method, conditionMessage(w))); invokeRestart('muffleWarning') }), error = function(e) e)
+    if (inherits(model, 'error')) {
+      row$status <- 'fit_failed'; row$reason <- conditionMessage(model)
+      add_warning(paste(scenario, method, 'fit failed:', row$reason)); return(row)
+    }
+    row$status <- 'pooled'; row$estimate <- as.numeric(model$b); row$se <- as.numeric(model$se)
+    row$ci_lower <- as.numeric(model$ci.lb); row$ci_upper <- as.numeric(model$ci.ub); row$p_value <- as.numeric(model$pval)
+    row$Q <- as.numeric(model$QE); row$variance_components <- as.list(model$sigma2)
+    row$reason <- if (method == 'FE') 'Generalized least squares using the full sampling covariance V' else
+      'Study/effect random intercepts and full sampling V; t inference uses declared independent-study count minus one df; not Knapp-Hartung or CR2'
+    row
+  }
   fit <- function(d, scenario, method) {
+    if (dependent_mode && anyDuplicated(d$study_id)) return(fit_dependent(d, scenario, method))
     k <- nrow(d)
     row <- list(scenario_id = scenario, method = if (k < 2L) 'none' else method, test = if (method == 'FE') 'z' else 'knha',
                 status = 'not_estimable', k = k, comparison_ids = as.list(d$comparison_id),
                 study_ids = as.list(d$study_id), estimate = NA_real_, se = NA_real_, ci_lower = NA_real_,
                 ci_upper = NA_real_, p_value = NA_real_, tau2 = NA_real_, Q = NA_real_, I2 = NA_real_, df = NA_real_, reason = '')
+    if (dependent_mode) { row$n_effects <- nrow(d); row$engine <- 'rma.uni'; if (nrow(d)) scenario_matrix(d, scenario) }
     if (!k) { row$test <- 'none'; row$reason <- 'No studies remain after the declared selection or whole-study omission'; return(row) }
     if (anyDuplicated(d$study_id)) stop('A scenario contains repeated studies; covariance is not implemented')
     if (k == 1L) {
@@ -111,7 +161,8 @@ main <- function() {
   models <- list()
   for (scenario in config$scenarios) {
     d <- effects[effects$scenario_id == scenario$id, , drop = FALSE]
-    for (method in if (nrow(d) < 2L) 'none' else c('REML', 'FE')) models[[length(models)+1L]] <- fit(d, scenario$id, method)
+    independent_count <- if (dependent_mode) length(unique(d$study_id)) else nrow(d)
+    for (method in if (independent_count < 2L) 'none' else c('REML', 'FE')) models[[length(models)+1L]] <- fit(d, scenario$id, method)
   }
   primary_scenarios <- Filter(function(s) s$kind == 'primary', config$scenarios)
   leave_out <- list()
@@ -132,6 +183,11 @@ main <- function() {
       'Source pins and arithmetic validation do not certify experimental independence, missingness or unit comparability.',
       'No paired/clustered/shared-control joint model, publication-bias test, moderator analysis or automatic scientific approval.'),
     versions = list(R = R.version.string, metafor = as.character(utils::packageVersion('metafor')), jsonlite = as.character(utils::packageVersion('jsonlite'))))
+  if (dependent_mode) result$limitations <- c(
+    'Only evidenced independent treatment arms and same-time identical shared controls are supported; V is indexed by effect identity.',
+    'Independent study count is declared and source-checked, not inferred from DOI or effect rows.',
+    'Multilevel t df uses independent studies minus one; it is not a general small-sample guarantee, KH adjustment or cluster-robust inference.',
+    'Paired/blocked within-contrast and repeated-time covariance, moderator/bias analysis and automatic scientific approval remain unsupported.')
   to_table <- function(rows) {
     if (!length(rows)) return(data.frame(status = character()))
     keys <- unique(unlist(lapply(rows, names)))
@@ -163,14 +219,15 @@ main <- function() {
     intervals <- c(main_data$yi-qnorm(.975)*sqrt(main_data$vi), main_data$yi+qnorm(.975)*sqrt(main_data$vi))
     if (main_model$status == 'pooled') intervals <- c(intervals, main_model$ci_lower, main_model$ci_upper)
     bounds <- range(c(0, intervals)); span <- max(diff(bounds), .05)
-    metafor::forest(main_data$yi, vi = main_data$vi, slab = main_data$study_id,
+    metafor::forest(main_data$yi, vi = main_data$vi,
+      slab = if (dependent_mode) paste(main_data$study_id, main_data$comparison_id, sep = ' / ') else main_data$study_id,
       xlab = if (config$question$measure == 'ROM') 'Log response ratio (treatment / control)' else paste('Mean difference (', config$question$unit, ')'),
       alim = bounds + c(-.05, .05)*span, xlim = bounds + c(-.8, .7)*span,
-      ylim = c(-3, nrow(main_data)+3), header = c('Study: pointwise 95% CI', 'Effect [95% CI]'),
+      ylim = c(-3, nrow(main_data)+3), header = c(if (dependent_mode) 'Study / contrast: pointwise 95% CI' else 'Study: pointwise 95% CI', 'Effect [95% CI]'),
       refline = 0, cex = .85)
     if (main_model$status == 'pooled') {
       metafor::addpoly(x = main_model$estimate, ci.lb = main_model$ci_lower, ci.ub = main_model$ci_upper,
-                      row = -1, mlab = 'REML pooled: Knapp-Hartung 95% CI', cex = .8)
+                      row = -1, mlab = if (main_model$test == 'knha') 'REML pooled: Knapp-Hartung 95% CI' else 'REML multilevel: t CI with independent-study df', cex = .8)
     }
     title(main = paste(config$question$outcome, '-', first$id), sub = if (synthetic) 'SYNTHETIC DEMONSTRATION - not empirical evidence' else 'Selected contrasts; original values and assumptions retained in the input data')
   })
@@ -186,7 +243,8 @@ main <- function() {
     segments(low, y, high, y)
     axis(2, at = y, labels = vapply(rows, function(x) paste0(gsub('_', ' ', x$scenario_id), '\n', if (x$status == 'pooled') x$method else 'Individual', ' (k=', x$k, ')'), character(1)), las = 1, cex.axis = .75)
     abline(v = 0, lty = 2, col = '#64748b')
-    mtext('Pooled REML: Knapp-Hartung; FE: common-effect. Individual: pointwise normal approximation, no pooled fit.', side = 1, line = 3.5, cex = .7)
+    mtext(if (dependent_mode) 'Covariance-aware GLS/multilevel models; study counts and inference are detailed in models.csv.' else
+      'Pooled REML: Knapp-Hartung; FE: common-effect. Individual: pointwise normal approximation, no pooled fit.', side = 1, line = 3.5, cex = .7)
   }, height = max(5, length(models)*.35+2))
   report <- c('# Executed ecological meta-analysis', '', config$question$text, '',
     paste('Outcome:', config$question$outcome, '; unit:', config$question$unit, '; measure:', config$question$measure),

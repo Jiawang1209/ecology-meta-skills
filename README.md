@@ -4,6 +4,8 @@
 
 分析输入v2已加入有来源声明的同时间、同土层共享对照：显式实验/队列身份、完整抽样协方差矩阵V及转换审计。12项共享对照检查和18项旧版输入回归通过；奇异或病态V会拒绝，条件采用n仍限敏感性分析。它不推断实验独立性，也不支持配对、区组或重复时间的联合方差。
 
+共享对照的实际R路径已通过4项新集成检查、9项既有R回归及独立数值/质量复核：完整V的GLS与REML多层工作模型、按独立研究数计算的t自由度、整研究剔除、单研究不合并和分剂量森林图。该t方法不是Knapp–Hartung或CR2；真实新材料的科学可用性仍在验收。
+
 本轮完成：**从原文取数到效应量、模型和图表的首条完整流程。** 新的 `ecology-meta-analysis` 支持独立组 ROM（lnRR）/MD、明确的 SE→SD、REML＋Knapp–Hartung、共同效应与替代时点/剂量敏感性、逐研究剔除和代码生成图表。真实SOC试跑来自两项已有试验：10组原Mean/SE/n、5个候选比较，主情景2研究，三表Excel优先交付；宽区间与质量基准/区组协方差假设明确保留。165项选定本地检查、独立代码/科学成品复核及整包移位实际R重跑通过；远程CI与原生Excel应用未运行。[验证与本机成品位置](docs/validation/2026-11-09-end-to-end-meta.md)。
 
 本轮完成：**原文报告与分析采用分开，不把作者回复作为前提。** P02七项土壤指标×两处理在v002主表同页另列14个条件采用N=3，保留来源生物n未知及依据、假设、风险和用途。默认敏感性；N+P资格、浓度可比性及地块内依赖满足统一协议时才可条件主分析。原20Mean/20SD不变，新作者n/统计新增0，酶n不提升。三情景行为、96项选定正常/-S、独立成品108项和整包移动验证完成；2项原有ZIP断言失败仍如实保留。见[验证与本机交付路径](docs/validation/2026-11-09-conditional-adoption.md)及[规则](research_pipeline/source-yield-workflow.md#conditional-analyst-adoption)。
@@ -36,7 +38,7 @@
 |---|---|---|---|
 | [ecology-literature-search](skills/ecology-literature-search/SKILL.md) | 准备检索方案、获取或导入书目、登记筛选决定 | 保存研究与检索协议；Europe PMC 有界检索；CSV/RIS 导入；重复提示、显式筛选记录和提取交接 | 检索与书目记录、原始导出/响应、筛选及待补材料记录 |
 | [ecology-meta-extraction](skills/ecology-meta-extraction/SKILL.md) | 已有正文、附件或图表，需要提取与核对数据 | 按目标读取正文/表格/附件；清晰线性图取数；字段证据、独立双读、分歧判读与多篇调度 | 研究主表、简明对照/缺项、原始值和来源；后台保留作者/图形记录与版本 |
-| [ecology-meta-analysis](skills/ecology-meta-analysis/SKILL.md) | 已有带来源的提取数据，需要计算和分析 | 独立组ROM/MD、SE→SD、效应量与方差、R模型/敏感性和图表 | 研究主表、效应量/分析结果、森林图与敏感性图、输入和实际执行代码 |
+| [ecology-meta-analysis](skills/ecology-meta-analysis/SKILL.md) | 已有带来源的提取数据，需要计算和分析 | ROM/MD、单位及已知均值CI转换、有限共享对照V、R模型/敏感性和图表 | 研究主表、效应量/分析结果、森林图与敏感性图、输入和实际执行代码 |
 
 检索 skill 记录显式提供的筛选决定，研究纳入资格仍按研究协议判断。已有本地论文可以直接使用取数 skill，无须补造 DOI、检索记录或下载历史。[完整入口导航](skills/README.md)
 
@@ -46,7 +48,7 @@
 
 项目后续目标覆盖**研究问题 → 文献检索与筛选 → 论文/附件取数 → 独立复核与研究主表 → 效应量与统计综合 → 结果报告**。[Scholar Harness 官网](https://scholarharness.com/)介绍的从 PDF 与目标表头到复核、分析和作图的流程，作为产品方向参考；本地包中的相关方法按生态学任务适配，保持 skill 集合形态。
 
-**当前增加独立分析入口，形成检索、取数和分析三个阶段。** 已实现的分析范围限于同情景每研究一个独立组ROM/MD比较；配对/聚类/共享对照联合方差、通用多层分析、Hedges g和自动偏倚评价尚未实现。高阶 Meta 与文献计量作为可选研究模式。具体借鉴项、已有能力、缺口、实施顺序及本地来源见[能力整合提案](docs/superpowers/specs/2026-11-08-scholar-research-integration-design.md)。
+**当前有检索、取数和分析三个入口。** v1支持每情景每研究一个独立组ROM/MD比较；v2增加有依据的同时间、同土层共享对照和完整V。配对/区组/重复时间联合方差、任意相关效应、Hedges g、Meta回归和自动偏倚结论仍未支持。具体借鉴项和后续方法须按研究问题验收，见[能力整合提案](docs/superpowers/specs/2026-11-08-scholar-research-integration-design.md)。
 
 ## 从研究主表继续到分析
 
@@ -62,7 +64,7 @@
 材料不支持时保留缺项，不拼凑n、误差或独立研究。
 ```
 
-技术复现使用[分析输入指南](skills/ecology-meta-analysis/references/analysis-input.md)。Python准备工具为标准库；模型需要R、metafor和jsonlite，依赖放在项目库中，使用`Rscript --vanilla`及明确的库路径。完整便携包携带三个skill和合成例，不携带R环境或真实论文。
+技术复现使用[v1分析输入指南](skills/ecology-meta-analysis/references/analysis-input.md)或[v2单位/CI及共享对照指南](skills/ecology-meta-analysis/references/analysis-input-v2.md)。Python准备工具为标准库；t型CI还需base R计算分位数，模型需要R、metafor和jsonlite。依赖放在项目库中，使用`Rscript --vanilla`及明确的库路径。完整便携包携带三个skill和两个合成例，不携带R环境或真实论文。
 
 首个SOC试跑使用Ullah2019与Liu2013，仅验证已有材料的完整链路：两研究生态系统、土层、施氮时长/剂量不同，SOC干鲜基准未明，区组协方差未报。主要计算显式采用独立组方差近似；另列剔除区组试验后的一研究描述结果。两研究可以运行模型，不能据此宣称充分系统检索或稳定总体结论。
 
