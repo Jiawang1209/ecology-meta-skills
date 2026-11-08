@@ -10,7 +10,7 @@
 
 ## 两个 skill 的分工
 
-2026-11-08当前批次：已开启[Ullah全指标覆盖与Chen酶指标双读goal](GOAL.md)，按[计划](docs/superpowers/plans/2026-11-08-coverage-enzyme.md)先读取与独立复核，再按证据决定最小修补。新增数据量待原件验证，不以重导出旧值充当新取数，继续主表优先。
+2026-11-08当前批次：已开启[Ullah全指标覆盖与Chen酶指标双读goal](GOAL.md)，按[计划](docs/superpowers/plans/2026-11-08-coverage-enzyme.md)执行。Ullah正文与6附件的120个目标组合已独立双读，取得24组作者Mean/SE及78组原始数据描述汇总；相对此前记录新增12组作者Mean，NO₃⁻/NH₄⁺的N质量基准对应待研究者确认。正在完成来源选择、历史去重和新Excel，不把全部汇总当新发现或统计就绪数据。
 
 仓库目前包含两个**并列、各自有入口的 skill**。`ecology-meta-extraction` 是负责取数的核心 skill；它与检索 skill 按任务衔接。仓库名 `ecology-meta-skills` 表示整个集合。
 
