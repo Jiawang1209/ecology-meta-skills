@@ -159,7 +159,7 @@ def csv_bytes(fields, rows):
     return output.getvalue().encode("utf-8")
 
 
-def derive(data):
+def _derive_v1(data):
     """Validate finite input schema and return deterministic derived file bytes + pins."""
     obj(data, "input", ("schema_version", "question", "sources", "comparisons", "scenarios"),
         ("schema_version", "question", "sources", "comparisons", "scenarios"))
@@ -241,6 +241,19 @@ def derive(data):
                 "source_identity": "Hashes and locators establish internal consistency only; original-paper scientific identity requires human review."}
     return {"effects.csv": csv_bytes(EFFECT_FIELDS, effects), "decisions.csv": csv_bytes(DECISION_FIELDS, decisions),
             "analysis.json": json_bytes(analysis)}, pins
+
+
+def derive(data):
+    """Version 1 remains byte-compatible; version 2 requires its bounded companions."""
+    if isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 2:
+        try:
+            from shared_control import derive_v2
+            return derive_v2(data)
+        except ImportError as exc:
+            raise InputError('Version 2 requires shared_control.py and conversions.py beside prepare.py') from exc
+        except ValueError as exc:
+            raise InputError(str(exc)) from exc
+    return _derive_v1(data)
 
 
 def prepare(input_path, output_dir):
