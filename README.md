@@ -1,5 +1,7 @@
 # ecology-meta-skills
 
+正在验证下一轮真实批次：12篇候选按6篇开发、6篇锁定验收登记，候选数不代表可分析的独立研究数。首批已实现保留原值的同质量基准单位转换，以及明确分布、置信水平和自由度的均值CI→SE；16项转换检查与独立规格、质量复核通过。主表、共享对照及锁定材料验收完成后再报告真实可用增量。[本轮计划](docs/superpowers/plans/2026-11-09-real-batch-dependent.md)。
+
 本轮完成：**从原文取数到效应量、模型和图表的首条完整流程。** 新的 `ecology-meta-analysis` 支持独立组 ROM（lnRR）/MD、明确的 SE→SD、REML＋Knapp–Hartung、共同效应与替代时点/剂量敏感性、逐研究剔除和代码生成图表。真实SOC试跑来自两项已有试验：10组原Mean/SE/n、5个候选比较，主情景2研究，三表Excel优先交付；宽区间与质量基准/区组协方差假设明确保留。165项选定本地检查、独立代码/科学成品复核及整包移位实际R重跑通过；远程CI与原生Excel应用未运行。[验证与本机成品位置](docs/validation/2026-11-09-end-to-end-meta.md)。
 
 本轮完成：**原文报告与分析采用分开，不把作者回复作为前提。** P02七项土壤指标×两处理在v002主表同页另列14个条件采用N=3，保留来源生物n未知及依据、假设、风险和用途。默认敏感性；N+P资格、浓度可比性及地块内依赖满足统一协议时才可条件主分析。原20Mean/20SD不变，新作者n/统计新增0，酶n不提升。三情景行为、96项选定正常/-S、独立成品108项和整包移动验证完成；2项原有ZIP断言失败仍如实保留。见[验证与本机交付路径](docs/validation/2026-11-09-conditional-adoption.md)及[规则](research_pipeline/source-yield-workflow.md#conditional-analyst-adoption)。
