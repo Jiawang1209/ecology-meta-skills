@@ -79,6 +79,8 @@ SEARCH_RESOURCES = (
     'references/search-workflow.md',
     'references/ris-import.md',
     'references/screening.md',
+    'references/search-audit.md',
+    'scripts/search_audit.py',
     'scripts/search_contract.py',
     'scripts/search_records.py',
     'scripts/epmc_search.py',
@@ -108,6 +110,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/review_checks.py',
     'research_pipeline/review_workspace.py',
     'research_pipeline/review-workflow.md',
+    'research_pipeline/target_table.py',
+    'research_pipeline/target-table-workflow.md',
     'research_pipeline/raw_summaries.py',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
@@ -282,6 +286,17 @@ geometry evidence replay additionally requires Pillow. See the unified Excel
 section of references/dual-agent-review.md in the extraction skill.
 
 ## Bibliographic commands
+
+For supplied known papers and explicit report/study links, use
+`skills/ecology-literature-search/references/search-audit.md`. The offline
+`search_audit.py recall`/`identity` commands copy their evidence and retain a
+portable input; rerunning that input creates a new audit without provider access.
+For an ordered target table with unknown cells retained, read
+`research_pipeline/target-table-workflow.md` and run
+`python3 -B -S -m research_pipeline.target_table --help`.
+The table tool projects source-bound values to CSV/JSON and replays its copied
+inputs; researcher-facing Excel follows the existing workbook handoff. It does
+not infer field equivalence, convert statistics or establish analysis readiness.
 
 Search protocol freezing, canonical CSV/RIS import and all search replay commands
 use Python 3.9+ standard-library modules. They do not require Pillow or Poppler.

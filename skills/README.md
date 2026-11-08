@@ -4,6 +4,8 @@ Choose the entrypoint for the material/task already available.
 
 | Task | Entrypoint |
 |---|---|
+| Check known-paper retrieval and explicit report/study identities | [Search and identity audit](ecology-literature-search/references/search-audit.md) |
+| Bind source observations to requested table cells, retain mismatches and gaps | [Target table workflow](../research_pipeline/target-table-workflow.md) (complete bundle) |
 | Many local papers with adaptive independent readers, durable stages and restart | [Adaptive per-paper workflow](ecology-meta-extraction/references/adaptive-batch.md) |
 | Plan a search, import/register bibliographies, record supplied screening decisions, or hand selected reports to extraction | [ecology-literature-search](ecology-literature-search/SKILL.md) |
 | Read supplied papers/attachments and extract source-bound values | [ecology-meta-extraction](ecology-meta-extraction/SKILL.md) |

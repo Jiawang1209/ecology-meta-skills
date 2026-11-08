@@ -27,17 +27,18 @@ METADATA = SEARCH + 'agents/openai.yaml'
 WORKFLOW = SEARCH + 'references/search-workflow.md'
 RIS_REFERENCE = SEARCH + 'references/ris-import.md'
 SCREENING_REFERENCE = SEARCH + 'references/screening.md'
+AUDIT_REFERENCE = SEARCH + 'references/search-audit.md'
 ROUTER = 'skills/README.md'
 EXTRACTION = 'skills/ecology-meta-extraction/SKILL.md'
 SCRIPT_NAMES = ('search_contract.py', 'search_records.py', 'epmc_search.py',
                 'ris_parser.py', 'ris_contract.py', 'ris_import.py',
-                'screening_contract.py', 'screening_registry.py', 'screening_decisions.py', 'screening_bridge.py')
+                'screening_contract.py', 'screening_registry.py', 'screening_decisions.py', 'screening_bridge.py', 'search_audit.py')
 SCRIPTS = tuple(SEARCH + 'scripts/' + name for name in SCRIPT_NAMES)
 EXAMPLES = ('examples/search-records/protocol.json', 'examples/search-records/export.csv',
             'examples/epmc-search/protocol.json', 'examples/search-ris/protocol.json',
             'examples/search-ris/export.ris', 'examples/screening/run_demo.py')
-OWNED_MARKDOWN = (SKILL, WORKFLOW, RIS_REFERENCE, SCREENING_REFERENCE, ROUTER)
-MANDATORY = (SKILL, METADATA, WORKFLOW, RIS_REFERENCE, SCREENING_REFERENCE, ROUTER, *SCRIPTS, EXTRACTION, *EXAMPLES)
+OWNED_MARKDOWN = (SKILL, WORKFLOW, RIS_REFERENCE, SCREENING_REFERENCE, AUDIT_REFERENCE, ROUTER)
+MANDATORY = (SKILL, METADATA, WORKFLOW, RIS_REFERENCE, SCREENING_REFERENCE, AUDIT_REFERENCE, ROUTER, *SCRIPTS, EXTRACTION, *EXAMPLES)
 # Only this actual literal legacy link is omitted from the portable delivery.
 # The old tabular validator is an inline code/command, not a Markdown link;
 # its omission remains explicitly named by the existing portable guide.
@@ -177,13 +178,13 @@ def validate_search_resources(root, *, delivered=False):
     links = validate_markdown_links(root, OWNED_MARKDOWN, delivered=delivered)
     by_owner = {owner: {link['path'] for link in links if link['owner'] == owner and 'path' in link}
                 for owner in OWNED_MARKDOWN}
-    if not {WORKFLOW, RIS_REFERENCE, SCREENING_REFERENCE, EXTRACTION}.issubset(by_owner[SKILL]):
+    if not {WORKFLOW, RIS_REFERENCE, SCREENING_REFERENCE, AUDIT_REFERENCE, EXTRACTION}.issubset(by_owner[SKILL]):
         raise ResourceError('search SKILL must route to both references and sibling extraction entrypoint')
     if not {SKILL, EXTRACTION}.issubset(by_owner[ROUTER]):
         raise ResourceError('skills router must link both independent entrypoints')
-    reference_targets = by_owner[WORKFLOW] | by_owner[RIS_REFERENCE] | by_owner[SCREENING_REFERENCE]
+    reference_targets = by_owner[WORKFLOW] | by_owner[RIS_REFERENCE] | by_owner[SCREENING_REFERENCE] | by_owner[AUDIT_REFERENCE]
     if not set(SCRIPTS).issubset(reference_targets):
-        raise ResourceError('search references must link all ten actual scripts')
+        raise ResourceError('search references must link all actual scripts')
     if not set(EXAMPLES).issubset(reference_targets):
         raise ResourceError('search references must link all six explicit synthetic example resources')
     return {'resources': list(MANDATORY), 'links': links}
@@ -205,6 +206,7 @@ description: Test-owned route graph fixture.
 [Workflow](references/search-workflow.md#protocol)
 [RIS](references/ris-import.md#rules)
 [Screening](references/screening.md#checkpoint)
+[Audit](references/search-audit.md)
 [Local papers](../ecology-meta-extraction/SKILL.md)
 ''', encoding='utf-8')
     (root / METADATA).write_text('''interface:
@@ -215,6 +217,7 @@ description: Test-owned route graph fixture.
     (root / WORKFLOW).write_text('# Protocol\n' + '\n'.join('[script](../scripts/' + n + ')' for n in SCRIPT_NAMES[:3]) + '\n' + '\n'.join('[example](../../../' + n + ')' for n in EXAMPLES[:3]) + '\n[RIS](ris-import.md#rules)\n', encoding='utf-8')
     (root / RIS_REFERENCE).write_text('# Rules\n' + '\n'.join('[script](../scripts/' + n + ')' for n in SCRIPT_NAMES[3:6]) + '\n' + '\n'.join('[example](../../../' + n + ')' for n in EXAMPLES[3:5]) + '\n[Remote](https://example.invalid/evidence#not-fetched)\n', encoding='utf-8')
     (root / SCREENING_REFERENCE).write_text('# Checkpoint\n' + '\n'.join('[script](../scripts/' + n + ')' for n in SCRIPT_NAMES[6:]) + '\n[example](../../../examples/screening/run_demo.py)\n', encoding='utf-8')
+    (root / AUDIT_REFERENCE).write_text('# Audit\n[script](../scripts/search_audit.py)\n', encoding='utf-8')
     (root / ROUTER).write_text('# Skills\n[Search](ecology-literature-search/SKILL.md)\n[Extraction](ecology-meta-extraction/SKILL.md)\n', encoding='utf-8')
     shutil.copyfile(ROOT / EXAMPLES[0], root / EXAMPLES[3])
     (root / EXAMPLES[4]).write_bytes(b'TY - JOUR\nTI - Explicit synthetic fixture\nER -\n')

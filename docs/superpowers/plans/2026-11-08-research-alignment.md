@@ -42,9 +42,9 @@
 
 **Files:** Modify `tools/build_skill_bundle.py`, `skills/ecology-literature-search/SKILL.md`, `skills/README.md`, `README.md`；仅在未纳入历史指纹的按需参考中补取数路由，避免改旧运行时/信任注册表。
 
-- [ ] 新命令/参考进入完整包；在便携包内实际执行两种新工具的帮助与离线示例；有针对性增加bundle测试，不改硬编码历史authority。
-- [ ] 用户启动模板说明目标表/已知文献为可选；本地论文不需补造检索。搜索缺口不自动触发全量策略变更或下载，身份疑点不自动排除。
-- [ ] 新模块 + 既有search_records/epmc/RIS、bundle和原提取选定回归；不运行会执行封存producer的广兼容脚本，不以局部测试叫全量。通过后提交。
+- [x] 新命令/参考进入完整包；在便携包内实际执行两种新工具的帮助与离线示例；有针对性增加bundle测试，不改硬编码历史authority。
+- [x] 用户启动模板说明目标表/已知文献为可选；本地论文不需补造检索。搜索缺口不自动触发全量策略变更或下载，身份疑点不自动排除。
+- [x] 新模块 + 既有search_records/epmc/RIS、bundle和原提取选定回归；不运行会执行封存producer的广兼容脚本，不以局部测试叫全量。通过后提交。
 
 ## B4 — 真实论文与可读主表
 

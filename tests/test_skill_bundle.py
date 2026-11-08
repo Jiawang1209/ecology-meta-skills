@@ -28,6 +28,8 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/review_checks.py',
     'research_pipeline/review_workspace.py',
     'research_pipeline/review-workflow.md',
+    'research_pipeline/target_table.py',
+    'research_pipeline/target-table-workflow.md',
     'research_pipeline/raw_summaries.py',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
@@ -64,6 +66,8 @@ SEARCH_ADDITIONS = tuple(Path(name) for name in (
     'skills/ecology-literature-search/scripts/screening_decisions.py',
     'skills/ecology-literature-search/scripts/screening_bridge.py',
     'skills/ecology-literature-search/references/screening.md',
+    'skills/ecology-literature-search/references/search-audit.md',
+    'skills/ecology-literature-search/scripts/search_audit.py',
     'examples/screening/run_demo.py',
     'examples/search-records/protocol.json',
     'examples/search-records/export.csv',
@@ -91,6 +95,27 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_research_alignment_routes_in_complete_delivery(self):
+        from tools import build_skill_bundle as delivery
+        required = {'skills/ecology-literature-search/scripts/search_audit.py',
+                    'skills/ecology-literature-search/references/search-audit.md',
+                    'research_pipeline/target_table.py',
+                    'research_pipeline/target-table-workflow.md'}
+        self.assertTrue(required <= set(delivery.SOURCE_FILES),
+                        'Search/identity and target-table tools missing from delivery')
+
+    def test_moved_research_alignment_help_without_site(self):
+        moved = self.build(self.base / 'alignment-bundle')
+        commands = [
+            [str(moved / 'skills/ecology-literature-search/scripts/search_audit.py'), '--help'],
+            ['-m', 'research_pipeline.target_table', '--help'],
+        ]
+        for command in commands:
+            result = subprocess.run([sys.executable, '-B', '-S', *command], cwd=moved,
+                                    env=self.env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn('usage:', result.stdout)
+
     def test_source_context_route_is_in_complete_delivery(self):
         from tools import build_skill_bundle as delivery
         required = {'research_pipeline/figure_sources.py',
@@ -255,7 +280,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 110)
+        self.assertEqual(len(actual), 114)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -264,7 +289,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 109)
+        self.assertEqual(len(expected), 113)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
