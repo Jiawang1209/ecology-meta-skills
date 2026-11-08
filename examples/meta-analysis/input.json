@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "question": {
+    "text": "SYNTHETIC demonstration: N addition versus independent control for SOC concentration",
+    "outcome": "SOC concentration",
+    "unit": "g/kg soil",
+    "measure": "ROM"
+  },
+  "sources": [
+    {
+      "id": "synthetic",
+      "path": "synthetic-source.txt",
+      "sha256": "e99b03009f9d59c7d6e8d11eabdea6d1911e1df741256f724ede2a2633647671"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "A_last",
+      "study_id": "A",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "synthetic",
+        "locator": "line 3",
+        "quote": "Outcome: SOC concentration; units: g/kg soil."
+      },
+      "treatment": {
+        "label": "treatment",
+        "cohort": {
+          "id": "A_treatment_last",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 12,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 7",
+            "quote": "treatment mean 12, SD 2, n 4"
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 7",
+            "quote": "treatment mean 12, SD 2, n 4"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 7",
+            "quote": "treatment mean 12, SD 2, n 4"
+          }
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "A_control_last",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 10,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 7",
+            "quote": "control mean 10, SD 2, n 4"
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 7",
+            "quote": "control mean 10, SD 2, n 4"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 7",
+            "quote": "control mean 10, SD 2, n 4"
+          }
+        },
+        "human_reviewed": false
+      },
+      "time": "last",
+      "depth": "Synthetic same-depth cohort",
+      "source_class": "synthetic",
+      "selection_reason": "Last reported sampling time and lowest nonzero dose; fixed independently of results."
+    },
+    {
+      "id": "A_early",
+      "study_id": "A",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "synthetic",
+        "locator": "line 3",
+        "quote": "Outcome: SOC concentration; units: g/kg soil."
+      },
+      "treatment": {
+        "label": "treatment",
+        "cohort": {
+          "id": "A_treatment_early",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 11,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 8",
+            "quote": "treatment mean 11, SD 2, n 4"
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 8",
+            "quote": "treatment mean 11, SD 2, n 4"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 8",
+            "quote": "treatment mean 11, SD 2, n 4"
+          }
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "A_control_early",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 10,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 8",
+            "quote": "control mean 10, SD 2, n 4"
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 8",
+            "quote": "control mean 10, SD 2, n 4"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 8",
+            "quote": "control mean 10, SD 2, n 4"
+          }
+        },
+        "human_reviewed": false
+      },
+      "time": "early",
+      "depth": "Synthetic same-depth cohort",
+      "source_class": "synthetic",
+      "selection_reason": "Last reported sampling time and lowest nonzero dose; fixed independently of results."
+    },
+    {
+      "id": "B_last",
+      "study_id": "B",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "synthetic",
+        "locator": "line 3",
+        "quote": "Outcome: SOC concentration; units: g/kg soil."
+      },
+      "treatment": {
+        "label": "treatment",
+        "cohort": {
+          "id": "B_treatment_last",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 8,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 9",
+            "quote": "treatment mean 8, SE 0.5, n 5"
+          }
+        },
+        "error": {
+          "value": 0.5,
+          "type": "SE",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 9",
+            "quote": "treatment mean 8, SE 0.5, n 5"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 5,
+          "biological_n": 5,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 9",
+            "quote": "treatment mean 8, SE 0.5, n 5"
+          }
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "B_control_last",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 10,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 9",
+            "quote": "control mean 10, SE 0.5, n 5"
+          }
+        },
+        "error": {
+          "value": 0.5,
+          "type": "SE",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 9",
+            "quote": "control mean 10, SE 0.5, n 5"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 5,
+          "biological_n": 5,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 9",
+            "quote": "control mean 10, SE 0.5, n 5"
+          }
+        },
+        "human_reviewed": false
+      },
+      "time": "last",
+      "depth": "Synthetic same-depth cohort",
+      "source_class": "synthetic",
+      "selection_reason": "Last reported sampling time and lowest nonzero dose; fixed independently of results."
+    },
+    {
+      "id": "C_last",
+      "study_id": "C",
+      "design": "independent_groups",
+      "outcome": "SOC concentration",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "synthetic",
+        "locator": "line 3",
+        "quote": "Outcome: SOC concentration; units: g/kg soil."
+      },
+      "treatment": {
+        "label": "treatment",
+        "cohort": {
+          "id": "C_treatment_last",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 15,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 10",
+            "quote": "treatment mean 15, SD 3, n 6"
+          }
+        },
+        "error": {
+          "value": 3,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 10",
+            "quote": "treatment mean 15, SD 3, n 6"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 6,
+          "biological_n": 6,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 10",
+            "quote": "treatment mean 15, SD 3, n 6"
+          }
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "C_control_last",
+          "statement": "Mean, error and biological n describe the same independent biological plots at this sampling time and depth."
+        },
+        "mean": {
+          "value": 12,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 10",
+            "quote": "control mean 12, SD 2, n 6"
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 10",
+            "quote": "control mean 12, SD 2, n 6"
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 6,
+          "biological_n": 6,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic",
+            "locator": "line 10",
+            "quote": "control mean 12, SD 2, n 6"
+          }
+        },
+        "human_reviewed": false
+      },
+      "time": "last",
+      "depth": "Synthetic same-depth cohort",
+      "source_class": "synthetic",
+      "selection_reason": "Last reported sampling time and lowest nonzero dose; fixed independently of results."
+    },
+    {
+      "id": "D_dependent",
+      "study_id": "D",
+      "design": "repeated_measures_shared_control",
+      "exclude_reason": "Synthetic dependent design; unsupported sampling variance, and assumed n would not establish independence."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "primary",
+      "kind": "primary",
+      "comparison_ids": [
+        "A_last",
+        "B_last",
+        "C_last"
+      ],
+      "rationale": "Predefined last time and lowest nonzero N dose; one independent comparison per study."
+    },
+    {
+      "id": "earlier_time",
+      "kind": "sensitivity",
+      "comparison_ids": [
+        "A_early",
+        "B_last",
+        "C_last"
+      ],
+      "rationale": "Predefined replacement of Study A last time with its earlier time; other studies unchanged."
+    }
+  ]
+}
