@@ -41,5 +41,5 @@ Private newcase only; reuse original source statistics and source audit, prior f
 - [x] One new3sheetExcel withsource stats, adoption, rho andvariance/status, source-specific fieldreferences; artifactruntime save/import/recalc/render/native-links + independent finalSPEC/QUALITY.
 
 ## F Integration
-- [ ] v1/v2 oldSOC/new12pilot replay unchanged, selected root tests, moved final package actualR replay, source/old664 hashes.
-- [ ] README validation doc, perbatch commits, guardedlocalFF/finalrecord, nativegoal complete only after finite tasks all verified; no push/globalinstall.
+- [x] v1/v2 oldSOC/new12pilot replay unchanged, selected root tests, moved final package actualR replay, source/old664 hashes.
+- [x] README validation doc, perbatch commits, guardedlocalFF/finalrecord, nativegoal complete only after finite tasks all verified; no push/globalinstall.

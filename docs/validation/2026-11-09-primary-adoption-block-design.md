@@ -31,3 +31,5 @@ v2可选adoption明确primary/sensitivity/exclude、依据、证据、来源设�
 新三表Excel SHA256为`483844f7d3ab3ed9e791a0d7512448c253f5289bae4b59f2dd119dbdb4addf25`。作者548项原值/空白/结果核对、重新导入及mean/SE/rho输入变更响应通过，临时改动均已恢复。独立科学规格复核直接检查保存文件、来源及9张预览；交付质量复核另用有限AST重算294个公式，缓存差为0，98个相对链接、9个原生表格和3个冻结窗格核对通过。最终包250个清单载荷文件加manifest共251文件；主表是首个阅读入口。
 
 最终质量复核仅发现两个交付事项：复现包装脚本未将指定Python贯穿R重验证，已补传并用PATH内故意失败的python3替身实跑，六类输出仍一致；作者核查记录曾称有原生筛选，已按实际XML收窄为原生表格/冻结窗格，未验证Excel筛选UI。未改XLSX数据或新增第二份工作簿。独立报告位于本机case/evidence/d-final-spec.md与d-final-quality.md；本地整合、根路径复验及原生goal回执见该目录最终记录。
+
+本地已从7cb47d6快进整合至d83f861，根路径24项快速检查通过；另以当前R/Python直接重验证和重跑真实旧SOC及上一批development/heldout和两套LOO，共5套完整results.json与旧结果逐项相同。最终开发记录提交及保护、交付清单和原生goal关闭回执保存在本机evidence/local-integration.json及goal-completion.json。未push。

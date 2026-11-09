@@ -1,4 +1,4 @@
-# /goal：主分析采用规则与区组方差（进行中）
+# /goal：主分析采用规则与区组方差（已完成）
 
 2026-11-09用户批准；父7cb47d6，隔离codex/main-adoption-block。H06 C2016优先；D05/H02真实区组匹配不明则只做预设rho敏感性。原值/原n/源设计与分析采用分开；不以作者回复为前提。保持3skill、主表优先、旧原件/首稿/664文件交付不改；本地提交不push。
 
@@ -9,7 +9,9 @@
 |B2|实际R核验与设计审计|完成：27实际R检查、独立SPEC/QUALITY复验通过；旧健康JSON不变|
 |C|skill规则、便携包/CI与README|完成：129文件便携包、22检查，独立SPEC/QUALITY通过|
 |D|H06三个primary比较及D05/H02rho验证、新主表|完成：42来源组/14比较/18情景，三表独立SPEC/QUALITY通过|
-|F|独立成品复核、外移、提交整合|成品双审及整包外移通过；待根路径本地整合|
+|F|独立成品复核、外移、提交整合|完成：251文件交付双审/移位，已本地FF；根24检查及5套真实旧结果重跑一致|
+
+本轮已完成并本地整合，未push。H06主分析资格3个比较、独立研究1项，新增作者值0；D05/H02真实区组协方差仍未知，仅预设rho敏感性。主表42来源组、14比较、18情景；116项选定检查及根24项通过，5套真实旧SOC/12篇分析结果完整JSON一致。独立成品双审与最终保护/goal回执见本机work/main-adoption-block-20261109/evidence/。
 
 [设计](docs/superpowers/specs/2026-11-09-primary-adoption-block-design.md) · [计划](docs/superpowers/plans/2026-11-09-primary-adoption-block-design.md)。以下保留历史完成目标。
 
