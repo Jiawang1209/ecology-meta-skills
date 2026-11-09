@@ -8,8 +8,8 @@
 |B1|主分析采用及匹配区组/相关性方差|完成0a06c85：21新设计/67 Python检查，独立SPEC/QUALITY复验通过|
 |B2|实际R核验与设计审计|完成：27实际R检查、独立SPEC/QUALITY复验通过；旧健康JSON不变|
 |C|skill规则、便携包/CI与README|完成：129文件便携包、22检查，独立SPEC/QUALITY通过|
-|D|H06三个primary比较及D05/H02rho验证、新主表|待验证|
-|F|独立成品复核、外移、提交整合|待验收|
+|D|H06三个primary比较及D05/H02rho验证、新主表|完成：42来源组/14比较/18情景，三表独立SPEC/QUALITY通过|
+|F|独立成品复核、外移、提交整合|成品双审及整包外移通过；待根路径本地整合|
 
 [设计](docs/superpowers/specs/2026-11-09-primary-adoption-block-design.md) · [计划](docs/superpowers/plans/2026-11-09-primary-adoption-block-design.md)。以下保留历史完成目标。
 

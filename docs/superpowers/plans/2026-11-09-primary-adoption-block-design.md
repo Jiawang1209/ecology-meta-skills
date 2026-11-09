@@ -35,10 +35,10 @@ Files: analysis SKILL/references/design-variance.md, existing v2/methods guide, 
 
 ## D Real H06 first, then D05/H02
 Private newcase only; reuse original source statistics and source audit, prior folder readonly.
-- [ ] H06 C2016 threeprimary comparisons; sourceMean/SE/n3 unchanged, conditional design interpretation/basis/counterevidence visible. C2015 replacement sensitivity; one study no cross-study pool.
-- [ ] D05 SG/GG andH02 W1/W2 rho0,.25,.5,.75 predeclared sensitivity; exactstudy/time/depth/cohort matching, no invented realcov. SD/SE/sourceunits original unchanged; D05%×10valid recorded. H02 ambientmissingSD andN8/N16 conflict persist.
-- [ ] Source/science SPEC independently check actualadoption and matrix results; evaluate how much vi/SE changes versusrho0, not p-chosen adoption. No claimed new numeric extraction or empirical blockcorr.
-- [ ] One new3sheetExcel withsource stats, adoption, rho andvariance/status, source-specific fieldreferences; artifactruntime save/import/recalc/render/native-links + independent finalSPEC/QUALITY.
+- [x] H06 C2016 threeprimary comparisons; sourceMean/SE/n3 unchanged, conditional design interpretation/basis/counterevidence visible. C2015 replacement sensitivity; one study no cross-study pool.
+- [x] D05 SG/GG andH02 W1/W2 rho0,.25,.5,.75 predeclared sensitivity; exactstudy/time/depth/cohort matching, no invented realcov. SD/SE/sourceunits original unchanged; D05%×10valid recorded. H02 ambientmissingSD andN8/N16 conflict persist.
+- [x] Source/science SPEC independently check actualadoption and matrix results; evaluate how much vi/SE changes versusrho0, not p-chosen adoption. No claimed new numeric extraction or empirical blockcorr.
+- [x] One new3sheetExcel withsource stats, adoption, rho andvariance/status, source-specific fieldreferences; artifactruntime save/import/recalc/render/native-links + independent finalSPEC/QUALITY.
 
 ## F Integration
 - [ ] v1/v2 oldSOC/new12pilot replay unchanged, selected root tests, moved final package actualR replay, source/old664 hashes.
