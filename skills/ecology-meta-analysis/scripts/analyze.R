@@ -54,10 +54,122 @@ main <- function() {
     tryCatch(chol(V), error = function(e) stop('Covariance is not positive definite'))
     V
   }
+  design_audit <- if (!is.null(config$design_audit_file))
+    jsonlite::fromJSON(file.path(prepared, config$design_audit_file), simplifyVector = FALSE) else NULL
+  design_records <- if (is.null(design_audit)) list() else design_audit$records
+  design_adjusted <- rep(FALSE, nrow(effects))
+  for (record in design_records) design_adjusted <- design_adjusted |
+    (effects$scenario_id == record$scenario_id & effects$study_id == record$study_id)
+  numbers_match <- function(actual, expected, label, reference_scale = abs(expected)) {
+    actual <- as.numeric(actual); expected <- as.numeric(expected); reference_scale <- as.numeric(reference_scale)
+    if (length(actual) != length(expected) || length(reference_scale) != length(expected) ||
+        any(!is.finite(c(actual, expected, reference_scale))) || any(reference_scale < 0))
+      stop('Design audit disagrees with R: ', label)
+    positive <- reference_scale > 0
+    # Normalize before subtraction, with no floor in the measurement unit.
+    # Structural zero scales require equality rather than an arbitrary epsilon.
+    difference <- actual[positive]/reference_scale[positive] - expected[positive]/reference_scale[positive]
+    if (any(!is.finite(difference)) || any(abs(difference) > 1e-12) ||
+        any(actual[!positive] != expected[!positive])) stop('Design audit disagrees with R: ', label)
+    invisible(NULL)
+  }
+  covariance_match <- function(actual, expected, label) {
+    if (!identical(dim(actual), dim(expected)) || nrow(expected) != ncol(expected) ||
+        any(!is.finite(c(actual, expected))) || any(diag(expected) < 0))
+      stop('Design audit disagrees with R: ', label)
+    scales <- sqrt(diag(expected)); positive <- scales > 0
+    zero_cells <- outer(!positive, rep(TRUE, length(scales))) | outer(rep(TRUE, length(scales)), !positive)
+    if (any(actual[zero_cells] != expected[zero_cells])) stop('Design audit disagrees with R: ', label)
+    if (any(positive)) {
+      # Divide by marginal SDs separately to avoid overflow/underflow in their
+      # product. Zero off-diagonal tolerances follow the relevant variance pair.
+      a <- sweep(sweep(actual[positive, positive, drop = FALSE], 1, scales[positive], '/'), 2, scales[positive], '/')
+      e <- sweep(sweep(expected[positive, positive, drop = FALSE], 1, scales[positive], '/'), 2, scales[positive], '/')
+      numbers_match(a, e, label, reference_scale = rep(1, length(e)))
+    }
+    invisible(NULL)
+  }
+  audit_matrix <- function(value, nr, nc, label) {
+    if (length(value) != nr || any(lengths(value) != nc)) stop('Invalid design matrix dimensions: ', label)
+    matrix(as.numeric(unlist(value)), nrow = nr, ncol = nc, byrow = TRUE)
+  }
+  verify_design_covariance <- function() {
+    maximum <- 0
+    for (scenario in config$scenarios) {
+      d <- effects[effects$scenario_id == scenario$id, , drop = FALSE]
+      expected <- matrix(0, nrow(d), nrow(d))
+      for (study in unique(d$study_id)) {
+        index <- which(d$study_id == study); s <- d[index, , drop = FALSE]
+        records <- Filter(function(r) r$scenario_id == scenario$id && r$study_id == study, design_records)
+        if (length(records) > 1L) stop('Duplicate design audit study/scenario')
+        if (!length(records)) {
+          for (i in seq_len(nrow(s))) for (j in seq_len(nrow(s))) {
+            expected[index[i], index[j]] <- if (i == j) {
+              if (config$question$measure == 'ROM') s$treatment_sd[i]^2/(s$treatment_n[i]*s$treatment_mean[i]^2) +
+                s$control_sd[i]^2/(s$control_n[i]*s$control_mean[i]^2)
+              else s$treatment_sd[i]^2/s$treatment_n[i] + s$control_sd[i]^2/s$control_n[i]
+            } else if (config$question$measure == 'ROM') s$control_sd[i]^2/(s$control_n[i]*s$control_mean[i]^2)
+            else s$control_sd[i]^2/s$control_n[i]
+          }
+          next
+        }
+        record <- records[[1]]
+        ids <- as.character(unlist(record$arm_ids)); comparison_ids <- as.character(unlist(record$comparison_ids))
+        if (anyDuplicated(ids) || !identical(comparison_ids, s$comparison_id) ||
+            !setequal(ids, c(s$treatment_cohort_id, s$control_cohort_id))) stop('Design audit identities disagree with effects')
+        arms <- matrix(NA_real_, length(ids), 3, dimnames = list(ids, c('mean', 'sd', 'n')))
+        for (i in seq_len(nrow(s))) for (role in c('treatment', 'control')) {
+          id <- s[[paste0(role, '_cohort_id')]][i]
+          values <- as.numeric(s[i, paste0(role, c('_mean', '_sd', '_n'))])
+          if (all(is.finite(arms[id, ]))) numbers_match(arms[id, ], values, 'reused arm statistics')
+          arms[id, ] <- values
+        }
+        if (!setequal(names(record$arms), ids)) stop('Design audit arm statistics identities differ')
+        numbers_match(as.numeric(unlist(record$means)), arms[, 'mean'], 'arm means')
+        for (id in ids) numbers_match(as.numeric(unlist(record$arms[[id]][c('mean', 'sd', 'n')])), arms[id, ], 'source arm statistics')
+        J <- matrix(0, nrow(s), length(ids))
+        for (i in seq_len(nrow(s))) {
+          t <- s$treatment_cohort_id[i]; c <- s$control_cohort_id[i]
+          J[i, match(t, ids)] <- if (config$question$measure == 'ROM') 1/arms[t, 'mean'] else 1
+          J[i, match(c, ids)] <- if (config$question$measure == 'ROM') -1/arms[c, 'mean'] else -1
+        }
+        J_scales <- matrix(apply(abs(J), 1, max), nrow(J), ncol(J))
+        numbers_match(audit_matrix(record$jacobian, nrow(s), length(ids), 'J'), J, 'effect Jacobian', J_scales)
+        S <- audit_matrix(record$mean_covariance, length(ids), length(ids), 'S')
+        numbers_match(diag(S), arms[, 'sd']^2/arms[, 'n'], 'mean covariance diagonal')
+        if (record$method == 'matched_blocks') {
+          raw <- do.call(rbind, lapply(record$blocks, function(b) as.numeric(unlist(b$values[ids]))))
+          if (nrow(raw) != arms[1, 'n'] || any(arms[, 'n'] != nrow(raw))) stop('Matched block counts disagree')
+          numbers_match(colMeans(raw), arms[, 'mean'], 'raw block means',
+            ifelse(arms[, 'mean'] == 0, arms[, 'sd'], abs(arms[, 'mean'])))
+          numbers_match(apply(raw, 2, stats::sd), arms[, 'sd'], 'raw block SD')
+          reference_S <- stats::cov(raw)/nrow(raw)
+        } else if (record$method == 'assumed_block_correlation') {
+          if (scenario$kind != 'sensitivity') stop('Assumed block correlation cannot enter primary analysis')
+          scales <- arms[, 'sd']/sqrt(arms[, 'n'])
+          reference_S <- outer(scales, scales)*record$rho
+          diag(reference_S) <- scales^2
+        } else stop('Unsupported design audit method')
+        covariance_match(S, reference_S, 'arm mean covariance')
+        block <- J %*% S %*% t(J)
+        covariance_match(audit_matrix(record$effect_covariance, nrow(s), nrow(s), 'effect V'), block, "J S J'")
+        expected[index, index] <- block
+      }
+      actual <- scenario_matrix(d, scenario$id)
+      covariance_match(actual, expected, 'full sampling covariance V')
+      numbers_match(d$vi, diag(expected), 'effect variance diagonal')
+      maximum <- max(maximum, abs(actual-expected))
+    }
+    maximum
+  }
   selected <- Filter(function(x) x$id %in% effects$comparison_id, original$comparisons)
-  analyst_context <- lapply(selected, function(x) list(comparison_id = x$id,
+  analyst_context <- lapply(selected, function(x) {
+    context <- list(comparison_id = x$id,
     assumptions = as.list(x$assumptions), risks = as.list(x$risks), transformations = x$transformations,
-    source_class = if (is.null(x$source_class)) 'unspecified' else as.character(x$source_class)))
+    source_class = if (is.null(x$source_class)) 'unspecified' else as.character(x$source_class))
+    if (!is.null(x$adoption)) context$adoption <- x$adoption
+    context
+  })
   synthetic <- length(analyst_context) > 0L && all(vapply(analyst_context, function(x) identical(x$source_class, 'synthetic'), logical(1)))
   warnings <- character()
   add_warning <- function(message) warnings <<- unique(c(warnings, message))
@@ -67,12 +179,14 @@ main <- function() {
       m1i = effects$treatment_mean, sd1i = effects$treatment_sd, n1i = effects$treatment_n,
       m2i = effects$control_mean, sd2i = effects$control_sd, n2i = effects$control_n,
       vtype = 'LS', correct = FALSE)
-    difference <- max(abs(c(effects$yi - library_effects$yi, effects$vi - library_effects$vi)))
+    difference <- max(abs(c(effects$yi - library_effects$yi, effects$vi[!design_adjusted] - library_effects$vi[!design_adjusted])))
     if (!is.finite(difference) || any(abs(effects$yi-library_effects$yi) > 1e-12*pmax(1, abs(effects$yi))) ||
-        any(abs(effects$vi-library_effects$vi) > 1e-12*pmax(1, abs(effects$vi)))) stop('Effect sizes disagree with metafor')
+        any(abs(effects$vi[!design_adjusted]-library_effects$vi[!design_adjusted]) >
+            1e-12*pmax(1, abs(effects$vi[!design_adjusted])))) stop('Effect sizes disagree with metafor')
     if (config$question$measure == 'ROM' && any(effects$treatment_sd/effects$treatment_mean > 1 | effects$control_sd/effects$control_mean > 1))
       add_warning('Some coefficients of variation exceed one: the uncorrected ROM/LS approximation needs particular caution.')
   } else difference <- 0
+  if (!is.null(design_audit)) design_difference <- verify_design_covariance()
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
   stage <- tempfile(pattern = '.meta-model-', tmpdir = dirname(output))
   dir.create(stage)
@@ -188,6 +302,19 @@ main <- function() {
     'Independent study count is declared and source-checked, not inferred from DOI or effect rows.',
     'Multilevel t df uses independent studies minus one; it is not a general small-sample guarantee, KH adjustment or cluster-robust inference.',
     'Paired/blocked within-contrast and repeated-time covariance, moderator/bias analysis and automatic scientific approval remain unsupported.')
+  if (!is.null(design_audit)) {
+    result$sampling_design_audit <- design_audit
+    result$variance_check_max_abs_difference <- design_difference
+    result$effect_definition <- if (config$question$measure == 'ROM')
+      "Uncorrected ln(treatment/control); design-adjusted delta sampling covariance V = J S J' where declared; otherwise independent-arm LS covariance" else
+      "Treatment minus control; design-adjusted sampling covariance V = J S J' where declared; otherwise independent-arm LS covariance"
+    result$limitations <- c(
+      'Only declared complete matched biological blocks or explicit assumed block correlations are supported, with one common control at one time/depth.',
+      'Matched-block identities require source evidence; assumed rho is a sensitivity assumption, not source-estimated or evidence of real pairing.',
+      'Source marginal SD/n remain unchanged; design-adjusted effect variances are not author-reported arm SD.',
+      'Independent study count is declared and source-checked; multilevel t df is studies minus one, not KH, CR2 or a small-sample guarantee.',
+      'Incomplete blocks, repeated-time covariance, arbitrary sampling matrices, moderator/bias analysis and automatic scientific approval remain unsupported.')
+  }
   to_table <- function(rows) {
     if (!length(rows)) return(data.frame(status = character()))
     keys <- unique(unlist(lapply(rows, names)))
@@ -254,8 +381,25 @@ main <- function() {
   report <- c(report, '', '## Warnings and interpretation', '', paste('-', c(warnings, result$limitations)), '',
     'Study/alternative selections, source interpretation, risk of bias and eligibility must be read alongside the research workbook. No automatic human approval is implied.')
   report <- c(report, '', '## Declared analyst assumptions and risks (not author-reported facts)', '')
-  for (context in analyst_context) report <- c(report, paste('###', context$comparison_id),
-    paste('- Assumption:', unlist(context$assumptions)), paste('- Risk:', unlist(context$risks)), '')
+  for (context in analyst_context) {
+    report <- c(report, paste('###', context$comparison_id),
+      paste('- Assumption:', unlist(context$assumptions)), paste('- Risk:', unlist(context$risks)), '')
+    if (!is.null(context$adoption)) {
+      a <- context$adoption
+      report <- c(report, paste('- Adoption role:', a$role), paste('- Adoption basis:', a$basis),
+        paste('- Source design:', a$source_design), paste('- Analysis interpretation:', a$interpretation),
+        paste('- Adoption evidence:', a$evidence$source_id, a$evidence$locator, a$evidence$quote),
+        paste('- Adoption assumption:', unlist(a$assumptions)), paste('- Adoption risk:', unlist(a$risks)),
+        paste('- Known invalid replication:', a$known_invalid_replication), '')
+    }
+  }
+  if (!is.null(design_audit)) {
+    report <- c(report, '', "## Sampling design: independent R check of V = J S J'", '')
+    for (record in design_records) report <- c(report,
+      paste('-', record$scenario_id, '/', record$study_id, ':', record$method,
+        if (!is.null(record$rho)) paste0('; rho=', record$rho, ' (assumed, not source-estimated)') else '; matched biological blocks'),
+      paste('  Basis:', record$rationale), paste('  Evidence:', record$evidence$source_id, record$evidence$locator, record$evidence$quote))
+  }
   writeLines(report, file.path(stage, 'report.md'))
   if (file.exists(output) || dir.exists(output)) stop('Output appeared during execution; refusing replacement')
   # An exclusive creation cannot replace another process's empty directory.

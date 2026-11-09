@@ -22,10 +22,10 @@ Files: scripts/design_variance.py, scripts/shared_control.py; tests/test_meta_de
 
 ## B2 Actual R compatible design audit
 Files: scripts/analyze.R; tests/test_meta_design_variance_r.py.
-- [ ] Red actualR test correctedV currentlyrejects independent-escalc validation.
-- [ ] R reads optional design-audit; validates full V using independent `%*%` from auditS/J and IDs, source means pointyi versus metafor. Existing alllegacy JSON numerical outputs unchanged.
-- [ ] Preserve reported/derived/error roles, show design/rho/adoption in results/report without changing old outputs. Single-study H06primary threeeffects no pool; LOO removes full study.
-- [ ] Actual R directstats/matrix comparisons: pairedMD/ROM, assumedrho, reordered IDs, one/two independentstudies; oldR9/sharedR4 regressions. SPEC/QUALITY then README and commit.
+- [x] Red actualR test correctedV currentlyrejects independent-escalc validation.
+- [x] R reads optional design-audit; validates full V using independent `%*%` from auditS/J and IDs, source means pointyi versus metafor. Existing alllegacy JSON numerical outputs unchanged.
+- [x] Preserve reported/derived/error roles, show design/rho/adoption in results/report without changing old outputs. Single-study H06primary threeeffects no pool; LOO removes full study.
+- [x] Actual R directstats/matrix comparisons: pairedMD/ROM, assumedrho, reordered IDs, one/two independentstudies; oldR9/sharedR4 regressions. SPEC/QUALITY then README and commit.
 
 ## C Rules and portable closure
 Files: analysis SKILL/references/design-variance.md, existing v2/methods guide, README/GOAL, tools/build_skill_bundle.py and tests/test_skill_bundle.py, CI workflow.
