@@ -9,16 +9,16 @@
 ## A0 Sources, preservation and plan
 - [x] Baseline632tracked/664prior-delivery hashes, ignored worktree, original59test baseline.
 - [x] Independent source audits: H06 supports declared primary interpretation; D05/H02 lack verified block mapping; no author gate.
-- [ ] Commit spec/plan/GOAL with scope and phases.
+- [x] Commit spec/plan/GOAL with scope and phases.
 
 ## B1 Python finite adoption and sampling design
 Files: scripts/design_variance.py, scripts/shared_control.py; tests/test_meta_design_variance.py.
-- [ ] Red test old v2 rejects newfields and corrected V differs; retain red log before implementation.
-- [ ] API helper `design_matrix(spec, arm_values, contrasts, measure, kind, pins)` returns (V,audit). arm_values keyed cohortID and carries mean/sd/n; contrasts keyedcomparison IDs and treatment/controlID. Validate exact keys/study/time/depth and evidence in integration, preserve full raw rows/rho in audit.
-- [ ] Adoption validates required basis/evidence/assumptions/risks and role consistency; old absent fields preserve bytes.
-- [ ] Mean covariance S from matched biological blocks or explicit equicorrelation; J ROM/MD, V=J S J'. No independent-arm-only vi check after design adjustment; overwrite derived vi with corresponding V diagonal, never source group SD/n.
-- [ ] Tests use synthetic C=[9,11,10,13,12],T1=[11,14,12,14,15],T2=[14,16,15,16,17]. Independently sample-cov/B and J crossproducts; MD formula var(T-C)/B; ROM offdiag includes T-C and T-T. Require raw stats and count match, no incomplete/duplicate blocks or wrong arms. PSD bounds, covariance singular and primary assumed-rho refusal. rho0 agrees with old sharedC, rho.5 altersvi andoffdiag. Tamper audit and rehash must fail deterministic replay.
-- [ ] Focused and old regressions, independent SPEC then QUALITY, README and commit.
+- [x] Red test old v2 rejects newfields and corrected V differs; retain red log before implementation.
+- [x] API helper `design_matrix(spec, arm_values, contrasts, measure, kind, pins)` returns (V,audit). arm_values keyed cohortID and carries mean/sd/n; contrasts keyedcomparison IDs and treatment/controlID. Validate exact keys/study/time/depth and evidence in integration, preserve full raw rows/rho in audit.
+- [x] Adoption validates required basis/evidence/assumptions/risks and role consistency; old absent fields preserve bytes.
+- [x] Mean covariance S from matched biological blocks or explicit equicorrelation; J ROM/MD, V=J S J'. No independent-arm-only vi check after design adjustment; overwrite derived vi with corresponding V diagonal, never source group SD/n.
+- [x] Tests use synthetic C=[9,11,10,13,12],T1=[11,14,12,14,15],T2=[14,16,15,16,17]. Independently sample-cov/B and J crossproducts; MD formula var(T-C)/B; ROM offdiag includes T-C and T-T. Require raw stats and count match, no incomplete/duplicate blocks or wrong arms. PSD bounds, covariance singular and primary assumed-rho refusal. rho0 agrees with old sharedC, rho.5 altersvi andoffdiag. Tamper audit and rehash must fail deterministic replay.
+- [x] Focused and old regressions, independent SPEC then QUALITY, README and commit.
 
 ## B2 Actual R compatible design audit
 Files: scripts/analyze.R; tests/test_meta_design_variance_r.py.
