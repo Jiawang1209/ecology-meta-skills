@@ -80,10 +80,12 @@ ANALYSIS_ADDITIONS = tuple(Path(name) for name in (
     'skills/ecology-meta-analysis/agents/openai.yaml',
     'skills/ecology-meta-analysis/references/analysis-input.md',
     'skills/ecology-meta-analysis/references/analysis-input-v2.md',
+    'skills/ecology-meta-analysis/references/design-variance.md',
     'skills/ecology-meta-analysis/references/methods.md',
     'skills/ecology-meta-analysis/scripts/prepare.py',
     'skills/ecology-meta-analysis/scripts/conversions.py',
     'skills/ecology-meta-analysis/scripts/shared_control.py',
+    'skills/ecology-meta-analysis/scripts/design_variance.py',
     'skills/ecology-meta-analysis/scripts/analyze.R',
     'examples/meta-analysis/input.json',
     'examples/meta-analysis/synthetic-source.txt',
@@ -111,6 +113,32 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_moved_assumed_block_design_prepares_without_site(self):
+        moved = self.build(self.base / 'design-bundle')
+        example = moved / 'examples/meta-analysis/shared-input.json'
+        data = json.loads(example.read_text())
+        scenario = data['scenarios'][0]
+        scenario['kind'] = 'sensitivity'
+        first = data['comparisons'][0]
+        scenario['sampling_designs'] = [dict(type='assumed_block_correlation', study_id='A',
+            time=first['time'], depth=first['depth'], arm_ids=['A_C', 'A_low', 'A_high'],
+            rationale='Synthetic hypothetical covariance, not an empirical claim.',
+            evidence=first['unit_evidence'], rho=.5)]
+        for comparison in data['comparisons']:
+            if comparison['study_id'] == 'A': comparison['design'] = 'blocked_groups'
+        source = example.parent / 'hypothetical-design.json'
+        source.write_text(json.dumps(data))
+        prepared = self.base / 'design-prepared'
+        script = moved / 'skills/ecology-meta-analysis/scripts/prepare.py'
+        for args in [[str(source), '--out', str(prepared)], ['validate', str(prepared)]]:
+            result = subprocess.run([sys.executable, '-B', '-S', str(script)] + args,
+                                    cwd=self.cwd, env=self.env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        audit = json.loads((prepared / 'design-audit.json').read_text())['records'][0]
+        self.assertEqual(audit['method'], 'assumed_block_correlation')
+        self.assertEqual(audit['rho'], .5)
+        self.assertEqual(len(audit['effect_covariance']), 2)
+
     def test_moved_shared_control_example_is_closed_and_rederives_without_site(self):
         moved = self.build(self.base / 'shared-bundle')
         script = moved / 'skills/ecology-meta-analysis/scripts/prepare.py'
@@ -325,7 +353,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 127)
+        self.assertEqual(len(actual), 129)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -334,7 +362,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 126)
+        self.assertEqual(len(expected), 128)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])

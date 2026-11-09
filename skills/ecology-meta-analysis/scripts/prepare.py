@@ -250,7 +250,7 @@ def derive(data):
             from shared_control import derive_v2
             return derive_v2(data)
         except ImportError as exc:
-            raise InputError('Version 2 requires shared_control.py and conversions.py beside prepare.py') from exc
+            raise InputError('Version 2 requires shared_control.py, conversions.py and design_variance.py beside prepare.py') from exc
         except ValueError as exc:
             raise InputError(str(exc)) from exc
     return _derive_v1(data)

@@ -29,9 +29,9 @@ Files: scripts/analyze.R; tests/test_meta_design_variance_r.py.
 
 ## C Rules and portable closure
 Files: analysis SKILL/references/design-variance.md, existing v2/methods guide, README/GOAL, tools/build_skill_bundle.py and tests/test_skill_bundle.py, CI workflow.
-- [ ] Clear evidence-supported main-use criteria, assumptions allowed, knownpseudo cannot rescued; authorreply optional. Source design and analysis interpretation distinct. CI/unsupported designs not broadened.
-- [ ] Exacthelper/guide allowlist and moved off-repo prepare/validate/actualR proof for new fields; preserve oldresources and private exclusion. Add newtest modules to actualR CI command, not silent skip.
-- [ ] Docs/SPEC/QUALITY and commit.
+- [x] Clear evidence-supported main-use criteria, assumptions allowed, knownpseudo cannot rescued; authorreply optional. Source design and analysis interpretation distinct. CI/unsupported designs not broadened.
+- [x] Exacthelper/guide allowlist and moved off-repo prepare/validate/actualR proof for new fields; preserve oldresources and private exclusion. Add newtest modules to actualR CI command, not silent skip.
+- [x] Docs/SPEC/QUALITY and commit.
 
 ## D Real H06 first, then D05/H02
 Private newcase only; reuse original source statistics and source audit, prior folder readonly.

@@ -2,6 +2,8 @@
 
 This page retains the independent-study v1 methods. [V2](analysis-input-v2.md) adds finite same-time shared-control V, same-basis mass-concentration scaling and identified raw-scale mean CIs. Its multilevel working t inference uses independent-study df, not KH or CR2; other dependencies remain unsupported.
 
+The [complete-block extension](design-variance.md) additionally derives V from verified block arm means or explicitly hypothetical equal correlations. R checks S and J independently. This optional finite route does not reconstruct missing block membership or certify declared treatment units.
+
 ## Estimand and finite support
 
 ROM = ln(mean_t / mean_c). Positive means and ratio interpretation are required. For independent groups, the explicit large-sample approximation is var = SD_t²/(n_t mean_t²) + SD_c²/(n_c mean_c²). MD = mean_t - mean_c with var = SD_t²/n_t + SD_c²/n_c. Define direction as treatment minus/control or treatment/control; positive is not automatically beneficial. Use `metafor::escalc(measure="ROM" or "MD", vtype="LS", correct=FALSE, ...)` as the independent library check; do not silently substitute a bias-corrected estimator. Small n/high CV can make this approximation fragile and must be discussed. This first implementation does not support Hedges g or paired-effect variance.
