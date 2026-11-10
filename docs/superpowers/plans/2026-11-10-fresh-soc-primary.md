@@ -31,18 +31,18 @@ Private readers/D/E andD/R separatesealedrecords.
 
 ## B2 Frozen holdout and repeatable behavior evaluation
 Private readers/H andevidence; public benchmarks/fresh-soc-20261110/{cases.json,README.md,latest-results.json} onlymetadata/profile/metrics.
-- [ ] Freeze toolversion beforeH numericreaders; independentE/Rsealthenreconcile; no sourceanswer-fedmodelaccuracyclaim.
-- [ ] Evaluate slotreading/meaning/completegroup yield, sources, graphreaderror wherepositiveexists, remaininggapreason andtiming/usageavailability; callcounts not fabricatedtokens/cost. Useexistingreferencecontract/comparison engines orboundedlocalanalysis, preserveunavailablemetricsnull.
-- [ ] Document exactrerunrecipe andwhichscientificdecisionsarefrozen inputs; AIreferencesexplicit, Hnowexposedonlyfuture regression. SPEC/QUALITY thencommitpublicprofile/necessaryskillclarification.
+- [x] Freeze toolversion beforeH numericreaders; independentE/Rsealthenreconcile; no sourceanswer-fedmodelaccuracyclaim.
+- [x] Evaluate slotreading/meaning/completegroup yield, sources, graphreaderror wherepositiveexists, remaininggapreason andtiming/usageavailability; callcounts not fabricatedtokens/cost. Useexistingreferencecontract/comparison engines orboundedlocalanalysis, preserveunavailablemetricsnull.
+- [x] Document exactrerunrecipe andwhichscientificdecisionsarefrozen inputs; AIreferencesexplicit, Hnowexposedonlyfuture regression. SPEC/QUALITY thencommitpublicprofile/necessaryskillclarification.
 
 ## C Real analysis and main-table delivery
 Private outputs/新批次_SOC_主分析验证_v001/.
-- [ ] Build source-table+adoption input withsamegrouppins; primaryonlyqualified independentstudies, blockedunknownpredeclaredrho sensitivities, no count/sign-drivenrelaxation.
-- [ ] Actualprepare/validate/R, main/sensitivity/wholestudyLOO andsavedPNG/PDF; sourcefacts andanalystassumptions separate; single-study no pool.
-- [ ] Workbook3sheets usinghostartifact-tool; exactsource/blank/formula checks, realrecalcinputresponse/restoration/freshimport/nativefile links/visualall3, independentfinalscienceSPECthenQUALITY.
-- [ ] Package freshdirectory-onlyreproduce explicitPython/R/projectlib, manifestpins andoff-repoactualreplay; neverrecreateAIextractionapprovalfromnumericreplay.
+- [x] Build source-table+adoption input withsamegrouppins; primaryonlyqualified independentstudies, blockedunknownpredeclaredrho sensitivities, no count/sign-drivenrelaxation.
+- [x] Actualprepare/validate/R, main/sensitivity/wholestudyLOO andsavedPNG/PDF; sourcefacts andanalystassumptions separate; single-study no pool.
+- [x] Workbook3sheets usinghostartifact-tool; exactsource/blank/formula checks, realrecalcinputresponse/restoration/freshimport/nativefile links/visualall3, independentfinalscienceSPECthenQUALITY.
+- [x] Package freshdirectory-onlyreproduce explicitPython/R/projectlib, manifestpins andoff-repoactualreplay; neverrecreateAIextractionapprovalfromnumericreplay.
 
 ## F Integration
-- [ ] README/roadmap/developmentlog/validation/GOAL truthfulfinalstatus andbatchcommits; no scopecreep.
-- [ ] Focusedold/newtests +bundle/behavioreval; baselineold961protected unchanged; completeoldSOC/new12analysisJSONreplayonlyifanalysiscodechanged.
+- [x] README/roadmap/developmentlog/validation/GOAL truthfulfinalstatus andbatchcommits; no scopecreep.
+- [x] Focusedold/newtests +bundle/behavioreval; baselineold961protected unchanged; completeoldSOC/new12analysisJSONreplayonlyifanalysiscodechanged.
 - [ ] Guardrootparent/status andworktreeclean, localFF, necessaryrootsmoke, finalreceipt andnativegoalcomplete; no push/globalinstalls.
