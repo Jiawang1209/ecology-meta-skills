@@ -19,15 +19,15 @@ Files README.md,docs/history/README-before-2026-11-10.md,docs/roadmap.md,docs/de
 
 ## B0 Metadata and materials
 Private case scouting/,protocol.json,cases.json,inputs/,acquisition/.
-- [ ] Enumerate previouscaseDOI/PMC identities; officialsource searchlogs andidentitypins, no resultsign/Pselection.
-- [ ] Freeze6–8candidateIDs inDOIhashorder plusup-to10 boundedaccess replacements; splitD/H before numericextraction; retainallaccessfailures andeligibilitydecisions.
-- [ ] AcquireXML/PDF anddeclaredattachments usingpublic endpoints; originalbytes/SHA/HTTPtime preserved. Missingmaterials staygap; no silentHTML-as-PDF orOCRtext-as-originalpage.
+- [x] Enumerate previouscaseDOI/PMC identities; officialsource searchlogs andidentitypins, no resultsign/Pselection.
+- [x] Freeze6–8candidateIDs inDOIhashorder plusup-to10 boundedaccess replacements; splitD/H before numericextraction; retainallaccessfailures andeligibilitydecisions.
+- [x] AcquireXML/PDF anddeclaredattachments usingpublic endpoints; originalbytes/SHA/HTTPtime preserved. Missingmaterials staygap; no silentHTML-as-PDF orOCRtext-as-originalpage.
 
 ## B1 Development readings and real failures
 Private readers/D/E andD/R separatesealedrecords.
-- [ ] Two fresh readers independently extract sameSOCscope, allsourcegroups +units/roles/n/design/timing+fieldlocators, stop/sealbeforecomparison. No answer/crop/historysharing.
-- [ ] Reconcile omissionsfirst, thenidentity/numeric disagreements againstoriginals; freeze adoption andreportstudyfamilies.
-- [ ] For any demonstrated software/skillfailure, preservefailingcase, addsemanticnegative/positive regression, fixminimum, rerunfocusedoldchecks, independentSPEC thenQUALITY beforecommit. No genericmethodexpansion.
+- [x] Two fresh readers independently extract sameSOCscope, allsourcegroups +units/roles/n/design/timing+fieldlocators, stop/sealbeforecomparison. No answer/crop/historysharing.
+- [x] Reconcile omissionsfirst, thenidentity/numeric disagreements againstoriginals; freeze adoption andreportstudyfamilies.
+- [x] For any demonstrated software/skillfailure, preservefailingcase, addsemanticnegative/positive regression, fixminimum, rerunfocusedoldchecks, independentSPEC thenQUALITY beforecommit. No genericmethodexpansion.
 
 ## B2 Frozen holdout and repeatable behavior evaluation
 Private readers/H andevidence; public benchmarks/fresh-soc-20261110/{cases.json,README.md,latest-results.json} onlymetadata/profile/metrics.

@@ -370,15 +370,26 @@ main <- function() {
     segments(low, y, high, y)
     axis(2, at = y, labels = vapply(rows, function(x) paste0(gsub('_', ' ', x$scenario_id), '\n', if (x$status == 'pooled') x$method else 'Individual', ' (k=', x$k, ')'), character(1)), las = 1, cex.axis = .75)
     abline(v = 0, lty = 2, col = '#64748b')
-    mtext(if (dependent_mode) 'Covariance-aware GLS/multilevel models; study counts and inference are detailed in models.csv.' else
-      'Pooled REML: Knapp-Hartung; FE: common-effect. Individual: pointwise normal approximation, no pooled fit.', side = 1, line = 3.5, cex = .7)
+    pooled <- Filter(function(x) x$status == 'pooled', rows)
+    labels <- character()
+    if (any(vapply(pooled, function(x) identical(x$test, 'knha'), logical(1))))
+      labels <- c(labels, 'Pooled REML: Knapp-Hartung')
+    if (any(vapply(pooled, function(x) identical(x$test, 't_study_df'), logical(1))))
+      labels <- c(labels, 'Covariance-aware GLS/multilevel models: study-df t')
+    for (row in Filter(function(x) x$method == 'FE', pooled)) labels <- unique(c(labels,
+      if (identical(row$engine, 'rma.mv')) 'FE: GLS' else 'FE: common-effect'))
+    footer <- if (!length(pooled)) 'Individual: pointwise normal approximation; no pooled model fitted.' else paste(labels, collapse = '; ')
+    mtext(footer, side = 1, line = 3.5, cex = .7)
   }, height = max(5, length(models)*.35+2))
   report <- c('# Executed ecological meta-analysis', '', config$question$text, '',
     paste('Outcome:', config$question$outcome, '; unit:', config$question$unit, '; measure:', config$question$measure),
     result$effect_definition, '', '## Model results', '')
   for (row in models) report <- c(report, sprintf('- %s / %s: %s; k=%d; test=%s; df=%s; estimate=%s; 95%% CI=[%s, %s]. %s', row$scenario_id, row$method, row$status, row$k,
     row$test, format(row$df), format(row$estimate, digits = 6), format(row$ci_lower, digits = 6), format(row$ci_upper, digits = 6), row$reason))
-  report <- c(report, '', '## Warnings and interpretation', '', paste('-', c(warnings, result$limitations)), '',
+  report_limitations <- result$limitations
+  if (dependent_mode) report_limitations[grepl('multilevel t df', report_limitations, ignore.case = TRUE)] <-
+    'Inference is conditional: one contrast per independent study uses REML with Knapp-Hartung; repeated-study contrasts use multilevel t with independent studies minus one df, not KH, CR2 or a small-sample guarantee. Single-study scenarios have no cross-study pooled fit.'
+  report <- c(report, '', '## Warnings and interpretation', '', paste('-', c(warnings, report_limitations)), '',
     'Study/alternative selections, source interpretation, risk of bias and eligibility must be read alongside the research workbook. No automatic human approval is implied.')
   report <- c(report, '', '## Declared analyst assumptions and risks (not author-reported facts)', '')
   for (context in analyst_context) {

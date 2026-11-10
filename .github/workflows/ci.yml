@@ -23,8 +23,10 @@ jobs:
           r-version: 'release'
       - name: Install analysis dependencies in the temporary R library
         run: Rscript --vanilla -e 'dir.create(Sys.getenv("R_LIBS_USER"), recursive=TRUE, showWarnings=FALSE); install.packages(c("metafor", "jsonlite"), repos="https://cran.r-project.org", lib=Sys.getenv("R_LIBS_USER")); stopifnot(requireNamespace("metafor", quietly=TRUE), requireNamespace("jsonlite", quietly=TRUE))'
+      - name: Install PDF text reader for actual output-label checks
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Run input, effect-size and actual R integration tests
-        run: ECOLOGY_META_RSCRIPT="$(command -v Rscript)" ECOLOGY_META_R_LIBRARY="$R_LIBS_USER" PYTHONPATH=tests python -m unittest test_meta_analysis test_meta_analysis_r test_meta_conversions test_meta_shared_control test_meta_shared_control_r test_meta_design_variance test_meta_design_variance_r -v
+        run: ECOLOGY_META_RSCRIPT="$(command -v Rscript)" ECOLOGY_META_R_LIBRARY="$R_LIBS_USER" PYTHONPATH=tests python -m unittest test_meta_analysis test_meta_analysis_r test_meta_conversions test_meta_shared_control test_meta_shared_control_r test_meta_design_variance test_meta_design_variance_r test_meta_method_labels_r -v
   unittest:
     name: ${{ matrix.os }} / Python ${{ matrix.python }} / ${{ matrix.dependencies }}
     runs-on: ${{ matrix.os }}
