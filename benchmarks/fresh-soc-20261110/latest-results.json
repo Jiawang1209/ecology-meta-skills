@@ -1,0 +1,650 @@
+{
+  "schema_version": "fresh-soc-results@1",
+  "assessment_date": "2026-11-10",
+  "status": "Numeric counters finalized; actual v003 workbook, figures and reports passed independent SCIENCE/SPEC and separate final QUALITY. Pilot/regression scope only; no human gold.",
+  "reference_status": {
+    "human_gold": false,
+    "human_reviewed": false,
+    "accuracy_claim": false,
+    "scientific_conclusions": "Require separate scientific verification; AI agreement alone is insufficient.",
+    "analysis_ready": false
+  },
+  "first_holdout_freeze": {
+    "at_utc": "2026-11-10T13:37:58.438087+00:00",
+    "worktree_commit": "1e5efa5f409eac69fddcb4560f6472fb689a4838",
+    "bundle_manifest_sha256": "76110d35a85e47e13150080e07ceafa001a15a40bccb0a3e1afe999dcb0f9499",
+    "bundle_files": 129,
+    "before_holdout_numeric_dispatch": true
+  },
+  "reader_contexts": {
+    "D01_D03": "Two fresh role contexts, each read D01 and D03; initial XML drafts retained, then expanded PDF v002 material/readings retained before final source comparison. Not fresh per-paper contexts.",
+    "D02": "Two new source-only per-paper role contexts.",
+    "H01_H02_H03": "Six new source-only per-paper actors; original-only predictions sealed before first reconciliation; no historical/other-reader answers supplied.",
+    "current_limit": "H cases are now exposed. Subsequent label code is not an unseen-H test."
+  },
+  "coverage_and_author_fields": {
+    "E": {
+      "expected": 12,
+      "provided": 12,
+      "matched": 12,
+      "missing": 0,
+      "extra": 0,
+      "mean_numeric": 6,
+      "sd_numeric": 4,
+      "se_numeric": 2,
+      "analysed_n_numeric": 6,
+      "design_n_numeric": 12,
+      "sampled_n_numeric": 12,
+      "mean_unknown_or_not_reported": 6,
+      "analysed_n_unknown_or_not_reported": 6
+    },
+    "R": {
+      "expected": 12,
+      "provided": 12,
+      "matched": 12,
+      "missing": 0,
+      "extra": 0,
+      "mean_numeric": 6,
+      "sd_numeric": 4,
+      "se_numeric": 2,
+      "analysed_n_numeric": 6,
+      "design_n_numeric": 12,
+      "sampled_n_numeric": 12,
+      "mean_unknown_or_not_reported": 6,
+      "analysed_n_unknown_or_not_reported": 6
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "D01",
+      "E": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 2,
+        "se_numeric": 0,
+        "analysed_n_numeric": 0,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 0,
+        "analysed_n_unknown_or_not_reported": 2
+      },
+      "R": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 2,
+        "se_numeric": 0,
+        "analysed_n_numeric": 0,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 0,
+        "analysed_n_unknown_or_not_reported": 2
+      },
+      "raw_comparison_statuses": {
+        "metadata_conflict": 2
+      }
+    },
+    {
+      "case_id": "D02",
+      "E": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 0,
+        "sd_numeric": 0,
+        "se_numeric": 0,
+        "analysed_n_numeric": 0,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 2
+      },
+      "R": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 0,
+        "sd_numeric": 0,
+        "se_numeric": 0,
+        "analysed_n_numeric": 0,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 2
+      },
+      "raw_comparison_statuses": {
+        "metadata_conflict": 2
+      }
+    },
+    {
+      "case_id": "D03",
+      "E": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 0,
+        "se_numeric": 2,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 0,
+        "analysed_n_unknown_or_not_reported": 0
+      },
+      "R": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 0,
+        "se_numeric": 2,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 0,
+        "analysed_n_unknown_or_not_reported": 0
+      },
+      "raw_comparison_statuses": {
+        "metadata_conflict": 2
+      }
+    },
+    {
+      "case_id": "H01",
+      "E": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 0,
+        "sd_numeric": 0,
+        "se_numeric": 0,
+        "analysed_n_numeric": 0,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 2
+      },
+      "R": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 0,
+        "sd_numeric": 0,
+        "se_numeric": 0,
+        "analysed_n_numeric": 0,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 2
+      },
+      "raw_comparison_statuses": {
+        "metadata_conflict": 4
+      }
+    },
+    {
+      "case_id": "H02",
+      "E": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 0,
+        "sd_numeric": 0,
+        "se_numeric": 0,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 0
+      },
+      "R": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 0,
+        "sd_numeric": 0,
+        "se_numeric": 0,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 0
+      },
+      "raw_comparison_statuses": {
+        "metadata_conflict": 4
+      }
+    },
+    {
+      "case_id": "H03",
+      "E": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 2,
+        "se_numeric": 0,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 0,
+        "analysed_n_unknown_or_not_reported": 0
+      },
+      "R": {
+        "expected": 2,
+        "provided": 2,
+        "matched": 2,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 2,
+        "se_numeric": 0,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 2,
+        "sampled_n_numeric": 2,
+        "mean_unknown_or_not_reported": 0,
+        "analysed_n_unknown_or_not_reported": 0
+      },
+      "raw_comparison_statuses": {
+        "metadata_conflict": 2
+      }
+    }
+  ],
+  "numeric_concordance": {
+    "definition": "Pair same frozen observation IDs and explicitly named native fields; compare only numeric values on both sides. n aliases analysed_n and is counted once. No inferred values or generic field aliases.",
+    "fields": {
+      "mean": {
+        "comparable": 6,
+        "exact_agreement": 6,
+        "numeric_disagreement": 0,
+        "both_null": 6
+      },
+      "sd": {
+        "comparable": 4,
+        "exact_agreement": 4,
+        "numeric_disagreement": 0,
+        "both_null": 8
+      },
+      "se": {
+        "comparable": 2,
+        "exact_agreement": 2,
+        "numeric_disagreement": 0,
+        "both_null": 10
+      },
+      "analysed_n": {
+        "comparable": 6,
+        "exact_agreement": 6,
+        "numeric_disagreement": 0,
+        "both_null": 6
+      },
+      "central_statistic": {
+        "comparable": 2,
+        "exact_agreement": 2,
+        "numeric_disagreement": 0,
+        "both_null": 10
+      },
+      "error_value": {
+        "comparable": 2,
+        "exact_agreement": 2,
+        "numeric_disagreement": 0,
+        "both_null": 10
+      }
+    },
+    "typed_mean_dispersion_and_n_pairs": 18,
+    "typed_numeric_disagreements": 0,
+    "untyped_D02_pairs_separate": 4,
+    "unknown_policy": "Both-null counts describe retained unknown/unreported values; they are not successful numeric checks or omissions."
+  },
+  "metadata_comparison": {
+    "raw_records": 16,
+    "raw_status_counts": {
+      "metadata_conflict": 16
+    },
+    "interpretation": "metadata_conflict includes different field names, prose, labels, source context and statuses; it is not a count of numerical errors. Numeric counts above are independently field-scoped.",
+    "manual_scope_notes": [
+      "D01 CK versus CK (N0 in experimental design) refers to the same scoped control.",
+      "Depth/sampling_depth, dose key variants and numeric versus unit-bearing dose text are reviewed as source context, not normalized by a new engine.",
+      "H02 g kg−1 soil versus g kg−1 is the same native axis on the same pinned JPEG, with no unit conversion; explicit oven-dry basis remains unknown.",
+      "H01 lower control endpoint is obscured versus uncertain, with neither reader reconstructing a number."
+    ]
+  },
+  "figure_coordinate_concordance": {
+    "frame": "Native unscaled JPEG page coordinates = local pixel + crop origin; source and page hashes must match.",
+    "max_norm": "L-infinity = max(abs(dx),abs(dy)); Euclidean = sqrt(dx^2+dy^2), over marks visible and numeric on both sides only.",
+    "meaning": "E/R coordinate concordance, not ground-truth accuracy. Fixed-anchor point-picking allowance excludes calibration, source-render, semantic and biological uncertainty and is not a biological CI.",
+    "cases": [
+      {
+        "case_id": "H01",
+        "same_native_source_and_page": true,
+        "comparable_marks": 5,
+        "by_component": {
+          "centre": 2,
+          "upper": 2,
+          "lower": 1
+        },
+        "max_linf_pixels": 0.5,
+        "max_euclidean_pixels": 0.70710678,
+        "status_gaps": [
+          {
+            "group_id": "control",
+            "component": "lower",
+            "E": "obscured",
+            "R": "uncertain"
+          }
+        ],
+        "picking_allowance_pixels": {
+          "E": 2,
+          "R": 2
+        },
+        "E": {
+          "mean_estimates": 0,
+          "neutral_centres": 2,
+          "upper_endpoints": 2,
+          "lower_endpoints": 1
+        },
+        "R": {
+          "mean_estimates": 0,
+          "neutral_centres": 2,
+          "upper_endpoints": 2,
+          "lower_endpoints": 1
+        }
+      },
+      {
+        "case_id": "H02",
+        "same_native_source_and_page": true,
+        "comparable_marks": 4,
+        "by_component": {
+          "centre": 2,
+          "upper": 2
+        },
+        "max_linf_pixels": 1.0,
+        "max_euclidean_pixels": 1.11803399,
+        "status_gaps": [
+          {
+            "group_id": "control",
+            "component": "lower",
+            "E": "obscured",
+            "R": "obscured"
+          },
+          {
+            "group_id": "Nminimum",
+            "component": "lower",
+            "E": "obscured",
+            "R": "obscured"
+          }
+        ],
+        "picking_allowance_pixels": {
+          "E": 2,
+          "R": 2
+        },
+        "E": {
+          "mean_estimates": 2,
+          "neutral_centres": 0,
+          "upper_endpoints": 2,
+          "lower_endpoints": 0
+        },
+        "R": {
+          "mean_estimates": 2,
+          "neutral_centres": 0,
+          "upper_endpoints": 2,
+          "lower_endpoints": 0
+        }
+      }
+    ]
+  },
+  "source_semantic_outcomes": {
+    "D01": "Author Mean/SD retained; analysed n unknown; adoption n=5 only a sensitivity assumption.",
+    "D02": "Untyped printed centre and ± values retained separately; Mean/SD/SE and analysed n unknown.",
+    "D03": "Author Mean/SE and source n retained; blocked covariance unavailable, rho hypotheses are sensitivity analyses. P is precipitation.",
+    "H01": "Neutral dot/whisker estimates only; no mean/SE/n promotion from global mean-SE wording.",
+    "H02": "Graph mean and visible upper SE distance; source n retained; lower endpoints obscured; no author numeric Mean/SE.",
+    "H03": "Author Mean/SD and source n retained."
+  },
+  "behavioral_handoff": {
+    "before": "Original D01-R/D03-R submissions carried extra metadata and failed strict seal; original richer D02 decision evidence also failed. Originals retained; controller projections recorded.",
+    "after": {
+      "fresh_D02_direct_seals": 2,
+      "successful_direct_seals": 2,
+      "strict_submission_keys": [
+        "actor",
+        "extraction_path",
+        "figures",
+        "role",
+        "source_only"
+      ],
+      "decision_evidence_keys": [
+        "source_id",
+        "locator",
+        "quote"
+      ],
+      "sidecar_metadata": true
+    },
+    "targeted_compatibility_tests": 85,
+    "targeted_compatibility_result": "Passed in retained 45.197 s test log.",
+    "known_baseline_test_failures": "Two legacy ZIP inventory/count test failures independently reproduced at baseline 0851; retained separately.",
+    "interpretation": "Small observed handoff before/after case plus contract regressions; no causal effect-size or general automatic skill-trigger-coverage claim."
+  },
+  "existing_helper_validation": {
+    "selection_packages": 6,
+    "exit_zero": 6,
+    "scope": "Typed contracts, pinned artifacts and retained package consistency; not scientific validation."
+  },
+  "analysis_path": {
+    "source": "Actual retained R-generated analysis, not mocked numerical results",
+    "core_scenarios": 11,
+    "science_comparisons": 4,
+    "whole_reviewer_graph_reading_variants": 1,
+    "models": 23,
+    "effects_rows": 36,
+    "primary_study_ids": [
+      "H02_trial",
+      "H03_trial"
+    ],
+    "primary_k": 2,
+    "primary_method": "REML",
+    "primary_test": "knha",
+    "primary_leave_one_out_remaining_k": [
+      1
+    ],
+    "fixed_effect": "Sensitivity only",
+    "versions": {
+      "R": "R version 4.6.1 (2026-06-24)",
+      "metafor": "5.2.1",
+      "jsonlite": "2.0.0"
+    },
+    "claim_limit": "No pooled scientific effect values published here; same-experiment reading variant does not increase k.",
+    "current_delivery_version": "v003",
+    "executed_runtime_commit": "e6ae27075fd929e24ed021e845edec799e9be173",
+    "executed_analyze_R_sha256": "7cf80103bb4b4f956280f89f39e462e566e3c4e6363152bbae301c20007aef06"
+  },
+  "operational_usage": {
+    "tokens": null,
+    "cost": null,
+    "per_paper_total_walltime": null,
+    "reason": "No complete uniform task-start telemetry; D01/D03 timings share multipaper contexts and are not arbitrarily allocated.",
+    "recorded_intervals": [
+      {
+        "scope": "D02 E first explicit clock to assessment write; preliminary setup excluded",
+        "seconds": 240.072
+      },
+      {
+        "scope": "H02 E first clock checkpoint to completion; earlier reads excluded",
+        "seconds": 189
+      },
+      {
+        "scope": "H01 E clock checkpoints only; not total task duration",
+        "seconds": 70.0
+      }
+    ]
+  },
+  "repetition": "Use README with cases.json and a new run directory; do not send latest-results.json or prior readings to fresh source-only workers.",
+  "split_coverage": {
+    "development": {
+      "papers": 3,
+      "E": {
+        "expected": 6,
+        "provided": 6,
+        "matched": 6,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 4,
+        "sd_numeric": 2,
+        "se_numeric": 2,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 6,
+        "sampled_n_numeric": 6,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 4
+      },
+      "R": {
+        "expected": 6,
+        "provided": 6,
+        "matched": 6,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 4,
+        "sd_numeric": 2,
+        "se_numeric": 2,
+        "analysed_n_numeric": 2,
+        "design_n_numeric": 6,
+        "sampled_n_numeric": 6,
+        "mean_unknown_or_not_reported": 2,
+        "analysed_n_unknown_or_not_reported": 4
+      }
+    },
+    "heldout_at_first_freeze": {
+      "papers": 3,
+      "E": {
+        "expected": 6,
+        "provided": 6,
+        "matched": 6,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 2,
+        "se_numeric": 0,
+        "analysed_n_numeric": 4,
+        "design_n_numeric": 6,
+        "sampled_n_numeric": 6,
+        "mean_unknown_or_not_reported": 4,
+        "analysed_n_unknown_or_not_reported": 2
+      },
+      "R": {
+        "expected": 6,
+        "provided": 6,
+        "matched": 6,
+        "missing": 0,
+        "extra": 0,
+        "mean_numeric": 2,
+        "sd_numeric": 2,
+        "se_numeric": 0,
+        "analysed_n_numeric": 4,
+        "design_n_numeric": 6,
+        "sampled_n_numeric": 6,
+        "mean_unknown_or_not_reported": 4,
+        "analysed_n_unknown_or_not_reported": 2
+      }
+    }
+  },
+  "public_profile_sha256": "895eed8d642de2730306e83d88f09ca0beb87724d2567732a40c4f5e16dc0cc0",
+  "behavior_checks": {
+    "frozen_coverage": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    },
+    "undefined_mean_error_n_not_forced": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    },
+    "author_vs_graph_roles": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    },
+    "D03_P_precipitation": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    },
+    "original_adopted_n_separate": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    },
+    "whole_R_same_experiment": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    },
+    "fresh_D02_strict_submission": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    },
+    "projected_decision_exact_evidence": {
+      "observed": true,
+      "scope": "Retained records only; no human-gold or automatic-trigger generalization."
+    }
+  },
+  "post_exposure_presentation_corrections": {
+    "classification": "Post-source presentation/metadata correction, not numerical extraction error.",
+    "observed_failure": "A copied D01-specific conditional-n explanation appeared on all source rows in the first workbook projection.",
+    "metadata_v002_sha256": "9fba53d3fd95ab336f58d1ec2a8958c7bf62eb12f6af591386284c8af37d6a57",
+    "changed_n_note_strings": 24,
+    "changed_source_link_pin_strings": 6,
+    "unchanged_numeric_leaves": 2719,
+    "source_and_model_objects_unchanged": true,
+    "status": "Per-paper notes corrected in v002 and preserved in v003; actual final workbook sampled-composite-n header and bibliography/version display passed SCIENCE/SPEC.",
+    "generic_report_label": "Corrected actual v003 core and whole-R PDF/PNG/report labels inspected by independent SCIENCE/SPEC audit; correct REML/Knapp-Hartung and FE/common-effect semantics, with source/model numerical objects unchanged. Post-H-exposure display regression only, not a new blind-H result.",
+    "final_workbook_header": "The first saved workbook mislabeled sampled n as analysed n; final sampled-composite-n heading corrected without scalar/adoption changes.",
+    "final_quality": "PASS: independent final actual-workbook/native-formula/link/plot review. Close sensitivity xlabel/footer remains materially readable; no blocking issue."
+  },
+  "current_artifact_version": {
+    "delivery_version": "v003",
+    "workbook_filename": "SOC_新批次完整取数与主分析.xlsx",
+    "workbook_sha256": "911477a1a47142f6189824b5b7ac1926586b4aad86b95f225dddf5174d3e061c",
+    "typed_input_sha256": "0ccaa4fdf5c2385b736222a468a93997142046287aaa1d63cff3fe1e5051c53e",
+    "runtime_commit": "e6ae27075fd929e24ed021e845edec799e9be173",
+    "executed_analyze_R_sha256": "7cf80103bb4b4f956280f89f39e462e566e3c4e6363152bbae301c20007aef06",
+    "independent_final_quality": "PASS",
+    "final_quality_receipt_sha256": "2a27f0031b590e9b5a3fd8e5b66bd68644a9cb9677636df8d388278d375d04d7"
+  },
+  "review_status": {
+    "source_and_science_spec": "PASS for actual saved v003 workbook/PDF/report in retained independent audit",
+    "method_label_patch_quality": "PASS for the bounded display-only code/test change",
+    "final_quality": "PASS for actual saved v003 workbook/native formulas/links and plot visuals in retained independent final audit",
+    "human_gold": false,
+    "native_Excel_runtime_filter_execution": "Not tested; no claim."
+  },
+  "regression_test_receipts": {
+    "selected_compatibility": {
+      "tests": 85,
+      "seconds": 45.197,
+      "result": "PASS"
+    },
+    "actual_R": {
+      "tests": 31,
+      "seconds": 52.489,
+      "skips": 0,
+      "result": "PASS"
+    },
+    "broader_legacy_compatibility": "Two failures independently reproduced on baseline 0851; not counted as this regression passing."
+  }
+}
