@@ -46,6 +46,10 @@ Freeze before dispatch. A plan uses `schema_version: dual-agent-plan@1`, `questi
 
 Each completed worker supplies `{role, actor, source_only: true, extraction_path, figures}`: role is `extractor` or `reviewer`, extraction_path is its existing V1 JSON or null, and figures maps the shared neutral panel IDs to its own validated geometry `manifest.json` files. Both drafts register the frozen source set. Seal only after that worker stops. Use different actor identities and keep actual dispatch/first-output records alongside the run.
 
+The submission accepts only those five keys; keep timing, token/cost availability, session notes and review declarations in a separate reading record. Check the submission with the actual seal command before declaring handoff complete. If a stopped, hash-pinned draft has extra submission metadata, retain it unchanged and create a separate controller handoff containing only allowed keys, with the original submission hash and projection reason recorded alongside it; do not edit sealed reader files or relax validation.
+
+Decision evidence accepts exactly `source_id`, `locator`, and `quote`. When projecting V1 evidence that also carries `page` or structural metadata, preserve that location in the decision locator and keep the original V1 evidence unchanged; passing the richer V1 object directly is not a valid decision handoff.
+
 ```sh
 python3 -B -m research_pipeline.dual_agent_review freeze plan.json --out session
 python3 -B -m research_pipeline.dual_agent_review seal session/manifest.json extractor/submission.json --out extractor-sealed
