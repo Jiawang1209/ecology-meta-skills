@@ -45,4 +45,4 @@ Private outputs/新批次_SOC_主分析验证_v001/.
 ## F Integration
 - [x] README/roadmap/developmentlog/validation/GOAL truthfulfinalstatus andbatchcommits; no scopecreep.
 - [x] Focusedold/newtests +bundle/behavioreval; baselineold961protected unchanged; completeoldSOC/new12analysisJSONreplayonlyifanalysiscodechanged.
-- [ ] Guardrootparent/status andworktreeclean, localFF, necessaryrootsmoke, finalreceipt andnativegoalcomplete; no push/globalinstalls.
+- [x] Guardrootparent/status andworktreeclean, localFF, necessaryrootsmoke, finalreceipt andnativegoalcomplete; no push/globalinstalls.
