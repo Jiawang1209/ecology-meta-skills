@@ -10,6 +10,10 @@ v1 支持每情景每研究一个独立组 ROM/MD、明确 SE→SD、REML＋Knap
 
 最近完成[新SOC批次验证](validation/2026-11-10-fresh-soc-primary.md)：6篇报告/12目标组，6作者Mean＋2图Mean；2独立试验实际REML＋KH，区间很宽。未知统计身份不补、条件n/区组rho仅敏感性。三页主表、完整V、实际R和移位复现已核验；85相关检查＋31实际R通过，2项原有ZIP断言失败在父版复现。固定[行为评测](../benchmarks/fresh-soc-20261110/README.md)明确无人工金标准。
 
+## 通用自主目标（2026-11-11）
+
+用户明确目标为无人监督完成正式meta分析，所有规则由研究问题与项目协议驱动，案例不成为全局范围。本轮实现[共享自主工作流](../research_pipeline/autonomous-review-workflow.md)和独立项目协议/目标闭环，复用现有检索、双读、设计/方差与R；不新增skill或统计方法。AI可在授权内自主决策，条件数值n仍按可执行合同仅敏感性。阶段验收及尚未达到的长期能力见[验证](validation/2026-11-11-autonomous-general-protocol.md)。
+
 ## 本轮收敛与后续边界
 
 [设计](superpowers/specs/2026-11-10-fresh-soc-primary-design.md)与[分批计划](superpowers/plans/2026-11-10-fresh-soc-primary.md)保留分批记录。README已收敛为三个入口与批次模板，真实失败驱动交接/标签最小修补。下一批按新研究问题冻结指标、质量基准、深度及设计；优先增加独立且成套的来源，不凭更多文件、相关效应数或模型数量宣称科学能力提升。没有本轮授权外的待自动开发平台。

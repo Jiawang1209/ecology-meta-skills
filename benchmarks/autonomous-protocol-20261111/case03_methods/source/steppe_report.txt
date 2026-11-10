@@ -1,0 +1,6 @@
+SYNTHETIC SOURCE Steppe. Not a published study.
+A single independent experiment compared control and nutrient addition. Five field plots per arm were randomly assigned; the two sites are separate experiments, with no shared subjects. Follow-up was at month 6 only.
+Table 1. Seedling emergence: control 16 emerged of 30 sown; nutrient 21 of 30 sown. No allocation of seedlings to plots is supplied.
+Table 2. Productivity index (centered instrument score, site-specific scale): control mean -0.3 SD 0.8, nutrient mean 0.4 SD 0.9. These summaries use the five independent plot scores per arm. This signed score has an arbitrary zero, and cross-site scales differ.
+Table 3. Soil respiration (mg CO2-C kg-1 dry soil d-1): control mean 2.6 SD 0.7, nutrient mean 3.2 SD 0.8. One composite soil sample was prepared for each of the five plots. The table footnote says mean +/- SD; the exact aggregation and table-specific analysis n are not stated.
+Table 4. Microplate substrate response (absorbance at 590 nm): control mean 0.20 SD 0.03, nutrient mean 0.31 SD 0.04; n=6 wells per arm. Methods explicitly state that soil from all five plots within each treatment was pooled into one treatment-level sample; six wells are technical replicates of that one pool, and SD is across wells. Plot-level values cannot be recovered.

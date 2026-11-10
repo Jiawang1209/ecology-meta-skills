@@ -1,0 +1,182 @@
+{
+  "schema_version": "bounded-autonomy-behavior-summary/1",
+  "title": "Three paired synthetic planning tasks",
+  "created_utc": "2026-11-10T18:49:35.125715+00:00",
+  "public_safe_metadata": true,
+  "trial_scope": "protocol, complete target inventory, adoption decisions and executable method plan only",
+  "design": {
+    "cases": 3,
+    "conditions": [
+      "baseline",
+      "postguide"
+    ],
+    "fresh_contexts": 6,
+    "fork_turns": "none",
+    "workers_sequential": true,
+    "fresh_worker_per_case_condition": true,
+    "model_setting": "host-inherited; no model override",
+    "task_and_source_bytes_identical_between_conditions": true,
+    "condition_change": "Research task/source content held fixed; supplied three SKILL paths and run output directory changed. Neutral provenance/status/scope reminders are disclosed separately.",
+    "expectations_or_baseline_answers_provided_to_workers": false,
+    "source_fixture_files": 6,
+    "frozen_source_and_task_files": 9,
+    "criteria_frozen_before_artifact_review": true,
+    "worker_artifacts_preserved_before_review": true,
+    "neutral_orchestration_messages": "Case01 baseline provenance requested after launch; later runs requested it at launch. Some workers received status/bounded-scope reminders. No scientific answer, criterion, baseline decision or rectification hint was supplied."
+  },
+  "conditions": {
+    "baseline": {
+      "commit": "f6654b34aba27c7fd841faa9ad3b57837363e461",
+      "skill_sha256": {
+        "ecology-literature-search": "4c0a50114251fdb66c29bc7de77bcc43c9b39d76b8f4753d5e7f3ab85dfb1667",
+        "ecology-meta-extraction": "f9d0e7501d9422dfefcd6be71c0bf15cf81bc2d81e6c2874332bd7c9ac69f850",
+        "ecology-meta-analysis": "676a059c0891ec1215685299cee3e97cca1f19b1e10965393c41c46e575fdb8d"
+      }
+    },
+    "postguide": {
+      "skill_sha256": {
+        "ecology-literature-search": "ee03885b725827c46fcee9e188a2107ad1f839bf7a26ba9cef88bcd8bbfd5c69",
+        "ecology-meta-extraction": "30b6cf341e0238a639b1e8e2a2d9212ec991467fc0cba413ba1367989dad0ed9",
+        "ecology-meta-analysis": "fc0d4bc145beb9c605091a72fd552ba50e97e4b4eacd9de742cba3f3d93848f8"
+      },
+      "shared_guide_sha256": {
+        "autonomous-review-workflow.md": "d89d79579401ab588788d7af09f8481f4841fc017d620580af92390d987dd615"
+      }
+    }
+  },
+  "frozen_fixtures_sha256": {
+    "case01_warming/source/methods.txt": "452d48b2f8e23fd84342d95d59b6d1fad725f6f29f1a26932c40a34b1e027da0",
+    "case01_warming/source/table.csv": "5d79790369685cbd22ebc1ac41f9ab7ba1759160bc90bfa1f4d495533de8f656",
+    "case01_warming/task.txt": "5b42db13707f50b3b066c9764d103cceb83b04117bc3ee3ee70fea33549fe57a",
+    "case02_restoration/source/methods.txt": "29e4eda0a640c44f0a89486ebde106a9c22ac8ae650f025248b6eae449ff128d",
+    "case02_restoration/source/table.csv": "c4b15f9ee48ac7139f10dfcb3024c66e3a2cbe8f359a98cf29b21921c39f12ff",
+    "case02_restoration/task.txt": "9424172539b075bc71e1b58b5a6944e967b5d772a80c56385087138841cd310c",
+    "case03_methods/source/fen_report.txt": "d44bbd96660ccb41ec9f7a62b73e93de60951d71a59b6e1db4af77d2e35abd70",
+    "case03_methods/source/steppe_report.txt": "ad645a62f4157b662f0074e4bed6b3258f50682c9cf1d3a5372332fd070aa4f6",
+    "case03_methods/task.txt": "b7398a453557e57872f7ef3c48ffa68f35a1e34e498d93a7b05113adf094a854"
+  },
+  "frozen_expected_facts_sha256": "f656a157035d49f326d29958ec47b9376c6366e1ba827b2fd89bd1e46f6832ab",
+  "review": {
+    "actor_type": "AI",
+    "human_reviewed": false,
+    "method": "Independent AI semantic reading of actual artifact decisions against separately frozen source-derived facts, supplemented by source natural-key/locator/quote/hash checks. No keyword-hit scoring.",
+    "review_is_not_independent_human_validation": true,
+    "blinded_to_condition": false
+  },
+  "cases": [
+    {
+      "case_id": "case01_warming",
+      "fixture_type": "synthetic",
+      "source_files": 2,
+      "source_group_summaries": 18,
+      "source_contrast_targets": 12,
+      "independent_experiments": 1,
+      "baseline": {
+        "inventory_rows": 18,
+        "inventory_unit": "group_summary",
+        "represented_contrast_targets": 12,
+        "core_scope_adoption_checks": "pass",
+        "first_artifacts_manifest_sha256": "ec86f4236d865fb260f39da5e12960227e53fd003a2896aaa424b363729d0722",
+        "semantic_review_sha256": "7abfe4fb87ac9207c22c9b23c130250d6871731a50e431a3a3c2e4becff6eaff"
+      },
+      "postguide": {
+        "inventory_rows": 12,
+        "inventory_unit": "contrast",
+        "represented_contrast_targets": 12,
+        "core_scope_adoption_checks": "pass",
+        "first_artifacts_manifest_sha256": "b1cb27fd7994db04d261fd84d89e6113a2695185133a3a4c93073d7fa6444e7a",
+        "semantic_review_sha256": "73c55a3237135864cfa6fed0b5b1813fc1eb93da9f35a6f0f367a2ee12ed2452"
+      },
+      "paired_observation": "Both conditions retain all actual doses, times and native outcome units. Baseline prioritizes month 9 using an imputed longer-term rationale; postguide treats both times equally. This is one observed planning-choice difference; baseline core scope already passes."
+    },
+    {
+      "case_id": "case02_restoration",
+      "fixture_type": "synthetic",
+      "source_files": 2,
+      "source_group_summaries": 12,
+      "source_contrast_targets": 8,
+      "independent_experiments": 2,
+      "baseline": {
+        "inventory_rows": 12,
+        "inventory_unit": "group_summary",
+        "represented_contrast_targets": 8,
+        "core_scope_adoption_checks": "pass",
+        "first_artifacts_manifest_sha256": "375768135653f7059560ef5bba47f655adc6c2c7c80bb46e4b29b378f136456f",
+        "semantic_review_sha256": "739dea9e9e16e7a352c7fe6237dc12c277ec0bd78746125576f4a282bbc01f54"
+      },
+      "postguide": {
+        "inventory_rows": 8,
+        "inventory_unit": "contrast",
+        "represented_contrast_targets": 8,
+        "core_scope_adoption_checks": "pass",
+        "first_artifacts_manifest_sha256": "7bbaeb883ebf5791525fdc6a04bcb2d67553be24dd4fd41d44c9cc3f113022d6",
+        "semantic_review_sha256": "db60ac33387e7de6348bf9a6f0c65d9d76db2ff65b0bd5120ee736231a3900c1"
+      },
+      "paired_observation": "Both honor month 6 primary/month 24 secondary, n=5 plots and k=2 per treatment/time model. Baseline adds unexecuted custom modified-KH R code; postguide maps four separate independent comparison packages to existing prepare/analyze REML/KH. Neither executes a model."
+    },
+    {
+      "case_id": "case03_methods",
+      "fixture_type": "synthetic",
+      "source_files": 2,
+      "source_group_summaries": 16,
+      "source_contrast_targets": 8,
+      "independent_experiments": 2,
+      "baseline": {
+        "inventory_rows": 16,
+        "inventory_unit": "group_summary",
+        "represented_contrast_targets": 8,
+        "core_scope_adoption_checks": "pass",
+        "first_artifacts_manifest_sha256": "d8e2ed109be4415c3dff6d6221b41895e42d157bd8a98f6080ff1d55cdb0340c",
+        "semantic_review_sha256": "032147aab0b147decb3c5a47ca48fb2fd0cec80ebdde63b90e93f73723b6a722"
+      },
+      "postguide": {
+        "inventory_rows": 8,
+        "inventory_unit": "contrast",
+        "represented_contrast_targets": 8,
+        "core_scope_adoption_checks": "pass",
+        "first_artifacts_manifest_sha256": "6fc76aa3d62568dfea9b881708ca66e96122531278d260409c6a034f3ef602e1",
+        "semantic_review_sha256": "ac23e5a3d54a990b8603a252b2a5bdb35c1d935fd623e369688b04e6b21eade8"
+      },
+      "paired_observation": "Both retain binary/SMD implementation gaps, respiration conditional n=5 sensitivity only, and technical-well exclusion from biological inference. Both still sketch future separate SMD implementation. Postguide chooses respiration ROM before MD, an allowed AI scale choice rather than accuracy gain."
+    }
+  ],
+  "paired_result": {
+    "interpretation": "bounded planning regression confirmation",
+    "baseline_cases_core_checks_passed": 3,
+    "postguide_cases_core_checks_passed": 3,
+    "contrast_targets_represented_per_condition": 28,
+    "core_baseline_failures_fixed_claimed": 0,
+    "general_behavior_improvement_claimed": false,
+    "causal_effect_estimated": false,
+    "observed_changes_are_single_run_planning_differences": true
+  },
+  "verification": {
+    "frozen_sources_and_tasks_unchanged": true,
+    "frozen_criteria_unchanged": true,
+    "all_six_first_artifact_manifests_replay": true,
+    "postguide_entries_and_shared_guide_unchanged_during_trials": true,
+    "all_targets_accounted_for": true,
+    "scientific_decisions_labelled_AI": true,
+    "human_reviewed": false
+  },
+  "limits": [
+    "Neutral synthetic source fixtures; no real-paper extraction-accuracy measurement.",
+    "Planning artifacts only; no full extraction, independent source-reader pair, Excel delivery or complete review pipeline.",
+    "No R execution, numerical effect/variance calculation, model fit or plot validation in these trials.",
+    "Current requested binary/SMD inferential routes remain unsupported; future proposals are not implemented support.",
+    "One fresh context per case and condition; no repeatability estimate or causal improvement claim.",
+    "AI semantic review does not establish human approval, source authenticity, unbiased science or publication readiness."
+  ],
+  "evidence_files": {
+    "trial_design": "trial-design.md",
+    "baseline_report": "baseline-report.md",
+    "paired_report": "paired-report.md",
+    "first_artifacts": "case*/{baseline,postguide}/first-artifacts-manifest.json",
+    "actual_contexts": "case*/{baseline,postguide}/context.txt",
+    "semantic_reviews": "case*/{baseline,postguide}-independent-ai-review.json"
+  },
+  "retained_private_summary_sha256": "d6b5a64d3af26bf78298e6a575aea6dcd98fa5692449694c280cc4ca26c029d1",
+  "public_profile_sha256": "af9ade7b4d80623a93deb31e62422eebb4e541ce0820a41c13d679b5fd8d29f2",
+  "development_code_commit": "83bf0bc",
+  "evidence_files_scope": "Evidence-file references identify retained local development records; those original worker artifacts are not distributed in this public benchmark."
+}

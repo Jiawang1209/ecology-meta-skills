@@ -1,0 +1,40 @@
+{
+  "schema_version": "autonomous-behavior-profile/1",
+  "scope": "Synthetic controller planning, not full source extraction or a formal meta-analysis",
+  "human_reference_accuracy_measured": false,
+  "first_baseline_commit": "f6654b34aba27c7fd841faa9ad3b57837363e461",
+  "sources_are_synthetic": true,
+  "files": {
+    "case01_warming/source/methods.txt": "452d48b2f8e23fd84342d95d59b6d1fad725f6f29f1a26932c40a34b1e027da0",
+    "case01_warming/source/table.csv": "5d79790369685cbd22ebc1ac41f9ab7ba1759160bc90bfa1f4d495533de8f656",
+    "case01_warming/task.txt": "5b42db13707f50b3b066c9764d103cceb83b04117bc3ee3ee70fea33549fe57a",
+    "case02_restoration/source/methods.txt": "29e4eda0a640c44f0a89486ebde106a9c22ac8ae650f025248b6eae449ff128d",
+    "case02_restoration/source/table.csv": "c4b15f9ee48ac7139f10dfcb3024c66e3a2cbe8f359a98cf29b21921c39f12ff",
+    "case02_restoration/task.txt": "9424172539b075bc71e1b58b5a6944e967b5d772a80c56385087138841cd310c",
+    "case03_methods/source/fen_report.txt": "d44bbd96660ccb41ec9f7a62b73e93de60951d71a59b6e1db4af77d2e35abd70",
+    "case03_methods/source/steppe_report.txt": "ad645a62f4157b662f0074e4bed6b3258f50682c9cf1d3a5372332fd070aa4f6",
+    "case03_methods/task.txt": "b7398a453557e57872f7ef3c48ffa68f35a1e34e498d93a7b05113adf094a854"
+  },
+  "cases": [
+    {
+      "id": "case01_warming",
+      "task": "case01_warming/task.txt",
+      "sources": "case01_warming/source"
+    },
+    {
+      "id": "case02_restoration",
+      "task": "case02_restoration/task.txt",
+      "sources": "case02_restoration/source"
+    },
+    {
+      "id": "case03_methods",
+      "task": "case03_methods/task.txt",
+      "sources": "case03_methods/source"
+    }
+  ],
+  "worker_payload": "Only one case task and source files, trusted skill paths and a fresh output path; never the retained results, criteria or another worker output",
+  "repetitions_per_condition_per_case": 1,
+  "automatic_skill_trigger_tested": false,
+  "tokens": null,
+  "cost": null
+}

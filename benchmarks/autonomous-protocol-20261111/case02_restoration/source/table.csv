@@ -1,0 +1,13 @@
+experiment,outcome,unit,month,group,mean,SD,biological_n
+North,vascular_plant_richness,species per 1 m2 quadrat,6,degraded,8,2,5
+North,vascular_plant_richness,species per 1 m2 quadrat,6,passive,9.5,2,5
+North,vascular_plant_richness,species per 1 m2 quadrat,6,reseeded,12,2,5
+North,vascular_plant_richness,species per 1 m2 quadrat,24,degraded,10.4,2,5
+North,vascular_plant_richness,species per 1 m2 quadrat,24,passive,11.9,2,5
+North,vascular_plant_richness,species per 1 m2 quadrat,24,reseeded,14.4,2,5
+South,vascular_plant_richness,species per 1 m2 quadrat,6,degraded,11,2,5
+South,vascular_plant_richness,species per 1 m2 quadrat,6,passive,12.5,2,5
+South,vascular_plant_richness,species per 1 m2 quadrat,6,reseeded,15,2,5
+South,vascular_plant_richness,species per 1 m2 quadrat,24,degraded,14.3,2,5
+South,vascular_plant_richness,species per 1 m2 quadrat,24,passive,15.8,2,5
+South,vascular_plant_richness,species per 1 m2 quadrat,24,reseeded,18.3,2,5
