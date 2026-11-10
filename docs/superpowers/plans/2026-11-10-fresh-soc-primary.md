@@ -13,9 +13,9 @@
 
 ## A1 Documentation entry
 Files README.md,docs/history/README-before-2026-11-10.md,docs/roadmap.md,docs/development-log.md.
-- [ ] Archive exact parentREADME bytes, conciseREADME<=220lines with3skills, workflowMermaid andpasteablebatchtemplate, visiblecurrent finite statisticalscope andlimits.
-- [ ] Correct roadmap stale unimplementedanalysis statement; preserveoldhistory.
-- [ ] Verify exactarchive, localMarkdownlinks/template andentryscope; independentSPEC thenQUALITY; commit.
+- [x] Archive exact parentREADME bytes, conciseREADME<=220lines with3skills, workflowMermaid andpasteablebatchtemplate, visiblecurrent finite statisticalscope andlimits.
+- [x] Correct roadmap stale unimplementedanalysis statement; preserveoldhistory.
+- [x] Verify exactarchive, localMarkdownlinks/template andentryscope; independentSPEC thenQUALITY; commit.
 
 ## B0 Metadata and materials
 Private case scouting/,protocol.json,cases.json,inputs/,acquisition/.
