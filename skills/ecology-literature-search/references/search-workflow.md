@@ -17,9 +17,7 @@ bounded API policy. Use the complete-bundle examples as starting shapes:
 [Europe PMC protocol](../../../examples/epmc-search/protocol.json), or
 [RIS protocol](../../../examples/search-ris/protocol.json).
 
-Obtain consequential missing research requirements from the user. An engineering
-proposal can be clearly labelled and frozen with `pending_researcher`; do not
-present it as an approved systematic-review strategy. Record actual protocol
+Reuse the user's research requirements. Under delegated autonomous-review authority, fill scientific design choices with versioned AI analyst decisions and rationale before inspecting effects; do not interrupt for routine choices. If the research question itself or necessary authority cannot be established, identify that specific gap while continuing independent work. Freeze with `pending_researcher` to preserve the absence of human approval; this metadata does not block authorized AI execution or imply an approved systematic-review strategy. Record actual protocol
 creation time separately from a supplied historical search date. A freeze
 preserves bytes and validates shape, not scientific approval.
 
@@ -91,5 +89,4 @@ observed status, received records and unresolved coverage. Hashes anchor bytes;
 they do not authenticate network origin, authorship or human review. A DOI/URL
 or bibliographic record is not a downloaded paper. Record missing/paywalled files
 as pending and let supplied local materials proceed directly to extraction.
-S2 duplicate/screening decisions and Q-scale dispatch remain separate future
-capabilities; do not manufacture unique eligible-paper/study or PRISMA counts.
+Use the current [screening registry](screening.md) for explicit report/study mapping, AI-draft eligibility decisions and conflicts; multi-paper extraction dispatch is a separate existing adaptive route. Derive unique-report/study and flow counts from actual records, never fabricated PRISMA counts.

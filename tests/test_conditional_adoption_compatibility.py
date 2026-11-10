@@ -82,7 +82,7 @@ class ConditionalAdoptionCompatibilityTests(unittest.TestCase):
         self.assertEqual([p['path'] for p in profiles.PRE_HANDOFF_INSTRUCTION_PINS
                           if p != old[p['path']]], ['runtime/skill/SKILL.md'])
         pre_handoff = {p['path']: p for p in profiles.PRE_HANDOFF_INSTRUCTION_PINS}
-        self.assertEqual([p['path'] for p in instructions if p != pre_handoff[p['path']]],
+        self.assertEqual([p['path'] for p in profiles.PRE_AUTONOMOUS_INSTRUCTION_PINS if p != pre_handoff[p['path']]],
                          ['runtime/skill/references/dual-agent-review.md'])
         self.assertEqual([p['path'] for p in runtime if p['path'].endswith('.py') and p != old[p['path']]],
                          ['runtime/skill/scripts/trusted_artifact_profiles.py'])
@@ -119,9 +119,11 @@ class ConditionalAdoptionCompatibilityTests(unittest.TestCase):
         old = definitions(self.sources[REGISTRY])
         new = definitions((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes())
         self.assertEqual(new[:len(old)], old)
-        self.assertEqual(len(new), len(old) + 2)
-        self.assertEqual(ast.literal_eval(ast.parse(new[-2]).body[0].value),
+        self.assertEqual(len(new), len(old) + 3)
+        self.assertEqual(ast.literal_eval(ast.parse(new[-3]).body[0].value),
                          profiles.PRE_HANDOFF_INSTRUCTION_PINS)
+        self.assertEqual(ast.literal_eval(ast.parse(new[-2]).body[0].value),
+                         profiles.PRE_AUTONOMOUS_INSTRUCTION_PINS)
         self.assertEqual(ast.literal_eval(ast.parse(new[-1]).body[0].value),
                          profiles.CURRENT_INSTRUCTION_PINS)
 

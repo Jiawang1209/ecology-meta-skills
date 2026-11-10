@@ -123,6 +123,8 @@ SEARCH_EXAMPLES = (
 )
 LOCAL_RESOURCES = (
     'research_pipeline/__init__.py',
+    'research_pipeline/run_contract.py',
+    'research_pipeline/autonomous-review-workflow.md',
     'research_pipeline/library_contract.py',
     'research_pipeline/local_library.py',
     'research_pipeline/library_triage.py',
@@ -222,7 +224,7 @@ Python checks structure, provenance and replay. AI reads/interprets supplied
 materials and must preserve unknowns, evidence and review scope. AI agreement,
 passing validation or a synthetic test never establishes human_reviewed status,
 independent human reference data, scientific correctness or analysis readiness.
-Actual human review and study-specific protocol decisions remain with researchers.
+Actual human review remains human-only. With delegated authority, the controller may make versioned AI analyst protocol decisions through `research_pipeline/autonomous-review-workflow.md`; human metadata remains truthful. The optional run contract checks declared scope/actual artifacts, not scientific certification.
 
 ## Supplied local materials and concise review
 

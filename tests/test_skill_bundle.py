@@ -21,6 +21,8 @@ OPERATIONAL_REFERENCES = (Path('benchmarks/reference-contract.md'),
 SEARCH_SKILL = Path('skills/ecology-literature-search')
 LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/__init__.py',
+    'research_pipeline/run_contract.py',
+    'research_pipeline/autonomous-review-workflow.md',
     'research_pipeline/library_contract.py',
     'research_pipeline/local_library.py',
     'research_pipeline/library_triage.py',
@@ -113,6 +115,29 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_moved_autonomous_scope_receipt_replays_without_sources_or_site(self):
+        from test_run_contract import RunContractTests
+        fixture = RunContractTests()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        fixture.package()
+        original = fixture.evaluate()
+        moved_receipt = self.base / 'moved-run-receipt'
+        shutil.copytree(fixture.root / 'evaluation', moved_receipt)
+        shutil.rmtree(fixture.root)
+        built = self.build(self.base / 'autonomous-before')
+        moved = self.base / 'autonomous-moved'
+        built.rename(moved)
+        for arguments in [['--help'], ['validate', str(moved_receipt)]]:
+            result = subprocess.run([sys.executable, '-B', '-S', '-m',
+                'research_pipeline.run_contract', *arguments], cwd=moved,
+                env=self.env, text=True, capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            if arguments[0] == 'validate':
+                self.assertEqual(json.loads(result.stdout), original)
+                self.assertTrue(original['requested_inference_fulfilled'])
+                self.assertIn('no_independent_model_replay', original['evidence_limits'])
+
     def test_moved_assumed_block_design_prepares_without_site(self):
         moved = self.build(self.base / 'design-bundle')
         example = moved / 'examples/meta-analysis/shared-input.json'
@@ -353,7 +378,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 129)
+        self.assertEqual(len(actual), 131)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -362,7 +387,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 128)
+        self.assertEqual(len(expected), 130)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])

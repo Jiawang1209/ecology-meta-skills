@@ -7,6 +7,8 @@ description: Prepare ecological treatment-control data for ROM or MD effect size
 
 Turn evidence-backed ecological comparisons into an explicit analysis, preserving original statistics and analyst decisions. For new papers, first use the sibling ecology-meta-extraction skill to read sources independently; for a bibliography/search task use ecology-literature-search. Do not repeat extraction merely to calculate an already supported comparison.
 
+
+For a delegated end-to-end or unattended task, use the [shared autonomous controller workflow](../../research_pipeline/autonomous-review-workflow.md) (complete bundle). Make question-specific analyst decisions within the user's authority, retain their provenance, discover the complete requested source scope before selecting effects, and keep work completion separate from fulfilled inference. Past paper IDs, outcomes, doses and times are examples, never default extraction targets. Source-only readers still perform only their assigned role and stop.
 ## Begin with the research table
 
 Reuse the user's question, eligibility and sample table. Keep outcome definitions, native units/denominators, groups, time/depth, statistic identity, n counting units and source locations visible. Supply the readable research workbook first, followed by effect/model results and reproducible code; JSON/logs are supporting material. Follow an explicit request for tables/plots without Excel instead of creating an unwanted workbook. Do not require the researcher to author JSON. Use host spreadsheet tools for the workbook, preserving source values and formulas separately from derived analysis fields.

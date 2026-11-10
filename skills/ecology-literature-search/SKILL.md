@@ -9,6 +9,8 @@ Keep the research question, exact search strategy, original records and unresolv
 coverage together. This skill records bibliographic evidence; it does not decide
 which studies are eligible for a meta-analysis.
 
+
+For a delegated end-to-end or unattended task, use the [shared autonomous controller workflow](../../research_pipeline/autonomous-review-workflow.md) (complete bundle). Make question-specific analyst decisions within the user's authority, retain their provenance, discover the complete requested source scope before selecting effects, and keep work completion separate from fulfilled inference. Past paper IDs, outcomes, doses and times are examples, never default extraction targets. Source-only readers still perform only their assigned role and stop.
 ## Choose the route
 
 - For an existing folder of papers and attachments, read the sibling
@@ -62,7 +64,4 @@ local source pins. Its separate B1 initialization verifies and freezes the actua
 input files. A valid handoff alone does not prove access to those files.
 No automatic thousand-paper dispatcher or complete PRISMA assessment is provided.
 
-Researcher strategy approval, eligibility, experimental independence and human
-reference data remain external decisions. AI drafts and source checks stay
-labelled AI; tool validation and permission to develop software do not create
-human approval, scientific accuracy or analysis-ready data.
+Actual human strategy approval and human reference data remain human-only facts. With delegated review authority, the controller can record AI analyst eligibility, strategy and experiment-identity decisions with source rationale and unresolved alternatives; use the existing AI-draft record route, without setting human approval or acceptance. Pending human metadata is not an execution stop. AI drafts and source checks stay labelled AI; tool validation and permission to develop software do not create scientific accuracy or analysis-ready data.
