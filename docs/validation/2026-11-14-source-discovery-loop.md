@@ -70,4 +70,4 @@ B1 eb68048、B2 b85dac5、进度08a0269、CI修复fe985be均为本地提交。H�
 
 最终SPEC、fresh QUALITY均通过。当前133文件包已在真正temp以`-B -S -E -s`和空PATH回放六包，并实际禁止访问旧repo/case、网络及外部进程：5个主动拒绝探针通过，真实重放无禁用访问。所有resolution ID/状态保留，JSON重投影字节相同；D/H原始数值重算通过。私有辅助脚本采用只改路径/新输出位置的adapter，原脚本字节保留，不声称原绝对路径脚本无需adapter直接可移植。工作簿同字节、158442单元格值/类型/公式及5663链接移位一致；57个唯一原件目标对登记SHA均吻合。
 
-本机完整记录位于`work/source-discovery-20261114`，保留原件、全部早期首稿、封存、比较、裁决、raw成员/配方、实际像素、冻结代码、工作簿与验收回执。旧2446文件、91源文件、1390个stopped文件和readers/sealed/adjudication等均通过保护复核。本地整合及根复验由收尾记录补录；未push，也未把未决科学任务改成完成。
+本机完整记录位于`work/source-discovery-20261114`，保留原件、全部早期首稿、封存、比较、裁决、raw成员/配方、实际像素、冻结代码、工作簿与验收回执。旧2446文件、91源文件、1390个stopped文件和readers/sealed/adjudication等均通过保护复核。已守卫父main后本地快进整合，根70项复验通过；Git/字节/保护收据见本机evidence/local-integration.json。分支与工作树保留，未push，也未把未决科学任务改成完成。

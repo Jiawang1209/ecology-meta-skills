@@ -1,12 +1,16 @@
 # 开发日志
 
+## 2026-11-14 — 来源发现 F本地整合
+
+设计3e094f0、B1 eb68048、B2 b85dac5、进度08a0269、CI fe985be、真实验收24ca9f0已守卫52e父main、clean及668旧tracked/2446科学文件后本地快进；根21发现层＋43总体绑定/旧协议＋5精确兼容＋1移位包共70项复验通过，无跳过。统计引擎5文件不变，source/readers/封存/原参考/Excel字节未改；源代码和元数据各有本地提交，最终回执记录main与feature tree一致及保护结果。分支、工作树和全部首稿保留，无push/PR/发布。长期正式无人监督能力和498待定科学记录未被标成已完成；仅关闭本轮开发/验收目标。
+
 ## 2026-11-14 — 来源发现 C/F真实验收
 
 6篇新报告覆盖干旱/微塑料/增温，2D/4H先按元数据冻结，H首读冻结b85版；4个fresh E/R上下文、独立原件参考、显式配对和whole-record回源裁决，保留所有早期首稿和完整像素/成员。最终597数值主表、3250来源、1219唯一目标，498待定及89范围外保留。Mean383仅249raw描述与134组均值视图，差值/median/未知不填Mean；未把原始行数变生物n，无完整自动主分析候选，未新跑统计模型。
 
 真实拦住共享假校验tick、误锚轴、box中线、鲜干/单位/分母/时刻及安装cohort混用、pooled下传和技术重复n。来源SCI仍保留不确定性；H参考曾只枚举E/R文件名、未读内容，边界事件及后续参考修订都未掩盖。最终SPEC/QUALITY均通过，不当human gold或漏提率金标准。新增shared guide澄清全指标名、中心estimand、真实刻度即使一致也查源、主表/缺项去重及sidecar保存，未加新统计方法。
 
-167相关代码检查无跳过；当前133文件包于真正temp以-B-S-E-s/PATH空、禁止旧repo/case/网络/外部进程回放六包，5拒绝探针通过且实际0禁用访问。JSON重投影字节相同；D457 raw/H100 raw及480成员、336字段、4闭合重算通过。私有辅助脚本有路径/输出adapter，原脚本字节保留，不声称无adapter直接portable。最终xlsx同SHA、158442单元格值/类型/公式和5663链接一致；原生Excel与R重拟合/跨平台未测。旧2446、91source、1390 stopped与整个readers/sealed/adjudication等保护零差异。本地整合/根smoke仍待执行，不push；实际回执位于work/source-discovery-20261114/evidence。
+167相关代码检查无跳过；当前133文件包于真正temp以-B-S-E-s/PATH空、禁止旧repo/case/网络/外部进程回放六包，5拒绝探针通过且实际0禁用访问。JSON重投影字节相同；D457 raw/H100 raw及480成员、336字段、4闭合重算通过。私有辅助脚本有路径/输出adapter，原脚本字节保留，不声称无adapter直接portable。最终xlsx同SHA、158442单元格值/类型/公式和5663链接一致；原生Excel与R重拟合/跨平台未测。旧2446、91source、1390 stopped与整个readers/sealed/adjudication等保护零差异。本地整合/根smoke结果见上方F条目；实际回执位于work/source-discovery-20261114/evidence。
 
 ## 2026-11-14 — 来源发现 B3
 

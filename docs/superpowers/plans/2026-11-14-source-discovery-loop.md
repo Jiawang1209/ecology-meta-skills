@@ -37,6 +37,6 @@ Private inputs/protocols/readers/sealed/comparisons/decisions/outputs。
 - [x] 回读/重算/5663链接/视觉、真正temp当前133包和数据重放、保护哈希、独立最终SPEC/QUALITY。
 
 ## F 记录与本地整合
-- [ ] README/验证/路线/日志/GOAL反映实际能力和边界；分批提交，不把案例写成默认。
-- [ ] 合适旧/新检查及主原件保护，所有真实首稿不改；未跑范围不声称通过。
-- [ ] main父版及clean守卫、本地ff-only、必要根复验、最终收据和原生goal完成；不push、不删旧分支/工作树。
+- [x] README/验证/路线/日志/GOAL反映实际能力和边界；分批提交，不把案例写成默认。
+- [x] 167相关检查、独立双审及原件保护，所有真实首稿不改；未跑范围不声称通过。
+- [x] main父版/clean/668tracked及2446科学文件守卫、本地ff-only、根70复验与收据；原生goal按真实阶段完成，不push、不删分支/工作树。
