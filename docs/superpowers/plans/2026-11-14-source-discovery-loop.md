@@ -20,9 +20,9 @@ Files: research_pipeline/source_discovery.py; tests/test_source_discovery.py。
 
 ## B2 总体闭环、指南与便携
 Files: run_contract.py/tests; shared source-discovery workflow; dual-agent reference; bundle builder/tests; exact compatibility registry/tests。
-- [ ] discovery-required模式绑定实际闭环，不接受单个complete标记，保留旧模式。
-- [ ] 三入口经现有引用按需路由；不预填组别/时间/目标数或偷换科学问题。
-- [ ] 精确旧包/移位新包-S回放、独立双审、本地提交；README阶段同步。
+- [x] discovery-required模式绑定实际闭环，不接受单个complete标记，保留旧模式。
+- [x] 三入口经现有引用按需路由；不预填组别/时间/目标数或偷换科学问题。
+- [x] 精确52e旧版57/41/42闭包及56有限配对、133文件移位包-S回放；77相关检查、独立双审、本地提交b85dac5。
 
 ## C 跨问题真实首读与验收
 Private inputs/protocols/readers/sealed/comparisons/decisions/outputs。

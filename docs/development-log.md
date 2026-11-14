@@ -1,5 +1,11 @@
 # 开发日志
 
+## 2026-11-14 — 来源发现 B2
+
+B1 eb68048 后，b85dac5将三个入口经现有共享指南路由到source-first，不新增第四skill。可选discovery_required绑定真实resolution、问题、完整来源字节集合和显式目标对应；未知单位不伪造，旧无binding receipt不变。SPEC发现额外checked来源可跳过独立清点，保留RED后修成字节全集相等；相同字节的不同ID仍合法。映射是分析者声明，不宣称统计数值或实验独立回放。
+
+新增2项明确便携资源，共133文件；52e精确57/41/42旧闭包及56有限配对，未知repin拒绝、旧creator与移位-S回放均保留。独立SPEC复验及fresh QUALITY通过，控制者77项相关合成/兼容/便携检查通过，无跳过。冻结b85dac5及包/protocol哈希后才启动4H数值首读；D已封存并另行回源裁决。未声称全仓库/远程CI或真实准确率提升。
+
 ## 2026-11-14 — 来源发现 B1
 
 父main52e0752，隔离codex/source-discovery-loop；设计3e094f0。新增薄source_discovery：问题/原件冻结、各自材料/实际目标首读、显式来源配对、全集比较和whole-record回源处置；保留typed未知、完整首稿及geometry，V1只投影ID/引用/覆盖/路径。无案例指标/时间/剂量/数量默认。SPEC先发现四项反例（未知身份成套误计、未知geometry摘要过严、issue引用未投影、study语义冲突漏比），保留RED后修复；明确count_basis而非生物单位词白名单。独立SPEC复验及fresh QUALITY通过，控制者实际重跑71项（20新/51旧），无跳过。
