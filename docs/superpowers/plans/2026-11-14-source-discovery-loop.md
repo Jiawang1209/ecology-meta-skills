@@ -1,0 +1,38 @@
+# 来源发现闭环实施计划
+
+> 使用superpowers:subagent-driven-development。用户已授权按通用来源发现/完整取数/独立复核建议推进，不重复审批。源读者fresh fork_turns=none，SPEC后QUALITY。
+
+**Goal:** 从问题和原件独立发现实际目标并完整取数，在不同问题的新真实论文上检验覆盖、数值和统计意义，主表交付。
+**Architecture:** 新增薄发现层，复用V1/geometry/dual/run_contract及既有宿主能力；不改统计引擎或重写调度。
+**Tech Stack:** Python3.9+ stdlib；已有PDF/图形工具；宿主artifact-tool工作簿。
+
+## A0 保护、设计、基线与元数据冻结
+- [x] 主52e0752/668tracked/2446历史文件冻结；ignored隔离工作树。
+- [ ] 运行dual/run/geometry/bundle选定旧检查，记录已有失败；提交设计/计划/GOAL。
+- [ ] 元数据排除旧案例，先定义跨问题任务、选D/H与取源规则，获取完整原件/附件并SHA冻结，不读H数值。
+
+## B1 发现与独立封存/比较/裁决
+Files: research_pipeline/source_discovery.py; tests/test_source_discovery.py。
+- [ ] 先写问题-only freeze和新面板/单侧目标不能闭环的RED；再实现最小模块及元数据/原件绑定。
+- [ ] 材料/目标清点状态、不同本地ID映射、未知语义、原文非笛卡尔组合、actor/源/旧裁决拒绝，所有目标有处置。
+- [ ] 与V1/geometry/dual衔接仅数据不变投影，原首稿字节保留；真实宿主阶段不得伪造adaptive历史。
+- [ ] 针对性旧回归、独立SPEC/QUALITY、修复收据、本地提交。
+
+## B2 总体闭环、指南与便携
+Files: run_contract.py/tests; shared source-discovery workflow; dual-agent reference; bundle builder/tests; exact compatibility registry/tests。
+- [ ] discovery-required模式绑定实际闭环，不接受单个complete标记，保留旧模式。
+- [ ] 三入口经现有引用按需路由；不预填组别/时间/目标数或偷换科学问题。
+- [ ] 精确旧包/移位新包-S回放、独立双审、本地提交；README阶段同步。
+
+## C 跨问题真实首读与验收
+Private inputs/protocols/readers/sealed/comparisons/decisions/outputs。
+- [ ] D两篇E/R首读和封存，必要通用修补有RED/负例；不向H读者传答案。
+- [ ] 冻结代码/skill版本后H新上下文完整首读，各自材料/目标清点、V1及图形全包；停止后比较回源。
+- [ ] 独立来源语义/数值复核；缺失源、未读、读错、未知身份与不支持分开，标明AI参考非人类金标准。
+- [ ] 按问题输出一份主表优先Excel，原值/图估/未知/分歧/来源分别可查；统计成套/可用增量及取数短板如实报告。
+- [ ] 回读/重算/链接/视觉、整包哈希/移位、独立最终SPEC/QUALITY。
+
+## F 记录与本地整合
+- [ ] README/验证/路线/日志/GOAL反映实际能力和边界；分批提交，不把案例写成默认。
+- [ ] 合适旧/新检查及主原件保护，所有真实首稿不改；未跑范围不声称通过。
+- [ ] main父版及clean守卫、本地ff-only、必要根复验、最终收据和原生goal完成；不push、不删旧分支/工作树。
