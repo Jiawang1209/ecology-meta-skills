@@ -1,5 +1,8 @@
 # Source-first dual-agent extraction and review
 
+
+For question-and-originals cold starts, first use the [source-first discovery workflow](../../../research_pipeline/source-discovery-workflow.md). Freeze neutral question definitions and bytes; independent readers enumerate actual materials and target combinations before the target-based session below. A controller-prefilled coverage list is not independent discovery. Preserve both first readings and the source-backed union before optional V1/geometry handoff.
+
 Default for extracting supplied papers with this skill. Read the main data/figure/attachment contract only as required by the materials. The host performs model dispatch; Python helpers validate files and compare submitted readings, not identify scientific facts.
 
 ## Start from the same original scope

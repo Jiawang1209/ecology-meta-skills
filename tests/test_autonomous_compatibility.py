@@ -39,7 +39,7 @@ class AutonomousCompatibilityTests(unittest.TestCase):
                          [pin for pin in self.inventories['runtime'] if not pin['path'].endswith('.py')])
         self.assertEqual((len(runtime), len(instructions)), (57, 16))
         self.assertEqual([p['path'] for p in instructions if p != old[p['path']]],
-                         ['runtime/skill/SKILL.md'])
+                         ['runtime/skill/SKILL.md', 'runtime/skill/references/dual-agent-review.md'])
         self.assertEqual([p['path'] for p in runtime if p['path'].endswith('.py') and p != old[p['path']]],
                          ['runtime/skill/scripts/trusted_artifact_profiles.py'])
 

@@ -122,6 +122,8 @@ SEARCH_EXAMPLES = (
     'examples/screening/run_demo.py',
 )
 LOCAL_RESOURCES = (
+    'research_pipeline/source_discovery.py',
+    'research_pipeline/source-discovery-workflow.md',
     'research_pipeline/__init__.py',
     'research_pipeline/run_contract.py',
     'research_pipeline/autonomous-review-workflow.md',

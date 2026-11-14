@@ -4118,7 +4118,7 @@ def match_runtime_profile(run, runtime, *, scripts=None):
     names={p.relative_to(Path(run)/'runtime/skill').as_posix() for p in (Path(run)/'runtime/skill').rglob('*') if p.is_file()}
     if names!={p['path'].removeprefix('runtime/skill/') for p in pins} or _canonical(actual)!=_canonical(pins):raise ValueError('Frozen runtime profile file closure differs')
     if _canonical(pins)==_canonical(_current_runtime(scripts)):return 'current-runtime'
-    for name,profile in {**LEGACY_RUNTIMES, **DUAL_PRE_RUNTIMES, **ADAPTIVE_PRE_RUNTIMES, **EXCEL_PRE_RUNTIMES, **FIGURE_CONTEXT_PRE_RUNTIMES, **TABLE_DELIVERY_PRE_RUNTIMES, **SCOPE_GROUPS_PRE_RUNTIMES, **WORKFLOW_PRE_RUNTIMES, **CONDITIONAL_PRE_RUNTIMES, **HANDOFF_PRE_RUNTIMES, **AUTONOMOUS_PRE_RUNTIMES}.items():
+    for name,profile in {**LEGACY_RUNTIMES, **DUAL_PRE_RUNTIMES, **ADAPTIVE_PRE_RUNTIMES, **EXCEL_PRE_RUNTIMES, **FIGURE_CONTEXT_PRE_RUNTIMES, **TABLE_DELIVERY_PRE_RUNTIMES, **SCOPE_GROUPS_PRE_RUNTIMES, **WORKFLOW_PRE_RUNTIMES, **CONDITIONAL_PRE_RUNTIMES, **HANDOFF_PRE_RUNTIMES, **AUTONOMOUS_PRE_RUNTIMES, **SOURCE_DISCOVERY_PRE_RUNTIMES}.items():
         if _canonical(pins)==_canonical(profile['pins']):return name
     raise ValueError('Untrusted/incompatible frozen runtime profile')
 
@@ -4138,18 +4138,18 @@ def match_archive_profile(root, tool_pins, archive_kind, *, scripts=None, evalua
         own.append(_pin(path,'toolchain/evaluate_extraction.py'))
     elif archive_kind!='collection':raise ValueError('Unsupported archive profile kind')
     if _canonical(pins)==_canonical(sorted(own,key=lambda p:p['path'])):return 'current-'+archive_kind
-    for name,profile in {**LEGACY_ARCHIVES, **DUAL_PRE_ARCHIVES, **ADAPTIVE_PRE_ARCHIVES, **EXCEL_PRE_ARCHIVES, **FIGURE_CONTEXT_PRE_ARCHIVES, **TABLE_DELIVERY_PRE_ARCHIVES, **SCOPE_GROUPS_PRE_ARCHIVES, **WORKFLOW_PRE_ARCHIVES, **CONDITIONAL_PRE_ARCHIVES, **HANDOFF_PRE_ARCHIVES, **AUTONOMOUS_PRE_ARCHIVES}.items():
+    for name,profile in {**LEGACY_ARCHIVES, **DUAL_PRE_ARCHIVES, **ADAPTIVE_PRE_ARCHIVES, **EXCEL_PRE_ARCHIVES, **FIGURE_CONTEXT_PRE_ARCHIVES, **TABLE_DELIVERY_PRE_ARCHIVES, **SCOPE_GROUPS_PRE_ARCHIVES, **WORKFLOW_PRE_ARCHIVES, **CONDITIONAL_PRE_ARCHIVES, **HANDOFF_PRE_ARCHIVES, **AUTONOMOUS_PRE_ARCHIVES, **SOURCE_DISCOVERY_PRE_ARCHIVES}.items():
         if profile['kind']==archive_kind and _canonical(pins)==_canonical(profile['pins']):return name
     raise ValueError('Untrusted archive toolchain profile')
 
 
 def admit_pair(runtime_id, archive_id, policy, contract_id):
-    if (runtime_id,archive_id,policy,contract_id) not in ALLOWED_PAIRS | DUAL_PRE_PAIRS | ADAPTIVE_PRE_PAIRS | EXCEL_PRE_PAIRS | FIGURE_CONTEXT_PRE_PAIRS | TABLE_DELIVERY_PRE_PAIRS | SCOPE_GROUPS_PRE_PAIRS | WORKFLOW_PRE_PAIRS | CONDITIONAL_PRE_PAIRS | HANDOFF_PRE_PAIRS | AUTONOMOUS_PRE_PAIRS:raise ValueError('Unsupported runtime/archive compatibility pair')
+    if (runtime_id,archive_id,policy,contract_id) not in ALLOWED_PAIRS | DUAL_PRE_PAIRS | ADAPTIVE_PRE_PAIRS | EXCEL_PRE_PAIRS | FIGURE_CONTEXT_PRE_PAIRS | TABLE_DELIVERY_PRE_PAIRS | SCOPE_GROUPS_PRE_PAIRS | WORKFLOW_PRE_PAIRS | CONDITIONAL_PRE_PAIRS | HANDOFF_PRE_PAIRS | AUTONOMOUS_PRE_PAIRS | SOURCE_DISCOVERY_PRE_PAIRS:raise ValueError('Unsupported runtime/archive compatibility pair')
     return contract_id
 
 
 def archive_contract(archive_id, kind):
-    archives = {**LEGACY_ARCHIVES, **DUAL_PRE_ARCHIVES, **ADAPTIVE_PRE_ARCHIVES, **EXCEL_PRE_ARCHIVES, **FIGURE_CONTEXT_PRE_ARCHIVES, **TABLE_DELIVERY_PRE_ARCHIVES, **SCOPE_GROUPS_PRE_ARCHIVES, **WORKFLOW_PRE_ARCHIVES, **CONDITIONAL_PRE_ARCHIVES, **HANDOFF_PRE_ARCHIVES, **AUTONOMOUS_PRE_ARCHIVES}
+    archives = {**LEGACY_ARCHIVES, **DUAL_PRE_ARCHIVES, **ADAPTIVE_PRE_ARCHIVES, **EXCEL_PRE_ARCHIVES, **FIGURE_CONTEXT_PRE_ARCHIVES, **TABLE_DELIVERY_PRE_ARCHIVES, **SCOPE_GROUPS_PRE_ARCHIVES, **WORKFLOW_PRE_ARCHIVES, **CONDITIONAL_PRE_ARCHIVES, **HANDOFF_PRE_ARCHIVES, **AUTONOMOUS_PRE_ARCHIVES, **SOURCE_DISCOVERY_PRE_ARCHIVES}
     if archive_id!='current-'+kind and (archive_id not in archives or archives[archive_id]['kind']!=kind):raise ValueError('Unknown archive contract')
     return CONTRACTS[kind]
 
@@ -4180,8 +4180,8 @@ def v1_creator_local_validation(expected, recorded, implementation, implementati
     pins=_inventory(implementation)
     if sorted(implementation_paths)!=[p['path'] for p in pins]:return result
     normalized=[dict(p,path='toolchain/'+Path(p['path']).name) for p in pins]
-    for runtime_id,archive_id in V1_CREATOR_PROFILES + DUAL_PRE_CREATORS + ADAPTIVE_PRE_CREATORS + EXCEL_PRE_CREATORS + FIGURE_CONTEXT_PRE_CREATORS + TABLE_DELIVERY_PRE_CREATORS + SCOPE_GROUPS_PRE_CREATORS + WORKFLOW_PRE_CREATORS + CONDITIONAL_PRE_CREATORS + HANDOFF_PRE_CREATORS + AUTONOMOUS_PRE_CREATORS:
-        if _canonical(normalized)!=_canonical({**LEGACY_ARCHIVES, **DUAL_PRE_ARCHIVES, **ADAPTIVE_PRE_ARCHIVES, **EXCEL_PRE_ARCHIVES, **FIGURE_CONTEXT_PRE_ARCHIVES, **TABLE_DELIVERY_PRE_ARCHIVES, **SCOPE_GROUPS_PRE_ARCHIVES, **WORKFLOW_PRE_ARCHIVES, **CONDITIONAL_PRE_ARCHIVES, **HANDOFF_PRE_ARCHIVES, **AUTONOMOUS_PRE_ARCHIVES}[archive_id]['pins']):continue
+    for runtime_id,archive_id in V1_CREATOR_PROFILES + DUAL_PRE_CREATORS + ADAPTIVE_PRE_CREATORS + EXCEL_PRE_CREATORS + FIGURE_CONTEXT_PRE_CREATORS + TABLE_DELIVERY_PRE_CREATORS + SCOPE_GROUPS_PRE_CREATORS + WORKFLOW_PRE_CREATORS + CONDITIONAL_PRE_CREATORS + HANDOFF_PRE_CREATORS + AUTONOMOUS_PRE_CREATORS + SOURCE_DISCOVERY_PRE_CREATORS:
+        if _canonical(normalized)!=_canonical({**LEGACY_ARCHIVES, **DUAL_PRE_ARCHIVES, **ADAPTIVE_PRE_ARCHIVES, **EXCEL_PRE_ARCHIVES, **FIGURE_CONTEXT_PRE_ARCHIVES, **TABLE_DELIVERY_PRE_ARCHIVES, **SCOPE_GROUPS_PRE_ARCHIVES, **WORKFLOW_PRE_ARCHIVES, **CONDITIONAL_PRE_ARCHIVES, **HANDOFF_PRE_ARCHIVES, **AUTONOMOUS_PRE_ARCHIVES, **SOURCE_DISCOVERY_PRE_ARCHIVES}[archive_id]['pins']):continue
         for key,identity,local in (('runtime_profile_id',runtime_id,'current-runtime'),('archive_profile_id',archive_id,'current-predictions')):
             if expected.get(key)==identity and recorded.get(key)==local:result[key]=local
         break
@@ -10804,6 +10804,88 @@ CURRENT_INSTRUCTION_PINS = [{'path': 'runtime/skill/SKILL.md',
  {'path': 'runtime/skill/references/dual-agent-review.md',
   'bytes': 13900,
   'sha256': '42b4a7f72e419974cc175b8db3dbfe110a399b59b9b01c3a3c7620433ed61d37'},
+ {'path': 'runtime/skill/references/ecology-coding.md',
+  'bytes': 4845,
+  'sha256': '77bd54f90ba4121bc2490c79ec9ce706df42ede1963a4efe239d8b0c803a9f9e'},
+ {'path': 'runtime/skill/references/figure-digitization.md',
+  'bytes': 10063,
+  'sha256': 'c188caf3c6cb72ec39d96457b1e53a361ea887d1c52501bb49c8ae0a88453daa'},
+ {'path': 'runtime/skill/references/real-paper-review.md',
+  'bytes': 20169,
+  'sha256': '0e6a695e353f5edf60d3ccca0597618cd6d26b63d42fe080f5e0098445bff26c'},
+ {'path': 'runtime/skill/references/review-bundle.md',
+  'bytes': 6386,
+  'sha256': '84aefbb2e374d2ea9c447546880d1a733952e5db57ddbe103a9ca03d34b55bd8'},
+ {'path': 'runtime/skill/references/review-decisions.md',
+  'bytes': 10116,
+  'sha256': 'ca24a03433bb0c1f1dea2b7adfb7156522e973ae8c0951712ed09757b6c44e84'},
+ {'path': 'runtime/skill/references/reviewed-datasets.md',
+  'bytes': 8972,
+  'sha256': 'a35fd4bf5c93a116bc9d5e8cfe14b801211adcca921b6bab057cba35dc529e49'},
+ {'path': 'runtime/skill/references/supplement-contents.md',
+  'bytes': 25419,
+  'sha256': '7626b8fb567258cdfdc41ee938ee105072baf2d66637606a10fa1c03bf871ddc'},
+ {'path': 'runtime/skill/references/supplements.md',
+  'bytes': 7495,
+  'sha256': '7ce557f8e1b1ca2e925d37bd5edae0d2681ee1e4331439c443e25f5c53d3f900'},
+ {'path': 'runtime/skill/references/tabular-validation.md',
+  'bytes': 5395,
+  'sha256': '7281c4e193007ad09907abc0d8119b1d4001e73603d453a7f69c69873ae26b60'}]
+
+
+# Exact 52e pre-source-discovery authority, inert Git bytes only.
+_SOURCE_DISCOVERY_PRE_OVERRIDES = {'runtime/skill/SKILL.md': {'bytes': 17507,
+                            'sha256': '30b6cf341e0238a639b1e8e2a2d9212ec991467fc0cba413ba1367989dad0ed9'},
+ 'runtime/skill/scripts/trusted_artifact_profiles.py': {'bytes': 737714,
+                                                        'sha256': '7e47b38748210c5ac315330243d174631e7b27815a255530d3ef5395870d1099'},
+ 'toolchain/trusted_artifact_profiles.py': {'bytes': 737714,
+                                            'sha256': '7e47b38748210c5ac315330243d174631e7b27815a255530d3ef5395870d1099'}}
+SOURCE_DISCOVERY_PRE_RUNTIMES = {
+    'legacy-source-discovery-pre-runtime': {
+        'source_commit': '52e075296f236e21105dfdee6c51d7498b035d36',
+        'pins': [dict(pin, **_SOURCE_DISCOVERY_PRE_OVERRIDES.get(pin['path'], {}))
+                 for pin in AUTONOMOUS_PRE_RUNTIMES['legacy-autonomous-pre-runtime']['pins']],
+    },
+}
+SOURCE_DISCOVERY_PRE_ARCHIVES = {
+    'legacy-source-discovery-pre-' + kind: {
+        'source_commit': '52e075296f236e21105dfdee6c51d7498b035d36', 'kind': kind,
+        'pins': [dict(pin, **_SOURCE_DISCOVERY_PRE_OVERRIDES.get(pin['path'], {}))
+                 for pin in AUTONOMOUS_PRE_ARCHIVES['legacy-autonomous-pre-' + kind]['pins']],
+    } for kind in ('collection', 'predictions')
+}
+SOURCE_DISCOVERY_PRE_PAIRS = frozenset({
+    ('legacy-source-discovery-pre-runtime' if runtime == 'current-runtime' else runtime,
+     archive.replace('current-', 'legacy-source-discovery-pre-'), policy, contract)
+    for runtime, archive, policy, contract in ALLOWED_PAIRS | DUAL_PRE_PAIRS | ADAPTIVE_PRE_PAIRS | EXCEL_PRE_PAIRS | FIGURE_CONTEXT_PRE_PAIRS | TABLE_DELIVERY_PRE_PAIRS | SCOPE_GROUPS_PRE_PAIRS | WORKFLOW_PRE_PAIRS | CONDITIONAL_PRE_PAIRS | HANDOFF_PRE_PAIRS | AUTONOMOUS_PRE_PAIRS
+    if archive.startswith('current-')
+} | {
+    ('legacy-source-discovery-pre-runtime', 'current-collection', 'batch-collection/1', COLLECTION_DERIVATION),
+    ('legacy-source-discovery-pre-runtime', 'current-predictions', POLICY, DERIVATION),
+})
+SOURCE_DISCOVERY_PRE_CREATORS = (('legacy-source-discovery-pre-runtime', 'legacy-source-discovery-pre-predictions'),)
+PRE_SOURCE_DISCOVERY_INSTRUCTION_PINS = CURRENT_INSTRUCTION_PINS
+CURRENT_INSTRUCTION_PINS = [{'path': 'runtime/skill/SKILL.md',
+  'bytes': 17507,
+  'sha256': '30b6cf341e0238a639b1e8e2a2d9212ec991467fc0cba413ba1367989dad0ed9'},
+ {'path': 'runtime/skill/references/adaptive-batch.md',
+  'bytes': 7967,
+  'sha256': 'f5412d01ee33b79dbad784c9d95d7e273110753cacd14ca4f030f7926789996b'},
+ {'path': 'runtime/skill/references/batch-workflow.md',
+  'bytes': 87224,
+  'sha256': 'ee4d38ad7dedcea6cbbc7f3b0c572b2beca7da2d9468eb731282fbbc6a2e4aeb'},
+ {'path': 'runtime/skill/references/candidate-example.md',
+  'bytes': 6442,
+  'sha256': '109f7c46c50e89b4f9a0ed99083137d86bdfd4a754a2cd3dd63b1b6348992875'},
+ {'path': 'runtime/skill/references/counts-and-evidence.md',
+  'bytes': 7916,
+  'sha256': '1236d8beca3177370c61064f484108cb38158333e0f4ca8dcc9c4699c501795a'},
+ {'path': 'runtime/skill/references/data-contract.md',
+  'bytes': 14228,
+  'sha256': '3bca30dce18ea98ec5a4bd40018b90e142059f95479c6f112736d912f677ac72'},
+ {'path': 'runtime/skill/references/dual-agent-review.md',
+  'bytes': 14366,
+  'sha256': 'f3c6a2b1e6a6be9b3cdccf1819f9fd1766e99f0f70b86056770d5a99ff8c0a4e'},
  {'path': 'runtime/skill/references/ecology-coding.md',
   'bytes': 4845,
   'sha256': '77bd54f90ba4121bc2490c79ec9ce706df42ede1963a4efe239d8b0c803a9f9e'},

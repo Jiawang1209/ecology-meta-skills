@@ -103,7 +103,9 @@ def _protocol(data):
             _require(isinstance(values, list) and values, 'dimension filter must be nonempty list')
             for value in values:
                 _text(value, 'dimension value')
-    _shape(data['scope'], ('source_ids', 'queries'))
+    _shape(data['scope'], ('source_ids', 'queries'), ('discovery_required',))
+    if 'discovery_required' in data['scope']:
+        _require(type(data['scope']['discovery_required']) is bool, 'discovery_required must be boolean')
     sources = data['scope']['source_ids']
     _require(isinstance(sources, list) and sources and len(set(sources)) == len(sources), 'unique source_ids required')
     for sid in sources:
@@ -264,8 +266,56 @@ def _contrast_identity(comparison, source_pins):
     return _hash(_bytes(core))
 
 
+def _discovery(protocol, evidence, base, targets, sources):
+    """Optional independent census anchor; mapping is declared, never a numeric oracle."""
+    binding = evidence.get('source_discovery')
+    _require(binding is not None or not protocol['scope'].get('discovery_required', False),
+             'required source discovery resolution missing')
+    if binding is None:
+        return None
+    from research_pipeline import source_discovery as discovery
+    _shape(binding, ('manifest', 'mappings'))
+    path = _artifact(binding['manifest'], base)
+    report = discovery.validate(path)
+    _require(report['schema_version'] == discovery.KINDS['resolution'], 'discovery resolution required')
+    session = discovery.validate(path.parent / 'comparison/extractor/session/manifest.json')
+    _require(session['question'] == protocol['question'], 'discovery question mismatch')
+    source_pins = {s['source_id']: s.get('sha256') for s in session['sources']}
+    # Different caller IDs may identify the same exact original bytes.
+    allowed_pins = {s.get('sha256') for s in sources.values() if s['state'] == 'checked'}
+    _require(set(source_pins.values()) - {None} == allowed_pins, 'discovery source bytes must equal checked run scope')
+    selected = {r['record_id']: r['target'] for r in report['coverage']}
+    _require(isinstance(binding['mappings'], list), 'discovery mappings must be list')
+    seen, mapped, unprojected = set(), set(), 0
+    for row in binding['mappings']:
+        _shape(row, ('record_id', 'target_id', 'reason'))
+        rid = row['record_id']; _text(row['reason'], 'discovery mapping reason')
+        _require(rid in selected and rid not in seen, 'unknown/duplicate discovery mapping')
+        seen.add(rid); identity = selected[rid]['identity']; tid = row['target_id']
+        if tid is None:
+            _require(any(identity[k]['status'] != 'reported' for k in ('outcome', 'unit')),
+                     'discovery known outcome/unit requires explicit run target')
+            unprojected += 1
+            continue
+        _require(tid in targets, 'discovery mapped target missing')
+        target = targets[tid]
+        _require(all(identity[k]['status'] == 'reported' and identity[k]['value'] == target[k]
+                     for k in ('outcome', 'unit')), 'discovery indicator/unit mapping mismatch')
+        choice = next(r['choice'] for r in report['selections'] if r['record_id'] == rid)
+        native_material = next(r[choice] for r in report['selections'] if r['kind'] == 'material'
+                               and r.get(choice) and r[choice]['material_id'] == selected[rid]['material_id'])
+        _require(source_pins[native_material['source_id']] == sources[target['source_id']]['sha256'],
+                 'discovery target source mismatch')
+        mapped.add(tid)
+    _require(seen == set(selected) and mapped == set(targets), 'discovery mapping must cover selected union and run targets')
+    return dict(resolution_id=report['resolution_id'], complete=report['complete'],
+                selected_target_count=len(selected), mapped_run_target_count=len(mapped),
+                unprojected_target_count=unprojected, human_reviewed=False,
+                mapping_basis='explicit analyst mapping; preserves unknown units; not numeric or design verification')
+
+
 def _report(protocol, evidence, base):
-    _shape(evidence, ('schema_version', 'protocol_sha256', 'sources', 'query_runs', 'dispositions', 'analyses'))
+    _shape(evidence, ('schema_version', 'protocol_sha256', 'sources', 'query_runs', 'dispositions', 'analyses'), ('source_discovery',))
     _require(evidence['schema_version'] == EVIDENCE, 'unsupported evidence schema')
     _require(evidence['protocol_sha256'] == _hash(_bytes(protocol)), 'evidence protocol anchor mismatch')
     sources = _indexed(evidence['sources'])
@@ -306,6 +356,10 @@ def _report(protocol, evidence, base):
             for key, value in target['dimensions'].items():
                 _text(key, 'dimension'); _text(value, 'dimension value')
             targets[tid] = dict(target, source_id=sid)
+    discovery = _discovery(protocol, evidence, base, targets, sources)
+    if discovery is not None and not discovery['complete']:
+        discovery_complete = sources_closed = False
+        actions.add('resolve:source_discovery')
     queries = _indexed(evidence['query_runs'])
     required_queries = _indexed(protocol['scope']['queries'])
     _require(set(queries) <= set(required_queries), 'undeclared query')
@@ -406,13 +460,24 @@ def _report(protocol, evidence, base):
         goals.append({'id': goal['id'], 'requested_target_ids': selected,
                       'independent_study_count': len({targets[t]['study_id'] for t in selected if t in bindings}),
                       'inference_fulfilled': fulfilled})
-    return {'schema_version': 'autonomous-run-receipt/1', 'review_type': protocol['review_type'],
+    result = {'schema_version': 'autonomous-run-receipt/1', 'review_type': protocol['review_type'],
             'coverage': {'basis': 'source_backed_declared_inventory', 'complete': discovery_complete and not missing,
                          'discovered_count': len(targets), 'missing_target_ids': missing},
             'source_states': source_states, 'queries_complete': queries_complete,
             'workflow_complete': sources_closed and queries_closed and not missing,
             'requested_inference_fulfilled': all(g['inference_fulfilled'] for g in goals),
             'disposition_counts': counts, 'goals': goals, 'next_actions': sorted(actions), 'evidence_limits': LIMITS}
+    if discovery is not None:
+        result['coverage']['basis'] = 'independent_source_census_and_declared_mapping'
+        result['source_discovery'] = discovery
+        result['evidence_limits'] = [x for x in LIMITS if x != LIMITS[0]] + [
+            'independent_census_may_share_omissions_not_scientific_completeness',
+            'discovery_to_analysis_mapping_is_analyst_declared_not_numeric_replay']
+        if discovery['unprojected_target_count']:
+            result['requested_inference_fulfilled'] = False
+            for goal in result['goals']:
+                goal['inference_fulfilled'] = False
+    return result
 
 
 def evaluate(frozen, evidence_path, output):
@@ -434,6 +499,11 @@ def evaluate(frozen, evidence_path, output):
                 pin = {key: source[key] for key in ('path', 'sha256')}
                 _artifact(pin, evidence_path.parent, copy_artifact); source.update(pin)
                 _artifact(source['inventory'], evidence_path.parent, copy_artifact)
+        if 'source_discovery' in evidence:
+            pin = evidence['source_discovery']['manifest']
+            original = _artifact(pin, evidence_path.parent)
+            shutil.copytree(original.parent, stage / 'source-discovery')
+            pin['path'] = 'source-discovery/manifest.json'
         for query in evidence['query_runs']:
             if 'artifact' in query:
                 _artifact(query['artifact'], evidence_path.parent, copy_artifact)
