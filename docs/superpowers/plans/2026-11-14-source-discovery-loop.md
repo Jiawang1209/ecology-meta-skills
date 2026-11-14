@@ -8,15 +8,15 @@
 
 ## A0 保护、设计、基线与元数据冻结
 - [x] 主52e0752/668tracked/2446历史文件冻结；ignored隔离工作树。
-- [ ] 运行dual/run/geometry/bundle选定旧检查，记录已有失败；提交设计/计划/GOAL。
-- [ ] 元数据排除旧案例，先定义跨问题任务、选D/H与取源规则，获取完整原件/附件并SHA冻结，不读H数值。
+- [x] 119相关旧检查通过，无跳过；设计/计划/GOAL提交3e094f0。
+- [x] 42旧报告DOI排重；3研究问题/6新报告，2D/4H预冻结；91源文件/57可读规范原件，35图、12附件。两篇PDF格式受限，XML与原图保留；未读H数值。
 
 ## B1 发现与独立封存/比较/裁决
 Files: research_pipeline/source_discovery.py; tests/test_source_discovery.py。
-- [ ] 先写问题-only freeze和新面板/单侧目标不能闭环的RED；再实现最小模块及元数据/原件绑定。
-- [ ] 材料/目标清点状态、不同本地ID映射、未知语义、原文非笛卡尔组合、actor/源/旧裁决拒绝，所有目标有处置。
-- [ ] 与V1/geometry/dual衔接仅数据不变投影，原首稿字节保留；真实宿主阶段不得伪造adaptive历史。
-- [ ] 针对性旧回归、独立SPEC/QUALITY、修复收据、本地提交。
+- [x] 先写问题-only freeze和新面板/单侧目标不能闭环的RED；再实现最小模块及元数据/原件绑定。
+- [x] 材料/目标清点状态、不同本地ID映射、未知语义、原文非笛卡尔组合、actor/源/旧裁决拒绝，所有目标有处置。
+- [x] 与V1/geometry/dual衔接仅数据不变投影，原首稿字节保留；真实宿主阶段不得伪造adaptive历史。
+- [x] 71相关检查、独立SPEC后QUALITY、四项RED修复收据及本地B1提交。
 
 ## B2 总体闭环、指南与便携
 Files: run_contract.py/tests; shared source-discovery workflow; dual-agent reference; bundle builder/tests; exact compatibility registry/tests。
