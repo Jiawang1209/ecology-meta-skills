@@ -24,6 +24,10 @@ Files: run_contract.py/tests; shared source-discovery workflow; dual-agent refer
 - [x] 三入口经现有引用按需路由；不预填组别/时间/目标数或偷换科学问题。
 - [x] 精确52e旧版57/41/42闭包及56有限配对、133文件移位包-S回放；77相关检查、独立双审、本地提交b85dac5。
 
+## B3 已声明CI水平的衔接修复
+- [x] 合成95/90合法摘要先RED，修正完整geometry报告顶层字段对应；比例误传/错误/未知水平无据拒绝，null保留，不扩统计方法。
+- [x] 21发现层及51旧回归、独立SPEC后QUALITY；控制者最终167相关检查通过，本地提交。
+
 ## C 跨问题真实首读与验收
 Private inputs/protocols/readers/sealed/comparisons/decisions/outputs。
 - [ ] D两篇E/R首读和封存，必要通用修补有RED/负例；不向H读者传答案。

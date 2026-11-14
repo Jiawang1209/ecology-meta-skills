@@ -179,7 +179,10 @@ def _link_check(sub,data,figures,sources):
                 # Null unknowns assert no dispersion and cannot reconstruct hidden marks.
                 if field['status']!='reported' or name in ('n','analysed_n','sampled_n','design_n'):continue
                 key={'mean':'mean_estimate','median':'centre_estimate','ci_lower':'lower_endpoint_estimate','ci_upper':'upper_endpoint_estimate'}.get(name,name)
-                if name in ('sd','se'):
+                if name=='confidence_level':
+                    io.require(config['error']['type']=='CI' and field['value']==report['confidence_level'],
+                               'Geometry confidence level must match canonical CI report')
+                elif name in ('sd','se'):
                     io.require(config['error']['type']==name.upper() and row['lower_error_estimate']==row['upper_error_estimate'] and
                                field['value']==row['lower_error_estimate'],'Asymmetric/hidden geometry cannot supply one dispersion')
                 else:

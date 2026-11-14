@@ -205,6 +205,47 @@ class DiscoveryTests(unittest.TestCase):
         result=self.api().validate(self.resolve(c));self.assertEqual(len(result['handoff']['geometry']),4)
         self.assertEqual(result['usable_counts']['digitized_estimate']['mean_sd_n'],0)
 
+    def test_CI_confidence_summary_matches_canonical_report_level_without_percent_conversion(self):
+        from test_figure_pick_review import _figure, Image
+        from research_pipeline import figure_geometry_io as geom
+        if Image is None:self.skipTest('Pillow not installed')
+        figure=_figure(self.root/'ci-fixture')
+        self.source=figure.parent/'source.image';self.plan['sources'][0]['path']=str(self.source)
+        session=self.session();original_config=io.load(figure.parent/'geometry.json')
+        for level in (95,90,None):
+            with self.subTest(canonical_level=level):
+                config=copy.deepcopy(original_config)
+                quote='Confidence intervals are shown.' if level is None else str(level)+'% confidence intervals are shown.'
+                config['error']=dict(type='CI',evidence=[dict(locator='Synthetic caption',quote=quote)],
+                                     confidence_level=level,confidence_level_unit='percent')
+                config_path=figure.parent/'ci-test-config.json';io.write_json(config_path,config)
+                package=geom.convert(config_path,self.root/('ci-package-'+str(level)));config_path.unlink()
+                report=geom.validate(package);self.assertEqual(report['confidence_level'],level)
+                targets=[]
+                for gid in ('001','related'):
+                    t=self.target(gid,value_origin='digitized_estimate',geometry=dict(panel_id='P',group_id=gid),
+                                  statistics=dict(confidence_level=typed(level)))
+                    t['identity'].update(unit=typed(),central_statistic_type=typed(),error_type=typed('CI'))
+                    targets.append(t)
+                sub=self.submission(targets=targets,figures={'P':str(package)})
+                sealed=self.seal(session,sub,name='ci-match-'+str(level))
+                retained=self.api().validate(sealed)['submission']['targets'][0]['statistics']['confidence_level']
+                self.assertEqual(retained,typed(level))
+                self.assertEqual((sealed.parent/'figures/0000/results.json').read_bytes(),(package.parent/'results.json').read_bytes())
+                for wrong in (0.95,94,99):
+                    bad=copy.deepcopy(sub)
+                    for t in bad['targets']:t['statistics']['confidence_level']=typed(wrong)
+                    with self.subTest(mismatched_level=wrong),self.assertRaises(ValueError):
+                        self.seal(session,bad,name='ci-mismatch-'+str(level)+'-'+str(wrong))
+                if level is None:
+                    bad=copy.deepcopy(sub)
+                    for t in bad['targets']:t['statistics']['confidence_level']=typed(95)
+                    self.assertRaises(ValueError,self.seal,session,bad,name='ci-no-default-95')
+                unknown=copy.deepcopy(sub)
+                for t in unknown['targets']:t['statistics']['confidence_level']=typed()
+                unknown_seal=self.seal(session,unknown,name='ci-unknown-'+str(level))
+                self.assertIsNone(self.api().validate(unknown_seal)['submission']['targets'][0]['statistics']['confidence_level']['value'])
+
     def test_numeric_types_and_unlinked_digitized_values_reject(self):
         session=self.session()
         for value in (True,'3',float('inf')):
