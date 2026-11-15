@@ -1,13 +1,15 @@
-# /goal：原始实验单位到主分析效应与共享对照V（进行中）
+# /goal：原始实验单位到主分析效应与共享对照V（本轮验收完成）
 
 2026-11-15用户授权。父3961e5e，隔离codex/raw-unit-primary-adoption；[计划](docs/superpowers/plans/2026-11-15-raw-unit-primary-adoption.md)。以现有Lozano 2021原件验证，保持通用、主表优先，不把作者回复作为前提，不push。
 
 |批次|范围|状态|
 |---|---|---|
 |A0|保护、设计、原件与接口独立审查、基线|676 tracked/6920历史文件冻结，9原件复制；既有Python120通过|
-|B1|有限DOCX物理成员/完整范围/同单位组件统计与四种n|TDD实现中，未验收|
-|B2|既有v2/fullV衔接、原件重放、便携包与工作流|待开发/独立SPEC后QUALITY|
-|C/F|147统计核验、实际效应/V/R、主表Excel、独立审查、本地提交|待执行，不预称主分析闭环|
+|B1|有限DOCX物理成员/完整范围/同单位组件统计与四种n|6249f83；23新测试，SPEC004后fresh QUALITY002通过，首失败保留|
+|B2|既有v2/fullV衔接、原件重放、便携包与工作流|c76bc60；135文件，160项normal/-S、7个真实包外移及一次R通过|
+|C/F|147统计核验、实际效应/V/R、主表Excel、独立审查、本地提交|49组×3结局；144ROM主资格/144MD敏感性/6个fullV，单实验无pool；五表Excel及独立成品双审通过|
+
+本批[验收记录](docs/validation/2026-11-15-raw-unit-primary-adoption.md)已整理，历史6920/本轮26原件首审无变化。最终文档commit、根目录守卫式本地快进/复验和原生goal终态由work/lozano-adoption-20261115/evidence/local-integration.json据实登记；不预造hash，不push、不删除分支/工作树。
 
 独立原件审查支持350盆、48处理各7盆、14盆共享对照；shoot/root同株解释有来源依据，作者模型实际n未知。采用判断与源事实分列；没有作者pot ID/分配算法/盲法证据，保留风险。一实验只能提供主分析资格效应及描述V，不形成跨研究pooled结论。旧结果/首封/原件不改。
 
