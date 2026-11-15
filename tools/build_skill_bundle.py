@@ -137,6 +137,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/target_table.py',
     'research_pipeline/target-table-workflow.md',
     'research_pipeline/raw_summaries.py',
+    'research_pipeline/raw_units.py',
+    'research_pipeline/raw-unit-analysis-workflow.md',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
     'research_pipeline/figure_geometry.py',
@@ -281,8 +283,19 @@ existing LibreOffice backend, a disposable profile and original/derived pins;
 the binary is not bundled or installed. Validating retained outputs never runs
 a saved converter. No original author field is overwritten.
 
+Complete direct DOCX biological-unit records have a bounded optional bridge:
+`research_pipeline/raw-unit-analysis-workflow.md`. It requires source-supported
+experimental-unit interpretation plus exact full membership, keeps design n,
+observed members, analysis-adopted biological n and author-model n separate,
+and recomputes same-unit sums before SD. Each outcome/measure uses the existing
+v2 engine with one canonical shared control and its full sampling V. Move the
+whole outer package to replay original cells through prepared effects; validating
+only the prepared child does not validate raw-unit adoption. Author contact is
+optional evidence. This route does not upgrade old descriptive raw summaries.
+
 ```sh
 python3 -B -S -m research_pipeline.raw_summaries --help
+python3 -B -S -m research_pipeline.raw_units --help
 python3 -B -S -m research_pipeline.legacy_assets --help
 ```
 

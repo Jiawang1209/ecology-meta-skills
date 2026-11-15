@@ -4,6 +4,8 @@ Use this optional complete-bundle workflow when supplied paper attachments conta
 
 ## Raw spreadsheet values
 
+For a complete published **DOCX experimental-unit table** with positive methods evidence of independent biological units, continue through [raw-unit analysis](raw-unit-analysis-workflow.md). It separately records source design n, complete physical members, analysis-adopted biological n and author-model n, computes same-unit component sums before SD, and exports one canonical shared control to existing v2/full V. This does not upgrade the descriptive spreadsheet outputs below; unsupported formats or unresolved units stay explicit. Author contact is optional evidence, never a prerequisite for a source-supported decision.
+
 ```sh
 python3 -B -m research_pipeline.raw_summaries inspect /data/source.xlsx --out /results/raw-cells-001
 python3 -B -m research_pipeline.raw_summaries summarize /data/recipe.json --out /results/derived-001
