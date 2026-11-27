@@ -9,17 +9,17 @@
 ## Baseline
 
 - [x] Verify clean main2cf2cdf and ignored work/; create stage1, snapshot726tracked/9321protected files.
-- [ ] Save approved design/plan and selected baseline evidence, commit planning on first branch.
+- [x] Save approved design/plan and selected baseline evidence, commit planning on first branch.
 
 ## A — codex/scientific-readiness
 
 Files: new research_pipeline/scientific_readiness.py, scientific-readiness-workflow.md, tests/test_scientific_readiness.py; optional bundle/CI integration; analysisSKILL/README/log/validation root-owned.
 
-- [ ] Contract: `assess(prepared, decisions, out)` produces source/definition/biological-unit/design/selection/inference stage results; `validate(manifest)` replays; guarded `run` calls unchanged analyze.R only when requested scenario purposes pass. Exact schema finalized before coding.
-- [ ] RED: source-supported n plus unknown author model n remains permitted where other facts pass; raw-ready blocked design with independent V refuses primary; rho0 cannot become primary; unknown denominator/stat identity/cohort cannot gain adoption from a flag; known technical remains excluded.
-- [ ] GREEN minimal implementation preserving strict prepared validators, source pins, decisions/AI provenance, stages/unknowns and required use. No keyword scientific classification or paper defaults.
-- [ ] Run `PYTHONPATH=tests python3 -B -m unittest test_scientific_readiness test_meta_design_variance test_meta_design_variance_r test_run_contract test_skill_bundle` with configured R. Actual allowed/refused run and relocated whole package, tamper replay probes.
-- [ ] SPEC→differentQUALITY, README/log/validation, explicit allowlist commit, protected-file guard and local FF; only then stage2.
+- [x] Contract: `assess(prepared, decisions, out)` produces source/definition/biological-unit/design/selection/inference stage results; `validate(manifest)` replays; guarded `run` calls unchanged analyze.R only when requested scenario purposes pass. Exact schema finalized before coding.
+- [x] RED: source-supported n plus unknown author model n remains permitted where other facts pass; raw-ready blocked design with independent V refuses primary; rho0 cannot become primary; unknown denominator/stat identity/cohort cannot gain adoption from a flag; known technical remains excluded.
+- [x] GREEN minimal implementation preserving strict prepared validators, source pins, decisions/AI provenance, stages/unknowns and required use. No keyword scientific classification or paper defaults.
+- [x] Run `PYTHONPATH=tests python3 -B -m unittest test_scientific_readiness test_meta_design_variance test_meta_design_variance_r test_run_contract test_skill_bundle` with configured R. Actual allowed/refused run and relocated whole package, tamper replay probes.
+- [x] SPEC→differentQUALITY, README/log/validation, explicit allowlist commit, protected-file guard and local FF; only then stage2.
 
 ## B — codex/raw-design-routing
 

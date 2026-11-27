@@ -128,6 +128,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/source-discovery-workflow.md',
     'research_pipeline/__init__.py',
     'research_pipeline/run_contract.py',
+    'research_pipeline/scientific_readiness.py',
+    'research_pipeline/scientific-readiness-workflow.md',
     'research_pipeline/autonomous-review-workflow.md',
     'research_pipeline/library_contract.py',
     'research_pipeline/local_library.py',
@@ -310,6 +312,12 @@ spec v2 and `research_pipeline/analysis-compatibility-workflow.md`. Unknown
 required facts stay pending; incompatible/pending candidates cannot be selected.
 Both routes use the unchanged v2 shared-control/full-V engine.
 Move and validate the whole batch outer manifest, not only its prepared child.
+
+For new autonomous analyses, assess the prepared v2 package and attributed source
+decisions through `research_pipeline/scientific-readiness-workflow.md` first.
+Its closed qualification package replays definition, biological-unit, selection,
+actual design/full-V and requested inference checks. Use its guarded R entry
+point; a raw analysis-ready flag alone is insufficient. Older CLIs remain valid.
 
 ```sh
 python3 -B -S -m research_pipeline.raw_summaries --help

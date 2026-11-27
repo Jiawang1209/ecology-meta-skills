@@ -1,5 +1,7 @@
 # ecology-meta-skills
 
+2026-11-28继续提升五类正式分析能力，按[分批计划](docs/superpowers/plans/2026-11-28-formal-readiness.md)推进。第一项新增[分阶段科学就绪判断](research_pipeline/scientific-readiness-workflow.md)：在既有prepared v2之后分别核对来源定义、分母、生物计数/队列、设计对应的V、显式选择与请求推断，合格后才从受约束入口实际运行现有R。作者模型n未知不自动阻断；已知区组配独立组V、未知必需事实或缺少实验独立性依据不能由一个ready标记升级为主分析。[本项验收](docs/validation/2026-11-28-A-scientific-readiness.md)区分工程资格与科学真值。
+
 2026-11-27五项迭代按独立分支开发、测试、审查和本地合并推进，保持三个skill、主表优先与原件不变。[执行计划](docs/superpowers/plans/2026-11-27-five-upgrades.md)
 
 | 能力 | 本轮增量 | 指南与验收 |
@@ -10,7 +12,7 @@
 | 有界补读 | 区分未读、不可读、含义未定与未报告；保留预算、实际调用及中断，恢复证据不自动采用 | [工作流](research_pipeline/evidence-recovery-workflow.md) · [验收](docs/validation/2026-11-27-item4-evidence-recovery.md) |
 | 科学行为评测 | 按独立参考检查漏提、成套统计、错误采用、重复实验、错并和复核变化；未知参考与AI归属保留 | [评测方法](benchmarks/scientific-behavior/README.md) · [真实验收](docs/validation/2026-11-27-item5-scientific-behavior.md) |
 
-新原件试跑取得64组Mean和样本SD；独立复核从原图轴补齐64组每株分母，数值不变。两篇报告属于同一实验，48个比较因区组对应/协方差未定仍为描述性候选，没有新增正式主分析效应。249项相关Python与实际R检查通过，不等于科学准确率或千篇正式无人监督能力。独立AI参考、源读首稿及最终裁决分开封存；[实际结果与限制](benchmarks/scientific-behavior/real-source-trial.md)保留方法细节。
+2026-11-27小麦试跑取得64组Mean和样本SD；独立复核从原图轴补齐64组每株分母，数值不变。两篇报告属于同一实验，当轮48个比较因区组对应/协方差未定仍为描述性候选，没有新增正式主分析效应。249项相关Python与实际R检查通过，不等于科学准确率或千篇正式无人监督能力。独立AI参考、源读首稿及最终裁决分开封存；[实际结果与限制](benchmarks/scientific-behavior/real-source-trial.md)保留方法细节。
 
 本机新原件主表和来源包位于 `work/iteration-20261127/outputs/wheat-source-trial-v001/`；主表直接列指标、g/plant、实际分组、Mean/SD、实录/设计/采用n及未知项。原件、完整首稿和真实数据不随Git分发。小样本lnRR校正属于另一个方法增量，本轮不混入五项。
 
@@ -20,7 +22,7 @@
 
 目标是通用、无人监督的正式meta分析。已授权完整研究时，Agent按[通用自主工作流](research_pipeline/autonomous-review-workflow.md)制定问题驱动的协议、完整发现目标、自主分析决策及独立复核，不逐项等待人工批准；AI决定和未知来源事实分别保留。具体论文只是测试案例，SOC、最后时间、最低剂量和固定论文数均不是默认取数范围。当前方法与验证边界仍以下文实测为准。
 
-从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；本轮完整包为142文件，包含原始单位、批次、兼容性与有界补读按需资源。
+从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；当前完整包为144文件，包含原始单位、批次、兼容性、有界补读及科学资格按需资源。
 
 ### 完整原始记录如何进入分析
 
