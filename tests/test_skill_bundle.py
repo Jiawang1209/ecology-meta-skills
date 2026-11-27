@@ -40,6 +40,8 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/raw-unit-analysis-workflow.md',
     'research_pipeline/experiment_batch.py',
     'research_pipeline/experiment-batch-workflow.md',
+    'research_pipeline/analysis_compatibility.py',
+    'research_pipeline/analysis-compatibility-workflow.md',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
     'research_pipeline/figure_geometry.py',
@@ -130,6 +132,18 @@ class SkillBundleTests(unittest.TestCase):
         result=self.base/'moved-experiment-batch';shutil.copytree(manifest.parent,result)
         shutil.rmtree(fixture.root)
         bundle=self.build(self.base/'experiment-bundle');moved=self.base/'moved-experiment-bundle';bundle.rename(moved)
+        before=payload(result)
+        run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.experiment_batch','validate',str(result/'manifest.json')],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr);self.assertEqual(payload(result),before)
+
+    def test_moved_compatible_normalized_batch_without_originals_or_site(self):
+        from test_analysis_compatibility import CompatibilityTests
+        fixture=CompatibilityTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        fixture.setup_policy()['target']['unit']='g';manifest=fixture.assemble()
+        result=self.base/'moved-compatible-batch';shutil.copytree(manifest.parent,result)
+        shutil.rmtree(fixture.root)
+        bundle=self.build(self.base/'compatibility-bundle');moved=self.base/'moved-compatibility-bundle';bundle.rename(moved)
+        self.assertTrue((moved/'research_pipeline/analysis-compatibility-workflow.md').is_file())
         before=payload(result)
         run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.experiment_batch','validate',str(result/'manifest.json')],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr);self.assertEqual(payload(result),before)
@@ -451,7 +465,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 138)
+        self.assertEqual(len(actual), 140)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -460,7 +474,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 137)
+        self.assertEqual(len(expected), 139)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])

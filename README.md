@@ -1,6 +1,8 @@
 # ecology-meta-skills
 
-五项迭代第2项：新增[跨报告实验批次](research_pipeline/experiment-batch-workflow.md)，从已验证raw_units包建立报告→规范实验及独立性记录，隔离局部ID、按原生物理成员查重并保留别名/未选记录，重放生成既有v2输入与完整V。相同实验的多篇报告不增加独立k；身份或独立性待定不能进入选定pool。现阶段要求原指标/单位/计量基准/时间等严格匹配；更完整的科学可比性将在第3项实现。合成两实验四效应已实际跑R，不能据此宣称新增真实论文主分析完成；[验收](docs/validation/2026-11-27-item2-experiment-batch.md)。
+五项迭代第3项：新增[问题驱动的科学兼容性检查](research_pipeline/analysis-compatibility-workflow.md)。`experiment-batch-spec@2`逐项保留指标含义、材料/器官、质量基准、分母、统计层级、生物单位和时间/土层/设计适用范围；已知不兼容或未知必需字段不能进入所选pool。只支持同基准mg/g/kg明确尺度换算，原Mean/SD/n与原单位保留，分析Mean/SD同因子转换。判断由具名AI/人给出来源依据，不把名称相同、引文匹配或工程验收当科学等价证明；[本项验收](docs/validation/2026-11-27-item3-analysis-compatibility.md)。
+
+第2项[跨报告实验批次](research_pipeline/experiment-batch-workflow.md)将已验证raw_units包对应到规范实验，隔离局部ID、按原生物理成员查重并保留别名/未选记录。相同实验多篇报告不增加独立k。合成两实验四效应已实际跑R，不宣称新增真实论文主分析完成；[验收](docs/validation/2026-11-27-item2-experiment-batch.md)。
 
 2026-11-27五项迭代：[执行计划](docs/superpowers/plans/2026-11-27-five-upgrades.md)。第1项新增 `raw-unit-recipe@2`，将明确选择的XLSX工作表和UTF-8 CSV记录接到同一实验单位/分组/组件/n采用及ROM/MD完整V流程。保留原生sheet/cell或record/field定位；多工作表只处理显式选中者，不宣称其他表已完成科学发现。DOCX v1及旧描述路线不变。当前为有界完整表支持，不猜分隔符、填公式缓存、补缺成员或从行数直接确认生物n；[本项验收记录](docs/validation/2026-11-27-item1-tabular-units.md)区分合成测试与真实科研验证。
 
@@ -10,13 +12,13 @@
 
 目标是通用、无人监督的正式meta分析。已授权完整研究时，Agent按[通用自主工作流](research_pipeline/autonomous-review-workflow.md)制定问题驱动的协议、完整发现目标、自主分析决策及独立复核，不逐项等待人工批准；AI决定和未知来源事实分别保留。具体论文只是测试案例，SOC、最后时间、最低剂量和固定论文数均不是默认取数范围。当前方法与验证边界仍以下文实测为准。
 
-从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；本轮完整包为135文件，新增原始单位适配与按需指南。
+从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；本轮完整包为140文件，包含原始单位、批次与兼容性按需资源。
 
 ### 完整原始记录如何进入分析
 
-附件存在完整、直接DOCX原始记录表时，按[原始实验单位工作流](research_pipeline/raw-unit-analysis-workflow.md)检查方法中的实验单位、完整成员、组/时间/计量基准及独立性。Agent从原件制作选择和采用记录，研究者无需手写JSON。逐单位合成组件后再算样本SD，分别记录原文设计n、完整成员数、分析采用n和作者实际模型n；作者实际n未报告可继续保持未知，不要求先等作者回复。仅有行数或不同ID不足以证明独立性。
+附件存在完整的DOCX原始记录表、明确选定的XLSX工作表或CSV记录时，按[原始实验单位工作流](research_pipeline/raw-unit-analysis-workflow.md)检查方法中的实验单位、完整成员、组/时间/计量基准及独立性。Agent从原件制作选择和采用记录，研究者无需手写JSON。逐单位合成组件后再算样本SD，分别记录原文设计n、完整成员数、分析采用n和作者实际模型n；作者实际n未报告可继续保持未知，不要求先等作者回复。仅有行数或不同ID不足以证明独立性。
 
-这条有限适配只支持完整、无合并/缺组件的直接DOCX记录表；旧XLSX描述路线继续保留。对原件支持的完整独立生物单位，衔接现有v2 ROM/MD；每个结局单独生成效应和完整共享对照V，保留同一规范对照，不拆分n。独立性未知、技术重复或统计层级不匹配不能借改标签进入主分析。AI来源判断仍标AI，验证manifest不等于自动认证科学事实。
+这条有限适配要求完整成员与组件；XLSX仅支持选定的完整矩形表，CSV显式声明分隔符，均不自动填缺失或公式缓存。旧描述路线继续保留。对原件支持的完整独立生物单位，衔接现有v2 ROM/MD；每个结局单独生成效应和完整共享对照V，保留同一规范对照，不拆分n。独立性未知、技术重复或统计层级不匹配不能借改标签进入主分析。AI来源判断仍标AI，验证manifest不等于自动认证科学事实。
 
 本轮用Lozano 2021已有原件验证，结果如下；论文、指标、剂量、组数和n只在私有案例协议中，不成为通用默认：
 

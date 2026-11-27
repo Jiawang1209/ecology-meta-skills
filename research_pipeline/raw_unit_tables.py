@@ -64,11 +64,15 @@ def normalize(table, reading):
             io.require(cell['column' if format=='xlsx' else 'physical_cell']==ci,'Incomplete physical cell domain')
             if format=='xlsx':
                 io.require(cell['formula'] is None and cell['cached_value'] is None,'Formula/cache cells forbidden')
-                if ri==1 or ci in grouping:
-                    io.require(cell['storage_type'] in ('s','str','inlineStr'),'Header/group must be stored text')
+                if ri==1:
+                    io.require(cell['storage_type'] in ('s','str','inlineStr'),'Header must be stored text')
+                elif ci in grouping:
+                    if cell['storage_type']=='n':old._numeric(cell)
+                    else:io.require(cell['storage_type'] in ('s','str','inlineStr'),'Group must be stored text or safe plain numeric')
                 if ri>1 and ci in numeric:old._numeric(cell)
             io.require(type(cell['text']) is str and bool(cell['text']),'Empty physical cells forbidden')
-            normalized.append(dict(cell_index=ci,text=cell['text'],locator=copy.deepcopy(cell['locator'])))
+            text=cell['raw_numeric'] if format=='xlsx' and ri>1 and ci in grouping and cell['storage_type']=='n' else cell['text']
+            normalized.append(dict(cell_index=ci,text=text,locator=copy.deepcopy(cell['locator'])))
         result.append(dict(cells=normalized,locator=locator))
     return dict(rows=result,declared_grid_columns=width)
 

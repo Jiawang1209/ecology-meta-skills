@@ -142,6 +142,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/raw-unit-analysis-workflow.md',
     'research_pipeline/experiment_batch.py',
     'research_pipeline/experiment-batch-workflow.md',
+    'research_pipeline/analysis_compatibility.py',
+    'research_pipeline/analysis-compatibility-workflow.md',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
     'research_pipeline/figure_geometry.py',
@@ -300,7 +302,11 @@ For explicit report-to-experiment linkage and replayable multi-experiment batche
 read `research_pipeline/experiment-batch-workflow.md`. It retains every source
 package, requires source-evidenced canonical identities and pairwise independence,
 deduplicates exact repeated physical observations, and namespaces local IDs.
-Strict native compatibility gates the unchanged v2 shared-control/full-V engine.
+Batch spec v1 keeps strict native compatibility. For explicit question-scoped
+source descriptor mappings and supported exact mg/g/kg projections, use batch
+spec v2 and `research_pipeline/analysis-compatibility-workflow.md`. Unknown
+required facts stay pending; incompatible/pending candidates cannot be selected.
+Both routes use the unchanged v2 shared-control/full-V engine.
 Move and validate the whole batch outer manifest, not only its prepared child.
 
 ```sh

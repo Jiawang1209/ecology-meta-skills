@@ -9,6 +9,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import io
+import tarfile
 import unittest
 
 RSCRIPT = os.environ.get('ECOLOGY_META_RSCRIPT', '/usr/local/bin/Rscript')
@@ -248,6 +250,17 @@ class ExperimentBatchTests(unittest.TestCase):
         run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.experiment_batch','validate',str(moved/'manifest.json')],cwd=fixtures.ROOT,capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         self.assertTrue(batch.validate(moved/'manifest.json')['validated'])
+
+    def test_original_v1_creator_byte_compatibility(self):
+        self.add('R1','E1');self.add('R2','E2',self.second());self.independent();current=self.assemble()
+        baseline=self.root/'parent-runtime';baseline.mkdir()
+        archive=subprocess.run(['git','archive','a2f5d801b608b779147876690c5424b17cebc813','research_pipeline','skills/ecology-meta-extraction','skills/ecology-meta-analysis'],cwd=fixtures.ROOT,capture_output=True,check=True).stdout
+        with tarfile.open(fileobj=io.BytesIO(archive)) as reader:reader.extractall(baseline)
+        run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.experiment_batch','assemble',str(self.root/'registry.json'),str(self.root/'spec.json'),'--out',str(self.root/'original-v1')],cwd=baseline,capture_output=True,text=True)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        def payload(root):return {p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file()}
+        self.assertEqual(payload(current.parent),payload(self.root/'original-v1'))
+        self.assertTrue(batch.validate(self.root/'original-v1/manifest.json')['validated'])
 
     @unittest.skipUnless(Path(RSCRIPT).exists() and bool(RLIBRARY) and Path(RLIBRARY).is_dir(),'Actual project R library not configured')
     def test_actual_r_keeps_two_experiments_and_four_effects(self):

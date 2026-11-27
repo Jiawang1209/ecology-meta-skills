@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-27 — 五项迭代第3项：科学兼容性与原值投影
+
+第2项a2f5d80合并后创建codex/analysis-compatibility。新增问题驱动的九维来源解释、compatible/incompatible/pending门槛、原生统计保留及有限mg/g/kg投影，旧batch@1字节与统计引擎保持。显式鲜干/按株按面积反例不能用别名绕过；同实验的原时间/深度冲突不能靠去重隐藏。另允许通过旧数字格式守卫的XLSX普通数值分组代码，保留原词面，不推断剂量。测试、独立审查、实际R与移位情况见[验收](validation/2026-11-27-item3-analysis-compatibility.md)，不声称科学解释准确率或新真实多研究主分析完成。
+
 ## 2026-11-27 — 五项迭代第2项：实验身份与批次组装
 
 在第1项53a71f8合并后新建codex/experiment-batch-linkage。新增source-backed实验注册表、显式选择、局部ID映射、按物理成员去重及可重放现有v2分析组装；报告数与独立k分离，待定/冲突不进入选定pool。合成两实验四效应已实际R，20新测试/153相关检查无skip，当前完整包138文件；[验收](validation/2026-11-27-item2-experiment-batch.md)记录边界、审查与首失败。旧统计引擎未改，不宣称已完成新的真实多研究主分析。实际feature提交/守卫本地合并由本机progress登记，不push；科学兼容性仍按下一项独立分支开发。

@@ -35,9 +35,9 @@ Files: focused research_pipeline/experiment_batch.py + guide/test_experiment_bat
 
 Files: focused research_pipeline/analysis_compatibility.py + guide/test_analysis_compatibility.py, batch integration and bundle/docs.
 
-- [ ] RED: equivalent supported unit scales on identical measurement basis may share pool; fresh/dry, per-plant/per-area, root/shoot, different relevant times/strata or unknown definitions cannot silently share one pool.
-- [ ] Preserve source definitions and explicit analyst target/selection rationale. Emit compatible/incompatible/pending and field-level evidence, no semantic equivalence by name alone.
-- [ ] Gate batch assembly with recorded compatibility decisions; changes invalidate replay. Run generic and batch regression, SPEC→QUALITY, docs, commit, merge.
+- [x] RED: equivalent supported unit scales on identical measurement basis may share pool; fresh/dry, per-plant/per-area, root/shoot, different relevant times/strata or unknown definitions cannot silently share one pool.
+- [x] Preserve source definitions and explicit analyst target/selection rationale. Emit compatible/incompatible/pending and field-level evidence, no semantic equivalence by name alone.
+- [x] Gate batch assembly with recorded compatibility decisions; changes invalidate replay. Run generic and batch regression, SPEC→QUALITY, docs, commit, merge.
 
 ## Item 4 — Bounded evidence recovery, codex/evidence-recovery-policy
 

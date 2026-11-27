@@ -91,6 +91,27 @@ class RawUnitTableTests(unittest.TestCase):
             self.assertEqual(rows[0]['mean'],'-4');self.assertEqual(rows[0]['label'],"'=danger")
             self.assertTrue(raw.validate_summary(p)['validated'])
 
+    def test_plain_numeric_group_bindings_preserve_exact_native_lexemes(self):
+        rows=xlsx_rows(self.rows)
+        for ri,token in enumerate(['0','0','+1E+0','+1E+0','+1E+0','2.00','2.00'],2):
+            old='<c r="A'+str(ri)+'" t="inlineStr"><is><t>'+self.rows[ri-1][0]+'</t></is></c>'
+            rows=rows.replace(old,'<c r="A'+str(ri)+'"><v>'+token+'</v></c>')
+        recipe=self.tabular('xlsx',body=workbook(rows))
+        tokens={'c':'0','t':'+1E+0','z':'2.00'}
+        for g in recipe['groups']:g['group_values']=[tokens[g['group_id']]]
+        for m in recipe['members']:m['group_values']=[tokens[m['group_id']]]
+        p=self.summarize(recipe);self.assertTrue(raw.validate_summary(p)['validated'])
+        readings=json.loads((p.parent/'readings.json').read_text())
+        self.assertEqual(readings['values']['sheets'][0]['rows'][3]['cells'][0]['raw_numeric'],'+1E+0')
+        styles=['<cellXfs><xf numFmtId="0"/><xf numFmtId="14"/></cellXfs>',
+                '<cellXfs><xf numFmtId="0"/><xf numFmtId="9"/></cellXfs>',
+                '<numFmts><numFmt numFmtId="164" formatCode="0,"/></numFmts><cellXfs><xf numFmtId="0"/><xf numFmtId="164"/></cellXfs>']
+        for index,style in enumerate(styles):
+            changed=self.tabular('xlsx',body=workbook(rows.replace('<c r="A2">','<c r="A2" s="1">'),styles=style))
+            for g in changed['groups']:g['group_values']=[tokens[g['group_id']]]
+            for m in changed['members']:m['group_values']=[tokens[m['group_id']]]
+            self.assert_bad(changed,'bad-numeric-group-'+str(index))
+
     def test_explicit_schema_and_dialect_header_group_roster_rejections(self):
         for format in ['csv','xlsx']:
             recipe=self.tabular(format)

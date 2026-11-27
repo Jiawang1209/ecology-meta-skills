@@ -115,11 +115,11 @@ unready biological-unit adoption, unknown identities, contradictory membership
 or unsupported overlap raises an error and publishes no partial output. Even a
 sensitivity batch cannot make unknown experimental identity independent.
 
-Item 2 applies a deliberately strict native compatibility gate: exact outcome
+The unchanged `experiment-batch-spec@1` path applies a deliberately strict native compatibility gate: exact outcome
 label, unit, normalization, same-unit operation, ordered component source header /
 unit / normalization, time and depth. Analyst component/outcome IDs need not
 match. There is no unit conversion or semantic equivalence inference here. These
-structured original fields remain in mapping for a later compatibility layer.
+structured original fields remain in mapping. For the optional `experiment-batch-spec@2` inline compatibility policy, exact schema and supported scale projection, see [analysis-compatibility-workflow.md](analysis-compatibility-workflow.md). The @1 output path remains byte-compatible with its original creator; @2 produces `experiment-batch@2` manifests and retains every compatibility decision and native statistic.
 Equivalent names/units alone do not establish a common scientific estimand;
 users must make and evidence that selection themselves.
 

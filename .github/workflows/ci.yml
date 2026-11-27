@@ -26,7 +26,7 @@ jobs:
       - name: Install PDF text reader for actual output-label checks
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Run input, effect-size and actual R integration tests
-        run: ECOLOGY_META_RSCRIPT="$(command -v Rscript)" ECOLOGY_META_R_LIBRARY="$R_LIBS_USER" PYTHONPATH=tests python -m unittest test_experiment_batch test_meta_analysis test_meta_analysis_r test_meta_conversions test_meta_shared_control test_meta_shared_control_r test_meta_design_variance test_meta_design_variance_r test_meta_method_labels_r -v
+        run: ECOLOGY_META_RSCRIPT="$(command -v Rscript)" ECOLOGY_META_R_LIBRARY="$R_LIBS_USER" PYTHONPATH=tests python -m unittest test_analysis_compatibility test_experiment_batch test_meta_analysis test_meta_analysis_r test_meta_conversions test_meta_shared_control test_meta_shared_control_r test_meta_design_variance test_meta_design_variance_r test_meta_method_labels_r -v
   unittest:
     name: ${{ matrix.os }} / Python ${{ matrix.python }} / ${{ matrix.dependencies }}
     runs-on: ${{ matrix.os }}
