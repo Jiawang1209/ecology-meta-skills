@@ -54,9 +54,9 @@ Files: benchmarks/scientific-behavior/ cases/reference/protocol/README and evalu
 - [x] Freeze reference/reader boundaries before outputs; separate synthetic engineered errors, exposed regressions and new original-source applications. Verify reference availability and avoid feeding answers to extraction/review workers.
 - [x] Evaluate discovery denominators, complete eligible statistical bundles, erroneous adoption, duplicate study counts, incompatible pooling and independent-review error detection. Retain unknown/not-reported/unavailable separately; no raw numeric count as effect count.
 - [x] Run generic counterexamples and real-source trials, R where supported, source-independent rechecks and readable main-table-first results. Existing-material limitations disclosed; no invented human gold/held-out claims.
-- [ ] Final SPEC→fresh QUALITY, full affected Python/R regression and relocated package; old source hashes unchanged, README/log actual results, fifth feature commit/merge, record main clean/local-only.
+- [x] Final SPEC→fresh QUALITY, full affected Python/R regression and relocated package; old source hashes unchanged, README/log actual results, fifth feature commit/merge, record main clean/local-only.
 
 ## Finish
 
-- [ ] Verify all five feature branches each locally merged in order, actual commit hashes, current main resource equality and original preservation.
-- [ ] Report actual functionality/tests/source evidence, remaining gaps and no push. No native /goal created: this user requested development/branches but did not explicitly request a new /goal.
+- [x] Verify all five feature branches each locally merged in order, actual commit hashes, current main resource equality and original preservation.
+- [x] Report actual functionality/tests/source evidence, remaining gaps and no push. No native /goal created: this user requested development/branches but did not explicitly request a new /goal.

@@ -26,3 +26,17 @@
 本轮仍未取得新的两个兼容独立实验原件；三项Dryad原始文件访问缺口保留，鲜重不与Lozano干重直接pool。前两实验四效应实际R来自合成工程例。正文/附件的未知统计、复杂设计、数百/千篇科学充分性与正式研究方法审核仍以实际证据为准，不由本轮249项测试或AI一致认证。
 
 最终总体审查、保护7579旧科学文件/25参考文件/双方首稿、本地第5项提交与守卫合并据实登记在本机progress.json及evidence/item5-integration.json/final-integration.json。无push、全局安装或原件/首稿覆盖。
+
+## 实际本地整合
+
+五个功能分支已依次从前项合并后的main建立，各经测试和独立审查后本地fast-forward，不推送：
+
+| 项目 | 功能提交 | 分支 |
+| --- | --- | --- |
+| 原生XLSX/CSV实验单位 | 53a71f8 | codex/raw-tabular-units |
+| 报告/实验批次 | a2f5d80 | codex/experiment-batch-linkage |
+| 科学兼容性 | 66dd94e | codex/analysis-compatibility |
+| 有界来源补读 | d843108 | codex/evidence-recovery-policy |
+| 科学行为评测 | 92b2557 | codex/scientific-behavior-evaluation |
+
+另有规划80f8079及最终验收记录提交。第五项合并后主目录实际再跑117项关键测试（含配置的R），全部通过、无跳过。不同fresh最终总体审查PASS，另独立执行117项-S/实际R及混合CSV+XLSX两实验、4效应、全部16个V元素和删除原临时源后的移位检查；公开23项分数投影与封存结果一致。最终SHA核对7579旧科学文件、25参考文件、63读稿文件及其封存均无变化。分支/工作树保留，最终main状态和元数据提交号见本机final-integration.json。
