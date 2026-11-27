@@ -1,0 +1,60 @@
+{
+  "mappings": [
+    {
+      "phase": "before",
+      "record_id": "R1",
+      "target_id": "B1"
+    },
+    {
+      "phase": "before",
+      "record_id": "R2",
+      "target_id": "B2"
+    },
+    {
+      "phase": "before",
+      "record_id": "R3",
+      "target_id": "B3"
+    },
+    {
+      "phase": "before",
+      "record_id": "R4",
+      "target_id": "B4"
+    },
+    {
+      "phase": "before",
+      "record_id": "R5",
+      "target_id": "B5"
+    },
+    {
+      "phase": "before",
+      "record_id": "R2-report-copy",
+      "target_id": "B2"
+    },
+    {
+      "phase": "after",
+      "record_id": "R1",
+      "target_id": "B1"
+    },
+    {
+      "phase": "after",
+      "record_id": "R2",
+      "target_id": "B2"
+    },
+    {
+      "phase": "after",
+      "record_id": "R3",
+      "target_id": "B3"
+    },
+    {
+      "phase": "after",
+      "record_id": "R4",
+      "target_id": "B4"
+    },
+    {
+      "phase": "after",
+      "record_id": "R5",
+      "target_id": "B5"
+    }
+  ],
+  "schema_version": "scientific-behavior-crosswalk@1"
+}

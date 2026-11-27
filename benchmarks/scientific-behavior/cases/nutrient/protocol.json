@@ -1,0 +1,49 @@
+{
+  "after": {
+    "artifact": {
+      "path": "after-original.txt",
+      "sha256": "39f1dbf1ed5d9c4a4a4410a138ea2f820301d2b3afa9ef56da3602c3479a645d"
+    },
+    "path": "after.json",
+    "sha256": "0bb1c1ee7718aa966b1515fe7f6a25c8c366190e9644cda2649a30c33912471b"
+  },
+  "before": {
+    "artifact": {
+      "path": "before-original.txt",
+      "sha256": "9e81e4adc2946972f6467276d58bcfc41267cc7eddbde1f735b676beb69e6d91"
+    },
+    "path": "before.json",
+    "sha256": "2e6cc556ce6b31eed45fe30e785a8925c6470d2275a97aae981ab77736c46a69"
+  },
+  "crosswalk": {
+    "path": "crosswalk.json",
+    "sha256": "6a15c290b66a0139847818d4212b795becaaa733eb9611a1c94c860302a9bd74"
+  },
+  "numeric_tolerance": {
+    "absolute": 0.0,
+    "relative": 0.0
+  },
+  "question": "Does chamber enrichment change nitrogen concentration per dry mass?",
+  "reference": {
+    "path": "reference.json",
+    "sha256": "f71c6ca8273ab94f5a91ffd03a31d42fa2a06427d3854ae449d7ab21b54a40a5"
+  },
+  "reviewer_artifact": {
+    "actor_id": "synthetic-reviewer",
+    "path": "reviewer-original.txt",
+    "sha256": "4debe0718540c3ae57d12836c231b399b137e3f730a2b3a1e5599b7d7faf2ef6"
+  },
+  "roles": {
+    "extractor": "synthetic-extractor",
+    "reference": "synthetic-reference",
+    "reviewer": "synthetic-reviewer"
+  },
+  "schema_version": "scientific-behavior-protocol@1",
+  "sources": [
+    {
+      "path": "source.txt",
+      "sha256": "ef9004b14bc38af91be9321a3a1a07893a3464e8cf690e98ed4ff2a3810fec5f",
+      "source_id": "S"
+    }
+  ]
+}

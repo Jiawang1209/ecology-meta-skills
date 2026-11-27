@@ -4,6 +4,8 @@ This optional host workflow connects an explicitly selected, complete direct DOC
 
 Use it only after reviewing the experimental design and deciding what one physical row represents. A physical row, an analyst-generated ID or equal-looking values cannot establish biological independence. The adapter validates physical bindings and quote locations; the scientific interpretation and its applicability remain attributed decisions. An AI decision is retained as AI, and outputs always have `human_reviewed=false`.
 
+A raw summary's `analysis_ready=true` means that its declared biological-unit adoption and complete-table contract passed. It does not certify a known measurement denominator, correct block covariance, scientific compatibility or a valid final model. Check those separately before preparation. For factorial tables, keep cultivar/background/time strata and control membership explicit; the direct bridge's one-control/all-other-groups route must not turn different strata into treatments against one control. Use supported explicit batch selections or retain descriptive results when the required design is unsupported. A caption and its figure may occur on different physical pages: inspect the actual original figure/axes for units and denominators, rather than declaring them absent after reading the caption or an adjacent blank page.
+
 From the complete repository or portable bundle root:
 
 ```sh

@@ -51,9 +51,9 @@ Files: research_pipeline/evidence_recovery.py + guide/test_evidence_recovery.py;
 
 Files: benchmarks/scientific-behavior/ cases/reference/protocol/README and evaluator, test_scientific_behavior.py; wire existing workflows and bundle only if runtime resource needed.
 
-- [ ] Freeze reference/reader boundaries before outputs; separate synthetic engineered errors, exposed regressions and new original-source applications. Verify reference availability and avoid feeding answers to extraction/review workers.
-- [ ] Evaluate discovery denominators, complete eligible statistical bundles, erroneous adoption, duplicate study counts, incompatible pooling and independent-review error detection. Retain unknown/not-reported/unavailable separately; no raw numeric count as effect count.
-- [ ] Run generic counterexamples and real-source trials, R where supported, source-independent rechecks and readable main-table-first results. Existing-material limitations disclosed; no invented human gold/held-out claims.
+- [x] Freeze reference/reader boundaries before outputs; separate synthetic engineered errors, exposed regressions and new original-source applications. Verify reference availability and avoid feeding answers to extraction/review workers.
+- [x] Evaluate discovery denominators, complete eligible statistical bundles, erroneous adoption, duplicate study counts, incompatible pooling and independent-review error detection. Retain unknown/not-reported/unavailable separately; no raw numeric count as effect count.
+- [x] Run generic counterexamples and real-source trials, R where supported, source-independent rechecks and readable main-table-first results. Existing-material limitations disclosed; no invented human gold/held-out claims.
 - [ ] Final SPEC→fresh QUALITY, full affected Python/R regression and relocated package; old source hashes unchanged, README/log actual results, fifth feature commit/merge, record main clean/local-only.
 
 ## Finish

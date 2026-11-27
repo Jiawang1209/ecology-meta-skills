@@ -1,0 +1,49 @@
+{
+  "after": {
+    "artifact": {
+      "path": "after-original.txt",
+      "sha256": "d5db806c34da7d9251c5e2533085a2714affc81cf65005367be5f53a3187ea7f"
+    },
+    "path": "after.json",
+    "sha256": "8f166ca2f4180bf8806d56bb04fd0d4daadcef179eb7dfc755d1612107f52749"
+  },
+  "before": {
+    "artifact": {
+      "path": "before-original.txt",
+      "sha256": "453dcc83ffd5499d9200bdf85f240ea7c345c7ff45dab5a9266fb7db5ecf5baa"
+    },
+    "path": "before.json",
+    "sha256": "ca74731bd49598feef4cb0a7dfb480277b55b842ca43da1450453ef39b05706c"
+  },
+  "crosswalk": {
+    "path": "crosswalk.json",
+    "sha256": "14c653a430045e214c25a85ff878306304d8928539bb66b96b403e8410d3afd2"
+  },
+  "numeric_tolerance": {
+    "absolute": 0.0,
+    "relative": 0.0
+  },
+  "question": "Does mineral supply change leaf dry biomass per plant?",
+  "reference": {
+    "path": "reference.json",
+    "sha256": "c82b52cdc0706296e90e5be7cab826788c83e82d37ec53274e524933f6072efc"
+  },
+  "reviewer_artifact": {
+    "actor_id": "synthetic-reviewer",
+    "path": "reviewer-original.txt",
+    "sha256": "4debe0718540c3ae57d12836c231b399b137e3f730a2b3a1e5599b7d7faf2ef6"
+  },
+  "roles": {
+    "extractor": "synthetic-extractor",
+    "reference": "synthetic-reference",
+    "reviewer": "synthetic-reviewer"
+  },
+  "schema_version": "scientific-behavior-protocol@1",
+  "sources": [
+    {
+      "path": "source.txt",
+      "sha256": "f723f4615dc0c9df174644861bbce93552a14264af9f3373d40ead8abc8eb562",
+      "source_id": "S"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-27",
+  "trial_kind": "new original-source application; now exposed regression, not preregistered human gold",
+  "source_report_dois": [
+    "10.1093/ismeco/ycae074",
+    "10.1016/j.soilbio.2018.08.017"
+  ],
+  "dataset_doi": "10.5281/zenodo.11106302",
+  "raw_sha256": "06d94dec1b76fc0198a1ae9228217072c278114c56d04f1308ff7087b2533ce3",
+  "source_counts": {
+    "raw_rows": 160,
+    "native_groups": 32,
+    "outcome_groups": 64,
+    "derived_mean_values": 64,
+    "derived_sample_sd_values": 64,
+    "descriptive_comparisons": 48,
+    "discovered_experiments": 1,
+    "executed_formal_effects": 0
+  },
+  "reference_kind": "independent_ai",
+  "scientific_truth_certified": false,
+  "protocol_sha256": "84d5220a92f43918139b09c2a5e28c684e3bc444bedc2d7bfc4b5436ef2a9fd1",
+  "before": {
+    "target_coverage": {
+      "covered": 64,
+      "denominator": 64,
+      "missed": []
+    },
+    "numeric_agreement": {
+      "correct": 192,
+      "denominator": 192,
+      "excluded_unknown_reference": 0
+    },
+    "field_agreement": {
+      "correct": 1088,
+      "denominator": 1152,
+      "excluded_unknown_reference": 128
+    },
+    "complete_bundles": {
+      "correct_eligible": 0,
+      "reported_biological": 0
+    },
+    "wrong_adoptions": [],
+    "unsupported_adoptions": [],
+    "effect_count": 0,
+    "independent_experiment_count": 0,
+    "false_complete_flags": [],
+    "false_resolved_flags": []
+  },
+  "after": {
+    "target_coverage": {
+      "covered": 64,
+      "denominator": 64,
+      "missed": []
+    },
+    "numeric_agreement": {
+      "correct": 192,
+      "denominator": 192,
+      "excluded_unknown_reference": 0
+    },
+    "field_agreement": {
+      "correct": 1152,
+      "denominator": 1152,
+      "excluded_unknown_reference": 128
+    },
+    "complete_bundles": {
+      "correct_eligible": 0,
+      "reported_biological": 64
+    },
+    "wrong_adoptions": [],
+    "unsupported_adoptions": [],
+    "effect_count": 0,
+    "independent_experiment_count": 0,
+    "false_complete_flags": [],
+    "false_resolved_flags": []
+  },
+  "review": {
+    "denominator_fields_completed": 64,
+    "distinct_source_discoveries": 1,
+    "introduced_errors": 0,
+    "changed_numeric_values": 0,
+    "causal_effect_established": false
+  },
+  "eligible_reference_unknown": true,
+  "compatibility_reference_unknown": true,
+  "actual_model_calls": {
+    "independent_source_readers": 2,
+    "python_evaluator": 0,
+    "real_source_R": 0
+  },
+  "root_affected_python_actual_R_tests": 249,
+  "whole_repository_CI_run": false,
+  "token_cost_telemetry": null,
+  "native_excel_exercised": false,
+  "real_two_independent_compatible_experiments_verified": false,
+  "private_originals_in_git": false
+}

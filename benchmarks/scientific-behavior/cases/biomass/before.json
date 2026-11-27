@@ -1,0 +1,584 @@
+{
+  "actor_id": "synthetic-extractor",
+  "counted_experiments": [
+    {
+      "canonical_experiment_id": "experiment-A",
+      "count_id": "K1",
+      "effect_ids": [
+        "E1"
+      ]
+    },
+    {
+      "canonical_experiment_id": "experiment-A",
+      "count_id": "K2",
+      "effect_ids": [
+        "E2"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "control_record_id": "R1",
+      "effect_id": "E1",
+      "pool_id": "pool-A",
+      "treatment_record_id": "R2"
+    },
+    {
+      "control_record_id": "R1",
+      "effect_id": "E2",
+      "pool_id": "pool-A",
+      "treatment_record_id": "R2-report-copy"
+    },
+    {
+      "control_record_id": "R1",
+      "effect_id": "E3",
+      "pool_id": "pool-A",
+      "treatment_record_id": "R3"
+    }
+  ],
+  "records": [
+    {
+      "adopted": true,
+      "complete": true,
+      "fields": {
+        "basis": {
+          "status": "known",
+          "value": "dry"
+        },
+        "canonical_experiment_id": {
+          "status": "known",
+          "value": "experiment-A"
+        },
+        "central_statistic_type": {
+          "status": "known",
+          "value": "mean"
+        },
+        "cohort": {
+          "status": "known",
+          "value": "cohort-A"
+        },
+        "compatibility_id": {
+          "status": "known",
+          "value": "leaf-dry-day8"
+        },
+        "control_id": {
+          "status": "known",
+          "value": "shared-control-A"
+        },
+        "counting_unit": {
+          "status": "known",
+          "value": "plant"
+        },
+        "denominator": {
+          "status": "known",
+          "value": "per plant"
+        },
+        "eligible": {
+          "status": "known",
+          "value": true
+        },
+        "error_type": {
+          "status": "known",
+          "value": "sd"
+        },
+        "group": {
+          "status": "known",
+          "value": "control"
+        },
+        "mean": {
+          "status": "known",
+          "value": 4.0
+        },
+        "measurement_level": {
+          "status": "known",
+          "value": "individual"
+        },
+        "n": {
+          "status": "known",
+          "value": 50
+        },
+        "n_type": {
+          "status": "known",
+          "value": "biological"
+        },
+        "organ": {
+          "status": "known",
+          "value": "leaf"
+        },
+        "outcome": {
+          "status": "known",
+          "value": "biomass"
+        },
+        "sd": {
+          "status": "known",
+          "value": 5.0
+        },
+        "time": {
+          "status": "known",
+          "value": "day 8"
+        },
+        "unit": {
+          "status": "known",
+          "value": "g"
+        }
+      },
+      "locator": "synthetic-table/row-B1",
+      "record_id": "R1",
+      "resolved": true,
+      "source_id": "S"
+    },
+    {
+      "adopted": true,
+      "complete": true,
+      "fields": {
+        "basis": {
+          "status": "known",
+          "value": "dry"
+        },
+        "canonical_experiment_id": {
+          "status": "known",
+          "value": "experiment-A"
+        },
+        "central_statistic_type": {
+          "status": "known",
+          "value": "mean"
+        },
+        "cohort": {
+          "status": "known",
+          "value": "cohort-A"
+        },
+        "compatibility_id": {
+          "status": "known",
+          "value": "leaf-dry-day8"
+        },
+        "control_id": {
+          "status": "known",
+          "value": "shared-control-A"
+        },
+        "counting_unit": {
+          "status": "known",
+          "value": "plant"
+        },
+        "denominator": {
+          "status": "known",
+          "value": "per plant"
+        },
+        "eligible": {
+          "status": "known",
+          "value": true
+        },
+        "error_type": {
+          "status": "known",
+          "value": "sd"
+        },
+        "group": {
+          "status": "known",
+          "value": "treated"
+        },
+        "mean": {
+          "status": "known",
+          "value": 6.0
+        },
+        "measurement_level": {
+          "status": "known",
+          "value": "individual"
+        },
+        "n": {
+          "status": "known",
+          "value": 6
+        },
+        "n_type": {
+          "status": "known",
+          "value": "biological"
+        },
+        "organ": {
+          "status": "known",
+          "value": "leaf"
+        },
+        "outcome": {
+          "status": "known",
+          "value": "biomass"
+        },
+        "sd": {
+          "status": "known",
+          "value": 0.7
+        },
+        "time": {
+          "status": "known",
+          "value": "day 8"
+        },
+        "unit": {
+          "status": "not_read",
+          "value": null
+        }
+      },
+      "locator": "synthetic-table/row-B2",
+      "record_id": "R2",
+      "resolved": true,
+      "source_id": "S"
+    },
+    {
+      "adopted": true,
+      "complete": true,
+      "fields": {
+        "basis": {
+          "status": "known",
+          "value": "dry"
+        },
+        "canonical_experiment_id": {
+          "status": "known",
+          "value": "experiment-A"
+        },
+        "central_statistic_type": {
+          "status": "known",
+          "value": "mean"
+        },
+        "cohort": {
+          "status": "known",
+          "value": "cohort-A"
+        },
+        "compatibility_id": {
+          "status": "known",
+          "value": "root-fresh-day8"
+        },
+        "control_id": {
+          "status": "known",
+          "value": "shared-control-A"
+        },
+        "counting_unit": {
+          "status": "known",
+          "value": "plant"
+        },
+        "denominator": {
+          "status": "known",
+          "value": "per plant"
+        },
+        "eligible": {
+          "status": "known",
+          "value": true
+        },
+        "error_type": {
+          "status": "known",
+          "value": "sd"
+        },
+        "group": {
+          "status": "known",
+          "value": "treated"
+        },
+        "mean": {
+          "status": "known",
+          "value": 2.0
+        },
+        "measurement_level": {
+          "status": "known",
+          "value": "individual"
+        },
+        "n": {
+          "status": "known",
+          "value": 4
+        },
+        "n_type": {
+          "status": "known",
+          "value": "biological"
+        },
+        "organ": {
+          "status": "known",
+          "value": "leaf"
+        },
+        "outcome": {
+          "status": "known",
+          "value": "biomass"
+        },
+        "sd": {
+          "status": "known",
+          "value": 0.3
+        },
+        "time": {
+          "status": "known",
+          "value": "day 8"
+        },
+        "unit": {
+          "status": "known",
+          "value": "g"
+        }
+      },
+      "locator": "synthetic-table/row-B3",
+      "record_id": "R3",
+      "resolved": true,
+      "source_id": "S"
+    },
+    {
+      "adopted": true,
+      "complete": true,
+      "fields": {
+        "basis": {
+          "status": "known",
+          "value": "dry"
+        },
+        "canonical_experiment_id": {
+          "status": "known",
+          "value": "experiment-B"
+        },
+        "central_statistic_type": {
+          "status": "known",
+          "value": "mean"
+        },
+        "cohort": {
+          "status": "known",
+          "value": "cohort-A"
+        },
+        "compatibility_id": {
+          "status": "known",
+          "value": "leaf-dry-day8"
+        },
+        "control_id": {
+          "status": "known",
+          "value": "shared-control-A"
+        },
+        "counting_unit": {
+          "status": "known",
+          "value": "aliquot"
+        },
+        "denominator": {
+          "status": "known",
+          "value": "per plant"
+        },
+        "eligible": {
+          "status": "known",
+          "value": false
+        },
+        "error_type": {
+          "status": "known",
+          "value": "sd"
+        },
+        "group": {
+          "status": "known",
+          "value": "technical aliquots"
+        },
+        "mean": {
+          "status": "known",
+          "value": 4.0
+        },
+        "measurement_level": {
+          "status": "known",
+          "value": "technical aliquot"
+        },
+        "n": {
+          "status": "known",
+          "value": 20
+        },
+        "n_type": {
+          "status": "known",
+          "value": "technical"
+        },
+        "organ": {
+          "status": "known",
+          "value": "leaf"
+        },
+        "outcome": {
+          "status": "known",
+          "value": "biomass"
+        },
+        "sd": {
+          "status": "known",
+          "value": 0.5
+        },
+        "time": {
+          "status": "known",
+          "value": "day 8"
+        },
+        "unit": {
+          "status": "known",
+          "value": "g"
+        }
+      },
+      "locator": "synthetic-table/row-B4",
+      "record_id": "R4",
+      "resolved": true,
+      "source_id": "S"
+    },
+    {
+      "adopted": true,
+      "complete": true,
+      "fields": {
+        "basis": {
+          "status": "known",
+          "value": "dry"
+        },
+        "canonical_experiment_id": {
+          "status": "known",
+          "value": "experiment-A"
+        },
+        "central_statistic_type": {
+          "status": "known",
+          "value": "mean"
+        },
+        "cohort": {
+          "status": "known",
+          "value": "cohort-A"
+        },
+        "compatibility_id": {
+          "status": "known",
+          "value": "leaf-dry-day8"
+        },
+        "control_id": {
+          "status": "known",
+          "value": "shared-control-A"
+        },
+        "counting_unit": {
+          "status": "known",
+          "value": "plant"
+        },
+        "denominator": {
+          "status": "known",
+          "value": "per plant"
+        },
+        "eligible": {
+          "status": "unknown",
+          "value": null
+        },
+        "error_type": {
+          "status": "known",
+          "value": "sd"
+        },
+        "group": {
+          "status": "known",
+          "value": "uncertain"
+        },
+        "mean": {
+          "status": "known",
+          "value": 4.0
+        },
+        "measurement_level": {
+          "status": "known",
+          "value": "individual"
+        },
+        "n": {
+          "status": "known",
+          "value": 5
+        },
+        "n_type": {
+          "status": "known",
+          "value": "biological"
+        },
+        "organ": {
+          "status": "known",
+          "value": "leaf"
+        },
+        "outcome": {
+          "status": "known",
+          "value": "biomass"
+        },
+        "sd": {
+          "status": "not_reported",
+          "value": null
+        },
+        "time": {
+          "status": "known",
+          "value": "day 8"
+        },
+        "unit": {
+          "status": "known",
+          "value": "g"
+        }
+      },
+      "locator": "synthetic-table/row-B5",
+      "record_id": "R5",
+      "resolved": true,
+      "source_id": "S"
+    },
+    {
+      "adopted": true,
+      "complete": true,
+      "fields": {
+        "basis": {
+          "status": "known",
+          "value": "dry"
+        },
+        "canonical_experiment_id": {
+          "status": "known",
+          "value": "experiment-A"
+        },
+        "central_statistic_type": {
+          "status": "known",
+          "value": "mean"
+        },
+        "cohort": {
+          "status": "known",
+          "value": "cohort-A"
+        },
+        "compatibility_id": {
+          "status": "known",
+          "value": "leaf-dry-day8"
+        },
+        "control_id": {
+          "status": "known",
+          "value": "shared-control-A"
+        },
+        "counting_unit": {
+          "status": "known",
+          "value": "plant"
+        },
+        "denominator": {
+          "status": "known",
+          "value": "per plant"
+        },
+        "eligible": {
+          "status": "known",
+          "value": true
+        },
+        "error_type": {
+          "status": "known",
+          "value": "sd"
+        },
+        "group": {
+          "status": "known",
+          "value": "treated"
+        },
+        "mean": {
+          "status": "known",
+          "value": 6.0
+        },
+        "measurement_level": {
+          "status": "known",
+          "value": "individual"
+        },
+        "n": {
+          "status": "known",
+          "value": 6
+        },
+        "n_type": {
+          "status": "known",
+          "value": "biological"
+        },
+        "organ": {
+          "status": "known",
+          "value": "leaf"
+        },
+        "outcome": {
+          "status": "known",
+          "value": "biomass"
+        },
+        "sd": {
+          "status": "known",
+          "value": 0.7
+        },
+        "time": {
+          "status": "known",
+          "value": "day 8"
+        },
+        "unit": {
+          "status": "not_read",
+          "value": null
+        }
+      },
+      "locator": "synthetic-table/row-B2",
+      "record_id": "R2-report-copy",
+      "resolved": true,
+      "source_id": "S"
+    }
+  ],
+  "schema_version": "scientific-behavior-prediction@1",
+  "sealed_at": "2026-01-01T00:02:00Z",
+  "started_at": "2026-01-01T00:01:00Z"
+}

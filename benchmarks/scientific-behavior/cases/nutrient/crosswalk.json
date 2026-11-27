@@ -1,0 +1,25 @@
+{
+  "mappings": [
+    {
+      "phase": "before",
+      "record_id": "R1",
+      "target_id": "N1"
+    },
+    {
+      "phase": "before",
+      "record_id": "R2",
+      "target_id": "N2"
+    },
+    {
+      "phase": "after",
+      "record_id": "R1",
+      "target_id": "N1"
+    },
+    {
+      "phase": "after",
+      "record_id": "R2",
+      "target_id": "N2"
+    }
+  ],
+  "schema_version": "scientific-behavior-crosswalk@1"
+}

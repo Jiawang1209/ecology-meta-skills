@@ -1,0 +1,3 @@
+SYNTHETIC reviewer fixture, not an actual AI or human review.
+Check source n, error type, units, shared control and fresh/dry organ distinctions.
+After deliberately both corrects errors and introduces a new error.
