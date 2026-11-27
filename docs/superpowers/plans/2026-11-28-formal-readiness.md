@@ -25,11 +25,11 @@ Files: new research_pipeline/scientific_readiness.py, scientific-readiness-workf
 
 Files: raw_units.py and optional focused raw_design.py; new tests/test_raw_design_routing.py; raw-unit guide; bundle/CI and A interoperability.
 
-- [ ] Versioned raw analysis contract accepts explicit one-stratum treatment subset plus independent/matched/assumed existing sampling design; old@1 exact-all behavior byte-identical.
-- [ ] RED source group/context mismatch, hidden omissions, row-order pairing, incomplete blocks, technical/conditional-n promotion and rho-primary; positives native explicit block binding and one-control within-stratum selection.
-- [ ] Connect actual native unit values and full V to existing engine, retain all unselected records and one original experiment identity. `assert primary_ready is False` for declared unknown block links; allowed sensitivity with explicit rho, not fabricated empirical matching.
-- [ ] Run raw/design/R/A/bundle relevant tests and source-only small-wheat new-version case with explicit predeclared sensitivity; Mean/SD source table unchanged, real actual contrasts/variances only when supported.
-- [ ] SPEC→differentQUALITY, readable main-table update/README/log, commit/guard/merge.
+- [x] Versioned raw analysis contract accepts explicit one-stratum treatment subset plus independent/matched/assumed existing sampling design; old@1 exact-all behavior byte-identical.
+- [x] RED source group/context mismatch, hidden omissions, row-order pairing, incomplete blocks, technical/conditional-n promotion and rho-primary; positives native explicit block binding and one-control within-stratum selection.
+- [x] Connect actual native unit values and full V to existing engine, retain all unselected records and one original experiment identity. `assert primary_ready is False` for declared unknown block links; allowed sensitivity with explicit rho, not fabricated empirical matching.
+- [x] Run raw/design/R/A/bundle relevant tests and source-only small-wheat new-version case with explicit predeclared sensitivity; Mean/SD source table unchanged, real actual contrasts/variances only when supported.
+- [x] SPEC→differentQUALITY, readable main-table update/README/log, commit/guard/merge.
 
 ## C — codex/real-multistudy-validation
 

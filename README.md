@@ -2,6 +2,8 @@
 
 2026-11-28继续提升五类正式分析能力，按[分批计划](docs/superpowers/plans/2026-11-28-formal-readiness.md)推进。第一项新增[分阶段科学就绪判断](research_pipeline/scientific-readiness-workflow.md)：在既有prepared v2之后分别核对来源定义、分母、生物计数/队列、设计对应的V、显式选择与请求推断，合格后才从受约束入口实际运行现有R。作者模型n未知不自动阻断；已知区组配独立组V、未知必需事实或缺少实验独立性依据不能由一个ready标记升级为主分析。[本项验收](docs/validation/2026-11-28-A-scientific-readiness.md)区分工程资格与科学真值。
 
+第二项提供[原始表显式分层与设计路由](research_pipeline/raw-design-routing-workflow.md)：完整原始表保留全部成员和未选组，一个输出明确本背景的对照与处理；源表原生区组列和逐成员对应可进入已有匹配方差，未知配对只可在显式假设下做相关性敏感性分析。完整来源、科学资格和实际R输出一起保留，可移位重放；不新增统计公式或默认相关系数。 [B验收](docs/validation/2026-11-28-B-raw-design-routing.md)：已有小麦64组统计不变，48比较×4个显式rho得到192行敏感性结果；一个原实验、0主分析和0合并拟合。三表Excel保留单位、四种n、用途和原始记录。
+
 2026-11-27五项迭代按独立分支开发、测试、审查和本地合并推进，保持三个skill、主表优先与原件不变。[执行计划](docs/superpowers/plans/2026-11-27-five-upgrades.md)
 
 | 能力 | 本轮增量 | 指南与验收 |
@@ -22,7 +24,7 @@
 
 目标是通用、无人监督的正式meta分析。已授权完整研究时，Agent按[通用自主工作流](research_pipeline/autonomous-review-workflow.md)制定问题驱动的协议、完整发现目标、自主分析决策及独立复核，不逐项等待人工批准；AI决定和未知来源事实分别保留。具体论文只是测试案例，SOC、最后时间、最低剂量和固定论文数均不是默认取数范围。当前方法与验证边界仍以下文实测为准。
 
-从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；当前完整包为144文件，包含原始单位、批次、兼容性、有界补读及科学资格按需资源。
+从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；当前完整包为146文件，包含原始单位、批次、兼容性、有界补读及科学资格与设计路由按需资源。
 
 ### 完整原始记录如何进入分析
 

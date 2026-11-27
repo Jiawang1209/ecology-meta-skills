@@ -406,6 +406,9 @@ def _tree(base):
 
 def prepare(summary,spec,out):
     summary=old._path(summary);validate_summary(summary);spec=old._path(spec);spec_bytes=old._bytes(spec,old.JSON_LIMIT);spec_data=old._json_bytes(spec_bytes)
+    if spec_data.get('schema_version')=='raw-unit-analysis-spec@2':
+        from . import raw_design
+        return raw_design.prepare(summary,spec,out)
     recipe=_load(summary.parent/'recipe.json');_,derived=_derive(recipe,summary.parent);data=_analysis_input(recipe,derived,spec_data);engine=_engine()
     # Derive before staging so semantic failures cannot publish partial output.
     engine.derive(data);old._safe_out(out,[summary.parent])
@@ -421,6 +424,9 @@ def validate(path):
     path=old._path(path)
     if path.name=='summary.json':return validate_summary(path)
     io.require(path.name=='manifest.json','Expected manifest.json');base=path.parent;m=_load(path)
+    if m.get('schema_version')=='raw-unit-analysis@2':
+        from . import raw_design
+        return raw_design.validate(path)
     _obj(m,{'schema_version','files','raw_manifest','prepared_manifest','analysis_spec','input','human_reviewed'},'bridge manifest')
     io.require(m['schema_version']==BRIDGE_VERSION and m['human_reviewed'] is False and m['raw_manifest']=='raw/summary.json' and m['prepared_manifest']=='prepared/manifest.json' and m['analysis_spec']=='analysis-spec.json' and m['input']=='input.json','Invalid bridge manifest paths/version')
     io.require(type(m['files']) is dict,'Invalid bridge inventory');actual,dirs=_tree(base);actual.pop('manifest.json')

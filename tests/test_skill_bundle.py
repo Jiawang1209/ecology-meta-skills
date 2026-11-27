@@ -41,6 +41,8 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/raw_summaries.py',
     'research_pipeline/raw_units.py',
     'research_pipeline/raw_unit_tables.py',
+    'research_pipeline/raw_design.py',
+    'research_pipeline/raw-design-routing-workflow.md',
     'research_pipeline/raw-unit-analysis-workflow.md',
     'research_pipeline/experiment_batch.py',
     'research_pipeline/experiment-batch-workflow.md',
@@ -172,6 +174,17 @@ class SkillBundleTests(unittest.TestCase):
         self.assertTrue((moved/'research_pipeline/analysis-compatibility-workflow.md').is_file())
         before=payload(result)
         run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.experiment_batch','validate',str(result/'manifest.json')],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr);self.assertEqual(payload(result),before)
+
+    def test_moved_raw_design_qualification_replays_without_originals_or_site(self):
+        from test_raw_design_routing import RawDesignTests
+        fixture=RawDesignTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        fixture.matched();bridge=fixture.prepare();manifest=fixture.qualify(bridge,blocked=True)
+        result=self.base/'moved-raw-design';shutil.copytree(manifest.parent,result)
+        shutil.rmtree(fixture.root)
+        bundle=self.build(self.base/'design-bundle');moved=self.base/'moved-design-bundle';bundle.rename(moved)
+        before=payload(result)
+        run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.raw_design','validate',str(result/'manifest.json')],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr);self.assertEqual(payload(result),before)
 
     def test_moved_tabular_raw_analysis_replays_without_originals_or_site(self):
@@ -491,7 +504,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 144)
+        self.assertEqual(len(actual), 146)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -500,7 +513,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 143)
+        self.assertEqual(len(expected), 145)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
