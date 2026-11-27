@@ -123,6 +123,8 @@ SEARCH_EXAMPLES = (
 )
 LOCAL_RESOURCES = (
     'research_pipeline/source_discovery.py',
+    'research_pipeline/evidence_recovery.py',
+    'research_pipeline/evidence-recovery-workflow.md',
     'research_pipeline/source-discovery-workflow.md',
     'research_pipeline/__init__.py',
     'research_pipeline/run_contract.py',

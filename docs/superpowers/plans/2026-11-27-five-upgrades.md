@@ -43,9 +43,9 @@ Files: focused research_pipeline/analysis_compatibility.py + guide/test_analysis
 
 Files: research_pipeline/evidence_recovery.py + guide/test_evidence_recovery.py; reuse current source inventory/decision boundaries; bundle/docs.
 
-- [ ] RED: not_read requests bounded read; unreadable requests available alternative; unclear statistic requests context review; author-not-reported does not loop or inventSD/n; known technical replication stays excluded.
-- [ ] Model explicit attempt/result/budget state and authorized handler interface, recording actual invocation vs planned/unavailable. Choose source-backed dispositions and preserve conflicting alternatives; no automatic consensus-as-truth.
-- [ ] Check retry exhaustion/resumption, idempotency, corrupted receipts, source change, missing component membership and no silent n substitution. Actual local handler smoke plus generic fixtures; SPEC→QUALITY, docs, commit, merge.
+- [x] RED: not_read requests bounded read; unreadable requests available alternative; unclear statistic requests context review; author-not-reported does not loop or inventSD/n; known technical replication stays excluded.
+- [x] Model explicit attempt/result/budget state and authorized handler interface, recording actual invocation vs planned/unavailable. Choose source-backed dispositions and preserve conflicting alternatives; no automatic consensus-as-truth.
+- [x] Check retry exhaustion/resumption, idempotency, corrupted receipts, source change, missing component membership and no silent n substitution. Actual local handler smoke plus generic fixtures; SPEC→QUALITY, docs, commit, merge.
 
 ## Item 5 — Scientific behavior evaluation, codex/scientific-behavior-evaluation
 

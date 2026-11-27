@@ -1,5 +1,7 @@
 # ecology-meta-skills
 
+五项迭代第4项：[有界来源补读](research_pipeline/evidence-recovery-workflow.md)区分未读、不可读、含义未定和原文未报告，记录明确预算与实际本地回调。重复尝试不重复调用，中断保持不确定；已知技术重复不升级为生物n，缺成员可继续查原件但须另经既有完整单位验证。恢复结果是待采用证据，不能自动进入分析；不新增模型服务或固定子Agent数量。[验收记录](docs/validation/2026-11-27-item4-evidence-recovery.md)
+
 五项迭代第3项：新增[问题驱动的科学兼容性检查](research_pipeline/analysis-compatibility-workflow.md)。`experiment-batch-spec@2`逐项保留指标含义、材料/器官、质量基准、分母、统计层级、生物单位和时间/土层/设计适用范围；已知不兼容或未知必需字段不能进入所选pool。只支持同基准mg/g/kg明确尺度换算，原Mean/SD/n与原单位保留，分析Mean/SD同因子转换。判断由具名AI/人给出来源依据，不把名称相同、引文匹配或工程验收当科学等价证明；[本项验收](docs/validation/2026-11-27-item3-analysis-compatibility.md)。
 
 第2项[跨报告实验批次](research_pipeline/experiment-batch-workflow.md)将已验证raw_units包对应到规范实验，隔离局部ID、按原生物理成员查重并保留别名/未选记录。相同实验多篇报告不增加独立k。合成两实验四效应已实际跑R，不宣称新增真实论文主分析完成；[验收](docs/validation/2026-11-27-item2-experiment-batch.md)。
@@ -12,7 +14,7 @@
 
 目标是通用、无人监督的正式meta分析。已授权完整研究时，Agent按[通用自主工作流](research_pipeline/autonomous-review-workflow.md)制定问题驱动的协议、完整发现目标、自主分析决策及独立复核，不逐项等待人工批准；AI决定和未知来源事实分别保留。具体论文只是测试案例，SOC、最后时间、最低剂量和固定论文数均不是默认取数范围。当前方法与验证边界仍以下文实测为准。
 
-从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；本轮完整包为140文件，包含原始单位、批次与兼容性按需资源。
+从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；本轮完整包为142文件，包含原始单位、批次、兼容性与有界补读按需资源。
 
 ### 完整原始记录如何进入分析
 

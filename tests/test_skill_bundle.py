@@ -21,6 +21,8 @@ OPERATIONAL_REFERENCES = (Path('benchmarks/reference-contract.md'),
 SEARCH_SKILL = Path('skills/ecology-literature-search')
 LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/source_discovery.py',
+    'research_pipeline/evidence_recovery.py',
+    'research_pipeline/evidence-recovery-workflow.md',
     'research_pipeline/source-discovery-workflow.md',
     'research_pipeline/__init__.py',
     'research_pipeline/run_contract.py',
@@ -124,6 +126,17 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_moved_recovery_ledger_validates_without_originals_or_site(self):
+        from test_evidence_recovery import EvidenceRecoveryTests
+        fixture=EvidenceRecoveryTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        manifest=fixture.freeze();fixture.attempt(manifest,handler=lambda _:fixture.result())
+        result=self.base/'moved-recovery';shutil.copytree(manifest.parent,result)
+        shutil.rmtree(fixture.root)
+        bundle=self.build(self.base/'recovery-bundle');moved=self.base/'moved-recovery-bundle';bundle.rename(moved)
+        before=payload(result)
+        run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.evidence_recovery','validate',str(result/'manifest.json')],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr);self.assertEqual(payload(result),before)
+
     def test_moved_experiment_batch_replays_without_originals_or_site(self):
         from test_experiment_batch import ExperimentBatchTests
         fixture=ExperimentBatchTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
@@ -465,7 +478,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 140)
+        self.assertEqual(len(actual), 142)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -474,7 +487,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 139)
+        self.assertEqual(len(expected), 141)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])
