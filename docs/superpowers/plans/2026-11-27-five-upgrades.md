@@ -26,10 +26,10 @@ Files: research_pipeline/raw_units.py; optional focused raw_unit_tables.py; test
 
 Files: focused research_pipeline/experiment_batch.py + guide/test_experiment_batch.py; existing analysis v2 interfaces remain unchanged; bundle/docs integration.
 
-- [ ] RED: two independent experiments with same local IDs combine using namespaces and k=2; same experiment in two reports remains k=1; same source raw members relabelled cannot double-enter.
-- [ ] Define exact versioned decisions: report/source packages, canonical experiment identities, source evidence, selected comparison/membership and ambiguity status. Verify packages from sources and retain original-to-batch ID mapping.
-- [ ] Generate existing v2 input for one explicit outcome/measure using common control per experiment and zero cross-experiment sampling covariance only for declared supported independence. Preserve full per-experiment V; reject conflicting duplicates/unknown independence, do not erase unselected records.
-- [ ] Test rehash tampering, portable closed replay, source ID/cohort collisions, multi-report overlap, incompatible source-unit n; actual R on a supported compatible batch. SPEC→QUALITY, docs, commit, merge.
+- [x] RED: two independent experiments with same local IDs combine using namespaces and k=2; same experiment in two reports remains k=1; same source raw members relabelled cannot double-enter.
+- [x] Define exact versioned decisions: report/source packages, canonical experiment identities, source evidence, selected comparison/membership and ambiguity status. Verify packages from sources and retain original-to-batch ID mapping.
+- [x] Generate existing v2 input for one explicit outcome/measure using common control per experiment and zero cross-experiment sampling covariance only for declared supported independence. Preserve full per-experiment V; reject conflicting duplicates/unknown independence, do not erase unselected records.
+- [x] Test rehash tampering, portable closed replay, source ID/cohort collisions, multi-report overlap, incompatible source-unit n; actual R on a supported compatible batch. SPEC→QUALITY, docs, commit, merge.
 
 ## Item 3 — Compatibility, codex/analysis-compatibility
 

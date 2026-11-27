@@ -33,6 +33,8 @@ Before pooling, retain the question, eligibility, actual searches/access gaps, o
 
 ## Run and inspect
 
+For several validated raw-unit packages, use the optional [experiment batch workflow](../../research_pipeline/experiment-batch-workflow.md). Record source-supported report-to-experiment mappings and independence decisions before assembly; namespace local IDs, retain physical-member lineage and deduplicate exact repeated contrasts without increasing independent-study count. Pending identities and conflicting membership cannot enter the selected pool. This bounded route currently requires matching native outcome/unit/context; it does not infer scientific comparability or resolve duplicate publications from DOI/title similarity alone.
+
 Use the existing scripts and a fresh output directory; never overwrite originals, source-only readings or previous analysis versions. Read [methods and interpretation](references/methods.md) for formulas, model choices, small-study limitations and official references. The R runtime and packages are external dependencies; report their versions and actual failures. Installation belongs in a project-specific library, never an automatic global change.
 
 Check derived effects against the retained means/SD/n and metafor. Run the declared primary and sensitivity selections; disclose exclusions, fit warnings, missing scenarios and one-study cases. Save executed R code, exact inputs, effect CSV, model/sensitivity tables, session information and code-generated plots. Plot pointwise study intervals and pooled intervals distinctly. Interpret estimates and intervals rather than selecting analyses for significance.

@@ -140,6 +140,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/raw_units.py',
     'research_pipeline/raw_unit_tables.py',
     'research_pipeline/raw-unit-analysis-workflow.md',
+    'research_pipeline/experiment_batch.py',
+    'research_pipeline/experiment-batch-workflow.md',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
     'research_pipeline/figure_geometry.py',
@@ -294,9 +296,17 @@ whole outer package to replay original cells through prepared effects; validatin
 only the prepared child does not validate raw-unit adoption. Author contact is
 optional evidence. This route does not upgrade old descriptive raw summaries.
 
+For explicit report-to-experiment linkage and replayable multi-experiment batches,
+read `research_pipeline/experiment-batch-workflow.md`. It retains every source
+package, requires source-evidenced canonical identities and pairwise independence,
+deduplicates exact repeated physical observations, and namespaces local IDs.
+Strict native compatibility gates the unchanged v2 shared-control/full-V engine.
+Move and validate the whole batch outer manifest, not only its prepared child.
+
 ```sh
 python3 -B -S -m research_pipeline.raw_summaries --help
 python3 -B -S -m research_pipeline.raw_units --help
+python3 -B -S -m research_pipeline.experiment_batch --help
 python3 -B -S -m research_pipeline.legacy_assets --help
 ```
 

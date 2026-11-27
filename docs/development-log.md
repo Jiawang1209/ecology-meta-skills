@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-27 — 五项迭代第2项：实验身份与批次组装
+
+在第1项53a71f8合并后新建codex/experiment-batch-linkage。新增source-backed实验注册表、显式选择、局部ID映射、按物理成员去重及可重放现有v2分析组装；报告数与独立k分离，待定/冲突不进入选定pool。合成两实验四效应已实际R，20新测试/153相关检查无skip，当前完整包138文件；[验收](validation/2026-11-27-item2-experiment-batch.md)记录边界、审查与首失败。旧统计引擎未改，不宣称已完成新的真实多研究主分析。实际feature提交/守卫本地合并由本机progress登记，不push；科学兼容性仍按下一项独立分支开发。
+
 ## 2026-11-27 — 五项迭代第1项：原生表格单位适配
 
 规划80f8079；独立codex/raw-tabular-units分支，raw-unit-recipe@2复用既有XLSX/CSV读取及统计/采用/完整V。显式选中sheet，原生物理定位/来源及证据重放保留，旧DOCX v1产物全字节一致。123基线、132项-S相关回归、43项root普通模式和合成CSV实际R接口通过；当前完整包136文件，实际移位CLI通过。独立SPEC后fresh QUALITY，具体实际结果与限制见[验收](validation/2026-11-27-item1-tabular-units.md)及本机work/iteration-20261127/evidence。新真实材料访问缺口/鲜干与再分析限制保留，未宣称科学准确率或新多研究pool已验证。功能commit、main守卫式本地合并与保护结果据实记录，不push；后四项从合并main依次开分支。
