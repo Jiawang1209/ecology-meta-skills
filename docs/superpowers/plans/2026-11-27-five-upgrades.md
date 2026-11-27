@@ -9,18 +9,18 @@
 ## Preparation
 
 - [x] Inspect main1da0218 and clean status; create ignored work/iteration-20261127 and stage1 worktree.
-- [ ] Snapshot tracked/original/history SHA and run selected baseline.
-- [ ] Commit this approved design/plan on first feature branch; implementation starts after context/contract review.
+- [x] Snapshot tracked/original/history SHA and run selected baseline.
+- [x] Commit this approved design/plan on first feature branch; implementation starts after context/contract review.
 
 ## Item 1 — XLSX/CSV raw units, codex/raw-tabular-units
 
 Files: research_pipeline/raw_units.py; optional focused raw_unit_tables.py; tests/test_raw_units.py or new test_raw_unit_tables.py; raw-unit-analysis-workflow.md; tools/build_skill_bundle.py and test_skill_bundle.py if new resources; README.md, docs/development-log.md.
 
-- [ ] RED: synthetic DOCX/XLSX/CSV same observations and unequal groups produce equal mean/SD/n/ROM/MD/fullV. Include same-unit sum and signed numeric lexemes; source provenance stays native.
-- [ ] RED negatives: formulas/cached Excel numbers, date/scaled/unknown formats, merged cells, incomplete/sparse domain, duplicate source/row, wrong header/group, component missing, bad CSV dialect/field width, mixed numbers, unjustified independent n.
-- [ ] Add versioned tabular recipe and minimal normalization using existing readers, preserve v1 path exactly. Validate physical bindings and complete source replay; no extra package dependency or new scientific defaults.
-- [ ] Run `PYTHONPATH=tests python3 -B -S -m unittest test_raw_units test_raw_summaries test_meta_analysis test_meta_shared_control test_skill_bundle` plus new module tests. Move actual bundle/result and remove/forbid original paths; rehash-tamper must fail.
-- [ ] Independent SPEC → fresh QUALITY, fix/retest, update README/log, commit and merge main.
+- [x] RED: synthetic DOCX/XLSX/CSV same observations and unequal groups produce equal mean/SD/n/ROM/MD/fullV. Include same-unit sum and signed numeric lexemes; source provenance stays native.
+- [x] RED negatives: formulas/cached Excel numbers, date/scaled/unknown formats, merged cells, incomplete/sparse domain, duplicate source/row, wrong header/group, component missing, bad CSV dialect/field width, mixed numbers, unjustified independent n.
+- [x] Add versioned tabular recipe and minimal normalization using existing readers, preserve v1 path exactly. Validate physical bindings and complete source replay; no extra package dependency or new scientific defaults.
+- [x] Run `PYTHONPATH=tests python3 -B -S -m unittest test_raw_units test_raw_summaries test_meta_analysis test_meta_shared_control test_skill_bundle` plus new module tests. Move actual bundle/result and remove/forbid original paths; rehash-tamper must fail.
+- [x] Independent SPEC → fresh QUALITY, fix/retest, update README/log, commit and merge main.
 
 ## Item 2 — Report/experiment linkage and batch assembly, codex/experiment-batch-linkage
 

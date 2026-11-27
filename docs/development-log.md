@@ -1,5 +1,9 @@
 # 开发日志
 
+## 2026-11-27 — 五项迭代第1项：原生表格单位适配
+
+规划80f8079；独立codex/raw-tabular-units分支，raw-unit-recipe@2复用既有XLSX/CSV读取及统计/采用/完整V。显式选中sheet，原生物理定位/来源及证据重放保留，旧DOCX v1产物全字节一致。123基线、132项-S相关回归、43项root普通模式和合成CSV实际R接口通过；当前完整包136文件，实际移位CLI通过。独立SPEC后fresh QUALITY，具体实际结果与限制见[验收](validation/2026-11-27-item1-tabular-units.md)及本机work/iteration-20261127/evidence。新真实材料访问缺口/鲜干与再分析限制保留，未宣称科学准确率或新多研究pool已验证。功能commit、main守卫式本地合并与保护结果据实记录，不push；后四项从合并main依次开分支。
+
 ## 2026-11-15 — 原始实验单位采用与共享对照V
 
 新增一个薄DOCX raw_units适配与按需指南，旧raw描述和统计引擎不改。A0 2dcaec0、B1 6249f83、B2 c76bc60分批本地提交；[验收记录](validation/2026-11-15-raw-unit-primary-adoption.md)保留SPEC/QUALITY首失败、TDD修复和科学边界。23新测试，选定160项normal/-S分别通过，既有27实际R通过。135文件包和324成品真正外移，禁止旧case读取后重放raw/六分析及一次R；历史6920和本轮26原件/首审无变化。

@@ -1,6 +1,6 @@
-"""Finite direct DOCX biological-unit adapter and replayable v2 bridge (stdlib).
+"""Finite DOCX/XLSX/CSV biological-unit adapter and replayable v2 bridge (stdlib).
 
-Exact raw-unit-recipe@1 and raw-unit-analysis-spec@1 shapes are documented in
+Exact raw-unit-recipe@1/@2 and raw-unit-analysis-spec@1 shapes are documented in
 raw-unit-analysis-workflow.md. One complete physical table, explicit row roster,
 group columns and same-row components; no inferred IDs, independent n, units,
 missingness, pairing, grouping or defaults. IDs are analyst locator keys only.
@@ -22,6 +22,7 @@ import shutil
 import sys
 
 from . import raw_summaries as old
+from . import raw_unit_tables as tabular
 from . import review_support as io
 import attachment_readers
 from evidence_audit import normalize
@@ -71,7 +72,7 @@ def _load(path):
 
 def _sources(recipe):
     _obj(recipe,{'schema_version','sources','experiment','table','members','groups','outcomes','adoption'},'recipe')
-    io.require(recipe['schema_version']==RECIPE_VERSION,'Unsupported raw unit recipe version')
+    io.require(recipe['schema_version'] in (RECIPE_VERSION,tabular.VERSION),'Unsupported raw unit recipe version')
     _list(recipe['sources'],'sources',1,100)
     result={}; hashes=set()
     for s in recipe['sources']:
@@ -82,7 +83,8 @@ def _sources(recipe):
     return result
 
 
-def _read(source, base):
+def _read(source, base, table=None):
+    if table is not None:return tabular.read(source,base,table)
     path=Path(source['path']);path=path if path.is_absolute() else base/path
     payload=old._bytes(path,old.SOURCE_LIMIT)
     io.require(old._digest(payload)==source['sha256'],'Source SHA mismatch')
@@ -99,7 +101,9 @@ def _evidence(evidence, sources, readings):
         _obj(loc,{'kind','location'},'declared evidence locator');io.text(loc['location'],'declared location')
         return False
     reading=readings[sid];io.require(reading['status'] in ('read','partial'),'Evidence source cannot be read')
-    if kind=='docx_block':
+    if kind in ('xlsx_cell','delimited_cell'):
+        text=tabular.evidence(loc,reading)
+    elif kind=='docx_block':
         _obj(loc,{'kind','body_child_index'},'DOCX evidence locator');_count(loc['body_child_index'],'body child index')
         io.require(reading['format']=='docx','Evidence source format mismatch')
         blocks=[b for b in reading['blocks'] if b['kind']=='paragraph' and b['body_child_index']==loc['body_child_index']]
@@ -154,24 +158,28 @@ def _derive(recipe,base):
         for item in group.get('author_reported_statistics') or []:
             if item['evidence']['locator'].get('kind')!='document':referenced.add(item['evidence']['source_id'])
     io.require(referenced <= set(sources),'Unknown referenced source')
-    readings={sid:_read(sources[sid],base) for sid in sorted(referenced)}
+    readings={sid:_read(sources[sid],base,recipe['table'] if recipe['schema_version']==tabular.VERSION and sid==recipe['table']['source_id'] else None) for sid in sorted(referenced)}
     experiment=recipe['experiment'];_obj(experiment,{'study_id','time','depth','normalization'},'experiment');_id(experiment['study_id'],'study_id')
     for k in ('time','depth','normalization'):io.text(experiment[k],k)
     eligible=_adoption(recipe['adoption'],sources,readings)
-    t=recipe['table'];_obj(t,{'source_id','table_id','body_child_index','header_row','first_record_row','last_record_row','group_columns','components'},'table')
-    io.require(type(t['source_id']) is str and t['source_id'] in sources,'Unknown table source')
-    reading=readings[t['source_id']]
-    io.require(reading['format']=='docx' and reading['status']=='read' and not reading['warnings'],'Raw table needs complete direct DOCX reading without unresolved warnings')
-    for k in ('body_child_index','header_row','first_record_row','last_record_row'):_count(t[k],k)
-    tables=[x for x in reading['tables'] if x['table_id']==t['table_id'] and x['body_child_index']==t['body_child_index']]
-    io.require(len(tables)==1,'Missing physical table or conflicting table/body identity');table=tables[0]
-    io.require(t['header_row']==1 and t['first_record_row']==2 and t['last_record_row']==len(table['rows']) and t['last_record_row']>=3,'Record domain must cover full physical table after its single header')
-    width=table['declared_grid_columns']
-    io.require(type(width) is int and 1<=width<=100,'Missing or excessive declared table grid')
-    for row in table['rows']:
-        io.require(row['grid_before']==row['grid_after']==0 and len(row['cells'])==width and row['physical_grid_width']==width,'Incomplete physical row/grid')
-        for ci,c in enumerate(row['cells'],1):
-            io.require(c['cell_index']==c['grid_column_start']==ci and c['grid_span']==1 and c['v_merge'] is None and c['h_merge'] is None,'Merged or ambiguous physical cells forbidden')
+    t=recipe['table']
+    if recipe['schema_version']==tabular.VERSION:
+        table=tabular.normalize(t,readings[t['source_id']]);width=table['declared_grid_columns']
+    else:
+        t=recipe['table'];_obj(t,{'source_id','table_id','body_child_index','header_row','first_record_row','last_record_row','group_columns','components'},'table')
+        io.require(type(t['source_id']) is str and t['source_id'] in sources,'Unknown table source')
+        reading=readings[t['source_id']]
+        io.require(reading['format']=='docx' and reading['status']=='read' and not reading['warnings'],'Raw table needs complete direct DOCX reading without unresolved warnings')
+        for k in ('body_child_index','header_row','first_record_row','last_record_row'):_count(t[k],k)
+        tables=[x for x in reading['tables'] if x['table_id']==t['table_id'] and x['body_child_index']==t['body_child_index']]
+        io.require(len(tables)==1,'Missing physical table or conflicting table/body identity');table=tables[0]
+        io.require(t['header_row']==1 and t['first_record_row']==2 and t['last_record_row']==len(table['rows']) and t['last_record_row']>=3,'Record domain must cover full physical table after its single header')
+        width=table['declared_grid_columns']
+        io.require(type(width) is int and 1<=width<=100,'Missing or excessive declared table grid')
+        for row in table['rows']:
+            io.require(row['grid_before']==row['grid_after']==0 and len(row['cells'])==width and row['physical_grid_width']==width,'Incomplete physical row/grid')
+            for ci,c in enumerate(row['cells'],1):
+                io.require(c['cell_index']==c['grid_column_start']==ci and c['grid_span']==1 and c['v_merge'] is None and c['h_merge'] is None,'Merged or ambiguous physical cells forbidden')
     header=table['rows'][0]['cells'];columns=set()
     _list(t['group_columns'],'group columns',1,16)
     _list(t['components'],'components',1,MAX_COMPONENTS)
@@ -223,7 +231,7 @@ def _derive(recipe,base):
             with localcontext() as context:
                 context.prec=max(old.PRECISION,max(v.adjusted() for v in vals)-min(v.as_tuple().exponent for v in vals)+old.PRECISION)
                 outcome_values[oid]=str(sum(vals,Decimal(0)))
-        member=dict(m,source_sha256=sources[t['source_id']]['sha256'],source_id=t['source_id'],table_id=t['table_id'],body_child_index=t['body_child_index'],physical_locator=copy.deepcopy(row['locator']),component_tokens=tokens,component_bindings=bindings,outcome_values=outcome_values,identity_kind='analyst_locator_not_author_unit_id')
+        member=dict(m,source_sha256=sources[t['source_id']]['sha256'],source_id=t['source_id'],table_id=t['table_id'],**({'body_child_index':t['body_child_index']} if recipe['schema_version']==RECIPE_VERSION else tabular.member_identity(t)),physical_locator=copy.deepcopy(row['locator']),component_tokens=tokens,component_bindings=bindings,outcome_values=outcome_values,identity_kind='analyst_locator_not_author_unit_id')
         members.append(member);group_members[gid].append(member)
     io.require(physical==set(range(t['first_record_row'],t['last_record_row']+1)),'Incomplete member roster omits physical records')
     members.sort(key=lambda m:m['row_index']);summaries=[]
@@ -370,7 +378,7 @@ def _analysis_input(recipe,derived,spec):
     if projected:transformations.append('CSV-safe analysis display labels; source labels retained')
     def derivation_evidence(group_id=None):
         members=[m for m in derived['members'] if group_id is None or m['group_id']==group_id]
-        locator=dict(kind='raw_unit_derivation',source_table_id=recipe['table']['table_id'],source_body_child_index=recipe['table']['body_child_index'],source_header_row=1,source_member_rows=[m['row_index'] for m in members],source_component_columns=[next(c['cell_index'] for c in recipe['table']['components'] if c['component_id']==cid) for cid in o['component_ids']],derived_artifact='../raw/derived.json',outcome_id=oid,group_id=group_id)
+        locator=dict(kind='raw_unit_derivation',source_table_id=recipe['table']['table_id'],**({'source_body_child_index':recipe['table']['body_child_index']} if recipe['schema_version']==RECIPE_VERSION else tabular.derivation_identity(recipe['table'],members,o['component_ids'])),source_header_row=1,source_member_rows=[m['row_index'] for m in members],source_component_columns=[next(c['cell_index'] for c in recipe['table']['components'] if c['component_id']==cid) for cid in o['component_ids']],derived_artifact='../raw/derived.json',outcome_id=oid,group_id=group_id)
         return dict(source_id=sid,locator=io.canonical(locator),quote='Derivation note, not author quotation: researcher-derived same-unit values; Decimal mean and n-1 sample SD; complete source-supported biological roster. Source tokens and physical locators are retained in ../raw/derived.json and ../raw/readings.json.')
     evidence=derivation_evidence()
     ae=a['evidence'][0];adoption={k:copy.deepcopy(a[k]) for k in ('role','basis','source_design','interpretation','assumptions','risks','known_invalid_replication')}

@@ -36,6 +36,7 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/target-table-workflow.md',
     'research_pipeline/raw_summaries.py',
     'research_pipeline/raw_units.py',
+    'research_pipeline/raw_unit_tables.py',
     'research_pipeline/raw-unit-analysis-workflow.md',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',
@@ -119,6 +120,24 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_moved_tabular_raw_analysis_replays_without_originals_or_site(self):
+        from test_raw_unit_tables import RawUnitTableTests
+        fixture=RawUnitTableTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        manifests=[]
+        for format in ['xlsx','csv']:
+            summary=fixture.summarize(fixture.tabular(format),'raw-'+format)
+            spec=fixture.root/'spec.json';spec.write_text(json.dumps(fixture.fixture.spec))
+            manifest=fixture.fixture.root/('analysis-'+format)
+            from research_pipeline import raw_units
+            raw_units.prepare(summary,spec,manifest)
+            result=self.base/('moved-tabular-'+format);shutil.copytree(manifest,result);manifests.append(result)
+        shutil.rmtree(fixture.root)
+        bundle=self.build(self.base/'tabular-bundle');moved=self.base/'moved-tabular-bundle';bundle.rename(moved)
+        for result in manifests:
+            before=payload(result)
+            run=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.raw_units','validate',str(result/'manifest.json')],cwd=moved,env=self.env,capture_output=True,text=True,timeout=30)
+            self.assertEqual(run.returncode,0,run.stdout+run.stderr);self.assertEqual(payload(result),before)
+
     def test_moved_raw_unit_analysis_replays_without_originals_or_site(self):
         from test_raw_units import RawUnitTests
         fixture = RawUnitTests(); fixture.setUp(); self.addCleanup(fixture.doCleanups)
@@ -418,7 +437,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 135)
+        self.assertEqual(len(actual), 136)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -427,7 +446,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 134)
+        self.assertEqual(len(expected), 135)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])

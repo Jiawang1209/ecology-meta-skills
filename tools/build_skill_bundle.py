@@ -138,6 +138,7 @@ LOCAL_RESOURCES = (
     'research_pipeline/target-table-workflow.md',
     'research_pipeline/raw_summaries.py',
     'research_pipeline/raw_units.py',
+    'research_pipeline/raw_unit_tables.py',
     'research_pipeline/raw-unit-analysis-workflow.md',
     'research_pipeline/legacy_assets.py',
     'research_pipeline/source-yield-workflow.md',

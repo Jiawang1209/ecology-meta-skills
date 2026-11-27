@@ -1,5 +1,7 @@
 # ecology-meta-skills
 
+2026-11-27五项迭代：[执行计划](docs/superpowers/plans/2026-11-27-five-upgrades.md)。第1项新增 `raw-unit-recipe@2`，将明确选择的XLSX工作表和UTF-8 CSV记录接到同一实验单位/分组/组件/n采用及ROM/MD完整V流程。保留原生sheet/cell或record/field定位；多工作表只处理显式选中者，不宣称其他表已完成科学发现。DOCX v1及旧描述路线不变。当前为有界完整表支持，不猜分隔符、填公式缓存、补缺成员或从行数直接确认生物n；[本项验收记录](docs/validation/2026-11-27-item1-tabular-units.md)区分合成测试与真实科研验证。
+
 本轮已通过原件与工程验收（2026-11-15）：补齐完整原始实验单位→来源支持的n采用→效应量/共享对照完整V。保持三个skill，旧统计引擎与描述结果不变；[分批计划](docs/superpowers/plans/2026-11-15-raw-unit-primary-adoption.md)和[实际验证记录](docs/validation/2026-11-15-raw-unit-primary-adoption.md)分别保存。
 
 面向生态学 meta 分析的三个并列 Agent Skills：从研究问题、论文与附件出发，完成检索登记、独立取数复核，以及有来源依据的效应量与分析。已有本地论文可直接取数，无须先检索或补造 DOI、下载历史。
