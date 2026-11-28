@@ -75,7 +75,7 @@ def fake_return(payload,handle,number,dispute_every,unknown_every):
     return path
 
 
-def run(out,papers=20,capacity=8,dispute_every=0,unknown_every=0):
+def run(out,papers=20,capacity=8,dispute_every=0,unknown_every=0,reserve_callback=None):
     for name,value,minimum in (('papers',papers,1),('capacity',capacity,1),
                                ('dispute_every',dispute_every,0),('unknown_every',unknown_every,0)):
         if type(value) is not int or value<minimum:
@@ -103,7 +103,8 @@ def run(out,papers=20,capacity=8,dispute_every=0,unknown_every=0):
     peak=0;completed=0;cycles=0
     while True:
         while True:
-            payload=dispatch.reserve_next(manifest,cap)
+            payload=(dispatch.reserve_next(manifest,cap) if reserve_callback is None
+                     else reserve_callback(manifest,cap))
             if payload is None:
                 break
             handle='simulation:'+payload['attempt_id']

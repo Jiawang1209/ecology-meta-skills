@@ -55,11 +55,12 @@ Files: research_pipeline/review_methods.py, guide/test_review_methods.py; existi
 
 Files: focused batch_runtime.py + guide/test_batch_runtime.py or narrow existing API additions preserving old schemas; benchmarks/runtime assurance; bundle/root docs.
 
-- [ ] Contract reuses actual coordinator states/admission; optional explicit deadline/call/usage policy and actual host observations, missing telemetry stays null. No fabricated measurements.
-- [ ] RED unknown launch auto-frees slot, elapsed budget bypass, replay resets usage, late result/stale revision, stopped versus failed/unsupported conflation, source-changed resume.
-- [ ] GREEN bounded dispatch recommendation/guard and supported existing recover/retry actions; source-only reading scopes stay isolated. Never steal locks or force old attempts stopped from time alone.
-- [ ] Actual local subprocess lock/interruption smoke plus 500 synthetic jobs with explicit zero science/model-call claim; real small-batch receipts separately. Validate resumed final state/duplicate prevention and measured timing.
-- [ ] SPEC→differentQUALITY, docs/commit/guard/merge.
+- [x] Contract reuses actual coordinator states/admission; optional explicit deadline/call/usage policy and actual host observations, missing telemetry stays null. No fabricated measurements.
+- [x] RED unknown launch auto-frees slot, elapsed budget bypass, replay resets usage, late result/stale revision, stopped versus failed/unsupported conflation, source-changed resume.
+- [x] GREEN bounded dispatch recommendation/guard and supported existing recover/retry actions; source-only reading scopes stay isolated. Never steal locks or force old attempts stopped from time alone.
+- [x] Actual local subprocess lock/interruption smoke plus 500 synthetic jobs with explicit zero science/model-call claim; real small-batch receipts separately. Validate resumed final state/duplicate prevention and measured timing.
+- [x] SPEC→differentQUALITY, docs/commit/guard/merge.
+
 
 ## Final
 

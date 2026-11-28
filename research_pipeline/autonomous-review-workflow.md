@@ -19,6 +19,8 @@ No project example is a universal extraction target. Do not substitute SOC, two 
 
 Extraction and synthesis selection are separate. Extract the required times/doses even when the available covariance method supports only a subset in one fitted model. For an early-response question, the primary time can be early; late data remain secondary. All requested doses sharing a control remain in the evidence table; use the supported full V when eligible. Alternative times, doses, strata and papers from one experiment never inflate independent study count.
 
+For long adaptive batches, the controller uses [batch runtime assurance](batch-runtime-workflow.md) around the existing dispatcher. Attach an explicit finite policy once, then resume via retained policy/history instead of creating a fresh budget. Preserve original project start, cumulative reservations/admissions, unknown launch occupancy and nullable actual telemetry. Existing host observations govern recovery; a deadline stops new grants, not running workers. Source-only readers remain outside controller authority.
+
 ## Resolve and continue without supervision
 
 Compare coverage, then source identity and statistics, then numbers/geometry. Route discrepancies through independent source reinspection or a fresh adjudicator using the exact original scope. Save both readings and the actual reason for the selected coherent source set. Bound reinspection/retry/adjudication by the protocol and actual host resources. If evidence still cannot determine a value/meaning, mark the unresolved field, continue other targets and deliver the gap; do not loop indefinitely or ask the user to retype data.
@@ -56,6 +58,8 @@ The Agent constructs these records; the scientist supplies the research question
 - Query run: `{id,status,reason,artifact?}`; `complete` needs pinned actual artifact. `pending` remains work; `unavailable` can close bounded work with a disclosed gap. This counts declared query execution only: use existing capture validators for transport state, provenance and bounds; a bounded capture does not prove an exhaustive search.
 
 Keep the external protocol/receipt hash separately. The CLI `freeze` and `evaluate` return directory paths; `validate` emits the recomputed receipt. Retain unchanged sources/first attempts. The helper intentionally does not parse policy prose as a scientific decision, authenticate coordinated re-pinning, discover hidden source targets, or certify formal-review sufficiency.
+
+Before presenting a formal review claim, use [review methods assurance](review-methods-workflow.md) on the evaluated run. Reuse actual native captures, screening, report/source/experiment links and question-specific appraisal. Separate source qualification from appraisal adoption and systematic methods support; unfulfilled claims retain explicit gaps without requiring author replies or human sign-off.
 
 Assess completion at three levels:
 

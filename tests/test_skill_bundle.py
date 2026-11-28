@@ -59,6 +59,9 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/dual_agent_review.py',
     'research_pipeline/adaptive_project.py',
     'research_pipeline/adaptive_dispatch.py',
+    'research_pipeline/batch_runtime.py',
+    'research_pipeline/batch-runtime-workflow.md',
+    'benchmarks/batch_runtime_stress.py',
     'research_pipeline/excel_export.py',
     'research_pipeline/excel_export.mjs',
     'research_pipeline/figure_sources.py',
@@ -132,6 +135,23 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_moved_batch_runtime_replays_complete_sidecar_receipts_without_original_paths(self):
+        from test_batch_runtime import BatchRuntimeTests
+        fixture=BatchRuntimeTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        p=fixture.attached();g=fixture.g();a=g.reserve_next(p,dict(host_limit=2,external_active=0,configured_limit=None,resource_limit=None,source='test slots',observed_at='2026-11-28T00:00:00Z'))['payload']
+        from research_pipeline import adaptive_project
+        adaptive_project.bind(p,a['attempt_id'],'host:actual')
+        g.record_usage(p,fixture.telemetry(p,a,total_tokens=7,cost=dict(amount='0.10',currency='USD')))
+        result=self.base/'relocated-project';shutil.copytree(p.parent,result);shutil.rmtree(fixture.root)
+        bundle=self.build(self.base/'runtime-bundle');moved=self.base/'moved-runtime-bundle';bundle.rename(moved)
+        before=payload(result)
+        script="import sys,json;sys.path.insert(0,sys.argv[1]);from research_pipeline import batch_runtime as b;print(json.dumps(b.status(sys.argv[2],deep=True)))"
+        run=subprocess.run([sys.executable,'-B','-S','-c',script,str(moved),str(result)],cwd=self.cwd,env=self.env,capture_output=True,text=True,timeout=30)
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        report=json.loads(run.stdout)
+        self.assertEqual(report['admissions'],1);self.assertEqual(report['usage']['complete_total_tokens'],7)
+        self.assertEqual(payload(result),before)
+
     def test_moved_review_methods_replays_without_originals_or_site(self):
         from test_review_methods import MethodsTests
         fixture=MethodsTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
@@ -517,7 +537,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
-        self.assertEqual(len(actual), 148)
+        self.assertEqual(len(actual), len(originals) + 2)
         self.assertEqual(set(actual), set(originals) | {'PORTABLE.md', 'bundle-manifest.json'})
         for name, data in originals.items():
             self.assertEqual(actual[name], data, name)
@@ -526,7 +546,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = [pin(out, name) for name in sorted(actual)
                     if name != 'bundle-manifest.json']
         self.assertEqual(manifest['files'], expected)
-        self.assertEqual(len(expected), 147)
+        self.assertEqual(len(expected), len(originals) + 1)
         self.assertEqual(set(manifest), {'schema_version', 'files'})
         self.assertNotIn(str(ROOT).encode(), actual['bundle-manifest.json'])
         self.assertNotIn(str(ROOT).encode(), actual['PORTABLE.md'])

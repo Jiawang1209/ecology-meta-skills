@@ -9,6 +9,8 @@ Turn evidence-backed ecological comparisons into an explicit analysis, preservin
 
 
 For a delegated end-to-end or unattended task, use the [shared autonomous controller workflow](../../research_pipeline/autonomous-review-workflow.md) (complete bundle). Make question-specific analyst decisions within the user's authority, retain their provenance, discover the complete requested source scope before selecting effects, and keep work completion separate from fulfilled inference. Past paper IDs, outcomes, doses and times are examples, never default extraction targets. Source-only readers still perform only their assigned role and stop.
+For a new long-batch controller, use [batch runtime assurance](../../research_pipeline/batch-runtime-workflow.md) around the existing adaptive dispatcher. Persist original start, cumulative call/admission history and absolute deadline; unknown launches keep their slots. Source-only readers do not operate the controller. Missing telemetry stays unknown, and reported-usage stops are not future provider spend guarantees.
+
 ## Begin with the research table
 
 Reuse the user's question, eligibility and sample table. Keep outcome definitions, native units/denominators, groups, time/depth, statistic identity, n counting units and source locations visible. Supply the readable research workbook first, followed by effect/model results and reproducible code; JSON/logs are supporting material. Follow an explicit request for tables/plots without Excel instead of creating an unwanted workbook. Do not require the researcher to author JSON. Use host spreadsheet tools for the workbook, preserving source values and formulas separately from derived analysis fields.
