@@ -33,6 +33,8 @@ For a delegated end-to-end or unattended task, use the [shared autonomous contro
   DOI matches and title candidates are different; neither certifies scientific
   eligibility or independent studies. Retain misses and bounded/failed search status.
 
+- To assess a completed review run, read [review methods assurance](../../research_pipeline/review-methods-workflow.md). Reuse the existing capture, screening and identity records; retain manual-export uncertainty, access gaps and source-supported AI appraisal instead of inferring formal completion from an import or model fit.
+
 Use Python 3.9+ and the standard-library tools in this skill directory. Command
 examples assume the repository
 or complete portable-bundle root; use absolute script/input/output paths from

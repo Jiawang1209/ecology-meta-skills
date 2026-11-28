@@ -45,10 +45,11 @@ Files: benchmarks/formal-readiness-20261128/{protocol,source manifest,reproducti
 
 Files: research_pipeline/review_methods.py, guide/test_review_methods.py; existing search/screening/run-contract adapters, bundle/root docs.
 
-- [ ] Exact small protocol consumes validated current capture/screening/identity evidence rather than duplicate registry. Known source status and AI interpretation remain separate.
-- [ ] RED bounded/failed query mislabeled complete, access-gap excluded, unresolved/duplicate report identity inflation, unknown appraisal called low risk and unsupported primary claim.
-- [ ] GREEN explicit domain assessments with source rationale and adopted consequence; goal-scope check distinguishes supplied corpus from systematic scope. No generic quality score or completeness certification.
-- [ ] Related search/screening/run-contract/source tests + real materials/methods smoke/relocation/tamper. SPEC→differentQUALITY, docs/commit/guard/merge.
+- [x] Exact small protocol consumes validated current capture/screening/identity evidence rather than duplicate registry. Known source status and AI interpretation remain separate.
+- [x] RED bounded/failed query mislabeled complete, access-gap excluded, unresolved/duplicate report identity inflation, unknown appraisal called low risk and unsupported primary claim.
+- [x] GREEN explicit domain assessments with source rationale and adopted consequence; goal-scope check distinguishes supplied corpus from systematic scope. No generic quality score or completeness certification.
+- [x] Related search/screening/run-contract/source tests + real materials/methods smoke/relocation/tamper. SPEC→differentQUALITY, docs/commit/guard/merge.
+
 
 ## E — codex/batch-runtime-assurance
 

@@ -45,6 +45,8 @@ Check derived effects against the retained means/SD/n and metafor. Run the decla
 
 For multiple times or unsupported arms, run predeclared alternative selections. V2 shared controls use the full sampling V and covariance-aware GLS/REML; effects and independent studies are counted separately. Its study-level t reference df is an explicit working-model choice, not Knapp–Hartung or CR2. One independent study yields descriptive effects only. Leave out whole studies with their V submatrices. Small k limits inference; absence of significance does not establish no effect. Do not run bias tests or moderator searches merely because the software offers them.
 
+Before presenting a completed run as a formal review, use [review methods assurance](../../research_pipeline/review-methods-workflow.md) on the evaluated run. Reuse retained native searches, screening, report-to-source/experiment links and question-defined appraisal domains. Keep bounded accounting, search coverage, attributed AI appraisal and qualified source inference separate. Unsupported claims retain concrete gaps; author contact or human sign-off is not a prerequisite.
+
 ## Deliver
 
 Large forests must preserve every selected effect. Open the complete multi-page `forest.pdf` and the page links in the executed report; a paginated `forest.png` is only its first page, with subsequent numbered PNGs. Keep pointwise effect intervals separate from the full-data pooled interval. Do not drop effects or shrink labels to force one page.

@@ -128,6 +128,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/source-discovery-workflow.md',
     'research_pipeline/__init__.py',
     'research_pipeline/run_contract.py',
+    'research_pipeline/review_methods.py',
+    'research_pipeline/review-methods-workflow.md',
     'research_pipeline/scientific_readiness.py',
     'research_pipeline/scientific-readiness-workflow.md',
     'research_pipeline/autonomous-review-workflow.md',
