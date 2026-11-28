@@ -1,0 +1,43 @@
+{
+  "schema_version": "formal-readiness-public-sources/1",
+  "source_protocol_sha256": "e2144ce13a0bc2120936d896b4d6c420d68b3499c09df20d6e5a5959a744def6",
+  "files": [
+    {
+      "name": "chen-original.csv",
+      "sha256": "715bec8aae52c4fae353343301ec7a9a49697cc589b212f91b7ea71ed6dfe7b9",
+      "source_url": "https://ndownloader.figshare.com/files/43609317",
+      "exposure": "new_original",
+      "bytes": 28510
+    },
+    {
+      "name": "chen-paper.pdf",
+      "sha256": "bfc9642c2918158a5f71c12749ee965ad0ceae67b39854e1760435d39a9fa362",
+      "source_url": "https://push-zb.helmholtz-munich.de/deliver.php?id=36242",
+      "exposure": "new_original",
+      "bytes": 1504916
+    },
+    {
+      "name": "lozano-original.docx",
+      "sha256": "87253b9a2df0d4042bb88060290cac33015c405474c4abe0c4199d6a2fd827e8",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7920964/supplementaryFiles#member=Data_Sheet_1.docx",
+      "exposure": "previously_exposed_regression",
+      "bytes": 53917
+    },
+    {
+      "name": "lozano-paper.pdf",
+      "sha256": "22e7b960d69d45a3fa5ddbf9d49896638ee11beb20a19907169052302f813462",
+      "source_url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2021.616645/pdf",
+      "exposure": "previously_exposed_regression",
+      "bytes": 3815280
+    },
+    {
+      "name": "lozano-fulltext.xml",
+      "sha256": "8e2d54c87879b36aa510d4761ec605660426721bd5f94cf2f737279b408bcc5a",
+      "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7920964/fullTextXML",
+      "exposure": "previously_exposed_regression",
+      "bytes": 117435
+    }
+  ],
+  "redistributed_original_bytes": false,
+  "search_scope": "Supplied-source pipeline pilot; not a systematic search or two-new-study accuracy benchmark."
+}

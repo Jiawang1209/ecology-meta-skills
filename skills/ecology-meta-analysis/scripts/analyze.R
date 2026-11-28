@@ -341,23 +341,67 @@ main <- function() {
   first <- if (length(primary_scenarios)) primary_scenarios[[1]] else config$scenarios[[1]]
   main_data <- effects[effects$scenario_id == first$id, , drop = FALSE]
   main_model <- Filter(function(x) x$scenario_id == first$id, models)[[1]]
-  plot_devices('forest', function() {
-    if (!nrow(main_data)) { plot.new(); text(.5, .5, 'No eligible effects'); return(invisible(NULL)) }
+  # Pagination is presentation-only: every page uses the full selection's axis
+  # and the one already-fitted global model, never a page-subset model.
+  forest_page_limit <- 40L
+  forest_rows <- if (nrow(main_data)) split(seq_len(nrow(main_data)),
+    ceiling(seq_len(nrow(main_data))/forest_page_limit)) else list(integer())
+  forest_height <- max(6, 2.5 + max(lengths(forest_rows))*.23)
+  forest_pooled <- nrow(main_data) > 0L && main_model$status == 'pooled'
+  forest_alim <- forest_xlim <- NULL
+  if (nrow(main_data)) {
     intervals <- c(main_data$yi-qnorm(.975)*sqrt(main_data$vi), main_data$yi+qnorm(.975)*sqrt(main_data$vi))
-    if (main_model$status == 'pooled') intervals <- c(intervals, main_model$ci_lower, main_model$ci_upper)
+    if (forest_pooled) intervals <- c(intervals, main_model$ci_lower, main_model$ci_upper)
     bounds <- range(c(0, intervals)); span <- max(diff(bounds), .05)
-    metafor::forest(main_data$yi, vi = main_data$vi,
-      slab = if (dependent_mode) paste(main_data$study_id, main_data$comparison_id, sep = ' / ') else main_data$study_id,
+    forest_alim <- bounds + c(-.05, .05)*span
+    forest_xlim <- bounds + c(-.8, .7)*span
+  }
+  forest_png <- function(page) if (page == 1L) 'forest.png' else sprintf('forest-%03d.png', page)
+  draw_forest_page <- function(page) {
+    d <- main_data[forest_rows[[page]], , drop = FALSE]
+    if (!nrow(d)) { plot.new(); text(.5, .5, 'No eligible effects'); return(invisible(NULL)) }
+    metafor::forest(d$yi, vi = d$vi,
+      slab = if (dependent_mode) paste(d$study_id, d$comparison_id, sep = ' / ') else d$study_id,
       xlab = if (config$question$measure == 'ROM') 'Log response ratio (treatment / control)' else paste('Mean difference (', config$question$unit, ')'),
-      alim = bounds + c(-.05, .05)*span, xlim = bounds + c(-.8, .7)*span,
-      ylim = c(-3, nrow(main_data)+3), header = c(if (dependent_mode) 'Study / contrast: pointwise 95% CI' else 'Study: pointwise 95% CI', 'Effect [95% CI]'),
+      alim = forest_alim, xlim = forest_xlim,
+      ylim = c(-3, nrow(d)+3), header = c(if (dependent_mode) 'Study / contrast: pointwise 95% CI' else 'Study: pointwise 95% CI', 'Effect [95% CI]'),
       refline = 0, cex = .85)
-    if (main_model$status == 'pooled') {
+    if (forest_pooled && page == length(forest_rows)) {
+      method_label <- if (main_model$test == 'knha') 'REML pooled: Knapp-Hartung 95% CI' else 'REML multilevel: t CI with independent-study df'
+      pooled_label <- if (length(forest_rows) > 1L) paste0('ALL ', nrow(main_data), ' effects (',
+        main_model$k, ' studies)') else method_label
       metafor::addpoly(x = main_model$estimate, ci.lb = main_model$ci_lower, ci.ub = main_model$ci_upper,
-                      row = -1, mlab = if (main_model$test == 'knha') 'REML pooled: Knapp-Hartung 95% CI' else 'REML multilevel: t CI with independent-study df', cex = .8)
+                      row = -1, mlab = pooled_label, cex = .8)
+      if (length(forest_rows) > 1L) text(forest_xlim[1], -2, method_label, adj = c(0, .5), cex = .7)
     }
-    title(main = paste(config$question$outcome, '-', first$id), sub = if (synthetic) 'SYNTHETIC DEMONSTRATION - not empirical evidence' else 'Selected contrasts; original values and assumptions retained in the input data')
-  })
+    heading <- paste(config$question$outcome, '-', first$id)
+    if (length(forest_rows) > 1L) heading <- paste0(heading, ' [page ', page, '/', length(forest_rows), ']')
+    title(main = heading, sub = if (synthetic) 'SYNTHETIC DEMONSTRATION - not empirical evidence' else 'Selected contrasts; original values and assumptions retained in the input data')
+  }
+  if (length(forest_rows) == 1L) {
+    plot_devices('forest', function() draw_forest_page(1L), height = forest_height)
+  } else {
+    grDevices::pdf(file.path(stage, 'forest.pdf'), width = 10, height = forest_height,
+                  family = 'Helvetica', useDingbats = FALSE, onefile = TRUE)
+    tryCatch(for (page in seq_along(forest_rows)) draw_forest_page(page), finally = grDevices::dev.off())
+    for (page in seq_along(forest_rows)) {
+      grDevices::png(file.path(stage, forest_png(page)), width = 1800, height = round(forest_height*180), res = 180, type = 'cairo')
+      tryCatch(draw_forest_page(page), finally = grDevices::dev.off())
+    }
+  }
+  forest_index <- list(schema_version = 1, scenario_id = first$id, scenario_kind = first$kind,
+    n_effects = nrow(main_data), independent_study_count = length(unique(main_data$study_id)),
+    comparison_ids = as.list(main_data$comparison_id), pointwise_interval = '95% normal approximation',
+    pooled_scope = if (forest_pooled) 'all_selected_effects' else 'none', pooled_status = main_model$status,
+    pooled_comparison_ids = if (forest_pooled) as.list(main_data$comparison_id) else list(),
+    pooled_study_count = if (forest_pooled) main_model$k else 0L,
+    pooled_interval = if (forest_pooled) main_model$test else 'none',
+    max_effects_per_page = forest_page_limit, height_inches = forest_height,
+    axis_limits = as.list(forest_alim), plot_limits = as.list(forest_xlim),
+    pages = lapply(seq_along(forest_rows), function(page) list(page = page, png = forest_png(page),
+      n_effects = length(forest_rows[[page]]), comparison_ids = as.list(main_data$comparison_id[forest_rows[[page]]]),
+      shows_global_pooled = forest_pooled && page == length(forest_rows))))
+  jsonlite::write_json(forest_index, file.path(stage, 'forest-pages.json'), pretty = TRUE, auto_unbox = TRUE, digits = NA)
   plot_devices('sensitivity', function() {
     rows <- Filter(function(x) is.finite(x$estimate) && is.finite(x$ci_lower) && is.finite(x$ci_upper), models)
     if (!length(rows)) { plot.new(); text(.5, .5, 'No estimable scenarios'); return(invisible(NULL)) }
@@ -411,6 +455,9 @@ main <- function() {
         if (!is.null(record$rho)) paste0('; rho=', record$rho, ' (assumed, not source-estimated)') else '; matched biological blocks'),
       paste('  Basis:', record$rationale), paste('  Evidence:', record$evidence$source_id, record$evidence$locator, record$evidence$quote))
   }
+  if (length(forest_rows) > 1L) report <- c(report, '', '## Forest pages', '',
+    paste0('[Complete forest (', length(forest_rows), ' pages)](forest.pdf)'), '',
+    vapply(seq_along(forest_rows), function(page) paste0('- [Page ', page, '](', forest_png(page), ')'), character(1)))
   writeLines(report, file.path(stage, 'report.md'))
   if (file.exists(output) || dir.exists(output)) stop('Output appeared during execution; refusing replacement')
   # An exclusive creation cannot replace another process's empty directory.

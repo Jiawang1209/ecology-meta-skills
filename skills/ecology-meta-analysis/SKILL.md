@@ -47,4 +47,6 @@ For multiple times or unsupported arms, run predeclared alternative selections. 
 
 ## Deliver
 
+Large forests must preserve every selected effect. Open the complete multi-page `forest.pdf` and the page links in the executed report; a paginated `forest.png` is only its first page, with subsequent numbered PNGs. Keep pointwise effect intervals separate from the full-data pooled interval. Do not drop effects or shrink labels to force one page.
+
 The research workbook shows source statistics and units; analysis results show transformations, effect direction, formulas, assumptions, included comparisons and sensitivity changes. Link actual local originals and save the whole source/code/output package so it can be relocated and rerun. A manifest checks consistency, not scientific authenticity. AI extraction/review remains labelled AI; software use does not set human_reviewed or certify scientific readiness. State what actually ran and which designs/methods remain unsupported.

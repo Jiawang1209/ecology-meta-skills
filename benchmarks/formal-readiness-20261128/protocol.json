@@ -1,0 +1,26 @@
+{
+  "schema_version": "formal-readiness-source-trial/1",
+  "date": "2026-11-28",
+  "review_type": "supplied_materials_pipeline_pilot",
+  "question": "Direct addition of single microplastic materials to soil and shoot dry biomass per individual plant in controlled pot trials. Preserve all native source records; do not infer independence from report IDs.",
+  "scope": "All deposited groups and shoot biomass, including controls and mixtures retained in research table. Primary contrasts: each genuine single-MP treatment versus its native soil/experiment control. Mixture-diversity treatments are separate descriptive scope, not silently pooled as a single-polymer intervention.",
+  "selection": "Within each native Chen soil background, analyze source-supported single-MP contrasts with the exposed Lozano trial in separate predeclared analyses. Keep one canonical Chen experimental ID across these analyses; no combined model pretending backgrounds or repeated Lozano appearances are independent experiments. Retain the identical old Lozano sources as exposed regression, not unseen material.",
+  "outcome": "Shoot dry biomass only for the primary pipeline test. Do not add root or total outcomes by default; retain unsupported interpretation gaps. Native original units/denominators and normalized units separate.",
+  "methods": "Source-supported biological units and n required; keep design n, physical membership, adopted n and author model n separate. No author-response requirement. No imputation, artificial raw records, duplicate member use, undocumented outlier exclusion or row-order block pairing.",
+  "analysis": "Prespecified primary lnRR on positive source means with full shared-control V; MD as separately labeled scale sensitivity where source units permit. Do not use arbitrary continuity correction. Distinct trial independence must be source-supported. Single experiment remains descriptive. Few-study uncertainty must remain explicit.",
+  "dose": "Retain native dose units and exposure duration; do not equate w/v and w/w or convert dose without physical basis. This pilot does not fit dose meta-regression.",
+  "roles": "Independent source-only reference before new extraction/review; separate E/R first drafts seal before comparison; source-only adjudication before opening reference. AI reference not human gold.",
+  "materials": {
+    "chen-original.csv": "715bec8aae52c4fae353343301ec7a9a49697cc589b212f91b7ea71ed6dfe7b9",
+    "chen-paper.pdf": "bfc9642c2918158a5f71c12749ee965ad0ceae67b39854e1760435d39a9fa362",
+    "lozano-original.docx": "87253b9a2df0d4042bb88060290cac33015c405474c4abe0c4199d6a2fd827e8",
+    "lozano-paper.pdf": "22e7b960d69d45a3fa5ddbf9d49896638ee11beb20a19907169052302f813462",
+    "lozano-fulltext.xml": "8e2d54c87879b36aa510d4761ec605660426721bd5f94cf2f737279b408bcc5a"
+  },
+  "exposure": "Chen newly acquired, Lozano previously exposed; not a two-new-study accuracy benchmark.",
+  "budget": {
+    "per_reader_target_seconds": 1200,
+    "network_required": false
+  },
+  "created_monotonic": 0.028748916
+}

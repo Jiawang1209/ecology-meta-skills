@@ -35,11 +35,11 @@ Files: raw_units.py and optional focused raw_design.py; new tests/test_raw_desig
 
 Files: benchmarks/formal-readiness-20261128/{protocol,source manifest,reproduction instructions,public result summaries}; tests only for genuinely new reusable adapter behavior; private originals/readers/results under current work case.
 
-- [ ] Freeze source availability and question-specific native compatibility before reading values. Source-only separate reference/E/R contexts; first seals remain immutable; actual claimed calls have host evidence.
-- [ ] Acquire ≥2 independently supported compatible original experiments, explicit report identity and member/mean-SD-n source sets. Access failures stay gaps; no synthesis if not met.
-- [ ] Run actual current source→qualified input→R/figures and selection/sensitivity/fullV rechecks; research table first, preserve native/derived and source unknowns; model/case scope stated honestly.
-- [ ] Standalone re-run from relocated source/code package; compare source reference, report omissions/wrong adoption/semantic corrections; no human-gold or unobserved performance claims.
-- [ ] SPEC→differentQUALITY, public actual results/limitations, local commit/merge even when externally blocked portion must remain explicitly unachieved; no false successful two-study acceptance.
+- [x] Freeze source availability and question-specific native compatibility before reading values. Source-only separate reference/E/R contexts; first seals remain immutable; actual claimed calls have host evidence.
+- [x] Acquire ≥2 independently supported compatible original experiments, explicit report identity and member/mean-SD-n source sets. Access failures stay gaps; no synthesis if not met.
+- [x] Run actual current source→qualified input→R/figures and selection/sensitivity/fullV rechecks; research table first, preserve native/derived and source unknowns; model/case scope stated honestly.
+- [x] Standalone re-run from relocated source/code package; compare source reference, report omissions/wrong adoption/semantic corrections; no human-gold or unobserved performance claims.
+- [x] SPEC004→differentQUALITY002 gate; public actual results/limitations and local commit/merge tracked in the final integration receipt. No false full-review or two-new-study acceptance.
 
 ## D — codex/review-methods-assurance
 
