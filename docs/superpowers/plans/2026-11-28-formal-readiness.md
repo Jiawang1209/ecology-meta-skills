@@ -64,5 +64,5 @@ Files: focused batch_runtime.py + guide/test_batch_runtime.py or narrow existing
 
 ## Final
 
-- [ ] All five local feature commits/branches integrated in order, current main clean/equal, all protected originals/first drafts unchanged, sources and R/code versions recorded.
-- [ ] Final affected Python/actualR/portable checks and fresh overall integration review; final plan/README/development records reflect completed versus scientifically unresolved work. No push/nativegoal unless explicitly requested.
+- [x] All five local feature commits/branches integrated in order, current main clean/equal, all protected originals/first drafts unchanged, sources and R/code versions recorded.
+- [x] Final affected Python/actualR/portable checks and fresh overall integration review; final plan/README/development records reflect completed versus scientifically unresolved work. No push/nativegoal unless explicitly requested.

@@ -8,7 +8,7 @@
 
 ## 本轮五类能力
 
-按[分批计划](docs/superpowers/plans/2026-11-28-formal-readiness.md)逐项开发、测试、独立复核并本地合并；完整验收与科学边界分别留存。
+五项功能已按[分批计划](docs/superpowers/plans/2026-11-28-formal-readiness.md)逐项开发、测试、独立复核并合入本地main；总体复核通过，完整验收与科学边界分别留存。
 
 | 能力 | 解决的问题 | 指南与验收 |
 | --- | --- | --- |
