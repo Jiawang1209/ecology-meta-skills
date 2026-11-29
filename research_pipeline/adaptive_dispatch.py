@@ -142,10 +142,8 @@ def choose_next(state: Dict[str, Any]) -> Optional[str]:
     return selection(state)['task_id']
 
 
-def next_action(project, capacity: Dict[str, Any]) -> Dict[str, Any]:
-    """Read a fresh project snapshot and explain its current next suggestion."""
-    from . import adaptive_project
-    state = adaptive_project.status(project)
+def _next_action_from_state(state: Dict[str, Any], capacity: Dict[str, Any]) -> Dict[str, Any]:
+    """Explain an advisory snapshot using the shared capacity and fairness policy."""
     report = effective_capacity(state['policy'], capacity, state['active_count'],
                                 state['agent_calls_reserved'])
     if not report['available']:
@@ -154,15 +152,25 @@ def next_action(project, capacity: Dict[str, Any]) -> Dict[str, Any]:
     return dict(selection(state), capacity=report)
 
 
-def reserve_next(project, capacity: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def next_action(project, capacity: Dict[str, Any]) -> Dict[str, Any]:
+    """Read a fresh project snapshot and explain its current next suggestion."""
+    from . import adaptive_project
+    return _next_action_from_state(adaptive_project.status(project), capacity)
+
+
+def reserve_next(project, capacity: Dict[str, Any], *,
+                 _snapshot: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
     """Reserve one suggestion atomically; stale-snapshot admission errors propagate.
 
     Re-read/retry after concurrent-writer or stale-task errors. Never assume a
     returned payload means a model has launched; the host must bind its real
     handle or explicitly reconcile the reservation using the project protocol.
+    The private snapshot is advisory only; core reserve always reloads under its
+    writer lock and enforces the current task, capacity and execution budgets.
     """
     from . import adaptive_project
-    action = next_action(project, capacity)
+    action = (next_action(project, capacity) if _snapshot is None else
+              _next_action_from_state(_snapshot, capacity))
     if action['task_id'] is None:
         return None
     return adaptive_project.reserve(project, action['task_id'], capacity)

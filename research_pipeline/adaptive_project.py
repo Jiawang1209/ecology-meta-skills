@@ -607,6 +607,9 @@ def _load(root,full=False):
         digests.append((path.name,hashlib.sha256(path.read_bytes()).hexdigest()))
     cached=_VERIFIED.get(key)
     if not full and cached and cached['manifest']==manifest_hash and digests[:len(cached['events'])]==cached['events']:
+        # All actual bytes were verified above; unchanged history needs no cache rewrite.
+        if digests==cached['events']:
+            return copy.deepcopy(cached['state'])
         state=copy.deepcopy(cached['state'])
         for path in paths[len(cached['events']):]:
             event=io.load(path);seq=state['event_seq']+1

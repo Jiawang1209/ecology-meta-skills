@@ -62,6 +62,45 @@ class BatchRuntimeTests(unittest.TestCase):
                          source='test host telemetry',actor='/root/host',locator='receipt line 1',
                          receipt_path=str(receipt),total_tokens=None,cost=None),**changes)
 
+    def test_guard_grant_uses_two_public_status_reads_and_fresh_final_report(self):
+        g=self.g();p=self.attached()
+        with patch.object(project,'status',wraps=project.status) as status:
+            grant=g.reserve_next(p,CAP)
+        self.assertIsNotNone(grant['payload'])
+        self.assertEqual(status.call_count,2)
+        self.assertEqual(grant['admission_report']['active_count'],1)
+        self.assertEqual(grant['admission_report']['agent_calls_reserved'],1)
+        self.assertEqual(grant['admission_report']['admissions'],1)
+
+    def _assert_stale_guard_selection_rejected(self,case):
+        g=self.g()
+        if case=='budget':self.spec['policy']={'max_agent_calls':1}
+        p=self.attached(max_reserved_calls=1 if case=='budget' else 4)
+        capacity=dict(CAP,host_limit=1 if case=='capacity' else 4)
+        original=g.dispatch.reserve_next
+        def race(path,report,**kwargs):
+            project.reserve(path,'P1:E',capacity)
+            if case!='ready' and '_snapshot' in kwargs:
+                # Even a forged advisory ready list cannot override admission.
+                kwargs['_snapshot']['ready_actions']=['P1:R']
+            return original(path,report,**kwargs)
+        message='Task is not ready' if case=='ready' else 'No global slot or call budget available'
+        with patch.object(g.dispatch,'reserve_next',side_effect=race):
+            with self.assertRaisesRegex(ValueError,message):g.reserve_next(p,capacity)
+        state=project.status(p)
+        self.assertEqual(state['active_count'],1)
+        self.assertEqual(state['agent_calls_reserved'],1)
+        self.assertEqual(len(state['attempts']),1)
+
+    def test_stale_guard_snapshot_cannot_reserve_nonready_task(self):
+        self._assert_stale_guard_selection_rejected('ready')
+
+    def test_forged_guard_snapshot_cannot_bypass_current_capacity(self):
+        self._assert_stale_guard_selection_rejected('capacity')
+
+    def test_forged_guard_snapshot_cannot_bypass_current_call_budget(self):
+        self._assert_stale_guard_selection_rejected('budget')
+
     def test_late_attach_and_explicit_policy_versions_keep_start_history_and_refund_admissions(self):
         g=self.g()
         with patch.object(project,'_now',return_value='2020-01-01T00:00:00Z'):
@@ -245,7 +284,7 @@ class BatchRuntimeTests(unittest.TestCase):
 
     def test_real_controller_interrupt_after_reservation_keeps_uncertain_attempt(self):
         g=self.g();p=self.attached(max_reserved_calls=1)
-        script="from research_pipeline import batch_runtime as b, adaptive_dispatch as d;import sys,json\noriginal=d.reserve_next\ndef stop(p,c):\n x=original(p,c);print('reserved',flush=True);sys.stdin.read();return x\nd.reserve_next=stop\nb.reserve_next(sys.argv[1],json.loads(sys.argv[2]))"
+        script="from research_pipeline import batch_runtime as b, adaptive_dispatch as d;import sys,json\noriginal=d.reserve_next\ndef stop(p,c,**kwargs):\n x=original(p,c,**kwargs);print('reserved',flush=True);sys.stdin.read();return x\nd.reserve_next=stop\nb.reserve_next(sys.argv[1],json.loads(sys.argv[2]))"
         child=subprocess.Popen([sys.executable,'-B','-S','-c',script,str(p),io.canonical(CAP)],cwd=ROOT,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
         self.addCleanup(lambda: child.poll() is None and child.kill())
         self.ready(child,'reserved');child.kill();child.communicate(timeout=10)

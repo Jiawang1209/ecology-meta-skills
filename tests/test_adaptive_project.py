@@ -472,12 +472,39 @@ class AdaptiveProjectTests(unittest.TestCase):
         paper=next(x for x in self.api().status(p,deep=True)['papers'] if x['paper_id']=='P2')
         self.assertTrue(paper['scientific_unresolved'])
 
+    def test_unchanged_verified_load_copies_state_once_without_replacing_cache(self):
+        api=self.api();p=self.project();self.start(p);api.status(p)
+        cached=api._VERIFIED[str(api._root(p))];original=copy.deepcopy;state_copies=[]
+        def deepcopy(value,memo=None):
+            # Recursive dict/list copies are not whole-state copies.
+            if isinstance(value,dict) and {'event_seq','papers','tasks','attempts'} <= value.keys():
+                state_copies.append(value)
+            return original(value,memo)
+        with patch.object(copy,'deepcopy',deepcopy):
+            state=api.status(p)
+        self.assertEqual(len(state_copies),1)
+        self.assertIs(api._VERIFIED[str(api._root(p))],cached)
+        self.assertEqual(state['active_count'],1)
+
+    def test_returned_status_nested_mutations_cannot_change_verified_cache(self):
+        api=self.api();p=self.project();self.start(p);expected=api.status(p)
+        returned=api.status(p)
+        returned['policy']['max_agent_calls']=999
+        returned['papers'][0]['session_pin']['sha256']='0'*64
+        returned['tasks'][0]['attempt_ids'].append('forged-attempt')
+        returned['attempts'][0]['capacity']['host_limit']=999
+        self.assertEqual(api.status(p),expected)
+        self.assertEqual(api.status(p,deep=True),expected)
+
     def test_verified_metadata_cache_rechecks_actual_event_bytes_and_never_trusts_mtime(self):
         import os
         p=self.project();self.start(p);self.api().status(p)
         event=sorted((p.parent/'events').glob('*.json'))[-1];metadata=event.stat()
-        data=io.load(event);data['previous_hash']='0'*64;self.write(event,data)
+        previous=io.load(event)['previous_hash'].encode()
+        event.write_bytes(event.read_bytes().replace(previous,b'0'*64,1))
+        self.assertEqual(event.stat().st_size,metadata.st_size)
         os.utime(event,ns=(metadata.st_atime_ns,metadata.st_mtime_ns))
+        self.assertEqual(event.stat().st_mtime_ns,metadata.st_mtime_ns)
         self.assertRaises(ValueError,self.api().status,p)
 
     def test_cli_status_and_help_emit_reliable_json(self):

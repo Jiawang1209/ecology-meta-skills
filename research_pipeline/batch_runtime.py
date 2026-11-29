@@ -328,7 +328,7 @@ def reserve_next(project_path,capacity):
         _,_,policy,state,latest,_,orphans,full=_load(root)
         report=_summary(policy,state,latest,orphans,full)
         if report['stop_reasons']:return dict(payload=None,admission_report=report)
-        payload=dispatch.reserve_next(root,capacity)
+        payload=dispatch.reserve_next(root,capacity,_snapshot=state)
         if payload is not None and _time(_now())>=_time(policy['deadline_at']):
             project.recover(root,payload['attempt_id'],dict(state='not_launched',source='batch guard retained never-exposed payload; no host dispatch',observed_at=_now()),
                             'Deadline crossed while atomic project reservation waited; payload never exposed by this controller')
