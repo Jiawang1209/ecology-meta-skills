@@ -11,27 +11,27 @@
 - [x] Verify clean baseline/main and ignored isolated worktree `codex/adaptive-runtime-performance`.
 - [x] Save baseline hashes, 78 passing tests and the 30-paper cProfile evidence outside product files.
 - [x] Record focused design, scope and invariants; self-review for generic rules and unchanged sources.
-- [ ] Freeze baseline portable bundle before product changes.
+- [x] Freeze baseline portable bundle before product changes.
 
 ## 2. Focused implementation
 
-- [ ] Write and run RED tests for unchanged-cache copy count and guarded duplicate status count.
-- [ ] Add one-copy cache hit after complete byte verification; preserve full/suffix replay paths.
-- [ ] Reuse the guard's verified status for selection only, keeping default fresh dispatch, shared fairness and fresh atomic reservation/final report.
-- [ ] Prove returned state isolation, stale selection rejection and existing call/deadline/crash/source behavior. Save RED/GREEN logs.
-- [ ] Run 78 baseline tests plus additions, self-review and commit only owned runtime/tests.
+- [x] Write and run RED tests for unchanged-cache copy count and guarded duplicate status count.
+- [x] Add one-copy cache hit after complete byte verification; preserve full/suffix replay paths.
+- [x] Reuse the guard's verified status for selection only, keeping default fresh dispatch, shared fairness and fresh atomic reservation/final report.
+- [x] Prove returned state isolation, stale selection rejection and existing call/deadline/crash/source behavior. Save RED/GREEN logs.
+- [x] Run 78 baseline tests plus additions, self-review and commit only owned runtime/tests (`126c0aa`, 84 pass).
 
 ## 3. Independent review and measurements
 
-- [ ] Fresh SPEC review, fix/re-review if necessary, then a different fresh QUALITY review.
-- [ ] Freeze complete candidate code. Run matched sequential baseline/candidate stress repetitions, report counts/order, median/spread and unchanged science boundary.
-- [ ] Exercise portable stdlib bundle and a larger matched workload; preserve failures and first runs.
-- [ ] Protect source/history hashes. Keep test papers out of rules and private materials out of commits.
+- [x] Fresh SPEC review, fix/re-review if necessary, then a different fresh QUALITY review (both PASS).
+- [x] Freeze complete candidate code. Run matched sequential baseline/candidate stress repetitions, report counts/order, median/spread and unchanged science boundary (three small pairs, 9.91% median reduction).
+- [x] Exercise portable stdlib bundle and a larger matched workload; preserve failures and first runs (500 base tasks + 10 adjudications per version, single-pair 21.09% reduction).
+- [x] Protect source/history hashes. Keep test papers out of rules and private materials out of commits (before/after registries equal; main's 751 tracked files unchanged).
 
 ## 4. Documentation and local delivery
 
-- [ ] Update README, development log and public validation with actual evidence and pinned-bundle compatibility.
-- [ ] Run relevant documentation/bundle checks and final diff/status review.
-- [ ] Commit on feature branch; verify main and original deliveries unchanged, no push.
+- [x] Update README, development log and public validation with actual evidence and pinned-bundle compatibility.
+- [x] Run relevant documentation/bundle checks and final diff/status review (33 bundle checks; 65 README file links; final independent review PASS).
+- [x] Commit on feature branch; verify main and original deliveries unchanged, no push (administrative closeout; retain isolated worktree).
 
 Timing improvements are accepted only from matched runs, never from the historical concurrent 697-second run or the profiled 40-second run. If wall-time results are inconclusive, report operation-count reduction and the uncertainty directly.
