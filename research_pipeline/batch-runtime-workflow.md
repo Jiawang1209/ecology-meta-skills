@@ -96,6 +96,19 @@ same trusted delivery plus complete project/sidecar/receipts. Historical absolut
 payload paths are not replay authority. For final acceptance use deep status;
 unsupported or uncertain states require the report's next safe action.
 
+Within one guarded admission, the already verified project view may be reused
+for advisory task selection. It never authorizes a reservation: the project
+re-reads current state under its writer lock, and the guard still checks the
+post-reservation deadline and reads a fresh final report. Every event's actual
+bytes remain hashed on cache reads; an unchanged history needs only one isolated
+state copy. Modifying a returned view cannot modify the cache. These optimizations
+do not change scientific acceptance or source checks.
+
+Runtime code and this guide are pinned. Keep an existing project with its original
+complete trusted delivery; do not repin its manifest or sidecar to make a newer
+runtime resume it. Use a separately versioned project for a new delivery and retain
+the prior project's history and attributed results under the existing workflow.
+
 The optional `benchmarks/batch_runtime_stress.py --out NEW_OUTPUT --papers 250
 --capacity 8 --dispute-every 25` reuses the existing synthetic controller through
 a reservation callback. This is 500 base E/R jobs plus 10 separate adjudications,
