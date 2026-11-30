@@ -2,6 +2,11 @@
 
 Use this optional complete-bundle workflow when supplied paper attachments contain raw spreadsheet observations or legacy Word figures. Keep original files/old outputs untouched and use a new directory. It supplements the existing source extraction/review, not author-reported statistics or scientific acceptance.
 
+For original Word **summary statistics** in merged multi-row tables or combined
+centre/error cells, use [native summary tables](summary-table-workflow.md).
+That route preserves author tokens and scoped context; it does not aggregate raw
+rows or change the descriptive/raw-unit contracts below.
+
 ## Raw spreadsheet values
 
 For a complete published **DOCX experimental-unit table** with positive methods evidence of independent biological units, continue through [raw-unit analysis](raw-unit-analysis-workflow.md). It separately records source design n, complete physical members, analysis-adopted biological n and author-model n, computes same-unit component sums before SD, and exports one canonical shared control to existing v2/full V. This does not upgrade the descriptive spreadsheet outputs below; unsupported formats or unresolved units stay explicit. Author contact is optional evidence, never a prerequisite for a source-supported decision.

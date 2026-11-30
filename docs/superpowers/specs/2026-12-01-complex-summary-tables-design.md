@@ -2,6 +2,12 @@
 
 Date: 2026-12-01. Baseline: `736c4c3`. The user authorized continuing the previously proposed complex-table and statistic-bundling improvement. This first working increment targets native Word tables, where real retained sources demonstrate multi-row merged headers, vertically merged grouping cells and combined mean/error cells. Keep main and historical deliveries unchanged; develop and commit on `codex/complex-summary-tables`, without push or merge in this task.
 
+Follow-up authorization: the user subsequently requested exactly four commits,
+the existing three dated December 1 plus one final integration commit with both
+author and committer dates `2026-11-30T12:00:00+08:00`. After verification, locally
+fast-forward main while retaining those commits; the user performs the push.
+Keep original acquisition and actual validation dates in the source records.
+
 ## Chosen approach
 
 Reuse the bounded `attachment_readers.read_docx` physical table tree rather than flattening text or adding another document parser. A small optional `research_pipeline.summary_tables` adapter consumes a source-pinned, Agent-authored recipe, verifies table/cell/header/group boundaries, parses a complete combined numeric token and publishes a readable table plus a replayable source package. The user does not write JSON. Source-only independent reading and semantic review remain responsible for what a header actually means.

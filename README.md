@@ -4,7 +4,7 @@
 
 **先交付一份可直接阅读的研究主表 Excel。** 按研究目标或样表保留指标、单位、实际组别、时间/土层、Mean/SD/SE/n、未知项及来源；同一工作簿附采用说明和分析结果。结构化文件、封存首稿与审计记录供追查，研究者无须手写 JSON，也无须先完成人工录数或审查才能启动。
 
-最新更新：**2026-11-29**，优化同一次派发的重复状态读取和缓存复制；三对合成小批次的中位耗时减少约9.9%，科学采用规则保持。已合入本地main，开发分支、工作树和测试记录保留。此前五项功能及总体复核的验收基线为 `f5edf8f`。下方[验证记录](#当前验证与进展)区分真实论文试跑、软件回归与合成调度；[开发日志](docs/development-log.md)保留逐项提交和修复经过。
+最新更新：**2026-12-01**，新增[原生Word合并统计表读取](research_pipeline/summary-table-workflow.md)：多层表头、纵向合并分组、同格中心值/误差及来源成套对应。两篇已知来源读出68组Mean/SE，较既有来源主表新增60组；n仍未知，新增可主分析效应为0。[验证记录](#当前验证与进展)区分真实取数、软件回归与合成调度；[开发日志](docs/development-log.md)保留开发、修复和测试经过。
 
 [三个入口](#三个-skill) · [工作流](#工作流) · [启动模板](#新论文批次启动模板) · [当前能力与边界](#当前能力与边界) · [验证与进展](#当前验证与进展) · [完整导航](skills/README.md)
 
@@ -125,6 +125,14 @@ Agent 根据实际宿主能力安排独立读者与并发，首稿先封存再�
 [主表交付与统计成套规则](skills/ecology-meta-extraction/references/real-paper-review.md#source-sets-and-delivery-acceptance) · [来源与条件采用](research_pipeline/source-yield-workflow.md#conditional-analyst-adoption) · [v1 输入](skills/ecology-meta-analysis/references/analysis-input.md) · [v2 单位/CI/共享对照](skills/ecology-meta-analysis/references/analysis-input-v2.md) · [采用与设计方差](skills/ecology-meta-analysis/references/design-variance.md)
 
 ## 当前验证与进展
+
+### 原生Word合并统计表（2026-12-01）
+
+通过[可选工作流](research_pipeline/summary-table-workflow.md)，Agent从原生单元格生成有来源的配方，研究者不手写JSON。支持完整连续表头、原始横向跨度和纵向合并链、严格的 `中心值 ± 误差`/`+/-` 词面；中心类型、SD/SE身份、单位和n分别绑定。缺项保留，跨队列借n、截取数字前缀和任意空白继承被拒绝。旧typed/raw统计路线与三个skill入口保持。
+
+两份已知来源的真实回归得到68组作者Mean/SE，与独立AI源文参考的数值、指标、处理、原表时间及背景一致；与旧主表相同原生单元格重合8组，新增结构化来源记录60组。适配器直接绑定46格单位，主表再标明18格独立AI复核补充单位，最终64格有单位、4格未知；68组对应SE的独立n均未知，新增完整统计组和主分析效应均0。保留首次不充分单位绑定及修正版；AI参考不是人工金标准，这两篇也不是未见论文盲测。详见[本轮验收](docs/validation/2026-12-01-complex-summary-tables.md)。
+
+新增能力限于原生DOCX表格；PDF只作可选的单位/时间/n文本证据。扫描表OCR、任意PDF表格几何、XLSX合并统计表和复杂数字注释仍需后续支持。先交可读主表与来源，`analysis_ready`/`human_reviewed`保持false。
 
 ### 调度性能（2026-11-29）
 

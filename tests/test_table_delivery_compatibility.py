@@ -16,6 +16,8 @@ import trusted_artifact_profiles as profiles
 ROOT = previous.ROOT
 SCRIPTS = ROOT / 'skills/ecology-meta-extraction/scripts'
 PARENT = 'ca8b7b2dc84cee2933f732f27e3595c015d3f7a1'
+REVIEWED_CURRENT = '736c4c3cab2732c5158153d691fac44f4a2c868e'
+REVIEWED_CURRENT_SHA256 = '7d1c26ef0e8c4a6f1d9e9b96024ac7284eba6b8be2ee7e918663e99bb1626db5'
 PREFIX = 'legacy-table-delivery-pre-'
 REGISTRY = previous.SKILL + 'scripts/trusted_artifact_profiles.py'
 COUNTS_HASHES = {
@@ -106,13 +108,14 @@ class TableDeliveryInstructionCompatibilityTests(unittest.TestCase):
         old = definitions(self.sources[REGISTRY])
         new = definitions((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes())
         self.assertEqual(new[:len(old)], old)
-        self.assertEqual(len(new), len(old) + 6)
-        self.assertEqual(ast.literal_eval(ast.parse(new[-3]).body[0].value),
-                         profiles.PRE_HANDOFF_INSTRUCTION_PINS)
-        self.assertEqual(ast.literal_eval(ast.parse(new[-2]).body[0].value),
-                         profiles.PRE_AUTONOMOUS_INSTRUCTION_PINS)
-        self.assertEqual(ast.literal_eval(ast.parse(new[-1]).body[0].value),
-                         profiles.CURRENT_INSTRUCTION_PINS)
+        # Later reviewed epochs added assignments, so tail positions no longer
+        # name the old handoff/autonomous boundaries. Compare every definition
+        # against the immutable pre-feature baseline, never executing its code.
+        reviewed = subprocess.run(['git', 'show', REVIEWED_CURRENT + ':' + REGISTRY],
+                                  cwd=ROOT, check=True, capture_output=True).stdout
+        self.assertEqual(hashlib.sha256(reviewed).hexdigest(), REVIEWED_CURRENT_SHA256)
+        self.assertEqual(len(definitions(reviewed)), len(old) + 7)
+        self.assertEqual(new, definitions(reviewed))
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'TABLE_DELIVERY_PRE_RUNTIMES'), 'pre-table-delivery runtime profile is missing')
