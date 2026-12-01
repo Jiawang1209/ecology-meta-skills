@@ -55,6 +55,18 @@ class SummaryTableTests(unittest.TestCase):
         b = dict(field=field,value=value,rows=rows,columns=columns,kind=kind,source_text=source_text or value,evidence=dict(source_id='s',locator=copy.deepcopy(locator),quote=quote),rationale='Synthetic source interpretation, subject to review')
         self.recipe['bindings'].append(b); return b
 
+    def replace_caption(self, old, new):
+        import io,zipfile
+        source=self.inputs/'source.docx'
+        with zipfile.ZipFile(source) as z:
+            members=[(name,z.read(name).replace(old.encode(),new.encode())) for name in z.namelist()]
+        stream=io.BytesIO()
+        with zipfile.ZipFile(stream,'w') as z:
+            for name,payload in members:z.writestr(name,payload)
+        source.write_bytes(stream.getvalue())
+        self.recipe['sources'][0]['sha256']=hashlib.sha256(stream.getvalue()).hexdigest()
+        for b in self.recipe['bindings']:b['evidence']['quote']=b['evidence']['quote'].replace(old,new)
+
     def run_recipe(self, name='package'):
         p=self.inputs/'recipe.json'; p.write_text(json.dumps(self.recipe))
         return adapter.extract(p,self.root/name)
@@ -160,6 +172,63 @@ class SummaryTableTests(unittest.TestCase):
         b['evidence']['quote']=b['evidence']['quote'].replace('cohort Soil A, Day 1.','cohort Soil A, Day 2.')
         self.bad('conflicting-caption-cohort')
 
+    def test_n_never_salvages_signed_exponent_percent_grouped_or_fraction_prefix(self):
+        for index,token in enumerate(['-6','+6','6e2','6%','6,000','6/12']):
+            with self.subTest(token=token):
+                self.reset()
+                b=self.bind('n','6',[3],[3],source_text='6')
+                b.update(counting_unit='independent plots',cohort=dict(treatment='Control',time='Day 1',background='Soil A'))
+                self.replace_caption('n=6 independent plots','n='+token+' independent plots')
+                self.bad('noninteger-n-'+str(index))
+
+    def test_n_multi_cohort_quote_cannot_disambiguate_counts(self):
+        for row,time in [(3,'Day 1'),(4,'Day 2')]:
+            with self.subTest(time=time):
+                self.reset()
+                b=self.bind('n','6',[row],[3],source_text='6')
+                b.update(counting_unit='independent plots',cohort=dict(treatment='Control',time=time,background='Soil A'))
+                old=b['evidence']['quote']
+                self.replace_caption(old,'n=6 independent plots for Soil A Day 1; n=9 independent plots for Soil A Day 2')
+                self.bad('ambiguous-n-'+str(row))
+        self.reset()
+        b=self.bind('n','6',[3],[3],source_text='6')
+        b.update(counting_unit='independent plots',cohort=dict(treatment='Control',time='Day 1',background='Soil A'))
+        self.replace_caption(b['evidence']['quote'],'n=6 independent plots.')
+        p=self.run_recipe('general-n')
+        self.assertEqual(json.loads((p.parent/'rows.json').read_text())['rows'][0]['n'],'6')
+
+    def test_foreign_unit_requires_whole_self_describing_label_not_prose(self):
+        for index,text in enumerate(['The Biomass was measured in g.','Biomass (g) increased with treatment.','g and Biomass']):
+            with self.subTest(text=text):
+                extra='<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>'+cell(text)+'</w:tr></w:tbl>'
+                self.reset(extra=extra)
+                native=adapter_read(self.inputs/'source.docx')['tables'][1]['rows'][0]['cells'][0]
+                b=self.bind('unit','g',[3,4],[3,4]);b['evidence']=dict(source_id='s',locator=native['locator'],quote=native['text'])
+                self.bad('foreign-prose-'+str(index))
+        extra='<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>'+cell('row1')+'</w:tr><w:tr>'+cell('row2')+'</w:tr><w:tr>'+cell('  Biomass\n ( g )  ')+'</w:tr></w:tbl>'
+        self.reset(extra=extra)
+        native=adapter_read(self.inputs/'source.docx')['tables'][1]['rows'][2]['cells'][0]
+        b=self.bind('unit','g',[3,4],[3,4]);b['evidence']=dict(source_id='s',locator=native['locator'],quote=native['text'])
+        p=self.run_recipe('literal-label-row3');self.assertTrue(adapter.validate(p)['validated'])
+
+    def test_foreign_unit_label_allows_only_narrow_postfix_footnotes(self):
+        for index,text in enumerate(['Biomass* (g)','Biomass† (g)','Biomass (g)‡','Biomass*** (g)']):
+            with self.subTest(text=text):
+                extra='<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>'+cell(text)+'</w:tr></w:tbl>'
+                self.reset(extra=extra)
+                native=adapter_read(self.inputs/'source.docx')['tables'][1]['rows'][0]['cells'][0]
+                b=self.bind('unit','g',[3,4],[3,4]);b['evidence']=dict(source_id='s',locator=native['locator'],quote=native['text'])
+                try:p=self.run_recipe('footnote-'+str(index))
+                except ValueError as exc:self.fail('Narrow footnote label support missing: '+str(exc))
+                self.assertTrue(adapter.validate(p)['validated'])
+        for index,text in enumerate(['*Biomass (g)','Biomass NOTE (g)','Biomass (g) means grams']):
+            with self.subTest(text=text):
+                extra='<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>'+cell(text)+'</w:tr></w:tbl>'
+                self.reset(extra=extra)
+                native=adapter_read(self.inputs/'source.docx')['tables'][1]['rows'][0]['cells'][0]
+                b=self.bind('unit','g',[3,4],[3,4]);b['evidence']=dict(source_id='s',locator=native['locator'],quote=native['text'])
+                self.bad('foreign-not-postfix-'+str(index))
+
     def test_malformed_binding_and_pin_rejected_as_validation_errors(self):
         self.recipe['bindings'][0]=[];self.bad('malformed-binding');self.reset()
         p=self.run_recipe();m=json.loads(p.read_text());m['artifacts']['rows.json']=[];p.write_text(json.dumps(m))
@@ -200,7 +269,7 @@ class SummaryTableTests(unittest.TestCase):
         self.bad('boolean-locator')
 
     def test_cross_table_unit_requires_same_literal_outcome_and_unit_only(self):
-        extra='<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>'+cell('Biomass (g), mean, SE, n=6 plots, Day 1, Control')+'</w:tr></w:tbl>'
+        extra='<w:tbl><w:tblGrid><w:gridCol/></w:tblGrid><w:tr>'+cell('Biomass (g)')+'</w:tr></w:tbl>'
         self.reset(extra=extra)
         source=self.inputs/'source.docx';native=adapter_read(source)['tables'][1]['rows'][0]['cells'][0]
         b=self.bind('unit','g',[3,4],[3,4]);b['evidence']=dict(source_id='s',locator=native['locator'],quote=native['text'])

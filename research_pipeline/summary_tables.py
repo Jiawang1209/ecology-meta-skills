@@ -15,7 +15,11 @@ Exact matching proves physical support, not scientific meaning or applicability.
 Every nonblank header cell over selected columns in the header band needs a
 binding. Row context requires the same physical row or a genuine vMerge ancestor.
 A document unit binding may reference another table in the same DOCX only when
-its quote includes each bound point's literal outcome; other fields cannot.
+the entire cell is a literal outcome (unit) label; other fields cannot.
+Whitespace and up to three postfix *, dagger or double-dagger markers are allowed
+after the outcome or closing parenthesis; arbitrary prose is refused.
+A count quote with any known competing cohort label is refused, even if the
+selected cohort is also mentioned; use an unambiguous physical proof instead.
 No automatic blank filling, unit/error conversion, effect calculation or adoption.
 """
 import argparse
@@ -210,7 +214,7 @@ def _derive(recipe, readings):
             if readings[binding['evidence']['source_id']]['format']=='pdf':io.require(field in ('unit','time','n'),'PDF evidence limited to unit/time/n')
         if field=='n':
             io.require(re.fullmatch(r'[0-9]{1,8}',binding['value']) and int(binding['value'])>0,'Invalid explicit n token')
-            io.require(re.search(r'(?<![0-9.])'+re.escape(binding['value'])+r'(?![0-9.])',binding['evidence']['quote']),'n must match a full source count token')
+            io.require(re.search(r'(?<![\w.+%/,−±-])'+re.escape(binding['value'])+r'(?![\w.%/+−±-]|,[0-9])',binding['evidence']['quote']),'n must match a full source count token')
             io.text(binding['counting_unit'],'n counting_unit');_object(binding['cohort'],{'treatment','time','background'},'n cohort')
             io.require(binding['counting_unit'] in binding['evidence']['quote'],'n counting unit absent from source quote')
         for p in points:
@@ -233,14 +237,15 @@ def _derive(recipe, readings):
         if context['centre_kind'] not in (None,'mean'):gaps.append('centre_not_mean')
         if context['error_kind'] not in (None,'SD','SE'):gaps.append('error_identity_unsupported')
         if b.get('unit') in foreign_units and b.get('unit') is not None:
-            io.require(context['outcome'] is not None and context['outcome'] in b['unit']['evidence']['quote'],'Cross-table unit lacks same literal outcome')
+            label=(r'\s*'+re.escape(context['outcome'])+r'\s*[*†‡]{0,3}\s*\(\s*'+re.escape(context['unit'])+r'\s*\)\s*[*†‡]{0,3}\s*') if context['outcome'] is not None else None
+            io.require(label is not None and re.fullmatch(label,b['unit']['evidence']['quote']),'Cross-table unit requires literal outcome (unit) label')
         if 'n' in b:
             io.require(b['n']['cohort']=={k:context[k] for k in ('treatment','time','background')},'n cohort differs from row context')
             quote=b['n']['evidence']['quote']
             for key in ('treatment','time','background'):
                 known={x['value'] for x in recipe['bindings'] if x['field']==key}
                 mentioned={value for value in known if value in quote}
-                io.require(not mentioned or context[key] in mentioned,'n quote contains known conflicting cohort context')
+                io.require(not (mentioned-{context[key]}),'n quote contains known competing cohort context')
         rows.append(dict(
             row_id=table['table_id']+':r'+str(r)+'c'+str(c),
             source_id=sid, table_id=table['table_id'], row=r, grid_column=c,
