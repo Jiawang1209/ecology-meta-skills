@@ -26,3 +26,15 @@ The user approved the seven improvement areas and explicitly requested a branch 
 Local integration follows the reviewed feature commit. Record the actual commit and main verification in the external local evidence receipt; do not invent a commit ID before creating it.
 
 Each subsequent item gets a concrete spec and test-first plan after the previous merge. A missing real-material validation is unfinished work, not a passing result.
+
+## Task 4 implementation
+
+- [x] Inspect the three existing skill entrypoints and canonical inventory/run/adaptive/preparation/export validators; retain their ownership and authority checks.
+- [x] Confirm the distributed-entry baseline with an independent question-only/materials/resume exercise. Existing routing already respected scientific boundaries; the demonstrated gap is a unified start/status interface.
+- [x] Observe 12 initial failing project-entry tests, then implement immutable brief/capability pointers and optional existing bounded source inventory; no protocol/study/adoption records are synthesized.
+- [x] Add the thin `ecology-meta-review` skill and progressive routing; existing focused skill instructions remain byte-identical.
+- [x] Add explicit canonical links in new manifest versions and read-only replay. Independently linked run fulfillment stays namespaced; the initial brief's inference stays unassessed. No latest-by-mtime selection or queue/budget reset.
+- [x] Preserve regression failures for internal-symlink view isolation, malformed legacy events and cold V2 companion imports; fix them using local per-artifact handling and the existing trusted preparation loader.
+- [x] Deliver the new skill/guide/module through the exact portable-resource inventory and README navigation. Run retained outside-Git, no-site CLI cold start, bounded inventory, prepared-package link and moved status; preserve source bytes.
+- [x] Finish independent specification/quality review and record final targeted/compatibility results in the [task 4 validation](../../validation/2026-12-07-project-entry.md).
+- [ ] Parent controller commits the reviewed stage and integrates local main. No push or global installation is authorized by this stage.

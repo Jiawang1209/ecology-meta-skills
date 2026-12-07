@@ -92,6 +92,8 @@ SEARCH_RESOURCES = (
     'scripts/screening_decisions.py',
     'scripts/screening_bridge.py',
 )
+REVIEW_SKILL = 'skills/ecology-meta-review/'
+REVIEW_RESOURCES = ('SKILL.md', 'agents/openai.yaml')
 ANALYSIS_SKILL = 'skills/ecology-meta-analysis/'
 ANALYSIS_RESOURCES = (
     'SKILL.md',
@@ -150,6 +152,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/pdf_tables.py',
     'research_pipeline/pdf-table-workflow.md',
     'research_pipeline/doctor.py',
+    'research_pipeline/review_project.py',
+    'research_pipeline/review-project-workflow.md',
     'research_pipeline/basic_xlsx.py',
     'research_pipeline/portable-runtime-workflow.md',
     'benchmarks/blind_validation.py',
@@ -188,6 +192,7 @@ LOCAL_RESOURCES = (
 SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
                             + [SEARCH_SKILL + name for name in SEARCH_RESOURCES]
                             + [ANALYSIS_SKILL + name for name in ANALYSIS_RESOURCES]
+                            + [REVIEW_SKILL + name for name in REVIEW_RESOURCES]
                             + ['benchmarks/evaluate_extraction.py',
                                'benchmarks/reference-contract.md',
                                'tests/fixtures/batch/contract.json', 'skills/README.md']
@@ -196,7 +201,11 @@ SOURCE_FILES = tuple(sorted([SKILL + name for name in SKILL_RESOURCES]
 PORTABLE = """# Portable ecology meta-analysis skills
 
 Keep this whole directory and its relative layout together. The skill entrypoint
-is selected through `skills/README.md`: `skills/ecology-literature-search/SKILL.md`
+is selected through `skills/README.md`. For starting a question/materials project
+or resuming across stages, use `skills/ecology-meta-review/SKILL.md` and
+`research_pipeline/review-project-workflow.md` (`review_project.py init/status`).
+This thin project pointer does not create scientific records or imply completion.
+Use `skills/README.md`: `skills/ecology-literature-search/SKILL.md`
 for protocols and bibliographic metadata, or `skills/ecology-meta-extraction/SKILL.md`
 for supplied papers/attachments. Each skill has `agents/openai.yaml` host metadata. Give the entrypoint to your skill-capable host or follow it manually.
 For evidence-backed continuous treatment/control analysis, use

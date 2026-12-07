@@ -1,0 +1,4 @@
+interface:
+  display_name: "生态学 Meta 项目入口"
+  short_description: "从研究问题或已有材料启动、协调并续跑生态学 Meta 项目，保留各阶段真实状态"
+  default_prompt: "请使用 $ecology-meta-review，从已有研究问题和材料启动或续跑项目，按需衔接检索、独立取数与支持的分析，并报告真实进展和未决项。"

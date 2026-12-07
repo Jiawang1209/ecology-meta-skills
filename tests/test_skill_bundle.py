@@ -48,6 +48,8 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/pdf_tables.py',
     'research_pipeline/pdf-table-workflow.md',
     'research_pipeline/doctor.py',
+    'research_pipeline/review_project.py',
+    'research_pipeline/review-project-workflow.md',
     'research_pipeline/basic_xlsx.py',
     'research_pipeline/portable-runtime-workflow.md',
     'benchmarks/blind_validation.py',
@@ -109,6 +111,10 @@ SEARCH_ADDITIONS = tuple(Path(name) for name in (
     'examples/epmc-search/protocol.json',
     'examples/search-ris/protocol.json',
     'examples/search-ris/export.ris',
+))
+REVIEW_ADDITIONS = tuple(Path(name) for name in (
+    'skills/ecology-meta-review/SKILL.md',
+    'skills/ecology-meta-review/agents/openai.yaml',
 ))
 ANALYSIS_ADDITIONS = tuple(Path(name) for name in (
     'skills/ecology-meta-analysis/SKILL.md',
@@ -562,7 +568,7 @@ class SkillBundleTests(unittest.TestCase):
         for name in OPERATIONAL_REFERENCES:
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, root / name)
-        for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
+        for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS + REVIEW_ADDITIONS:
             (root / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, root / name)
         return root
@@ -622,7 +628,7 @@ class SkillBundleTests(unittest.TestCase):
         originals[EVALUATOR.as_posix()] = (ROOT / EVALUATOR).read_bytes()
         for name in OPERATIONAL_REFERENCES:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
-        for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS:
+        for name in SEARCH_ADDITIONS + LOCAL_ADDITIONS + ANALYSIS_ADDITIONS + REVIEW_ADDITIONS:
             originals[name.as_posix()] = (ROOT / name).read_bytes()
         actual = payload(out)
         self.assertEqual(len(actual), len(originals) + 2)
@@ -698,7 +704,7 @@ class SkillBundleTests(unittest.TestCase):
         expected = tuple(sorted(
             [p.relative_to(ROOT) for p in (ROOT / SKILL).rglob('*')
              if p.is_file() and '__pycache__' not in p.parts]
-            + [EVALUATOR, *OPERATIONAL_REFERENCES, *SEARCH_ADDITIONS, *LOCAL_ADDITIONS, *ANALYSIS_ADDITIONS]))
+            + [EVALUATOR, *OPERATIONAL_REFERENCES, *SEARCH_ADDITIONS, *LOCAL_ADDITIONS, *ANALYSIS_ADDITIONS, *REVIEW_ADDITIONS]))
         for index, name in enumerate(expected):
             with self.subTest(source=name):
                 source = root / name
@@ -782,7 +788,7 @@ class SkillBundleTests(unittest.TestCase):
     def test_symlink_sources_and_resource_directories_leave_no_output(self):
         root = self.source_copy()
         for index, name in enumerate((SKILL / 'scripts/extraction.py', EVALUATOR,
-                     SKILL / 'references', SKILL / 'agents', *SEARCH_ADDITIONS, *ANALYSIS_ADDITIONS,
+                     SKILL / 'references', SKILL / 'agents', *SEARCH_ADDITIONS, *ANALYSIS_ADDITIONS, *REVIEW_ADDITIONS,
                      SEARCH_SKILL / 'references', SEARCH_SKILL / 'scripts',
                      SEARCH_SKILL / 'agents', Path('examples/search-ris'))):
             with self.subTest(source=name):
@@ -820,7 +826,7 @@ class SkillBundleTests(unittest.TestCase):
         out = self.build(self.base / 'bundle', root=root)
         self.assertFalse(any(b'PRIVATE SYNTHETIC SENTINEL' in data
                              for data in payload(out).values()))
-        self.assertEqual(len(payload(out)), 63 + len(SEARCH_ADDITIONS) + len(LOCAL_ADDITIONS) + len(ANALYSIS_ADDITIONS))
+        self.assertEqual(len(payload(out)), 63 + len(SEARCH_ADDITIONS) + len(LOCAL_ADDITIONS) + len(ANALYSIS_ADDITIONS) + len(REVIEW_ADDITIONS))
 
     def test_moved_bundle_pdf_helper_is_stdlib_only_and_uses_frozen_absence(self):
         built=self.build(self.base/'pdf-bundle');moved=self.base/'moved-pdf';shutil.move(str(built),moved)

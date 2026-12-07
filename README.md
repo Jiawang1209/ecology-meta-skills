@@ -12,7 +12,7 @@
 
 2026-12-01新增[原生Word合并统计表读取](research_pipeline/summary-table-workflow.md)：多层表头、纵向合并分组、同格中心值/误差及来源成套对应。两篇已知来源读出68组Mean/SE，较既有来源主表新增60组；n仍未知，新增可主分析效应为0。[验证记录](#当前验证与进展)区分真实取数、软件回归与合成调度；[开发日志](docs/development-log.md)保留开发、修复和测试经过。
 
-[三个入口](#三个-skill) · [工作流](#工作流) · [启动模板](#新论文批次启动模板) · [当前能力与边界](#当前能力与边界) · [验证与进展](#当前验证与进展) · [完整导航](skills/README.md)
+[四个入口](#四个-skill) · [工作流](#工作流) · [启动模板](#新论文批次启动模板) · [当前能力与边界](#当前能力与边界) · [验证与进展](#当前验证与进展) · [完整导航](skills/README.md)
 
 ## 已完成的五类能力
 
@@ -34,15 +34,16 @@
 
 从问题和原件冷启动时，按[来源发现闭环](research_pipeline/source-discovery-workflow.md)先让两个读者独立清点实际材料和目标，再比较双方合集。上一阶段来源发现、总体 required 绑定、133文件便携及CI水平衔接经独立SPEC后QUALITY，167项相关检查通过；完整包包含原始单位、批次、兼容性、有界补读、科学资格、设计路由与方法/运行守卫按需资源；实际文件清单以打包输出为准。
 
-## 三个 skill
+## 四个 skill
 
 | 入口 | 适用任务 | 交付 |
 |---|---|---|
+| [ecology-meta-review](skills/ecology-meta-review/SKILL.md) | 从研究问题或材料启动、协调端到端工作或恢复指定项目 | 简短问题说明、既有契约的显式链接与独立状态视图；[init/status](research_pipeline/review-project-workflow.md) |
 | [ecology-literature-search](skills/ecology-literature-search/SKILL.md) | 研究/检索协议、Europe PMC 有界检索、CSV/RIS 导入、登记显式筛选决定和报告→研究身份 | 可追溯书目、原始捕获与筛选/待补材料记录 |
 | [ecology-meta-extraction](skills/ecology-meta-extraction/SKILL.md) | 读取正文、表格、附件和支持的线性图；按篇独立双读、比较覆盖并回查分歧 | 研究主表、简明缺项、原值/来源及双方封存首稿 |
 | [ecology-meta-analysis](skills/ecology-meta-analysis/SKILL.md) | 对有依据的采用数据计算 ROM/MD、方差、有限依赖结构、R 模型和敏感性 | 同一工作簿中的效应/模型结果、代码生成图表与复现输入/代码 |
 
-三个入口可独立使用，也可按阶段衔接。科学纳入按研究协议判断；取得书目不等于取得全文，付费正文、缺失附件和不可读材料保留为访问/读取缺口，不能据此推断应排除论文。
+四个入口按任务选用；三个专门技能可独立使用，也可按阶段衔接。科学纳入按研究协议判断；取得书目不等于取得全文，付费正文、缺失附件和不可读材料保留为访问/读取缺口，不能据此推断应排除论文。
 
 ## 工作流
 
