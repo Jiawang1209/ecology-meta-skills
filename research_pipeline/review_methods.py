@@ -194,7 +194,7 @@ def _queries(data, protocol, captures, base, closed):
         synthetic = c.get('source_namespace') == 'synthetic'
         actual = None
         if c['adapter']=='epmc':
-            actual = meta['transport_mode']=='urllib_live' and meta['timing_mode']=='actual_monotonic'
+            actual = meta['transport_mode']=='urllib_live' and meta['timing_mode'] in ('actual_monotonic','actual_segmented_monotonic')
             synthetic = not actual
             coverage=meta['status']; supported=coverage=='exhausted' and meta['termination_reason']=='terminal_consistent'
             basis='native_exhaustion' if supported else 'native_incomplete'

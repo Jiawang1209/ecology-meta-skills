@@ -10,6 +10,8 @@
 
 新增[环境能力自检与基础Excel后端](research_pipeline/portable-runtime-workflow.md)：无Node时也能输出既有八表证据工作簿，并回读数值/类型/来源链接；宿主渲染仍为可选且单独记录。[实际验收](docs/validation/2026-12-07-portable-runtime.md)完成搬移后无site/无Node导出、保存文件导入和全部工作表视觉核对；旧版工作簿验证保留。
 
+新增[Europe PMC 分页续跑](research_pipeline/search-resume-workflow.md)与[增量筛选更新](research_pipeline/review-update-workflow.md)：在干净的已接收页边界延续游标，显式扩展累计资源额度；保留旧捕获、原始响应和分段运行标记。更新时校验当前来源字节，保留旧决定；全文变化使对应接受决定失效并重新阅读，不能凭同一报告ID继承。详见[本轮验收](docs/validation/2026-12-07-search-update.md)，区分真实请求、模拟测试和仍未验证的服务行为。
+
 2026-12-01新增[原生Word合并统计表读取](research_pipeline/summary-table-workflow.md)：多层表头、纵向合并分组、同格中心值/误差及来源成套对应。两篇已知来源读出68组Mean/SE，较既有来源主表新增60组；n仍未知，新增可主分析效应为0。[验证记录](#当前验证与进展)区分真实取数、软件回归与合成调度；[开发日志](docs/development-log.md)保留开发、修复和测试经过。
 
 [四个入口](#四个-skill) · [工作流](#工作流) · [启动模板](#新论文批次启动模板) · [当前能力与边界](#当前能力与边界) · [验证与进展](#当前验证与进展) · [完整导航](skills/README.md)

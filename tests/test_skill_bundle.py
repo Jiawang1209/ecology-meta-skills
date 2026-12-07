@@ -20,6 +20,9 @@ OPERATIONAL_REFERENCES = (Path('benchmarks/reference-contract.md'),
                           Path('tests/fixtures/batch/contract.json'))
 SEARCH_SKILL = Path('skills/ecology-literature-search')
 LOCAL_ADDITIONS = tuple(Path(name) for name in (
+    'research_pipeline/search-resume-workflow.md',
+    'research_pipeline/review_update.py',
+    'research_pipeline/review-update-workflow.md',
     'research_pipeline/source_discovery.py',
     'research_pipeline/evidence_recovery.py',
     'research_pipeline/evidence-recovery-workflow.md',
@@ -87,6 +90,7 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
 ))
 # Independent exact expected additions; not read from the builder under test.
 SEARCH_ADDITIONS = tuple(Path(name) for name in (
+    'skills/ecology-literature-search/scripts/epmc_resume.py',
     'skills/README.md',
     'skills/ecology-literature-search/SKILL.md',
     'skills/ecology-literature-search/agents/openai.yaml',

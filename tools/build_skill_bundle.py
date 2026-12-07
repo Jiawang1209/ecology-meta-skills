@@ -84,6 +84,7 @@ SEARCH_RESOURCES = (
     'scripts/search_contract.py',
     'scripts/search_records.py',
     'scripts/epmc_search.py',
+    'scripts/epmc_resume.py',
     'scripts/ris_parser.py',
     'scripts/ris_contract.py',
     'scripts/ris_import.py',
@@ -124,6 +125,9 @@ SEARCH_EXAMPLES = (
     'examples/screening/run_demo.py',
 )
 LOCAL_RESOURCES = (
+    'research_pipeline/search-resume-workflow.md',
+    'research_pipeline/review_update.py',
+    'research_pipeline/review-update-workflow.md',
     'research_pipeline/source_discovery.py',
     'research_pipeline/evidence_recovery.py',
     'research_pipeline/evidence-recovery-workflow.md',

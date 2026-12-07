@@ -8,6 +8,7 @@ Start supplied-paper extraction at [ecology-meta-extraction](ecology-meta-extrac
 |---|---|
 | Start a project from a question/materials or resume across stages | [ecology-meta-review](ecology-meta-review/SKILL.md) |
 | Check known-paper retrieval and explicit report/study identities | [Search and identity audit](ecology-literature-search/references/search-audit.md) |
+| Continue a clean bounded search or update retained screening after new records/source versions | [Search continuation](../research_pipeline/search-resume-workflow.md) · [Review updates](../research_pipeline/review-update-workflow.md) |
 | Bind source observations to requested table cells, retain mismatches and gaps | [Target table workflow](../research_pipeline/target-table-workflow.md) (complete bundle) |
 | Many local papers with adaptive independent readers, durable stages and restart | [Adaptive per-paper workflow](ecology-meta-extraction/references/adaptive-batch.md) |
 | Plan a search, import/register bibliographies, record supplied screening decisions, or hand selected reports to extraction | [ecology-literature-search](ecology-literature-search/SKILL.md) |

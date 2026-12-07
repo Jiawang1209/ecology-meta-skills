@@ -37,4 +37,17 @@ Each subsequent item gets a concrete spec and test-first plan after the previous
 - [x] Preserve regression failures for internal-symlink view isolation, malformed legacy events and cold V2 companion imports; fix them using local per-artifact handling and the existing trusted preparation loader.
 - [x] Deliver the new skill/guide/module through the exact portable-resource inventory and README navigation. Run retained outside-Git, no-site CLI cold start, bounded inventory, prepared-package link and moved status; preserve source bytes.
 - [x] Finish independent specification/quality review and record final targeted/compatibility results in the [task 4 validation](../../validation/2026-12-07-project-entry.md).
-- [ ] Parent controller commits the reviewed stage and integrates local main. No push or global installation is authorized by this stage.
+- [x] Parent controller committed `f9dd563` and fast-forwarded local main; all 17 entry tests passed there. No push or global installation.
+
+## Task 5 implementation
+
+The concrete scope is Europe PMC continuation plus immutable screening updates, using existing native captures/registries/checkpoints. Another search provider is not required by this increment. Continuation retains the prior capture and accepted raw-page prefix, requires an explicit cumulative resource extension and the same frozen scientific query, and resumes only at a safe accepted page boundary. Segmented execution time must be labelled separately from an uninterrupted original deadline. A successor capture must remain consumable by the existing screening tools.
+
+Incremental updates retain old captures and reports, verify bounded supplied local-source bytes and create a fresh native checkpoint. Exact unchanged evidence can carry existing decisions; changed membership/metadata/protocol invalidates applicable stages, while a changed local full text invalidates full-text acceptance. Unread decisions become unassessed, never fabricated exclusions. The wrapper validates explicit ancestry, retained closure and deterministic carry/invalidation. It adds no study-identity resolver.
+
+- [x] Add test-first continuation/update contracts against existing validators without weakening their authority; retain additional observed bounded-I/O and CLI failures before fixes.
+- [x] Exercise actual Europe PMC transport, safe cursor continuation, bounded failure handling and native screening ingestion. Retain failed attempts and successful two-page bounded capture separately.
+- [x] Exercise actual source-byte changes on an isolated PDF copy, preserve originals and old checkpoints, and inspect carried versus invalidated decisions.
+- [x] Add progressive skill routing and exact portable resources; 171 payload files and six validation commands passed after whole-package movement with `-B -S` outside Git.
+- [x] Complete independent SPEC then QUALITY review, targeted regressions and [precise validation records](../../validation/2026-12-07-search-update.md).
+- [ ] Commit the reviewed stage and integrate local main; record the actual receipt outside Git. Do not push.

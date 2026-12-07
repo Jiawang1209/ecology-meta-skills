@@ -424,6 +424,13 @@ def _transient(error):
 def search(protocol_path, query_id, out, *, transport=None, clock=None, sleeper=None):
     protocol_raw, protocol = load_protocol(protocol_path)
     state = Reducer(protocol, query_id)  # Validate input before reserving output or networking.
+    return _execute(protocol_raw, protocol, query_id, out, state,
+                    transport=transport, clock=clock, sleeper=sleeper)
+
+
+def _execute(protocol_raw, protocol, query_id, out, state, *, seed=None,
+             transport=None, clock=None, sleeper=None):
+    """Shared bounded executor; continuation seeds have already passed canonical replay."""
     root = reserve_output(out)
     (root / 'protocol.json').write_bytes(protocol_raw)
     (root / 'raw').mkdir()
@@ -432,11 +439,27 @@ def search(protocol_path, query_id, out, *, transport=None, clock=None, sleeper=
     def utcnow():
         value = clock.utcnow() if clock is not None and hasattr(clock, 'utcnow') else datetime.datetime.now(datetime.timezone.utc)
         return value.isoformat()
-    started_at = utcnow(); start = now()
-    def elapsed(): return max(0.0, now() - start)
+    started_at = seed['run']['started_at'] if seed else utcnow()
+    start = now()
+    offset = seed['run']['elapsed_seconds'] if seed else 0.0
+    def elapsed(): return offset + max(0.0, now() - start)
     send = transport or urllib_transport
-    attempts = []
+    attempts = list(seed['attempts']) if seed else []
+    transport_mode = 'urllib_live' if transport is None else 'injected_test'
+    timing_mode = 'actual_monotonic' if clock is None and sleeper is None else 'injected_test'
+    if seed:
+        if seed['run']['transport_mode'] != 'urllib_live': transport_mode = 'injected_test'
+        if seed['run']['timing_mode'] not in ('actual_monotonic', 'actual_segmented_monotonic'):
+            timing_mode = 'injected_test'
+        elif timing_mode == 'actual_monotonic': timing_mode = 'actual_segmented_monotonic'
     try:
+        if seed:
+            for attempt in attempts:
+                pin = attempt['body']
+                raw = read_bounded(seed['directory'] / pin['path'], pin['bytes'], 'seed raw body')
+                if make_pin(pin['path'], raw) != pin: fail('seed raw body changed before execution')
+                with (root / pin['path']).open('xb') as handle: handle.write(raw)
+            write_json_bounded(root / 'attempts.json', attempts, ATTEMPT_METADATA_MAX_BYTES)
         while True:
             moment = elapsed()
             action, params = state.action(moment)
@@ -507,8 +530,7 @@ def search(protocol_path, query_id, out, *, transport=None, clock=None, sleeper=
         pins = {name: make_pin(name, (root / name).read_bytes()) for name in names}
         run = dict(state.summary(), schema_version='search-run/1', query_id=query_id,
                    adapter=ADAPTER, endpoint=ENDPOINT, fixed_options=OPTIONS,
-                   transport_mode='urllib_live' if transport is None else 'injected_test',
-                   timing_mode='actual_monotonic' if clock is None and sleeper is None else 'injected_test',
+                   transport_mode=transport_mode, timing_mode=timing_mode,
                    started_at=started_at, ended_at=ended_at, elapsed_seconds=moment,
                    protocol=pins['protocol.json'], attempts=pins['attempts.json'], records=pins['records.json'],
                    files=[pins[name] for name in names], human_reviewed=False, analysis_ready=False,
@@ -550,7 +572,7 @@ def validate(directory, expected_sha256=None):
                  'coverage_assessment': 'pending_human_review', 'limitations': LIMITATIONS}
     for key, value in constants.items():
         if json_bytes(run[key]) != json_bytes(value): fail('unsupported search run ' + key)
-    if run['transport_mode'] not in ('urllib_live', 'injected_test') or run['timing_mode'] not in ('actual_monotonic', 'injected_test'):
+    if run['transport_mode'] not in ('urllib_live', 'injected_test') or run['timing_mode'] not in ('actual_monotonic', 'actual_segmented_monotonic', 'injected_test'):
         fail('unsupported transport or timing mode')
     utc(run['started_at'], 'started_at'); utc(run['ended_at'], 'ended_at')
     if run['ended_at'] < run['started_at']: fail('run UTC timestamps go backwards')
@@ -595,14 +617,24 @@ def main(argv=None):
     execute = commands.add_parser('search')
     execute.add_argument('--protocol', required=True); execute.add_argument('--query-id', required=True)
     execute.add_argument('--out', required=True)
+    continuation = commands.add_parser('resume')
+    continuation.add_argument('--parent', required=True)
+    continuation.add_argument('--expected-parent-sha256', required=True)
+    continuation.add_argument('--protocol', required=True)
+    continuation.add_argument('--out', required=True)
     check = commands.add_parser('validate'); check.add_argument('directory')
     check.add_argument('--expected-sha256')
     args = parser.parse_args(argv)
     try:
-        result = (search(args.protocol, args.query_id, args.out) if args.command == 'search'
-                  else validate(args.directory, args.expected_sha256))
+        if args.command == 'resume':
+            from epmc_resume import resume
+            result = resume(args.parent, args.protocol, args.out,
+                            expected_parent_sha256=args.expected_parent_sha256)
+        else:
+            result = (search(args.protocol, args.query_id, args.out) if args.command == 'search'
+                      else validate(args.directory, args.expected_sha256))
         sys.stdout.write(json_bytes(result).decode('utf-8'))
-        return 1 if args.command == 'search' and result['status'] in ('failed', 'anomalous') else 0
+        return 1 if args.command in ('search', 'resume') and result['status'] in ('failed', 'anomalous') else 0
     except (ContractError, OSError, UnicodeError, RecursionError) as error:
         sys.stderr.write('error: %s\n' % error)
         return 2

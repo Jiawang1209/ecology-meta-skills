@@ -1,6 +1,6 @@
 ---
 name: ecology-literature-search
-description: Prepare ecological searches, import CSV/RIS or bounded Europe PMC records, preserve duplicate hints, record supplied title/abstract and full-text screening decisions, and hand selected reports to extraction. Use for search, bibliography registration or screening; use ecology-meta-extraction for reading supplied papers and attachments.
+description: Prepare ecological searches, import CSV/RIS or bounded Europe PMC records, resume supported captures, update screening with source-change invalidation, and hand selected reports to extraction. Use for search, bibliography registration or screening; use ecology-meta-extraction for reading supplied papers and attachments.
 ---
 
 # Ecology Literature Search
@@ -23,6 +23,8 @@ For a delegated end-to-end or unattended task, use the [shared autonomous contro
 - For a RIS file, read [RIS import](references/ris-import.md). Use the provided
   protocol when available. Read the search workflow too only if a protocol must
   be prepared or its research scope needs clarification.
+- To continue a clean bounded Europe PMC capture, read [search continuation](../../research_pipeline/search-resume-workflow.md). Keep the accepted raw-page prefix and old capture, select an explicit cumulative resource extension, and resume its next cursor. Changed queries and incomplete or anomalous boundaries require a separately declared new search; never erase prior expenditure or claim an uninterrupted original deadline.
+- When adding records or replacing local source files, read [incremental review updates](../../research_pipeline/review-update-workflow.md). Reuse the native registry/checkpoint, preserve earlier decisions and verify current source bytes. Carry decisions only for unchanged applicable evidence; changed full text requires a new reading even when its report ID stays the same. Unknown or inaccessible material is not a scientific exclusion.
 - For duplicate hints, explicit report grouping, supplied screening decisions or
   selected reports going to extraction, read [screening and handoff](references/screening.md).
   Read that reference only for these tasks. The complete
