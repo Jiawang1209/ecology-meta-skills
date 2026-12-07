@@ -6,6 +6,8 @@
 
 最新更新：**2026-12-07**，新增[来源绑定盲测登记与可信重放](benchmarks/blind-validation/README.md)，区分论文留出和实验家族新颖性，保留空目标负例。[两篇新材料试跑](benchmarks/blind-validation/real-trial-20261207.md)覆盖72组表格统计和一篇范围内无目标的来源，并发现、修正模板别名合并不同对照的问题；原始参考、首稿及参考标签自身的局限全部保留，不能据数值一致宣称科学准确率。
 
+同日新增[带坐标、字体片段与注记证据的PDF表格候选](research_pipeline/pdf-table-workflow.md)，保留多层表头/原生组别/时间对应；显式OCR保留估读、无法解析与几何缺口。[实际回归](docs/validation/2026-12-07-complex-pdf-tables.md)中72格、144个中心/SD数值与HTML来源一致，OCR漏掉±时仍为未知；取数入口现可直达Word汇总表和PDF/OCR指南。
+
 2026-12-01新增[原生Word合并统计表读取](research_pipeline/summary-table-workflow.md)：多层表头、纵向合并分组、同格中心值/误差及来源成套对应。两篇已知来源读出68组Mean/SE，较既有来源主表新增60组；n仍未知，新增可主分析效应为0。[验证记录](#当前验证与进展)区分真实取数、软件回归与合成调度；[开发日志](docs/development-log.md)保留开发、修复和测试经过。
 
 [三个入口](#三个-skill) · [工作流](#工作流) · [启动模板](#新论文批次启动模板) · [当前能力与边界](#当前能力与边界) · [验证与进展](#当前验证与进展) · [完整导航](skills/README.md)
@@ -122,7 +124,7 @@ Agent 根据实际宿主能力安排独立读者与并发，首稿先封存再�
 - **v1 独立组。** 支持 ROM（lnRR）/MD、明确的 SE→SD，每情景每独立研究一个比较；R 路径有共同效应、REML＋Knapp–Hartung、预设替代比较及逐研究剔除。
 - **v2 有限转换与共享对照。** 支持同一指标/质量基准的乘法浓度单位换算，以及统计身份、分布、置信水平和必要自由度明确的原尺度均值 CI→SE。支持同时间、同土层的共享对照及完整抽样协方差矩阵 V；GLS/REML 多层工作模型使用研究层 t 自由度，该方法不是 Knapp–Hartung 或 CR2。
 - **有限区组方差。** 有真实完整匹配生物区组的原始地块均值时，可计算均值协方差 S，再由 ROM/MD 的 J 得到 V=JSJ′。区组匹配或相关性未知时，只允许预先声明的 rho 敏感性，不称经验区组校正；来源 SD/SE/n 不随假设改写。
-- **仍不支持。** 缺失区组、任意外部 V/相关结构、重复时间联合方差和其他未适配依赖设计，以及 Hedges g、Meta 回归与自动偏倚结论。多层模型不能补救错误抽样方差。复杂表格、非线性/断轴/旋转图、遮挡或未知误差身份需另行处理，不猜隐藏值。
+- **仍不支持。** 缺失区组、任意外部 V/相关结构、重复时间联合方差和其他未适配依赖设计，以及 Hedges g、Meta 回归与自动偏倚结论。多层模型不能补救错误抽样方差。未适配表格/自动整表识别、非线性/断轴/旋转图、遮挡或未知误差身份需另行处理，不猜隐藏值；显式OCR候选不代表扫描表已可靠自动取数。
 
 [主表交付与统计成套规则](skills/ecology-meta-extraction/references/real-paper-review.md#source-sets-and-delivery-acceptance) · [来源与条件采用](research_pipeline/source-yield-workflow.md#conditional-analyst-adoption) · [v1 输入](skills/ecology-meta-analysis/references/analysis-input.md) · [v2 单位/CI/共享对照](skills/ecology-meta-analysis/references/analysis-input-v2.md) · [采用与设计方差](skills/ecology-meta-analysis/references/design-variance.md)
 

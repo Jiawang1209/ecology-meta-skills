@@ -147,6 +147,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/raw_unit_tables.py',
     'research_pipeline/summary_tables.py',
     'research_pipeline/summary-table-workflow.md',
+    'research_pipeline/pdf_tables.py',
+    'research_pipeline/pdf-table-workflow.md',
     'research_pipeline/raw_design.py',
     'research_pipeline/raw-design-routing-workflow.md',
     'research_pipeline/raw-unit-analysis-workflow.md',

@@ -1,4 +1,5 @@
 """Reviewed blind-control instructions preserve an inert, finite baseline closure."""
+import ast
 import copy
 import hashlib
 from pathlib import Path
@@ -120,7 +121,42 @@ class BlindInstructionCompatibilityTests(unittest.TestCase):
                             (PREFIX + 'runtime', PREFIX + kind, 'unknown', contract)):
                 with self.assertRaisesRegex(ValueError, 'Unsupported'):
                     profiles.admit_pair(*invalid)
-        actual = {p for p in profiles.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p)}
+        # Freeze this historical assertion at its reviewed ad9 epoch. Read
+        # inert literal registrations only; later PDF-archive chain pairs have
+        # their own exact live-authority tests in test_pdf_instruction_compatibility.
+        reviewed_raw = subprocess.run(
+            ['git', 'show', 'ad9d02f1c4eae8b1845c686b6e5ccce145e23eeb:'
+             + previous.SKILL + 'scripts/trusted_artifact_profiles.py'],
+            cwd=ROOT, check=True, capture_output=True).stdout
+        self.assertTrue((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes().startswith(reviewed_raw))
+        reviewed = {}
+        for node in ast.parse(reviewed_raw).body:
+            if not (isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name)
+                    and isinstance(node.value, ast.BinOp)):
+                continue
+            name, right = node.targets[0].id, node.value.right
+            if not any(isinstance(value, ast.Constant) and isinstance(value.value, str)
+                       and value.value.startswith(PREFIX) for value in ast.walk(right)):
+                continue
+            if name == 'ALLOWED_PAIRS' and isinstance(right, ast.Call):
+                literal = ast.literal_eval(right.args[0])
+                if any(any(value.startswith(PREFIX) for value in pair) for pair in literal):
+                    reviewed[name] = set(literal)
+            elif name == 'V1_CREATOR_PROFILES':
+                literal = ast.literal_eval(right)
+                if any(pair[0].startswith(PREFIX) for pair in literal):
+                    reviewed[name] = literal
+        self.assertEqual(reviewed['ALLOWED_PAIRS'], expected)
+        self.assertEqual(reviewed['V1_CREATOR_PROFILES'],
+                         ((PREFIX + 'runtime', PREFIX + 'predictions'),))
+        self.assertEqual(tuple(pair for pair in profiles.V1_CREATOR_PROFILES
+                               if pair[0].startswith(PREFIX)), reviewed['V1_CREATOR_PROFILES'])
+        epoch_archives = {'current-' + kind for kind in ('collection', 'predictions')}
+        epoch_archives.update(runtime.removesuffix('runtime') + kind
+                              for runtime in runtime_names for kind in ('collection', 'predictions'))
+        actual = {p for p in profiles.ALLOWED_PAIRS
+                  if any(v.startswith(PREFIX) for v in p) and p[1] in epoch_archives}
         self.assertEqual(actual, expected)
         for pair in expected:
             self.assertEqual(profiles.admit_pair(*pair), pair[-1])

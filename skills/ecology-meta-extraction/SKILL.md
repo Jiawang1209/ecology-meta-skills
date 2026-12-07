@@ -42,6 +42,8 @@ Read only the references needed for the current task; follow their detailed cont
 | Local papers, research template, coverage, source selection and delivery acceptance | [Real-paper review](references/real-paper-review.md), then [explicit V1 target correspondence](../../research_pipeline/target-table-workflow.md) when using that tool (complete bundle) |
 | Explicit legacy B1 physical-reading/candidate jobs and their resumable queues | [Batch workflow](references/batch-workflow.md) |
 | V1 text/table observations | [Data contract](references/data-contract.md), then [counts and evidence](references/counts-and-evidence.md) |
+| Native Word summary tables with merged headers and centre/error cells | [Native summary tables](../../research_pipeline/summary-table-workflow.md) (complete bundle) |
+| PDF table cells requiring physical header/context correspondence or explicit OCR estimates | [Source-bound PDF tables](../../research_pipeline/pdf-table-workflow.md) (complete bundle) |
 | Clear linear vertical mean/error graph | [Figure digitization](references/figure-digitization.md) |
 | Horizontal/vertical linear figures, unknown centre identity, visible endpoints or per-point review | [Current geometry workflow](../../research_pipeline/figure-geometry-workflow.md) (complete bundle) |
 | Extract embedded images and anchored text from PDF/DOCX; compare figure discovery, legends and statistical semantics | [Image and text figure context](../../research_pipeline/figure-context-workflow.md) (complete bundle) |

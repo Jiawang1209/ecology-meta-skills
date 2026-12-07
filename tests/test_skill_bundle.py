@@ -45,6 +45,8 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/raw_unit_tables.py',
     'research_pipeline/summary_tables.py',
     'research_pipeline/summary-table-workflow.md',
+    'research_pipeline/pdf_tables.py',
+    'research_pipeline/pdf-table-workflow.md',
     'research_pipeline/raw_design.py',
     'research_pipeline/raw-design-routing-workflow.md',
     'research_pipeline/raw-unit-analysis-workflow.md',
@@ -362,6 +364,39 @@ class SkillBundleTests(unittest.TestCase):
                     'research_pipeline/target-table-workflow.md'}
         self.assertTrue(required <= set(delivery.SOURCE_FILES),
                         'Search/identity and target-table tools missing from delivery')
+
+    def test_pdf_table_route_is_in_complete_delivery(self):
+        from tools import build_skill_bundle as delivery
+        self.assertTrue({'research_pipeline/pdf_tables.py',
+                         'research_pipeline/pdf-table-workflow.md'} <= set(delivery.SOURCE_FILES),
+                        'PDF table reader and operational contract missing from delivery')
+
+    @unittest.skipUnless(shutil.which('pdftohtml') and shutil.which('pdftoppm'), 'Optional actual Poppler readers unavailable')
+    def test_moved_pdf_cells_replay_without_originals_or_external_tools(self):
+        from research_pipeline import pdf_tables
+        from test_pdf_tables import PdfTableTests
+        fixture = PdfTableTests()
+        fixture.setUp()
+        try:
+            source = fixture.make_pdf()
+            reading = pdf_tables.prepare(source, fixture.root / 'reading', [1])
+            fragment = pdf_tables.load(reading / 'observations.json')['pages'][0]['fragments'][0]
+            recipe = {'regions': [], 'cells': [{'id': 'one', 'page': 1,
+                      'box': fragment['box'], 'fragments': [fragment['id']], 'bindings': {}}]}
+            original = pdf_tables.extract(reading, recipe, fixture.root / 'cells')
+            retained = self.base / 'relocated-pdf-cells'
+            shutil.copytree(original, retained)
+        finally:
+            fixture.doCleanups()
+        moved = self.build(self.base / 'pdf-table-bundle')
+        result = subprocess.run([sys.executable, '-B', '-S', '-m', 'research_pipeline.pdf_tables',
+                                 'validate', str(retained)], cwd=moved, env=self.env,
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertTrue(report['validated'])
+        self.assertFalse(report['full_tool_rerun'])
+        self.assertFalse(report['scientific_accuracy_validated'])
 
     def test_moved_research_alignment_help_without_site(self):
         moved = self.build(self.base / 'alignment-bundle')
