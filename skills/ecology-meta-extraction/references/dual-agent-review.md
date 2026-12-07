@@ -73,11 +73,13 @@ For the researcher's first view, follow [research-table handoff](real-paper-revi
 The complete-bundle `research_pipeline.excel_export` exporter remains available **for the engineering evidence view** after source-bound selections are sealed. It accepts a completed adaptive project or named dual selections. Its fixed eight-sheet output does not itself satisfy a requested primary research table. Export into a new directory; keep retained evidence and source copies together. Do not reconstruct statistics or missingness from old CSV strings.
 
 ```sh
-python3 -B -m research_pipeline.excel_export export --project /data/completed-project --out /results/excel-v001 --node /actual/node --modules /actual/node_modules
+python3 -B -m research_pipeline.excel_export export --project /data/completed-project --out /results/excel-v001 --backend basic
 python3 -B -m research_pipeline.excel_export validate /results/excel-v001
 ```
 
-For an existing selection without an adaptive project, replace `--project` with repeatable `--selection PAPER_ID=/data/selection/manifest.json`. The optional XLSX renderer uses the actual host-supplied `@oai/artifact-tool` Node package; use the host dependency locator or provide its real paths. The complete bundle includes the renderer source, not that external runtime. If unavailable, report the missing dependency and retain canonical/CSV outputs; never claim an Excel workbook was generated.
+For an existing selection without an adaptive project, replace `--project` with repeatable `--selection PAPER_ID=/data/selection/manifest.json`. The standard-library `basic` backend writes typed, value-only XLSX with the existing saved-value and source-link checks; it does not render, recalculate formulas or verify native Excel behavior. The default `auto` selects basic when no host runtime is configured. Explicit host configuration or `--backend artifact` retains errors instead of silently falling back.
+
+For optional host rendering, supply `--backend artifact --node /actual/node --modules /actual/node_modules --previews`. This uses the actual host-supplied `@oai/artifact-tool`; the complete bundle includes renderer source, not the external runtime. Report actual backend/rendering/recalculation provenance and any remaining visual checks. Use [portable runtime diagnostics](../../../research_pipeline/portable-runtime-workflow.md) for missing dependencies. Never describe CSV as XLSX or an unrendered basic workbook as visually/native-application verified.
 
 The workbook separates overview, author statistics, digitized estimates, unknown/missing fields, disagreements, original long-form fields and evidence. Preserve requested rows including pending selections. Display exact source status/reason and count_unit/scope; blank numerical cells remain blank, zero remains zero. Unknown centre identity does not become a mean. Optional absent SD/SE fields are not automatically errors.
 

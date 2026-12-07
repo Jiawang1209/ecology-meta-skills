@@ -42,10 +42,12 @@ class BlindInstructionCompatibilityTests(unittest.TestCase):
                 self.assertEqual(getattr(profiles, name)[identity], value)
 
     def test_current_closure_changes_only_two_reviewed_documents_and_registry(self):
-        runtime = profiles._current_runtime(SCRIPTS)
+        # This delta belongs to the immutable reviewed blind-instruction epoch.
+        reviewed = 'ad9d02f1c4eae8b1845c686b6e5ccce145e23eeb'
+        runtime = previous.inventories(previous.sources_from_git(reviewed, 58))['runtime']
         old = {p['path']: p for p in self.inventories['runtime']}
         instructions = [p for p in runtime if not p['path'].endswith('.py')]
-        self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
+        self.assertEqual(instructions, profiles.PRE_PDF_TABLE_INSTRUCTION_PINS)
         self.assertEqual(profiles.PRE_BLIND_INSTRUCTION_PINS,
                          [p for p in self.inventories['runtime'] if not p['path'].endswith('.py')])
         self.assertEqual((len(runtime), len(instructions)), (57, 16))

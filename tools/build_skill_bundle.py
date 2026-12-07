@@ -149,6 +149,15 @@ LOCAL_RESOURCES = (
     'research_pipeline/summary-table-workflow.md',
     'research_pipeline/pdf_tables.py',
     'research_pipeline/pdf-table-workflow.md',
+    'research_pipeline/doctor.py',
+    'research_pipeline/basic_xlsx.py',
+    'research_pipeline/portable-runtime-workflow.md',
+    'benchmarks/blind_validation.py',
+    'benchmarks/scientific_behavior.py',
+    'benchmarks/blind-validation/README.md',
+    'benchmarks/blind-validation/real-trial-20261207.md',
+    'benchmarks/blind-validation/source-manifest.json',
+    'benchmarks/blind-validation/latest-results.json',
     'research_pipeline/raw_design.py',
     'research_pipeline/raw-design-routing-workflow.md',
     'research_pipeline/raw-unit-analysis-workflow.md',
@@ -370,9 +379,13 @@ Excel row is generated merely by extracting an image.
 Research-table-first handoff is guided by references/real-paper-review.md.
 The fixed eight-sheet evidence exporter does not itself produce that project
 table. Unified Excel export reads validated dual selections and retains source/evidence
-copies beside results.xlsx. Authoring additionally requires an actual optional
-host-provided Node.js and @oai/artifact-tool runtime, passed as --node/--modules
-or ECOLOGY_XLSX_NODE/ECOLOGY_XLSX_MODULES. This bundle does not include or install
+copies beside results.xlsx. Optional rendering uses an actual host-provided
+Node.js and @oai/artifact-tool runtime, passed as --node/--modules
+or ECOLOGY_XLSX_NODE/ECOLOGY_XLSX_MODULES. The basic value-only XLSX backend works
+without Node; use --backend basic, then validate saved cells and links. Use
+python3 -B -S -m research_pipeline.doctor --json for read-only capability inventory.
+Basic export does not claim rendering, recalculation or native Excel behavior.
+This bundle does not include or install
 that external renderer dependency. Validation uses Python standard library;
 geometry evidence replay additionally requires Pillow. See the unified Excel
 section of references/dual-agent-review.md in the extraction skill.

@@ -47,6 +47,15 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/summary-table-workflow.md',
     'research_pipeline/pdf_tables.py',
     'research_pipeline/pdf-table-workflow.md',
+    'research_pipeline/doctor.py',
+    'research_pipeline/basic_xlsx.py',
+    'research_pipeline/portable-runtime-workflow.md',
+    'benchmarks/blind_validation.py',
+    'benchmarks/scientific_behavior.py',
+    'benchmarks/blind-validation/README.md',
+    'benchmarks/blind-validation/real-trial-20261207.md',
+    'benchmarks/blind-validation/source-manifest.json',
+    'benchmarks/blind-validation/latest-results.json',
     'research_pipeline/raw_design.py',
     'research_pipeline/raw-design-routing-workflow.md',
     'research_pipeline/raw-unit-analysis-workflow.md',
@@ -370,6 +379,48 @@ class SkillBundleTests(unittest.TestCase):
         self.assertTrue({'research_pipeline/pdf_tables.py',
                          'research_pipeline/pdf-table-workflow.md'} <= set(delivery.SOURCE_FILES),
                         'PDF table reader and operational contract missing from delivery')
+
+    def test_runtime_and_blind_validation_tools_are_explicit_portable_resources(self):
+        from tools import build_skill_bundle as delivery
+        required = {'research_pipeline/doctor.py', 'research_pipeline/basic_xlsx.py',
+                    'research_pipeline/portable-runtime-workflow.md',
+                    'benchmarks/blind_validation.py', 'benchmarks/scientific_behavior.py',
+                    'benchmarks/blind-validation/README.md',
+                    'benchmarks/blind-validation/real-trial-20261207.md',
+                    'benchmarks/blind-validation/source-manifest.json',
+                    'benchmarks/blind-validation/latest-results.json'}
+        self.assertTrue(required <= set(delivery.SOURCE_FILES), 'Portable runtime/validation tools missing')
+
+    def test_moved_runtime_and_basic_export_need_no_site_node_or_original_selection(self):
+        from test_excel_export import ExcelExportTests
+        fixture = ExcelExportTests();fixture.setUp()
+        moved = self.build(self.base / 'portable-runtime')
+        isolated = dict(self.env)
+        isolated.pop('ECOLOGY_XLSX_NODE', None);isolated.pop('ECOLOGY_XLSX_MODULES', None)
+        def command(*args):
+            result = subprocess.run([sys.executable, '-B', '-S', *args], cwd=moved,
+                                    env=isolated, capture_output=True, text=True, timeout=60)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            return result.stdout
+        try:
+            selected = fixture.selection()
+            report = json.loads(command('-m', 'research_pipeline.doctor', '--json'))
+            self.assertEqual(report['capabilities']['basic_xlsx']['status'], 'available')
+            self.assertEqual(report['host_independent_reader']['status'], 'unknown')
+            output = self.base / 'basic-export'
+            command('-m', 'research_pipeline.excel_export', 'export', '--selection',
+                    'SYNTHETIC=' + str(selected), '--out', str(output))
+        finally:
+            fixture.doCleanups()
+        manifest = json.loads((output / 'manifest.json').read_text())
+        self.assertEqual(manifest['backend'], 'basic')
+        self.assertFalse(manifest['rendered']);self.assertFalse(manifest['recalculated'])
+        relocated = self.base / 'relocated-basic-export';output.rename(relocated)
+        checked = json.loads(command('-m', 'research_pipeline.excel_export', 'validate', str(relocated)))
+        self.assertEqual(len(checked['sheets']), 8)
+        self.assertFalse(checked['analysis_ready']);self.assertFalse(checked['human_reviewed'])
+        for script in ('blind_validation.py', 'scientific_behavior.py'):
+            self.assertIn('usage:', command(str(moved / 'benchmarks' / script), '--help'))
 
     @unittest.skipUnless(shutil.which('pdftohtml') and shutil.which('pdftoppm'), 'Optional actual Poppler readers unavailable')
     def test_moved_pdf_cells_replay_without_originals_or_external_tools(self):

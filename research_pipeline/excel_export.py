@@ -1,7 +1,7 @@
 """Unified immutable XLSX views of validated dual selections. No scientific inference.
 
-Projection/replay use Python's standard library. Authoring uses the optional,
-explicit host Node/artifact-tool renderer, not an installed global model SDK.
+Projection/replay and value-only basic authoring use Python's standard library.
+Rendering uses the optional explicit host Node/artifact-tool backend.
 """
 import argparse
 import copy
@@ -19,11 +19,17 @@ from urllib.parse import unquote
 from . import dual_agent_review as dual
 from . import review_support as io
 
-SCHEMA='excel-review-export@1'
+SCHEMA='excel-review-export@1'  # Stable scientific projection and legacy package.
+PACKAGE_SCHEMA='excel-review-export@2'
 NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 REL='http://schemas.openxmlformats.org/package/2006/relationships'
 RID='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
 LIMIT=200000
+
+def _unescape(value):
+    # OOXML escape tokens are decoded once; an escaped underscore protects literal tokens.
+    value=re.sub(r'_x([0-9A-Fa-f]{4})_',lambda match:chr(int(match.group(1),16)),value)
+    return value.encode('utf-16-le',errors='surrogatepass').decode('utf-16-le')
 
 def _cell(value):
     if isinstance(value,(dict,list)):value=io.canonical(value)
@@ -225,31 +231,34 @@ def _hyperlinks(book,data):
                 cell=next(c for c in sheet.iter('{'+NS+'}c') if c.attrib['r']==_address(row,col))
                 io.require(cell.find('{'+NS+'}f') is None,'Escaped source became a formula')
                 for child in list(cell):cell.remove(child)
-                cell.set('t','inlineStr');ET.SubElement(ET.SubElement(cell,'{'+NS+'}is'),'{'+NS+'}t').text=value
+                cell.set('t','inlineStr');ET.SubElement(ET.SubElement(cell,'{'+NS+'}is'),'{'+NS+'}t').text=re.sub(r'_x[0-9A-Fa-f]{4}_',lambda m:'_x005F_'+m.group()[1:],value)
         rels=ET.Element('{'+REL+'}Relationships')
         for n,(cell,target) in enumerate(links,1):
             rid='source'+str(n)
             ET.SubElement(node,'{'+NS+'}hyperlink',{'ref':cell,'{'+RID+'}id':rid})
             ET.SubElement(rels,'{'+REL+'}Relationship',{'Id':rid,'Type':RID+'/hyperlink','Target':target,'TargetMode':'External'})
-        files[name]=ET.tostring(sheet,encoding='utf-8',xml_declaration=True)
+        ET.register_namespace('',NS)
+        files[name]=ET.tostring(sheet,encoding='utf-8',xml_declaration=True).replace(b'\r',b'&#13;')
         relpath=f'xl/worksheets/_rels/sheet{i}.xml.rels'
         if relpath in files:
             old=ET.fromstring(files[relpath]);ids={e.attrib['Id'] for e in old}
             io.require(not ids&{e.attrib['Id'] for e in rels},'Hyperlink relationship collision')
             for e in rels:old.append(e)
             rels=old
+        ET.register_namespace('',REL)
         files[relpath]=ET.tostring(rels,encoding='utf-8',xml_declaration=True)
     with zipfile.ZipFile(book,'w',zipfile.ZIP_DEFLATED) as z:
         for name,value in files.items():z.writestr(name,value)
 
-def workbook_check(book,data,base):
-    """Independently inspect native cell values/types, blank cells and hyperlinks."""
+def workbook_check(book,data,base,*,legacy_raw_strings=False):
+    """Inspect cells/links; sealed @1 packages retain their original raw-string contract."""
+    read_string=str if legacy_raw_strings else _unescape
     with zipfile.ZipFile(book) as z:
         io.require(len(z.namelist())==len(set(z.namelist())),'Duplicate XLSX members')
         io.require(len(z.namelist())<=256 and sum(i.file_size for i in z.infolist())<=128*1024*1024,'Workbook exceeds XML replay budget')
         shared=[]
         if 'xl/sharedStrings.xml' in z.namelist():
-            shared=[''.join(t.text or '' for t in si.iter('{'+NS+'}t')) for si in ET.fromstring(z.read('xl/sharedStrings.xml'))]
+            shared=[read_string(''.join(t.text or '' for t in si.iter('{'+NS+'}t'))) for si in ET.fromstring(z.read('xl/sharedStrings.xml'))]
         workbook=ET.fromstring(z.read('xl/workbook.xml'))
         named=list(workbook.find('{'+NS+'}sheets'))
         io.require([e.attrib['name'] for e in named]==[s['name'] for s in data['sheets']],'Workbook sheet names/order changed')
@@ -272,7 +281,7 @@ def workbook_check(book,data,base):
                 io.require(cell.attrib['r'] not in cells,'Duplicate workbook cell reference')
                 io.require(cell.find('{'+NS+'}f') is None,'Unexpected workbook formula')
                 kind=cell.attrib.get('t');v=cell.find('{'+NS+'}v');value=None
-                if kind=='inlineStr':value=''.join(t.text or '' for t in cell.iter('{'+NS+'}t'))
+                if kind=='inlineStr':value=read_string(''.join(t.text or '' for t in cell.iter('{'+NS+'}t')))
                 elif v is not None and v.text is not None:
                     value=shared[int(v.text)] if kind=='s' else bool(int(v.text)) if kind=='b' else float(v.text) if kind not in ['str','e'] else v.text
                 cells[cell.attrib['r']]=(value,kind)
@@ -299,7 +308,7 @@ def workbook_check(book,data,base):
             io.require(actual_links=={cell:t for n,cell,t in _links(data) if n==i},'Workbook hyperlinks differ from projection')
     return True
 
-def export(out,project=None,selections=None,node=None,modules=None,previews=False):
+def export(out,project=None,selections=None,node=None,modules=None,previews=False,backend='auto'):
     io.require(bool(project)!=bool(selections),'Choose exactly one project or named selections')
     items,metadata=_project_items(project) if project else (selections,{})
     checked=_items(items)
@@ -310,9 +319,18 @@ def export(out,project=None,selections=None,node=None,modules=None,previews=Fals
     io.require(type(previews) is bool,'Previews are an internal package option, not an external writable path')
     data=projection(items,metadata)
     io.require(len((json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode())<=32*1024*1024,'Excel projection exceeds replay JSON budget; export smaller named batches')
-    node=Path(node or os.environ.get('ECOLOGY_XLSX_NODE','/missing-excel-node'))
-    modules=Path(modules or os.environ.get('ECOLOGY_XLSX_MODULES','/missing-excel-modules'))
-    io.require(node.is_file() and (modules/'@oai/artifact-tool/package.json').is_file(),'Actual optional Node/artifact-tool renderer paths required (--node/--modules)')
+    io.require(backend in {'auto','basic','artifact'},'Unknown Excel backend')
+    explicit_runtime=node is not None or modules is not None
+    configured_node=node if node is not None else os.environ.get('ECOLOGY_XLSX_NODE')
+    configured_modules=modules if modules is not None else os.environ.get('ECOLOGY_XLSX_MODULES')
+    if backend=='auto':backend='artifact' if configured_node is not None or configured_modules is not None else 'basic'
+    if backend=='basic':
+        io.require(not explicit_runtime,'Explicit renderer arguments require the artifact backend')
+        io.require(not previews,'Basic XLSX is unrendered/value-only; --previews requires the artifact backend')
+    else:
+        io.require(configured_node is not None and configured_modules is not None,'Actual optional Node/artifact-tool renderer paths required (--node/--modules)')
+        node=Path(configured_node);modules=Path(configured_modules)
+        io.require(node.is_file() and (modules/'@oai/artifact-tool/package.json').is_file(),'Actual optional Node/artifact-tool renderer paths required (--node/--modules)')
     with io.publish(out) as stage:
         for paper,path,_ in checked:shutil.copytree(path.parent,stage/'evidence'/paper)
         copied=[(paper,stage/'evidence'/paper/'manifest.json') for paper,_,_ in checked]
@@ -323,22 +341,31 @@ def export(out,project=None,selections=None,node=None,modules=None,previews=Fals
             original=next(s for s in session['sources'] if s['source_id']==source['source_id'])
             shutil.copyfile(stage/f'evidence/{paper}/comparison/extractor/session'/original['path'],stage/source['path'])
         io.write_json(stage/'projection.json',data)
-        command=[str(node),str(Path(__file__).with_suffix('.mjs')),'--input',str(stage/'projection.json'),'--output',str(stage/'results.xlsx'),'--modules',str(modules)]
-        if previews:command+=['--previews',str(stage/'previews')]
-        result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240)
-        io.require(result.returncode==0,'XLSX renderer failed: '+result.stdout[-3000:])
-        diagnostic=stage/'results.xlsx.inspect.ndjson'
-        if diagnostic.exists():diagnostic.unlink()
+        if backend=='basic':
+            from . import basic_xlsx
+            basic_xlsx.write(stage/'results.xlsx',data)
+        else:
+            command=[str(node),str(Path(__file__).with_suffix('.mjs')),'--input',str(stage/'projection.json'),'--output',str(stage/'results.xlsx'),'--modules',str(modules)]
+            if previews:command+=['--previews',str(stage/'previews')]
+            result=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240)
+            io.require(result.returncode==0,'XLSX renderer failed: '+result.stdout[-3000:])
+            diagnostic=stage/'results.xlsx.inspect.ndjson'
+            if diagnostic.exists():diagnostic.unlink()
         _hyperlinks(stage/'results.xlsx',data);workbook_check(stage/'results.xlsx',data,stage)
         files=[io.pin(stage,p.relative_to(stage).as_posix()) for p in sorted(stage.rglob('*')) if p.is_file()]
-        io.write_json(stage/'manifest.json',dict(schema_version=SCHEMA,papers=data['papers'],metadata=metadata,files=files,previews=previews,human_reviewed=False,analysis_ready=False))
+        io.write_json(stage/'manifest.json',dict(schema_version=PACKAGE_SCHEMA,papers=data['papers'],metadata=metadata,files=files,previews=previews,backend=backend,value_only=True,rendered=previews,recalculated=backend=='artifact',human_reviewed=False,analysis_ready=False))
         validate(stage)
     return Path(out).absolute()/'manifest.json'
 
 def validate(path):
     path=Path(path);path=path/'manifest.json' if path.is_dir() else path
-    meta=io.load(dual._file(path));io.require(meta.get('schema_version')==SCHEMA,'Expected Excel export package')
-    io.require(set(meta)=={'schema_version','papers','metadata','files','previews','human_reviewed','analysis_ready'} and type(meta['previews']) is bool,'Invalid Excel export manifest')
+    meta=io.load(dual._file(path));io.require(meta.get('schema_version') in {SCHEMA,PACKAGE_SCHEMA},'Expected Excel export package')
+    keys={'schema_version','papers','metadata','files','previews','human_reviewed','analysis_ready'}
+    if meta['schema_version']==PACKAGE_SCHEMA:keys|={'backend','value_only','rendered','recalculated'}
+    io.require(set(meta)==keys and type(meta['previews']) is bool,'Invalid Excel export manifest')
+    if meta['schema_version']==PACKAGE_SCHEMA:
+        io.require(meta['backend'] in {'basic','artifact'} and meta['value_only'] is True and type(meta['rendered']) is bool and type(meta['recalculated']) is bool,'Invalid Excel backend provenance')
+        io.require(meta['rendered']==meta['previews'] and meta['recalculated']==(meta['backend']=='artifact') and (meta['backend']!='basic' or not meta['previews']),'Invalid Excel render/recalculation flags')
     base=path.parent
     io.require(meta.get('human_reviewed') is False and meta.get('analysis_ready') is False,'Excel export cannot promote scientific acceptance')
     actual=set()
@@ -360,18 +387,18 @@ def validate(path):
     io.require({p.relative_to(base).as_posix() for p in base.rglob('*') if p.is_dir()}==directories,'Unexpected export directory')
     for source in expected['sources']:
         io.require(io.ex.digest(base/source['path'])==source['sha256'],'Copied source identity mismatch')
-    workbook_check(base/'results.xlsx',expected,base)
-    return dict(schema_version=SCHEMA,papers=len(expected['papers']),sheets={s['name']:len(s['rows']) for s in expected['sheets']},human_reviewed=False,analysis_ready=False)
+    workbook_check(base/'results.xlsx',expected,base,legacy_raw_strings=meta['schema_version']==SCHEMA)
+    return dict(schema_version=meta['schema_version'],papers=len(expected['papers']),sheets={s['name']:len(s['rows']) for s in expected['sheets']},human_reviewed=False,analysis_ready=False)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='command',required=True)
     ex=sub.add_parser('export');group=ex.add_mutually_exclusive_group(required=True);group.add_argument('--project');group.add_argument('--selection',action='append')
-    ex.add_argument('--out',required=True);ex.add_argument('--node');ex.add_argument('--modules');ex.add_argument('--previews',action='store_true')
+    ex.add_argument('--out',required=True);ex.add_argument('--node');ex.add_argument('--modules');ex.add_argument('--previews',action='store_true');ex.add_argument('--backend',choices=['auto','basic','artifact'],default='auto')
     check=sub.add_parser('validate');check.add_argument('path');args=p.parse_args()
     if args.command=='validate':result=validate(args.path)
     else:
         selections=[tuple(v.split('=',1)) for v in args.selection] if args.selection else None
-        result=str(export(args.out,project=args.project,selections=selections,node=args.node,modules=args.modules,previews=args.previews))
+        result=str(export(args.out,project=args.project,selections=selections,node=args.node,modules=args.modules,previews=args.previews,backend=args.backend))
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':main()

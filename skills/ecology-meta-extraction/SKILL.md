@@ -44,6 +44,7 @@ Read only the references needed for the current task; follow their detailed cont
 | V1 text/table observations | [Data contract](references/data-contract.md), then [counts and evidence](references/counts-and-evidence.md) |
 | Native Word summary tables with merged headers and centre/error cells | [Native summary tables](../../research_pipeline/summary-table-workflow.md) (complete bundle) |
 | PDF table cells requiring physical header/context correspondence or explicit OCR estimates | [Source-bound PDF tables](../../research_pipeline/pdf-table-workflow.md) (complete bundle) |
+| Missing local tools, capability diagnostics or value-only XLSX without a host renderer | [Portable runtime and basic XLSX](../../research_pipeline/portable-runtime-workflow.md) (complete bundle) |
 | Clear linear vertical mean/error graph | [Figure digitization](references/figure-digitization.md) |
 | Horizontal/vertical linear figures, unknown centre identity, visible endpoints or per-point review | [Current geometry workflow](../../research_pipeline/figure-geometry-workflow.md) (complete bundle) |
 | Extract embedded images and anchored text from PDF/DOCX; compare figure discovery, legends and statistical semantics | [Image and text figure context](../../research_pipeline/figure-context-workflow.md) (complete bundle) |
@@ -87,7 +88,7 @@ Do not use this mode for log/broken/rotated axes or unresolved overlaps. Record 
 
 ## Check and hand off
 
-Finish the requested researcher delivery with the research table first and retain canonical records behind it. Read the [Excel export section](references/dual-agent-review.md#unified-excel-delivery) for the existing audit exporter, actual renderer dependency, checked source links and retained alternatives. Its eight-sheet projection is an evidence view, not an automatic template mapper. Use available host spreadsheet tools to organize the project table; do not add a new generic exporter just to finish one paper. Do not describe CSV files as an XLSX workbook or edit sealed source readings to populate it.
+Finish the requested researcher delivery with the research table first and retain canonical records behind it. Read the [Excel export section](references/dual-agent-review.md#unified-excel-delivery) for the existing audit exporter, basic/optional host backends, checked source links and retained alternatives. Its eight-sheet projection is an evidence view, not an automatic template mapper. Use available host spreadsheet tools or the bundled value-only writer to organize the project table; do not add a new generic exporter just to finish one paper. Do not describe CSV files as an XLSX workbook or edit sealed source readings to populate it. Distinguish saved-value/link checks from actual rendering and native Excel verification.
 
 Run:
 

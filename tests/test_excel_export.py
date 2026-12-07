@@ -23,9 +23,9 @@ class ExcelExportTests(unittest.TestCase):
         self.assertIsNotNone(importlib.util.find_spec('research_pipeline.excel_export'),'Unified Excel exporter is missing')
         return importlib.import_module('research_pipeline.excel_export')
 
-    def selection(self,pending=False):
+    def selection(self,pending=False,group='=1+1'):
         self.fixture.data['observations'][0]['fields']['mean']['value']=0
-        self.fixture.data['observations'][0]['fields']['group']['value']='=1+1'
+        self.fixture.data['observations'][0]['fields']['group']['value']=group
         comparison=self.fixture.comparison()
         records=dual.validate(comparison)['records']
         decisions=[] if pending else [dict(record_id=r['record_id'],choice='extractor',reason='Controlled synthetic selection.',evidence=[dict(source_id='S1',locator='Synthetic source',quote='Control')]) for r in records]
@@ -207,3 +207,73 @@ class ExcelExportTests(unittest.TestCase):
             self.assertIn('完整内容',row['decision_reason']);self.assertEqual(row['decision_link'],'evidence/P1/selections.json')
         gaps=[dict(zip(tables['未知与缺失']['columns'],r)) for r in tables['未知与缺失']['rows'] if r[tables['未知与缺失']['columns'].index('view')]=='project']
         self.assertEqual(gaps[0]['evidence_link'],'projection.json')
+
+    def test_auto_basic_roundtrip_without_node_and_relocated_no_site_validation(self):
+        from unittest.mock import patch
+        import os
+        api=self.api();selection=self.selection();out=self.root/'basic'
+        before={p.relative_to(selection.parent):p.read_bytes() for p in selection.parent.rglob('*') if p.is_file()}
+        with patch.dict(os.environ,{},clear=True):api.export(out,selections=[('SYNTHETIC',selection)])
+        manifest=io.load(out/'manifest.json')
+        self.assertEqual(manifest['schema_version'],'excel-review-export@2')
+        self.assertEqual(manifest['backend'],'basic');self.assertTrue(manifest['value_only'])
+        self.assertFalse(manifest['rendered']);self.assertFalse(manifest['recalculated'])
+        self.assertEqual(before,{p.relative_to(selection.parent):p.read_bytes() for p in selection.parent.rglob('*') if p.is_file()})
+        moved=self.root/'moved-basic';shutil.copytree(out,moved);shutil.rmtree(selection.parent)
+        result=subprocess.run([sys.executable,'-B','-S','-m','research_pipeline.excel_export','validate',str(moved)],capture_output=True,text=True,env={'PATH':''})
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertFalse(json.loads(result.stdout)['analysis_ready'])
+
+    def test_basic_previews_and_explicit_artifact_without_runtime_do_not_fallback(self):
+        from unittest.mock import patch
+        import os
+        api=self.api();selection=self.selection()
+        with patch.dict(os.environ,{},clear=True):
+            for kwargs in [dict(backend='basic',previews=True),dict(backend='artifact'),dict(backend='no-such-backend'),dict(backend='basic',node='/missing/node')]:
+                out=self.root/('bad-'+str(len(list(self.root.iterdir()))))
+                with self.subTest(kwargs=kwargs),self.assertRaises(ValueError):api.export(out,selections=[('P1',selection)],**kwargs)
+                self.assertFalse(out.exists())
+
+    def test_v2_backend_render_flags_are_strict_and_legacy_v1_still_validates(self):
+        api=self.api();selection=self.selection();out=self.root/'versioned'
+        api.export(out,selections=[('P1',selection)],backend='basic')
+        original=io.load(out/'manifest.json')
+        for changes in [dict(rendered=True),dict(recalculated=True),dict(value_only=False),dict(previews=True),dict(backend='unknown'),dict(rendered=0),dict(extra=True)]:
+            meta=dict(original,**changes);io.write_json(out/'manifest.json',meta)
+            with self.subTest(changes=changes),self.assertRaises(ValueError):api.validate(out)
+        legacy={k:v for k,v in original.items() if k not in {'backend','value_only','rendered','recalculated'}}
+        legacy['schema_version']='excel-review-export@1';io.write_json(out/'manifest.json',legacy)
+        self.assertEqual(api.validate(out)['papers'],1)
+
+
+    def test_legacy_raw_formula_string_serializer_replays_only_under_v1(self):
+        # Baseline 44a3b20 _hyperlinks wrote formula-looking source strings raw,
+        # including OOXML-looking tokens. This exercises that actual saved form.
+        api=self.api();selection=self.selection(group='=1+1_x0041_');out=self.root/'legacy-raw'
+        api.export(out,selections=[('P1',selection)],backend='basic')
+        meta=io.load(out/'manifest.json');data=io.load(out/'projection.json');book=out/'results.xlsx'
+        with zipfile.ZipFile(book) as z:files={name:z.read(name) for name in z.namelist()}
+        ns='{'+api.NS+'}'
+        for i,table in enumerate(data['sheets'],1):
+            name=f'xl/worksheets/sheet{i}.xml';sheet=ET.fromstring(files[name]);cells={c.attrib['r']:c for c in sheet.iter(ns+'c')}
+            for r,values in enumerate([table['columns']]+table['rows'],1):
+                for c,value in enumerate(values):
+                    if not isinstance(value,str) or not value.startswith('='):continue
+                    cell=cells[api._address(r,c)]
+                    for child in list(cell):cell.remove(child)
+                    cell.set('t','inlineStr');ET.SubElement(ET.SubElement(cell,ns+'is'),ns+'t').text=value
+            files[name]=ET.tostring(sheet,encoding='utf-8',xml_declaration=True)
+        with zipfile.ZipFile(book,'w',zipfile.ZIP_DEFLATED) as z:
+            for name,blob in files.items():z.writestr(name,blob)
+        self.assertIn(b'=1+1_x0041_',files['xl/worksheets/sheet2.xml'])
+        meta['files']=[io.pin(out,pin['path']) for pin in meta['files']];io.write_json(out/'manifest.json',meta)
+        # New packages must reject this raw token; accepting both would weaken @2.
+        with self.assertRaises(ValueError):api.validate(out)
+        legacy={key:value for key,value in meta.items() if key not in {'backend','value_only','rendered','recalculated'}}
+        legacy['schema_version']='excel-review-export@1';io.write_json(out/'manifest.json',legacy)
+        self.assertEqual(api.validate(out)['papers'],1)
+        files['xl/worksheets/sheet2.xml']=files['xl/worksheets/sheet2.xml'].replace(b'=1+1_x0041_',b'=1+1_x0042_',1)
+        with zipfile.ZipFile(book,'w',zipfile.ZIP_DEFLATED) as z:
+            for name,blob in files.items():z.writestr(name,blob)
+        legacy['files']=[io.pin(out,pin['path']) for pin in legacy['files']];io.write_json(out/'manifest.json',legacy)
+        with self.assertRaises(ValueError):api.validate(out)

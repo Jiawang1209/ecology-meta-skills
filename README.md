@@ -8,6 +8,8 @@
 
 同日新增[带坐标、字体片段与注记证据的PDF表格候选](research_pipeline/pdf-table-workflow.md)，保留多层表头/原生组别/时间对应；显式OCR保留估读、无法解析与几何缺口。[实际回归](docs/validation/2026-12-07-complex-pdf-tables.md)中72格、144个中心/SD数值与HTML来源一致，OCR漏掉±时仍为未知；取数入口现可直达Word汇总表和PDF/OCR指南。
 
+新增[环境能力自检与基础Excel后端](research_pipeline/portable-runtime-workflow.md)：无Node时也能输出既有八表证据工作簿，并回读数值/类型/来源链接；宿主渲染仍为可选且单独记录。[实际验收](docs/validation/2026-12-07-portable-runtime.md)完成搬移后无site/无Node导出、保存文件导入和全部工作表视觉核对；旧版工作簿验证保留。
+
 2026-12-01新增[原生Word合并统计表读取](research_pipeline/summary-table-workflow.md)：多层表头、纵向合并分组、同格中心值/误差及来源成套对应。两篇已知来源读出68组Mean/SE，较既有来源主表新增60组；n仍未知，新增可主分析效应为0。[验证记录](#当前验证与进展)区分真实取数、软件回归与合成调度；[开发日志](docs/development-log.md)保留开发、修复和测试经过。
 
 [三个入口](#三个-skill) · [工作流](#工作流) · [启动模板](#新论文批次启动模板) · [当前能力与边界](#当前能力与边界) · [验证与进展](#当前验证与进展) · [完整导航](skills/README.md)
@@ -179,7 +181,9 @@ Agent 根据实际宿主能力安排独立读者与并发，首稿先封存再�
 
 ## 技术复现与便携包
 
-使用宿主 Agent 读取相应 `SKILL.md`。Python 3.9+ 负责记录、校验和调度；图像处理按需使用 Pillow，PDF 阅读/渲染需要 Poppler，Excel 生成/重算/渲染需要宿主表格运行时。模型、视觉和独立子任务由实际宿主提供，Python 调度器不调用模型 SDK。
+使用宿主 Agent 读取相应 `SKILL.md`。Python 3.9+ 负责记录、校验和调度；基础值表XLSX可直接生成并回读，宿主表格运行时用于可选渲染/引擎重算。图像处理按需使用 Pillow，PDF 阅读/渲染需要 Poppler，显式OCR另需Tesseract。模型、视觉和独立子任务由实际宿主提供，Python 调度器不调用模型 SDK。
+
+先用 `python3 -B -S -m research_pipeline.doctor --json` 查看实际能力；尚未选定R库或未声明宿主独立读者时保持未知；已确认缺失的工具/库包单列，不自动安装或修改配置。
 
 R 是外部依赖，模型需 `metafor`、`jsonlite`，t 型 CI 分位数使用 base R。依赖安装到项目专用库，显式记录 R/Python 与库路径，使用 `Rscript --vanilla`；不自动改全局环境。分析命令见上方 v1/v2 指南。
 

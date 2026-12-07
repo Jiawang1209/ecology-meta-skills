@@ -15,6 +15,7 @@ import trusted_artifact_profiles as profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT = 'ad9d02f1c4eae8b1845c686b6e5ccce145e23eeb'
+REVIEWED = '44a3b20e8555af46d8f8807959bf133a864239e0'
 PREFIX = 'legacy-pdf-table-pre-'
 SKILL = 'skills/ecology-meta-extraction/'
 REGISTRY = SKILL + 'scripts/trusted_artifact_profiles.py'
@@ -32,15 +33,15 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':')).encode()
 
 
-@lru_cache(maxsize=1)
-def frozen_sources():
+@lru_cache(maxsize=2)
+def frozen_sources(commit=PARENT):
     """Read only checked regular blobs at the literal reviewed commit."""
     def git(*args):
         return subprocess.run(['git', *args], cwd=ROOT, check=True, capture_output=True).stdout
-    if git('rev-parse', PARENT + '^{commit}').decode().strip() != PARENT:
+    if git('rev-parse', commit + '^{commit}').decode().strip() != commit:
         raise AssertionError('Exact pre-PDF source commit differs')
     sources = {}
-    for record in git('ls-tree', '-rz', '--full-tree', PARENT, '--', SKILL,
+    for record in git('ls-tree', '-rz', '--full-tree', commit, '--', SKILL,
                       'benchmarks/evaluate_extraction.py').split(b'\0'):
         if not record:
             continue
@@ -52,7 +53,7 @@ def frozen_sources():
             continue
         if (mode, kind) != ('100644', 'blob') or '..' in Path(name).parts or Path(name).is_absolute():
             raise AssertionError('Unexpected frozen source kind or path')
-        raw = git('show', PARENT + ':' + name)
+        raw = git('show', commit + ':' + name)
         if hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest() != oid:
             raise AssertionError('Frozen Git blob identity differs')
         sources[name] = raw
@@ -85,6 +86,72 @@ def all_pairs():
                        *(getattr(profiles, cohort + '_PRE_PAIRS') for cohort in COHORTS))
 
 
+@lru_cache(maxsize=1)
+def reviewed_authority():
+    """Freeze historical totals at reviewed literal registrations, never code.
+
+    Every prior pair and creator remains required in live authority. Later
+    cohorts retain their own exact finite-pair tests rather than changing the
+    historical pre-PDF inventories, totals, or expected pair list below.
+    """
+    names = {'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES', 'POLICY', 'DERIVATION',
+             'COLLECTION_DERIVATION'}
+    names.update(c + suffix for c in COHORTS for suffix in ('_PRE_PAIRS', '_PRE_CREATORS'))
+    values = {}
+
+    def literal(node):
+        if isinstance(node, ast.Name) and node.id in names:
+            return values[node.id]
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.BitOr, ast.Add)):
+            left, right = literal(node.left), literal(node.right)
+            return left | right if isinstance(node.op, ast.BitOr) else left + right
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == 'frozenset' and len(node.args) == 1 and not node.keywords):
+            return frozenset(literal(node.args[0]))
+        if isinstance(node, ast.SetComp):
+            # Historical cohorts use exactly this finite boundary mapping.
+            # Validate its full syntax, then operate on already-read inert pairs.
+            prefix = ast.literal_eval(node.elt.elts[0].body)
+            if prefix not in {'legacy-' + c.lower().replace('_', '-') + '-pre-runtime' for c in COHORTS}:
+                raise AssertionError('Unexpected historical boundary mapping')
+            archive_prefix = prefix.removesuffix('runtime')
+            template = ast.parse(
+                "{(%r if runtime == 'current-runtime' else runtime, "
+                "archive.replace('current-', %r), policy, contract) "
+                "for runtime, archive, policy, contract in () if archive.startswith('current-')}"
+                % (prefix, archive_prefix), mode='eval').body
+            template.generators[0].iter = node.generators[0].iter
+            if ast.dump(template, include_attributes=False) != ast.dump(node, include_attributes=False):
+                raise AssertionError('Unexpected historical pair syntax')
+            return {(prefix if runtime == 'current-runtime' else runtime,
+                     archive.replace('current-', archive_prefix), policy, contract)
+                    for runtime, archive, policy, contract in literal(node.generators[0].iter)
+                    if archive.startswith('current-')}
+        if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+            items = [literal(item) for item in node.elts]
+            return tuple(items) if isinstance(node, ast.Tuple) else set(items) if isinstance(node, ast.Set) else items
+        return ast.literal_eval(node)
+
+    for node in ast.parse(frozen_sources(REVIEWED)[REGISTRY]).body:
+        if not (isinstance(node, ast.Assign) and len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name) and node.targets[0].id in names):
+            continue
+        values[node.targets[0].id] = literal(node.value)
+    if set(values) != names:
+        raise AssertionError('Incomplete reviewed PDF authority')
+    for name, old in values.items():
+        current = getattr(profiles, name)
+        if isinstance(old, frozenset) and not old <= current:
+            raise AssertionError('Reviewed historical pairs removed: ' + name)
+        if isinstance(old, tuple) and current[:len(old)] != old:
+            raise AssertionError('Reviewed historical creator identities changed: ' + name)
+        if isinstance(old, str) and current != old:
+            raise AssertionError('Reviewed historical contract changed: ' + name)
+    pairs = set().union(values['ALLOWED_PAIRS'], *(values[c + '_PRE_PAIRS'] for c in COHORTS))
+    creators = values['V1_CREATOR_PROFILES'] + sum((values[c + '_PRE_CREATORS'] for c in COHORTS), ())
+    return pairs, creators
+
+
 class PdfInstructionCompatibilityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -109,10 +176,11 @@ class PdfInstructionCompatibilityTests(unittest.TestCase):
         return dict(skill=dict(module_pins=pins), tool=dict(pins=python), reader=dict(pins=python))
 
     def test_current_instruction_closure_changes_only_reviewed_skill_routing(self):
-        pins = profiles._current_runtime(ROOT / SKILL / 'scripts')
+        # Routing-only change is frozen at its own reviewed PDF epoch.
+        pins = inventories(frozen_sources(REVIEWED))['runtime']
         instructions = [p for p in pins if not p['path'].endswith('.py')]
         self.assertEqual((len(pins), len(instructions)), (57, 16))
-        self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
+        self.assertEqual(instructions, profiles.PRE_PORTABLE_INSTRUCTION_PINS)
         old = [p for p in self.inventories['runtime'] if not p['path'].endswith('.py')]
         self.assertEqual(profiles.PRE_PDF_TABLE_INSTRUCTION_PINS, old)
         changed = [p for p, q in zip(instructions, old) if p != q]
@@ -144,7 +212,7 @@ class PdfInstructionCompatibilityTests(unittest.TestCase):
         self.assertEqual(current_functions, old_functions)
 
     def test_exact_pairs_translate_only_previous_current_outer_boundaries(self):
-        pairs = all_pairs()
+        pairs, _ = reviewed_authority()
         old = {p for p in pairs if not any(v.startswith(PREFIX) for v in p)}
         self.assertEqual(len(old), 868)
         self.assertEqual(hashlib.sha256(canonical(sorted(old))).hexdigest(),
@@ -226,8 +294,7 @@ class PdfInstructionCompatibilityTests(unittest.TestCase):
                                     evaluator=ROOT / 'benchmarks/evaluate_extraction.py')
 
     def test_creator_alias_requires_exact_whole_creator_and_own_input_identities(self):
-        creators = (profiles.V1_CREATOR_PROFILES
-                    + sum((getattr(profiles, c + '_PRE_CREATORS') for c in COHORTS), ()))
+        _, creators = reviewed_authority()
         old = tuple(p for p in creators if not p[0].startswith(PREFIX))
         self.assertEqual(len(old), 26)
         self.assertEqual(hashlib.sha256(canonical(old)).hexdigest(),
