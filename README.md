@@ -25,6 +25,7 @@
 | 科学就绪判断 | 分开检查来源定义、分母、计数、设计、选择与推断，合格后受约束运行R | [工作流](research_pipeline/scientific-readiness-workflow.md) · [A验收](docs/validation/2026-11-28-A-scientific-readiness.md) |
 | 原始记录与设计方差 | 保留完整成员和未选组，明确背景与对照；有据区组匹配，假设相关仅作敏感性 | [工作流](research_pipeline/raw-design-routing-workflow.md) · [B验收](docs/validation/2026-11-28-B-raw-design-routing.md) |
 | 真实跨试验验证 | 两试验从原件、主表到完整V、模型、分页图及外移重放；不把同试验多背景计为新研究 | [真实试跑](benchmarks/formal-readiness-20261128/README.md) · [C验收](docs/validation/2026-11-28-C-real-multistudy.md) |
+| 派生研究报告 | 从已有验证的方法包生成可编辑报告、独立计数、实际模型结果与复现说明；未知分母和不支持的结论原样保留 | [交付工作流](research_pipeline/research-delivery-workflow.md) |
 | 综述方法检查 | 检索、纳排、身份与目标相关评价复用原记录；来源资格与采用分开，未知不默认低风险 | [工作流](research_pipeline/review-methods-workflow.md) · [D验收](docs/validation/2026-11-28-D-review-methods.md) |
 | 长批次运行守卫 | 原adaptive项目累计预算、截止时间与真实状态续跑；不明尝试占位，用量缺失保留null | [工作流](research_pipeline/batch-runtime-workflow.md) · [E验收](docs/validation/2026-11-28-E-batch-runtime.md) |
 

@@ -138,6 +138,8 @@ LOCAL_RESOURCES = (
     'research_pipeline/__init__.py',
     'research_pipeline/run_contract.py',
     'research_pipeline/review_methods.py',
+    'research_pipeline/research_delivery.py',
+    'research_pipeline/research-delivery-workflow.md',
     'research_pipeline/review-methods-workflow.md',
     'research_pipeline/scientific_readiness.py',
     'research_pipeline/scientific-readiness-workflow.md',
@@ -212,6 +214,10 @@ is selected through `skills/README.md`. For starting a question/materials projec
 or resuming across stages, use `skills/ecology-meta-review/SKILL.md` and
 `research_pipeline/review-project-workflow.md` (`review_project.py init/status`).
 This thin project pointer does not create scientific records or imply completion.
+For a requested final report over an existing validated methods package, use
+`research_pipeline/research-delivery-workflow.md` and `research_delivery.py build/validate`.
+Keep the whole closed delivery together; native claims and unknown denominators
+remain authoritative. Report generation is not scientific approval or an R refit.
 Use `skills/README.md`: `skills/ecology-literature-search/SKILL.md`
 for protocols and bibliographic metadata, or `skills/ecology-meta-extraction/SKILL.md`
 for supplied papers/attachments. Each skill has `agents/openai.yaml` host metadata. Give the entrypoint to your skill-capable host or follow it manually.

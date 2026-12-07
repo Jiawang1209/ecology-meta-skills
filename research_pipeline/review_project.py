@@ -17,7 +17,7 @@ if __package__ in (None, ''):
 from research_pipeline import doctor, local_library, run_contract
 
 SCHEMA = 'ecology-review-project/1'
-KINDS = ('run_contract', 'adaptive_project', 'analysis_prepared', 'excel_export')
+KINDS = ('run_contract', 'adaptive_project', 'analysis_prepared', 'excel_export', 'research_delivery')
 
 
 def _require(condition, message):
@@ -166,6 +166,9 @@ def _canonical(kind, path):
     if kind == 'excel_export':
         from research_pipeline import excel_export
         return excel_export.validate(path)
+    if kind == 'research_delivery':
+        from research_pipeline import research_delivery
+        return research_delivery.validate(path)
     if kind == 'analysis_prepared':
         return run_contract._prepared(path)  # Canonical trusted sibling-module loader, including v2.
     raise ValueError('Unsupported artifact kind')
@@ -238,18 +241,19 @@ def status(project, *, source_root=None, expected_sha256=None):
         _require(source_root is None, 'No inventory available for source verification')
     views = {kind: _artifact_view(path.parent, meta, kind) for kind in KINDS}
     states = {'run_contract': 'validated_run_receipt', 'adaptive_project': 'validated_reading_status',
-              'analysis_prepared': 'validated_preparation', 'excel_export': 'validated_evidence_export'}
+              'analysis_prepared': 'validated_preparation', 'excel_export': 'validated_evidence_export', 'research_delivery': 'validated_research_delivery'}
     for kind, view in views.items():
         if view['state'] == 'validated':
             view['state'] = states[kind]
     views['analysis_prepared']['model_execution'] = 'not_assessed'
     views['excel_export']['research_report_fulfillment'] = 'not_assessed'
     views['run_contract']['project_binding'] = 'not_assessed'
+    views['research_delivery']['project_binding'] = 'not_assessed'
     return dict(schema_version=SCHEMA, question=brief['question'], brief=brief['brief'],
                 project_sha256=_sha(path.read_bytes()), inventory=inventory,
                 capabilities=_read(path.parent / meta['capabilities']['path']),
                 reading=views['adaptive_project'], run_goals=views['run_contract'],
-                analysis=views['analysis_prepared'], reporting=views['excel_export'],
+                analysis=views['analysis_prepared'], reporting=views['excel_export'], delivery=views['research_delivery'],
                 workflow_complete=None,
                 requested_inference_fulfilled=None,
                 relationships='independently_validated_references_not_cross_artifact_scientific_linkage',

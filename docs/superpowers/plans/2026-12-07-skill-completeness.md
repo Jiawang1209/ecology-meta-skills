@@ -62,4 +62,19 @@ Add one finite measure: independent-group Hedges' g (`SMD`) through the v1 sourc
 - [x] Compare against the independently frozen numerical R reference and run an exposed real-PDF single-comparison regression without ecological generalization or a primary pool.
 - [x] Inspect actual generated figures, fix observed footer overlap, test portable relocation and existing ROM/MD compatibility, and update focused skill/bundle documentation.
 - [x] Complete independent SPEC then QUALITY review and final validation records; ready for the reviewed commit.
-- [ ] Integrate local main and retain the actual integration receipt; no push.
+- [x] Commit `c1b74dc` integrated into local main; all 12 SMD tests including actual R passed there. The actual integration receipt is outside Git; no push.
+
+## Task 7 implementation
+
+Build a derived, editable research delivery from an existing validated review-methods package. Retain that entire closed package, and derive report/summary/CSV tables and reproduction instructions from its frozen protocol, native searches/screening, target dispositions, prepared effects and supplied R results. Keep report/occurrence/source-file/effect/model/study-ID counts separate; missing screening/search/deviation evidence stays unknown, not zero or a complete PRISMA flow. Existing methods claims remain authoritative, including unsupported claims and their gaps.
+
+Optional attributed deviation notes must bind this exact methods manifest and cite retained evidence; absence does not mean no deviations occurred. Optional supplied execution assets must bind an exact retained analysis/result hash; code and plots are retained data and never executed by validation. A generated report does not certify source truth, scientific completeness or a model refit.
+
+- [x] Add failing derived-delivery tests; implement bounded no-overwrite closure, deterministic semantic replay, explicit missingness and actual native-count/method/result provenance.
+- [x] Add question-bound reporting/deviation/reproduction artifacts and optional result-bound execution assets without a new research registry.
+- [x] Integrate thin skill routing, exact portable resources and independent project-status view; do not promote generated-report status to initial-question inference.
+- [x] Validate against retained actual `D-review-methods-v002` (two-trial, 58-effect pilot, current-valid), preserve its originals and unsupported formal-method claims, and separately rerun source-pinned R with exact numerical agreement.
+- [x] Inspect the actual readable report and count/result tables; 176 payload files, an internal project pointer and the closed real report passed ten commands outside Git with `-B -S`, including actual R before/after movement.
+- [x] Complete independent SPEC then QUALITY, targeted compatibility checks and final cross-feature integration review; the reviewed stage is ready for the requested local-main integration.
+
+Final commit identity and post-merge checks are written after creating this reviewed snapshot to `work/iteration-20261207/evidence/stage7-main-integration.json` and `all-stages-local-integration.json`. They are deliberately external receipts rather than invented self-referential commit IDs. No push is part of this plan.

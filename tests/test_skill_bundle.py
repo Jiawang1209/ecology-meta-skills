@@ -30,6 +30,8 @@ LOCAL_ADDITIONS = tuple(Path(name) for name in (
     'research_pipeline/__init__.py',
     'research_pipeline/run_contract.py',
     'research_pipeline/review_methods.py',
+    'research_pipeline/research_delivery.py',
+    'research_pipeline/research-delivery-workflow.md',
     'research_pipeline/review-methods-workflow.md',
     'research_pipeline/scientific_readiness.py',
     'research_pipeline/scientific-readiness-workflow.md',

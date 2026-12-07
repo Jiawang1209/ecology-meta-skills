@@ -25,3 +25,5 @@ Keep each complete skill/resource directory. The full portable bundle preserves
 all four entrypoints and operational examples without a Git checkout or global
 installation. Researcher approval, scientific eligibility/independence and actual
 human reference data remain explicit external decisions.
+
+For a requested final report from an existing validated review-methods package, use [derived research delivery](../research_pipeline/research-delivery-workflow.md). Single analyses can retain their own focused report scope.

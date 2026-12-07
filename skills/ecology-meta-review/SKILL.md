@@ -24,6 +24,7 @@ Read only the next relevant skill and its task-specific references:
 | Question and no local sources; protocol, bounded searches, bibliography or screening | [Ecology literature search](../ecology-literature-search/SKILL.md) |
 | Supplied papers, folders, tables, figures or attachments; research-table delivery | [Ecology Meta extraction](../ecology-meta-extraction/SKILL.md) |
 | Source-backed effects, supported design/full V, R models and sensitivities | [Ecology Meta analysis](../ecology-meta-analysis/SKILL.md) |
+| Final editable report from an existing validated methods package | [Research delivery](../../research_pipeline/research-delivery-workflow.md) |
 
 Supplied papers go directly to extraction without fabricated search, DOI or download history. Before analysis, preserve biological-unit identity, author statistics versus estimates/adoptions, eligible comparisons, uncertainty and supported design. Do not infer independent studies from files or promote unknown n to analysed_n. The focused skills own these contracts.
 
@@ -34,3 +35,5 @@ For authorized end-to-end work, follow the [existing autonomous controller](../.
 Keep file inventory, validated reading status, run-goal fulfillment, prepared analysis, actual model execution and research reporting separate. Project status calls their existing validators but does not scientifically join independently linked records. A linked run's fulfilled inference belongs only to its own protocol; the brief's inference remains unassessed. Valid JSON, file presence, completed queue, an evidence workbook or AI agreement alone never means the research question is fulfilled or human-reviewed.
 
 Deliver the requested readable research table and supported results with concise remaining gaps and exact reproducible paths. Preserve sources, first readings, versions and existing queue/budget history. Do not stop at this orchestration manifest when the user requested the underlying research work.
+
+When a final research report is requested and a validated review-methods package exists, use the [derived delivery workflow](../../research_pipeline/research-delivery-workflow.md). Retain actual native count partitions, unsupported claims, source/analyst assumptions and missing deviations. Report generation does not approve methods or inference; preserve unknown screening denominators and do not infer independent k from files, effects, scenarios or model rows.
