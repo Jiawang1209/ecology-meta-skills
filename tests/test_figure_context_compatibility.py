@@ -9,6 +9,8 @@ import unittest
 from unittest.mock import patch
 
 import test_usability_compatibility as previous
+
+reviewed = previous.pre_blind_authority()
 import trusted_artifact_profiles as profiles
 
 ROOT = previous.ROOT
@@ -117,7 +119,7 @@ class FigureContextInstructionCompatibilityTests(unittest.TestCase):
                          'ef68a37cc22c99651f4dfb62660631f4bb225752fca5d9f815cd228db97455a1')
         for name, value in expected.items():
             with self.subTest(authority=name):
-                self.assertEqual(getattr(profiles, name), value)
+                self.assertEqual(getattr(reviewed if name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES', 'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES') else profiles, name), value)
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'FIGURE_CONTEXT_PRE_RUNTIMES'), 'pre-figure-context runtime profile is missing')

@@ -8,6 +8,8 @@ import unittest
 from unittest.mock import patch
 
 import test_usability_compatibility as previous
+
+reviewed = previous.pre_blind_authority()
 import trusted_artifact_profiles as profiles
 
 PARENT = 'af5b36f0b2e579ba161d9a4e7e18a67a999d5011'
@@ -30,18 +32,18 @@ class DeliveryCompatibilityTests(unittest.TestCase):
 
     def test_exact_git_source_profiles_and_old_authority_are_preserved(self):
         for kind, (count, sha) in COUNTS_HASHES.items():
-            group = profiles.LEGACY_RUNTIMES if kind == 'runtime' else profiles.LEGACY_ARCHIVES
+            group = reviewed.LEGACY_RUNTIMES if kind == 'runtime' else reviewed.LEGACY_ARCHIVES
             self.assertIn(PREFIX + kind, group)
             profile = group[PREFIX + kind]
             self.assertEqual(profile['source_commit'], PARENT)
             self.assertEqual(profile['pins'], self.inventories[kind])
             self.assertEqual(len(profile['pins']), count)
             self.assertEqual(hashlib.sha256(previous.canonical(profile['pins'])).hexdigest(), sha)
-        self.assertEqual(sum(len(v['pins']) for g in (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES)
+        self.assertEqual(sum(len(v['pins']) for g in (reviewed.LEGACY_RUNTIMES, reviewed.LEGACY_ARCHIVES)
                              for name, v in g.items() if not name.startswith((PREFIX, 'legacy-tenpaper-pre-'))), 1550)
-        self.assertEqual(len([p for p in profiles.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-tenpaper-pre-')) for v in p)]), 238)
-        self.assertEqual(len([p for p in profiles.V1_CREATOR_PROFILES if not p[0].startswith((PREFIX, 'legacy-tenpaper-pre-'))]), 12)
-        authority = {name: getattr(profiles, name) for name in (
+        self.assertEqual(len([p for p in reviewed.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-tenpaper-pre-')) for v in p)]), 238)
+        self.assertEqual(len([p for p in reviewed.V1_CREATOR_PROFILES if not p[0].startswith((PREFIX, 'legacy-tenpaper-pre-'))]), 12)
+        authority = {name: getattr(reviewed if name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES', 'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES') else profiles, name) for name in (
             'ALLOWED_PAIRS', 'COLLECTION_DERIVATION', 'CONTRACTS', 'DERIVATION',
             'LEGACY_ARCHIVES', 'LEGACY_RUNTIMES', 'POLICY', 'V1_CREATOR_PROFILES')}
         for name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES'):
@@ -50,20 +52,20 @@ class DeliveryCompatibilityTests(unittest.TestCase):
         authority['V1_CREATOR_PROFILES'] = [p for p in authority['V1_CREATOR_PROFILES'] if not p[0].startswith((PREFIX, 'legacy-tenpaper-pre-'))]
         self.assertEqual(hashlib.sha256(previous.canonical(authority)).hexdigest(),
                          '21e2ac2337f6d4d266b611407e1833125f2e23560403ba7243d90b1f853010bd')
-        self.assertEqual(sum(len(v['pins']) for group in (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES)
+        self.assertEqual(sum(len(v['pins']) for group in (reviewed.LEGACY_RUNTIMES, reviewed.LEGACY_ARCHIVES)
                              for name, v in group.items() if not name.startswith('legacy-tenpaper-pre-')), 1685)
-        self.assertEqual(len([p for p in profiles.ALLOWED_PAIRS if not any(v.startswith('legacy-tenpaper-pre-') for v in p)]), 270)
-        self.assertEqual(len([p for p in profiles.V1_CREATOR_PROFILES if not p[0].startswith('legacy-tenpaper-pre-')]), 13)
+        self.assertEqual(len([p for p in reviewed.ALLOWED_PAIRS if not any(v.startswith('legacy-tenpaper-pre-') for v in p)]), 270)
+        self.assertEqual(len([p for p in reviewed.V1_CREATOR_PROFILES if not p[0].startswith('legacy-tenpaper-pre-')]), 13)
 
     def test_exact_pairs_reuse_only_previous_current_outer_boundaries(self):
-        old = {p for p in profiles.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-tenpaper-pre-')) for v in p)}
+        old = {p for p in reviewed.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-tenpaper-pre-')) for v in p)}
         expected = {(PREFIX + 'runtime' if r == 'current-runtime' else r,
                      a.replace('current-', PREFIX), p, c)
                     for r, a, p, c in old if a.startswith('current-')}
         expected |= {(PREFIX + 'runtime', 'current-collection', 'batch-collection/1', 'b3-replay-index/1'),
                      (PREFIX + 'runtime', 'current-predictions', 'current_attempt_field_assertions/1', 'b4a-current-attempt-assertions/1')}
         self.assertEqual(len(expected), 32)
-        self.assertEqual({p for p in profiles.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p) and not any(v.startswith('legacy-tenpaper-pre-') for v in p)}, expected)
+        self.assertEqual({p for p in reviewed.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p) and not any(v.startswith('legacy-tenpaper-pre-') for v in p)}, expected)
         for pair in expected:
             self.assertEqual(profiles.admit_pair(*pair), pair[3])
             runtime, archive, policy, contract = pair

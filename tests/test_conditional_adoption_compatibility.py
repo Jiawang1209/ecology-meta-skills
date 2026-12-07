@@ -10,6 +10,8 @@ import unittest
 from unittest.mock import patch
 
 import test_usability_compatibility as previous
+
+reviewed = previous.pre_blind_authority()
 import test_workflow_compatibility as workflow_previous
 import trusted_artifact_profiles as profiles
 
@@ -101,7 +103,7 @@ class ConditionalAdoptionCompatibilityTests(unittest.TestCase):
                          'd9d0237c9f87b82f65e87d11e5e7745120355494e9e588323e54c889b6fb002b')
         for name, value in expected.items():
             with self.subTest(authority=name):
-                self.assertEqual(getattr(profiles, name), value)
+                self.assertEqual(getattr(reviewed if name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES', 'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES') else profiles, name), value)
 
     def test_previous_authority_definitions_remain_byte_for_byte(self):
         def definitions(raw):
@@ -117,7 +119,13 @@ class ConditionalAdoptionCompatibilityTests(unittest.TestCase):
                     result.append(b''.join(lines[node.lineno - 1:node.end_lineno]))
             return result
         old = definitions(self.sources[REGISTRY])
-        new = definitions((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes())
+        current = definitions((SCRIPTS / 'trusted_artifact_profiles.py').read_bytes())
+        # These exact tail assertions were reviewed before source discovery.
+        frozen = subprocess.run(['git', 'show',
+                                 '52e075296f236e21105dfdee6c51d7498b035d36:' + REGISTRY],
+                                cwd=ROOT, check=True, capture_output=True).stdout
+        new = definitions(frozen)
+        self.assertEqual(current[:len(new)], new)
         self.assertEqual(new[:len(old)], old)
         self.assertEqual(len(new), len(old) + 3)
         self.assertEqual(ast.literal_eval(ast.parse(new[-3]).body[0].value),
@@ -125,7 +133,7 @@ class ConditionalAdoptionCompatibilityTests(unittest.TestCase):
         self.assertEqual(ast.literal_eval(ast.parse(new[-2]).body[0].value),
                          profiles.PRE_AUTONOMOUS_INSTRUCTION_PINS)
         self.assertEqual(ast.literal_eval(ast.parse(new[-1]).body[0].value),
-                         profiles.CURRENT_INSTRUCTION_PINS)
+                         profiles.PRE_SOURCE_DISCOVERY_INSTRUCTION_PINS)
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'CONDITIONAL_PRE_RUNTIMES'), 'pre-conditional runtime profile is missing')

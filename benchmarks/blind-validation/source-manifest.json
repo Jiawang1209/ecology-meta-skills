@@ -1,0 +1,32 @@
+{
+  "frozen_at": "2026-12-07T12:53:24.759949+00:00",
+  "intake_spec_sha256": "7089012bc7e3851da397f26e32651b206537468c41dd42bd0fb1de2e2f322b36",
+  "enrollment_sha256": "7928f8acbf4ec9d87e528fa3826c3ae29d2d272a8cc4e170cfe4f1308d1dc21b",
+  "question": "Extract every author-reported dry-mass mean in native body tables for all treatment groups, organs and reported measurement times in these salinity seedling experiments. Exclude fresh mass, growth increments and non-mass outcomes. Retain SD and biological n only when source-supported; unknowns remain unknown. No synthesis or primary adoption.",
+  "reference_kind": "independent_ai",
+  "family_novelty": "unverified",
+  "cases": [
+    {
+      "case_id": "PMC6309728",
+      "doi": "10.7717/peerj.5958",
+      "family_ids": [
+        "silver-maple-salt-2018"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6309728/",
+      "format": "publisher-PMC-HTML",
+      "sha256": "4a6030a079d5433eb019fffea01e7ea100a54b1a8c0c6bc75a6338780b4f0e0c",
+      "bytes": 255814
+    },
+    {
+      "case_id": "PMC4801874",
+      "doi": "10.3389/fpls.2016.00351",
+      "family_ids": [
+        "salvadora-hydroponic-salt-2016"
+      ],
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801874/",
+      "format": "publisher-PMC-HTML",
+      "sha256": "7799ed64b218770374b22c5a927592aa33c1335b9de33a84720636406891900c",
+      "bytes": 278585
+    }
+  ]
+}

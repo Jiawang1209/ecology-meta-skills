@@ -219,7 +219,7 @@ class _Inputs:
 
 def _validate(protocol, reference, predictions, crosswalk):
     _keys(protocol, {'schema_version', 'question', 'roles', 'sources', 'reference', 'before', 'after',
-                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact'})
+                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact', 'empty_reference_policy'})
     _version(protocol, 'protocol'); _text(protocol['question'], 'question')
     roles = protocol['roles']; _keys(roles, {'reference', 'extractor', 'reviewer'})
     for role in roles.values():
@@ -244,8 +244,13 @@ def _validate(protocol, reference, predictions, crosswalk):
     if set(_list(reference['sources'], 'sources')) != set(sources) or len(reference['sources']) != len(sources):
         _fail('Reference source set mismatch')
     targets = _unique(reference['targets'], 'target_id')
-    if not targets:
-        _fail('Reference target denominator cannot be empty')
+    if 'empty_reference_policy' in protocol:
+        if protocol['empty_reference_policy'] != 'score_false_positives':
+            _fail('Invalid empty reference policy')
+        if targets:
+            _fail('Empty reference policy cannot be used with nonempty reference')
+    elif not targets:
+        _fail('Reference target denominator cannot be empty without explicit policy')
     physical_targets = set()
     for target in targets.values():
         _keys(target, {'target_id', 'source_id', 'locator', 'fields'})
@@ -305,7 +310,7 @@ def _validate(protocol, reference, predictions, crosswalk):
             _fail('Crosswalk physical source/location mismatch')
         mappings[phase][rid] = tid
     for phase in mappings:
-        if set(mappings[phase]) != set(records[phase]):
+        if targets and set(mappings[phase]) != set(records[phase]):
             _fail('Every prediction requires exact explicit crosswalk')
     return targets, mappings
 
@@ -441,6 +446,28 @@ def _score(targets, prediction, mapping, tolerance):
                 errors=sorted(errors))
 
 
+
+def _score_empty_scope(prediction, tolerance):
+    """Negative scope: no agreement/sensitivity denominator; invented rows stay errors."""
+    empty = dict(prediction, records=[], effects=[], counted_experiments=[])
+    score = _score({}, empty, {}, tolerance)
+    rows = prediction['records']; effects = prediction['effects']; counts = prediction['counted_experiments']
+    false_positives = sorted(r['record_id'] for r in rows)
+    invalid_effects = sorted(e['effect_id'] for e in effects)
+    unsupported_counts = sorted(c['count_id'] for c in counts)
+    errors = (['record:' + rid + ':false_positive' for rid in false_positives] +
+              ['effect:' + eid + ':invalid' for eid in invalid_effects] +
+              ['count:' + cid + ':unsupported' for cid in unsupported_counts])
+    score.update(false_positive_records=false_positives, reported_prediction_count=len(rows),
+                 effect_count=len(effects), invalid_effects=invalid_effects,
+                 reported_independent_experiment_count=len(counts),
+                 invalid_experiment_counts=unsupported_counts, unsupported_experiment_counts=unsupported_counts,
+                 prediction_field_status_counts=dict(sorted(Counter(f['status'] for r in rows for f in r['fields'].values()).items())),
+                 errors=sorted(errors))
+    score['complete_bundles']['reported_biological'] = sum(_bundle(r) for r in rows)
+    return score
+
+
 def _evaluate(protocol_path, out_dir, protocol_sha256, archived=None, base=None):
     protocol_path = Path(protocol_path).resolve(); out_dir = Path(out_dir).absolute()
     if out_dir.exists() or out_dir.is_symlink():
@@ -458,7 +485,7 @@ def _evaluate(protocol_path, out_dir, protocol_sha256, archived=None, base=None)
     inputs.entries.append(dict(role='protocol', original_path=archived['protocol']['original_path'] if archived else str(protocol_path), sha256=expected, data=data))
     # Validate keys before using input structure, then verify every original byte pin.
     _keys(protocol, {'schema_version', 'question', 'roles', 'sources', 'reference', 'before', 'after',
-                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact'})
+                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact', 'empty_reference_policy'})
     for source in protocol['sources']:
         _keys(source, {'source_id', 'path', 'sha256'})
         inputs.read(dict(path=source['path'], sha256=source['sha256']), 'source:' + _text(source['source_id'], 'source_id'))
@@ -473,7 +500,8 @@ def _evaluate(protocol_path, out_dir, protocol_sha256, archived=None, base=None)
         inputs.read(protocol['reviewer_artifact'], 'reviewer:artifact', reviewer=True)
     crosswalk = inputs.json(protocol['crosswalk'], 'crosswalk')
     targets, mappings = _validate(protocol, reference, predictions, crosswalk)
-    scores = {phase: _score(targets, predictions[phase], mappings[phase], protocol['numeric_tolerance']) for phase in ('before', 'after')}
+    scores = {phase: (_score(targets, predictions[phase], mappings[phase], protocol['numeric_tolerance']) if targets else
+                      _score_empty_scope(predictions[phase], protocol['numeric_tolerance'])) for phase in ('before', 'after')}
     before_errors = set(scores['before']['errors']); after_errors = set(scores['after']['errors'])
     result = dict(schema_version=VERSION + 'results@1', question=protocol['question'],
                   reference=dict(kind=reference['reference_kind'], attribution=reference['attribution'],
@@ -488,6 +516,10 @@ def _evaluate(protocol_path, out_dir, protocol_sha256, archived=None, base=None)
                               attribution='declared_review_associated_delta' if 'reviewer_artifact' in protocol else 'unattributed_before_after_delta',
                               causal_review_effect_established=False, corrected_errors=sorted(before_errors - after_errors), introduced_errors=sorted(after_errors - before_errors),
                               unchanged_errors=sorted(before_errors & after_errors)), limitations=LIMITATIONS)
+    if not targets:
+        result['empty_scope'] = dict(policy=protocol['empty_reference_policy'], agreement_evaluable=False,
+                                     sensitivity_evaluable=False, synthesis_validated=False)
+        result['limitations'] = LIMITATIONS + ['The empty reference scope is a negative case only: zero targets establish neither sensitivity, numeric/semantic accuracy, nor synthesis validity.']
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix='.scientific-behavior-', dir=out_dir.parent))
     try:

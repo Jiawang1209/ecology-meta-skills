@@ -90,6 +90,71 @@ class ScientificBehaviorTests(unittest.TestCase):
         path, digest = self.protocol()
         return self.api().evaluate(path, self.root / 'output', protocol_sha256=digest)
 
+    def negative_scope(self, *, invented=False):
+        self.reference['targets'] = []; self.crosswalk['mappings'] = []
+        if invented:
+            extra = copy.deepcopy(self.before['records'][0]); extra['record_id'] = 'R2'
+            self.before['records'].append(extra)
+            self.before['effects'] = [dict(effect_id='E', treatment_record_id='R1', control_record_id='R2', pool_id='P')]
+            self.before['counted_experiments'] = [dict(count_id='K', canonical_experiment_id='claimed', effect_ids=['E'])]
+        else:
+            self.before['records'] = []
+        self.after['records'] = []
+        path, _ = self.protocol()
+        self.protocol_data['empty_reference_policy'] = 'score_false_positives'
+        path = self.write('protocol.json', self.protocol_data)
+        return path, self.pin(path)['sha256']
+
+    def test_explicit_empty_scope_scores_zero_denominators_without_accuracy_claim(self):
+        path, digest = self.negative_scope()
+        result = self.api().evaluate(path, self.root / 'output', protocol_sha256=digest)
+        self.assertEqual(result['before']['target_coverage'], dict(denominator=0, covered=0, missed=[]))
+        self.assertEqual(result['before']['numeric_agreement'], dict(denominator=0, correct=0, excluded_unknown_reference=0))
+        self.assertEqual(result['before']['field_agreement']['denominator'], 0)
+        self.assertEqual(result['before']['false_positive_records'], [])
+        self.assertFalse(result['empty_scope']['agreement_evaluable'])
+        self.assertFalse(result['empty_scope']['sensitivity_evaluable'])
+        self.assertFalse(result['empty_scope']['synthesis_validated'])
+        replay = self.api().replay(self.root / 'output', self.root / 'replayed', protocol_sha256=digest)
+        self.assertEqual(result, replay)
+
+    def test_empty_scope_invented_rows_effects_and_counts_remain_errors(self):
+        path, digest = self.negative_scope(invented=True)
+        result = self.api().evaluate(path, self.root / 'output', protocol_sha256=digest)
+        self.assertEqual(result['before']['false_positive_records'], ['R1', 'R2'])
+        self.assertEqual(result['before']['invalid_effects'], ['E'])
+        self.assertEqual(result['before']['unsupported_experiment_counts'], ['K'])
+        self.assertEqual(result['before']['independent_experiment_count'], 0)
+        self.assertEqual(result['before']['reported_prediction_count'], 2)
+        self.assertEqual(result['before']['complete_bundles']['correct_eligible'], 0)
+        self.assertIn('record:R1:false_positive', result['before']['errors'])
+        self.assertIn('record:R2:false_positive', result['before']['errors'])
+        self.assertIn('record:R1:false_positive', result['review']['corrected_errors'])
+        self.assertEqual(result['before']['target_coverage']['denominator'], 0)
+
+    def test_empty_scope_remains_opt_in_and_policy_for_nonempty_scope_is_rejected(self):
+        self.reference['targets'] = []; self.crosswalk['mappings'] = []
+        with self.assertRaisesRegex(ValueError, 'empty'):
+            self.evaluate()
+        self.reference['targets'] = [self.target]
+        path, _ = self.protocol(); self.protocol_data['empty_reference_policy'] = 'score_false_positives'
+        path = self.write('protocol.json', self.protocol_data)
+        with self.assertRaisesRegex(ValueError, 'nonempty|empty reference'):
+            self.api().evaluate(path, self.root / 'nonempty', protocol_sha256=self.pin(path)['sha256'])
+
+    def test_empty_scope_cannot_hide_records_in_crosswalk_or_accept_unknown_policy(self):
+        path, _ = self.negative_scope(invented=True)
+        self.crosswalk['mappings'] = [dict(phase='before', record_id='R1', target_id='invented')]
+        self.protocol_data['crosswalk'] = self.pin(self.write('crosswalk.json', self.crosswalk))
+        path = self.write('protocol.json', self.protocol_data)
+        with self.assertRaisesRegex(ValueError, 'crosswalk'):
+            self.api().evaluate(path, self.root / 'bad-crosswalk', protocol_sha256=self.pin(path)['sha256'])
+        self.crosswalk['mappings'] = []; self.protocol_data['crosswalk'] = self.pin(self.write('crosswalk.json', self.crosswalk))
+        self.protocol_data['empty_reference_policy'] = 'ignore_predictions'
+        path = self.write('protocol.json', self.protocol_data)
+        with self.assertRaisesRegex(ValueError, 'policy'):
+            self.api().evaluate(path, self.root / 'bad-policy', protocol_sha256=self.pin(path)['sha256'])
+
     def test_complete_bundle_and_target_denominator_are_reference_based(self):
         second = copy.deepcopy(self.target); second['target_id'] = 'T2'; second['locator'] = 'table 1/treated leaf'
         self.reference['targets'].append(second)

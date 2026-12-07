@@ -31,10 +31,12 @@ class AutonomousCompatibilityTests(unittest.TestCase):
     runtime = staticmethod(previous.UsabilityCompatibilityTests.runtime)
 
     def test_current_closure_changes_only_reviewed_autonomous_entry(self):
-        runtime = profiles._current_runtime(SCRIPTS)
+        # The historical delta is measured at the last reviewed pre-blind commit.
+        runtime = previous.inventories(previous.sources_from_git(
+            '59cbad99da416e67d13c899ce1a83f8ac435fe97', 58))['runtime']
         old = {pin['path']: pin for pin in self.inventories['runtime']}
         instructions = [pin for pin in runtime if not pin['path'].endswith('.py')]
-        self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
+        self.assertEqual(instructions, profiles.PRE_BLIND_INSTRUCTION_PINS)
         self.assertEqual(profiles.PRE_AUTONOMOUS_INSTRUCTION_PINS,
                          [pin for pin in self.inventories['runtime'] if not pin['path'].endswith('.py')])
         self.assertEqual((len(runtime), len(instructions)), (57, 16))

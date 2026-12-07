@@ -9,6 +9,8 @@ import unittest
 from unittest.mock import patch
 
 import test_usability_compatibility as previous
+
+reviewed = previous.pre_blind_authority()
 import trusted_artifact_profiles as profiles
 
 ROOT = previous.ROOT
@@ -98,7 +100,7 @@ class AdaptiveInstructionCompatibilityTests(unittest.TestCase):
                          '1ca8682ad4c30bb812a898181ead487987fca56aa093ea3d481932a17544055d')
         for name, value in expected.items():
             with self.subTest(authority=name):
-                self.assertEqual(getattr(profiles, name), value)
+                self.assertEqual(getattr(reviewed if name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES', 'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES') else profiles, name), value)
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'ADAPTIVE_PRE_RUNTIMES'), 'pre-adaptive runtime profile is missing')

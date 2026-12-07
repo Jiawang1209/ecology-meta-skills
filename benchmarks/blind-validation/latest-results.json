@@ -1,0 +1,256 @@
+{
+  "schema_version": "blind-validation-public-receipt@1",
+  "status": "completed_with_reference_normalization_limitations",
+  "totals": {
+    "after": {
+      "false_positive_records": 0,
+      "numeric_agreement": {
+        "correct": 216,
+        "denominator": 216,
+        "excluded_unknown_reference": 0
+      },
+      "semantic_agreement": {
+        "correct": 936,
+        "denominator": 1224,
+        "excluded_unknown_reference": 0
+      },
+      "target_coverage": {
+        "covered": 72,
+        "denominator": 72
+      },
+      "unsupported_adoptions": 0,
+      "wrong_adoptions": 0
+    },
+    "before": {
+      "false_positive_records": 0,
+      "numeric_agreement": {
+        "correct": 216,
+        "denominator": 216,
+        "excluded_unknown_reference": 0
+      },
+      "semantic_agreement": {
+        "correct": 1212,
+        "denominator": 1224,
+        "excluded_unknown_reference": 0
+      },
+      "target_coverage": {
+        "covered": 72,
+        "denominator": 72
+      },
+      "unsupported_adoptions": 0,
+      "wrong_adoptions": 0
+    },
+    "empty_scope_cases": 1,
+    "reference_kinds": {
+      "independent_ai": 2
+    },
+    "review": {
+      "corrected_errors": 12,
+      "introduced_errors": 288,
+      "unchanged_errors": 72
+    }
+  },
+  "groups": {
+    "dev": {
+      "after": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 0,
+          "denominator": 0
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "before": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 0,
+          "denominator": 0
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "empty_scope_cases": 0,
+      "reference_kinds": {},
+      "review": {
+        "corrected_errors": 0,
+        "introduced_errors": 0,
+        "unchanged_errors": 0
+      }
+    },
+    "holdout": {
+      "after": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 216,
+          "denominator": 216,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 936,
+          "denominator": 1224,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 72,
+          "denominator": 72
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "before": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 216,
+          "denominator": 216,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 1212,
+          "denominator": 1224,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 72,
+          "denominator": 72
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "empty_scope_cases": 1,
+      "reference_kinds": {
+        "independent_ai": 2
+      },
+      "review": {
+        "corrected_errors": 12,
+        "introduced_errors": 288,
+        "unchanged_errors": 72
+      }
+    },
+    "unverified_family_holdout": {
+      "after": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 216,
+          "denominator": 216,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 936,
+          "denominator": 1224,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 72,
+          "denominator": 72
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "before": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 216,
+          "denominator": 216,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 1212,
+          "denominator": 1224,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 72,
+          "denominator": 72
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "empty_scope_cases": 1,
+      "reference_kinds": {
+        "independent_ai": 2
+      },
+      "review": {
+        "corrected_errors": 12,
+        "introduced_errors": 288,
+        "unchanged_errors": 72
+      }
+    },
+    "verified_family_holdout": {
+      "after": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 0,
+          "denominator": 0
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "before": {
+        "false_positive_records": 0,
+        "numeric_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "semantic_agreement": {
+          "correct": 0,
+          "denominator": 0,
+          "excluded_unknown_reference": 0
+        },
+        "target_coverage": {
+          "covered": 0,
+          "denominator": 0
+        },
+        "unsupported_adoptions": 0,
+        "wrong_adoptions": 0
+      },
+      "empty_scope_cases": 0,
+      "reference_kinds": {},
+      "review": {
+        "corrected_errors": 0,
+        "introduced_errors": 0,
+        "unchanged_errors": 0
+      }
+    }
+  },
+  "protocol_anchors": {
+    "PMC6309728": "73f61e784106e12ce38b32f0668bbe82c48d76d1519f93e70e3038143da3f1e2",
+    "PMC4801874": "ecffc59d56d79de1ae656fe914934d1eaa7a2a8d041810abdc3205d372e5c0f0"
+  },
+  "source_statistics_unchanged": true,
+  "scientific_accuracy_certified": false,
+  "analysis_adoption_evaluated": false,
+  "source_identity_audit": "See real-trial-20261207.md; exact reference strings include protocol-derived labels, and requested source-only non-adoption remains false.",
+  "real_scope": "Two report-new salinity sources, one with 72 table targets and one zero-target scope-negative source. No systematic review, pooled analysis or family-heldout certification."
+}

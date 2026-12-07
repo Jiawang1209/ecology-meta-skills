@@ -15,6 +15,10 @@ from unittest.mock import patch
 import test_reference_evaluation as fixtures
 
 batch,evaluation=fixtures.batch,fixtures.evaluation
+from test_usability_compatibility import pre_blind_authority
+
+reviewed = pre_blind_authority()
+
 ROOT=fixtures.archive.ROOT
 COMMITS={'l1-pre':'f4b04365905b79454e320b96ad3d0dde55d940fb','b4b1':'1c67d33','b4b2':'623cfc4','c423':'4233c08a96db16dba0177518213a00d910d4aa7e','f7':'f7a426b912063b6203fd41a3322cbb2a085c23ce','k0-pre':'80347b920f494b78f829538af5b4a1f2658b9269'}
 
@@ -102,14 +106,14 @@ finally:case.doCleanups()
             for name,entry in entries.items():self.assertEqual(entry,getattr(profiles,group)[name])
         unique=set()
         for kind,count in (('runtime',46),('collection',33),('predictions',34)):
-            entry=(profiles.LEGACY_RUNTIMES if kind=='runtime' else profiles.LEGACY_ARCHIVES)['legacy-f7-'+kind]
+            entry=(reviewed.LEGACY_RUNTIMES if kind=='runtime' else reviewed.LEGACY_ARCHIVES)['legacy-f7-'+kind]
             self.assertEqual(len(entry['pins']),count)
             self.assertEqual(entry['pins'],sorted(entry['pins'],key=lambda p:p['path']))
             for pin in entry['pins']:
                 path=('skills/ecology-meta-extraction/'+pin['path'].removeprefix('runtime/skill/')) if kind=='runtime' else ('benchmarks/evaluate_extraction.py' if pin['path']=='toolchain/evaluate_extraction.py' else 'skills/ecology-meta-extraction/scripts/'+Path(pin['path']).name)
                 raw=git_bytes(COMMITS['f7'],path);self.assertEqual((pin['sha256'],pin['bytes']),(hashlib.sha256(raw).hexdigest(),len(raw)));unique.add(pin['sha256'])
         self.assertEqual(len(unique),47)
-        self.assertEqual(sum(len(p['pins']) for group in (profiles.LEGACY_RUNTIMES,profiles.LEGACY_ARCHIVES) for name,p in group.items() if not name.startswith(('legacy-l1b-pre-','legacy-l1b-b2-pre-','legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-','legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))),808)
+        self.assertEqual(sum(len(p['pins']) for group in (reviewed.LEGACY_RUNTIMES,reviewed.LEGACY_ARCHIVES) for name,p in group.items() if not name.startswith(('legacy-l1b-pre-','legacy-l1b-b2-pre-','legacy-l2a-pre-','legacy-l2b-pre-','legacy-pilot-pre-','legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))),808)
         from test_k0_compatibility import profile_snapshot
         baseline=profile_snapshot(COMMITS['k0-pre'])
         self.assertEqual(sum(len(p['pins']) for group in ('LEGACY_RUNTIMES','LEGACY_ARCHIVES') for p in baseline[group].values()),582)

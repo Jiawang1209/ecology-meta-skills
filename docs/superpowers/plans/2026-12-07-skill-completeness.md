@@ -1,0 +1,28 @@
+# Skill completeness: sequential implementation and local integration
+
+The user approved the seven improvement areas and explicitly requested a branch per item, validation, and immediate local main integration after each completed item. Do not push. Preserve existing histories, original research files, sealed readings and prior outputs.
+
+## Integration sequence
+
+1. **Blind validation** (`codex/skill-blind-validation`): add a family-aware, externally anchored enrollment and evaluation suite around the existing scientific-behavior scorer. Freeze question, source pins, family declarations, exposure status and numerical tolerance before fresh reading. Reject known-family holdouts. Run independent source-only reference/extraction/review on newly acquired material; retain first drafts, adjudication and reference-relative errors. Public fixtures remain regressions.
+2. **Complex tables** (`codex/skill-complex-tables`): extend evidence-preserving table extraction for a demonstrated native PDF/scan gap. Bind physical cells, headers, units and count scopes; uncertainty remains explicit. Add direct summary-table routing.
+3. **Portable execution** (`codex/skill-portable-runtime`): capability-oriented environment doctor and basic XLSX authoring without the host artifact runtime. Preserve typed cells, source links, saved-workbook verification and optional visual rendering.
+4. **Project entry** (`codex/skill-project-entry`): thin orchestrating skill and project init/status view reusing existing contracts; no duplicate research registry or automatic unsupported inference.
+5. **Search/update** (`codex/skill-search-update`): explicit resumable captures and incremental review updates, preserving old versions and decisions with source-change invalidation. Add another provider only with real transport validation and bounded limits.
+6. **Analysis expansion** (`codex/skill-analysis-extension`): implement one justified additional design/measure end-to-end, independent numerical R check, method labels and incompatible-design rejection. Preserve existing methods and unsupported boundaries.
+7. **Research delivery** (`codex/skill-research-delivery`): derive counts, exclusions, methods, deviations and reproduction instructions from actual retained records; never infer complete searches or scientific truth from software status.
+
+## Task 1 implementation
+
+- [x] Run existing scientific-behavior baseline tests; portable checks subsequently exposed instruction-profile versioning needs.
+- [x] Add failing enrollment tests: family overlap, source tamper, duplicate IDs, frozen tolerance, existing output refusal, and aggregate scoring tied to enrolled source/protocol pins.
+- [x] Implement `benchmarks/blind_validation.py` with enrollment, validation and aggregation commands. Reuse `scientific_behavior.py`, retaining declared isolation and independent-AI limitations.
+- [x] Download two open articles into ignored local evidence storage. Freeze metadata/question/sources before reading; check recorded prior inventories for report/family exposure.
+- [x] Dispatch fresh independent source-only reference, extractor and reviewer contexts. Seal all original artifacts before comparison/reference disclosure. Record actual actor IDs and timestamps.
+- [x] Score fixed source-bound targets and explicit zero-target negative case. Preserve raw reference-relative errors and a post-disclosure audit of normalization/adoption meanings. Source-only adjudication fixed distinct-control alias collapse; fresh skill forward test retained separate identities.
+- [x] Document commands, evidence scope, measured results and remaining limitations. Keep originals/private readings outside Git.
+- [x] Run targeted regressions, portable checks and independent specification/quality review. Fix findings and prepare the reviewed branch for the requested local integration.
+
+Local integration follows the reviewed feature commit. Record the actual commit and main verification in the external local evidence receipt; do not invent a commit ID before creating it.
+
+Each subsequent item gets a concrete spec and test-first plan after the previous merge. A missing real-material validation is unfinished work, not a passing result.

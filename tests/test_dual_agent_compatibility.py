@@ -9,6 +9,10 @@ import unittest
 from research_pipeline import review_support as io
 import trusted_artifact_profiles as profiles
 
+from test_usability_compatibility import pre_blind_authority
+
+reviewed = pre_blind_authority()
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'skills/ecology-meta-extraction/scripts'
 PARENT = '6c07176a3e7042886ddbf990fd2491853f609475'
@@ -28,10 +32,10 @@ class DualInstructionCompatibilityTests(unittest.TestCase):
         self.assertEqual(len(instructions), 16)
         self.assertEqual(instructions, profiles.CURRENT_INSTRUCTION_PINS)
         self.assertEqual(sum(len(p['pins']) for group in
-                             (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES)
+                             (reviewed.LEGACY_RUNTIMES, reviewed.LEGACY_ARCHIVES)
                              for p in group.values()), 1823)
-        self.assertEqual(len(profiles.ALLOWED_PAIRS), 304)
-        self.assertEqual(len(profiles.V1_CREATOR_PROFILES), 14)
+        self.assertEqual(len(reviewed.ALLOWED_PAIRS), 304)
+        self.assertEqual(len(reviewed.V1_CREATOR_PROFILES), 14)
 
     def test_only_exact_parent_inventories_and_existing_outer_pair_boundaries(self):
         self.assertTrue(hasattr(profiles, 'DUAL_PRE_RUNTIMES'), 'pre-dual runtime profile is missing')
@@ -43,7 +47,7 @@ class DualInstructionCompatibilityTests(unittest.TestCase):
                              (count, digest))
         expected = {
             (PREFIX+'runtime' if r == 'current-runtime' else r, a.replace('current-', PREFIX), p, c)
-            for r, a, p, c in profiles.ALLOWED_PAIRS if a.startswith('current-')}
+            for r, a, p, c in reviewed.ALLOWED_PAIRS if a.startswith('current-')}
         expected |= {
             (PREFIX+'runtime', 'current-collection', 'batch-collection/1', profiles.COLLECTION_DERIVATION),
             (PREFIX+'runtime', 'current-predictions', profiles.POLICY, profiles.DERIVATION)}

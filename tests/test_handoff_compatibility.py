@@ -46,7 +46,8 @@ class HandoffCompatibilityTests(unittest.TestCase):
                          ['runtime/skill/references/dual-agent-review.md'])
         self.assertEqual([p['path'] for p in runtime if p['path'].endswith('.py') and p != old[p['path']]],
                          ['runtime/skill/scripts/trusted_artifact_profiles.py'])
-        guide = next(p for p in instructions if p['path'].endswith('/dual-agent-review.md'))
+        guide = next(p for p in profiles.PRE_AUTONOMOUS_INSTRUCTION_PINS
+                     if p['path'].endswith('/dual-agent-review.md'))
         self.assertEqual((guide['bytes'], guide['sha256']),
                          (13900, '42b4a7f72e419974cc175b8db3dbfe110a399b59b9b01c3a3c7620433ed61d37'))
 

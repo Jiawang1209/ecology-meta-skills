@@ -19,6 +19,8 @@ Before reading, reuse the agreed question/materials and record a short brief: ta
 
 Check paper/study identity, indicator/assay, denominator, group/summary level, time/depth and statistic before mapping values. A DOI does not establish an independent experiment. Shared descriptions need explicit applicable observations, not study-wide inheritance. Use the existing [shared-field rule and command](references/real-paper-review.md#shared-descriptions-with-explicit-targets) only when that materialization is needed; do not repeat it for already complete records.
 
+Template aliases do not establish a common control or biological cohort. Preserve distinct native arms, including separately reported zero-dose controls, until source evidence supports a shared identity; retain the alias-to-source mapping. Independently recheck this even when both readers agree.
+
 ## Deliver the research table first
 
 For a researcher-facing handoff, the controller starts from the research question and intended table. With a supplied template, preserve its column order, metric definitions and unit rows; share only blank headers/definitions with source-only readers, not historical values or formulas. Without a template, choose a concise table for the requested variables. Do not hardcode one project's indicators or row count into other projects.

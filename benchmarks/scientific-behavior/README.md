@@ -81,6 +81,10 @@ Effects are explicit `{effect_id, treatment_record_id, control_record_id, pool_i
 
 ## Metrics and interpretation
 
+### Explicit empty-scope negative cases
+
+The default requires a nonempty reference target list. A protocol may explicitly set `empty_reference_policy: "score_false_positives"` only when its independently retained reference has zero targets under the frozen scope. Crosswalk mappings must then be empty. Every predicted record is a `false_positive_records` error; effects are invalid and experiment-count declarations unsupported. Target, numeric and semantic agreement denominators remain zero, with `empty_scope` flags stating that agreement, sensitivity and synthesis validity cannot be evaluated. An empty result is not 100% agreement or evidence of scientific accuracy. The [blind-validation harness](../blind-validation/README.md) retains these cases alongside positive-scope cases without dropping them from enrollment. Missing, uninspected or inaccessible material does not itself justify a zero-target reference.
+
 | Output | Meaning |
 | --- | --- |
 | `target_coverage` | Fixed reference target denominator, unique covered targets and explicit missed IDs; independent of prediction count |

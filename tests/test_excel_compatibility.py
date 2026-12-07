@@ -9,6 +9,8 @@ import unittest
 from unittest.mock import patch
 
 import test_usability_compatibility as previous
+
+reviewed = previous.pre_blind_authority()
 import trusted_artifact_profiles as profiles
 
 ROOT = previous.ROOT
@@ -107,7 +109,7 @@ class ExcelInstructionCompatibilityTests(unittest.TestCase):
                          '2c6c6606ac4c3ea05fb12c3de55e506e82fece893940650e7355335273242aaf')
         for name, value in expected.items():
             with self.subTest(authority=name):
-                self.assertEqual(getattr(profiles, name), value)
+                self.assertEqual(getattr(reviewed if name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES', 'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES') else profiles, name), value)
 
     def test_exact_parent_profiles_and_finite_outer_pairs(self):
         self.assertTrue(hasattr(profiles, 'EXCEL_PRE_RUNTIMES'), 'pre-Excel runtime profile is missing')

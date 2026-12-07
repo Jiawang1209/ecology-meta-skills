@@ -1,11 +1,14 @@
 """Exact pre-usability authority; Git blobs are read as data and never imported."""
+import ast
 import copy
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import test_batch_jobs
@@ -20,6 +23,59 @@ COUNTS_HASHES = {
     'collection': (39, 'bf12e2a0e626b6fdb7524530fadea27fddd40405b3b0f93e6c5e5fe3569e0f4b'),
     'predictions': (40, 'b96a8d9b29f68e56d514d8198750dd3ad3efee295e50c678d5dab2df647b8067'),
 }
+
+
+@lru_cache(maxsize=1)
+def pre_blind_authority():
+    """Freeze historical totals at reviewed Git bytes, checking every old value.
+
+    New revision registrations may append authority. Historical tests retain
+    their original inventories and totals; live authentication stays on profiles.
+    Only literal assignments are read, never historical Python execution.
+    """
+    commit = '59cbad99da416e67d13c899ce1a83f8ac435fe97'
+    raw = subprocess.run(['git', 'show', commit + ':' + SKILL + 'scripts/trusted_artifact_profiles.py'],
+                         cwd=ROOT, check=True, capture_output=True).stdout
+    names = {'LEGACY_RUNTIMES', 'LEGACY_ARCHIVES', 'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES',
+             'POLICY', 'DERIVATION', 'COLLECTION_DERIVATION'}
+    values = {}
+
+    def literal(node):
+        if isinstance(node, ast.Name) and node.id in names:
+            return values[node.id]
+        if isinstance(node, ast.BinOp) and isinstance(node.op, (ast.BitOr, ast.Add)):
+            left, right = literal(node.left), literal(node.right)
+            return left | right if isinstance(node.op, ast.BitOr) else left + right
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                and node.func.id == 'frozenset' and len(node.args) == 1 and not node.keywords):
+            return frozenset(literal(node.args[0]))
+        if isinstance(node, (ast.Tuple, ast.List, ast.Set)):
+            items = [literal(item) for item in node.elts]
+            return tuple(items) if isinstance(node, ast.Tuple) else set(items) if isinstance(node, ast.Set) else items
+        return ast.literal_eval(node)
+
+    for node in ast.parse(raw).body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for target in node.targets:
+            if isinstance(target, ast.Name) and target.id in names:
+                values[target.id] = literal(node.value)
+            elif (isinstance(target, ast.Subscript) and isinstance(target.value, ast.Name)
+                  and target.value.id in {'LEGACY_RUNTIMES', 'LEGACY_ARCHIVES'}):
+                values[target.value.id][ast.literal_eval(target.slice)] = literal(node.value)
+    for name, old in values.items():
+        current = getattr(profiles, name)
+        if isinstance(old, dict):
+            if any(current.get(key) != value for key, value in old.items()):
+                raise AssertionError('Reviewed historical authority changed: ' + name)
+        elif isinstance(old, frozenset):
+            if not old <= current:
+                raise AssertionError('Reviewed historical pairs removed: ' + name)
+        elif isinstance(old, tuple) and current[:len(old)] != old:
+            raise AssertionError('Reviewed historical creator identities changed: ' + name)
+        elif isinstance(old, str) and current != old:
+            raise AssertionError('Reviewed historical contract changed: ' + name)
+    return SimpleNamespace(**values)
 
 
 def canonical(value):
@@ -74,6 +130,9 @@ def inventories(sources):
     return result
 
 
+reviewed = pre_blind_authority()
+
+
 class UsabilityCompatibilityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -109,14 +168,14 @@ class UsabilityCompatibilityTests(unittest.TestCase):
 
     def test_exact_131_pins_and_previous_whole_authority_are_preserved(self):
         for kind, (count, sha) in COUNTS_HASHES.items():
-            group = profiles.LEGACY_RUNTIMES if kind == 'runtime' else profiles.LEGACY_ARCHIVES
+            group = reviewed.LEGACY_RUNTIMES if kind == 'runtime' else reviewed.LEGACY_ARCHIVES
             self.assertTrue(PREFIX + kind in group, 'Exact pre-usability cohort missing')
             profile = group[PREFIX + kind]
             self.assertEqual(profile['source_commit'], PARENT)
             self.assertEqual(profile['pins'], self.inventories[kind])
             self.assertEqual(len(profile['pins']), count)
             self.assertEqual(hashlib.sha256(canonical(profile['pins'])).hexdigest(), sha)
-        old = {name: getattr(profiles, name) for name in (
+        old = {name: getattr(reviewed if name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES', 'ALLOWED_PAIRS', 'V1_CREATOR_PROFILES') else profiles, name) for name in (
             'ALLOWED_PAIRS', 'COLLECTION_DERIVATION', 'CONTRACTS', 'DERIVATION',
             'LEGACY_ARCHIVES', 'LEGACY_RUNTIMES', 'POLICY', 'V1_CREATOR_PROFILES')}
         for name in ('LEGACY_RUNTIMES', 'LEGACY_ARCHIVES'):
@@ -125,19 +184,19 @@ class UsabilityCompatibilityTests(unittest.TestCase):
         old['V1_CREATOR_PROFILES'] = [p for p in old['V1_CREATOR_PROFILES'] if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)]
         self.assertEqual(hashlib.sha256(canonical(old)).hexdigest(),
                          '870eaa5a20e465c4398f8cdac965ab596e43ccb2f75a213856587d1177940983')
-        self.assertEqual(sum(len(v['pins']) for group in (profiles.LEGACY_RUNTIMES, profiles.LEGACY_ARCHIVES)
+        self.assertEqual(sum(len(v['pins']) for group in (reviewed.LEGACY_RUNTIMES, reviewed.LEGACY_ARCHIVES)
                              for name, v in group.items() if not name.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))), 1415)
-        self.assertEqual(len([p for p in profiles.ALLOWED_PAIRS if not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)]), 208)
-        self.assertEqual(len([p for p in profiles.V1_CREATOR_PROFILES if not p[0].startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))]), 11)
+        self.assertEqual(len([p for p in reviewed.ALLOWED_PAIRS if not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)]), 208)
+        self.assertEqual(len([p for p in reviewed.V1_CREATOR_PROFILES if not p[0].startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-'))]), 11)
 
     def test_exact_pairs_reuse_only_previous_current_outer_boundaries(self):
-        old = {p for p in profiles.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)}
+        old = {p for p in reviewed.ALLOWED_PAIRS if not any(v.startswith((PREFIX, 'legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)}
         expected = {(PREFIX + 'runtime' if r == 'current-runtime' else r,
                      a.replace('current-', PREFIX), p, c)
                     for r, a, p, c in old if a.startswith('current-')}
         expected |= {(PREFIX + 'runtime', 'current-collection', 'batch-collection/1', 'b3-replay-index/1'),
                      (PREFIX + 'runtime', 'current-predictions', 'current_attempt_field_assertions/1', 'b4a-current-attempt-assertions/1')}
-        actual = {p for p in profiles.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p) and not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)}
+        actual = {p for p in reviewed.ALLOWED_PAIRS if any(v.startswith(PREFIX) for v in p) and not any(v.startswith(('legacy-semantic-pre-','legacy-delivery-pre-','legacy-tenpaper-pre-')) for v in p)}
         self.assertEqual(len(expected), 28)
         self.assertEqual(actual, expected)
         for pair in expected:
@@ -211,7 +270,7 @@ class UsabilityCompatibilityTests(unittest.TestCase):
         recorded = dict(runtime_profile_id='current-runtime', archive_profile_id='current-predictions', validated=True)
         pins = [dict(p, path='implementation/' + Path(p['path']).name) for p in self.inventories['predictions']]
         paths = [p['path'] for p in pins]
-        self.assertEqual([p for p in profiles.V1_CREATOR_PROFILES if p[0].startswith(PREFIX)],
+        self.assertEqual([p for p in reviewed.V1_CREATOR_PROFILES if p[0].startswith(PREFIX)],
                          [(PREFIX + 'runtime', PREFIX + 'predictions')])
         self.assertEqual(profiles.v1_creator_local_validation(expected, recorded, pins, paths), recorded)
         for variant in ('subset', 'extra', 'unknown', 'wrong-membership', 'mixed'):
@@ -227,7 +286,7 @@ class UsabilityCompatibilityTests(unittest.TestCase):
             elif variant == 'wrong-membership':
                 members.pop()
             else:
-                old = next(p for p in profiles.LEGACY_ARCHIVES['legacy-l2b-pre-predictions']['pins']
+                old = next(p for p in reviewed.LEGACY_ARCHIVES['legacy-l2b-pre-predictions']['pins']
                            if p['path'] == 'toolchain/trusted_artifact_profiles.py')
                 selected = next(p for p in altered if p['path'] == 'implementation/trusted_artifact_profiles.py')
                 selected.update(bytes=old['bytes'], sha256=old['sha256'])
