@@ -1,6 +1,6 @@
 # Independent-group analysis input v1
 
-This reference describes unchanged schema1. For native unit/identified mean-CI conversion or explicitly evidenced same-time shared-control effects, use [schema2](analysis-input-v2.md); its companion modules must accompany prepare.py.
+This reference describes schema1; existing ROM/MD derived layouts remain unchanged. For native unit/identified mean-CI conversion or explicitly evidenced same-time shared-control effects, use [schema2](analysis-input-v2.md); its companion modules must accompany prepare.py.
 
 `prepare.py` is a self-contained Python 3 standard-library program. It performs
 no search, source extraction, unit conversion, model fitting, or automatic
@@ -32,8 +32,9 @@ underscores or hyphens, beginning with a letter/digit. Paths are input data,
 never executable instructions.
 
 `question` has four required strings: `text`, `outcome`, `unit`, and `measure`.
-`measure` is `ROM` (uncorrected natural-log response ratio) or `MD` (treatment
-minus control). One input represents one compatible outcome/unit pool; selected
+`measure` is `ROM` (uncorrected natural-log response ratio), `MD` (treatment
+minus control), or `SMD` ([independent-group Hedges' g](hedges-g.md), exact gamma
+correction and LS variance). One input represents one compatible outcome/unit pool; selected
 comparison `outcome` and `unit` must match the question exactly.
 
 `sources` is a nonempty list of `{id, path, sha256}`. Paths can be absolute or
@@ -135,8 +136,9 @@ MD  vi = SD_t²/n_t + SD_c²/n_c
 ```
 
 These are large-sample (`LS`) sampling variances, with **no bias correction of
-ROM yi**. The matching metafor call must explicitly use `vtype="LS"` and
-`correct=FALSE`; package defaults can bias-correct ROM yi. No optimizer is
+ROM yi**. For these ROM/MD definitions the matching metafor call explicitly uses
+`vtype="LS"` and `correct=FALSE`; package defaults can bias-correct ROM yi.
+SMD instead uses the [exact Hedges' g correction](hedges-g.md), `correct=TRUE`. No optimizer is
 implemented here. Independence is a required design assertion, not something
 random effects can repair.
 
@@ -166,6 +168,11 @@ selected reported biological or conditional adopted analysis n. Empty
 `_report_n` means null. Numeric CSV cells use finite decimal representations.
 All source-field detail remains in `input.json`; it must accompany the CSV.
 
+For SMD only, `effects.csv` adds `effect_unit` (dimensionless SD units), retaining
+`unit` as the native measurement unit. `analysis.json` adds `effect_method` with
+the exact correction, LS variance, native/effect units, direction and assumptions.
+ROM/MD derived bytes retain their existing schema unchanged.
+
 The R runner must call the Python `validate` CLI before reading effects, then
 recompute each selected row using the raw means/SD/n and metafor. It must write
 its results to a separate new directory, preserving this canonical inventory.
@@ -186,7 +193,7 @@ After preparation, run the companion script with an existing R environment:
 Rscript --vanilla /path/to/skill/scripts/analyze.R /path/to/PREPARED /path/to/NEW_MODEL_OUTPUT --library /path/to/project-r-library --python /path/to/python3
 ```
 
-`metafor` and `jsonlite` are required. `--library` adds an existing project library; it does not install or modify packages. Use the intended R executable explicitly when several R installations exist. `--python` selects the interpreter for validation of the complete prepared package. The runner checks the package and recalculates effects with `metafor::escalc(vtype="LS", correct=FALSE)` before publishing any result. It never edits the prepared data.
+`metafor` and `jsonlite` are required. `--library` adds an existing project library; it does not install or modify packages. Use the intended R executable explicitly when several R installations exist. `--python` selects the interpreter for validation of the complete prepared package. The runner checks the package and recalculates effects with `metafor::escalc(vtype="LS", correct=TRUE)` for SMD and `correct=FALSE` for ROM/MD before publishing any result. It never edits the prepared data.
 
 Outputs are `results.json`, `models.csv`, `leave-one-study.csv`, `report.md`, `sessionInfo.txt`, `analysis-executed.R` and PNG/PDF forest and sensitivity plots. Actual REML models use Knapp-Hartung inference and save residual df; common-effect fits are separate sensitivity results. Each declared scenario has at most one comparison per study. A single study receives one `method:none`, `single_study_descriptive` record with an individual approximate interval, not a pooled model. Zero remaining studies receive `not_estimable` and an explicit reason. Fit failures and warnings remain visible. Declared per-comparison assumptions and risks also travel into the result JSON and readable report. Inputs explicitly tagged `source_class:"synthetic"` for all selected comparisons receive synthetic labels on both plots. No file is overwritten.
 

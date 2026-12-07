@@ -121,6 +121,9 @@ REVIEW_ADDITIONS = tuple(Path(name) for name in (
     'skills/ecology-meta-review/agents/openai.yaml',
 ))
 ANALYSIS_ADDITIONS = tuple(Path(name) for name in (
+    'skills/ecology-meta-analysis/references/hedges-g.md',
+    'examples/meta-analysis/smd-input.json',
+    'examples/meta-analysis/smd-source.txt',
     'skills/ecology-meta-analysis/SKILL.md',
     'skills/ecology-meta-analysis/agents/openai.yaml',
     'skills/ecology-meta-analysis/references/analysis-input.md',
@@ -158,6 +161,31 @@ def payload(root):
 
 
 class SkillBundleTests(unittest.TestCase):
+    def test_moved_smd_example_prepares_and_replays_without_site(self):
+        import csv
+        built = self.build(self.base / 'smd-bundle')
+        moved = self.base / 'moved-smd-bundle'
+        shutil.move(built, moved)
+        script = moved / 'skills/ecology-meta-analysis/scripts/prepare.py'
+        prepared = self.base / 'smd-prepared'
+        result = subprocess.run([sys.executable, '-B', '-S', str(script),
+            str(moved / 'examples/meta-analysis/smd-input.json'), '--out', str(prepared)],
+            cwd=self.cwd, env=self.env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        # Replay after both the bundle and prepared package move a second time;
+        # source paths in original input no longer exist.
+        shutil.rmtree(moved / 'examples')
+        relocated = self.base / 'relocated-smd-prepared'
+        shutil.move(prepared, relocated)
+        checked = subprocess.run([sys.executable, '-B', '-S', str(script), 'validate', str(relocated)],
+            cwd=self.cwd, env=self.env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(checked.returncode, 0, checked.stdout + checked.stderr)
+        with (relocated / 'effects.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertTrue(rows)
+        self.assertTrue(all(r['measure'] == 'SMD' and r['effect_unit'] == 'dimensionless SD units' for r in rows))
+        self.assertTrue((moved / 'skills/ecology-meta-analysis/references/hedges-g.md').is_file())
+
     def test_moved_batch_runtime_replays_complete_sidecar_receipts_without_original_paths(self):
         from test_batch_runtime import BatchRuntimeTests
         fixture=BatchRuntimeTests();fixture.setUp();self.addCleanup(fixture.doCleanups)

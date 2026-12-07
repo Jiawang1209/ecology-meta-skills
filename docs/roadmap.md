@@ -2,6 +2,8 @@
 
 ## 当前能力（2026-12-07）
 
+新增[v1独立组Hedges g（SMD）](../skills/ecology-meta-analysis/references/hedges-g.md)：合并SD、精确gamma偏倚修正、LS方差、实际R及方法一致的报告/图表；保留原生单位与无量纲SD单位。仍限定同一原生指标/单位、每情景每独立研究一个比较；不推断跨量表构念等价，成对/重复/聚类/共享对照/区组和v2 SMD仍不支持。既有ROM/MD方法保持；下方2026-11-15历史快照中的Hedges g未实现状态不覆盖本次扩展。
+
 新增[来源绑定盲测登记与负例](../benchmarks/blind-validation/README.md)，保留家族新颖性未知、参考标签局限和真实共享别名错误。新增[原生PDF/OCR单元格候选](../research_pipeline/pdf-table-workflow.md)：坐标/字体/上下文和显式注记对应、保留原件与实际reader、候选重放和可选完整重跑。一个已暴露表格的72格/144个中心-SD数值逐项来源核对通过；OCR整表几何失败和首格漏±保持未知，不称扫描表普遍解决。后续仍需扩大新材料与OCR结构覆盖。
 
 12月1日增加[原生Word合并统计表](../research_pipeline/summary-table-workflow.md)，复用原物理读取器，明确表头跨度、分组/时间、同格数值、统计身份、单位和n的来源范围。两篇已知来源68组Mean/SE，相对旧主表60组新来源记录；独立n未知，完整可分析统计组与新增主效应均0。保留单位关联首次失败、独立AI复核和修正版，数值不改写；[验收](validation/2026-12-01-complex-summary-tables.md)分别报告工具绑定和AI补充单位。

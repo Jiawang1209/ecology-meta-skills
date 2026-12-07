@@ -103,6 +103,7 @@ ANALYSIS_RESOURCES = (
     'references/analysis-input-v2.md',
     'references/design-variance.md',
     'references/methods.md',
+    'references/hedges-g.md',
     'scripts/prepare.py',
     'scripts/conversions.py',
     'scripts/shared_control.py',
@@ -114,6 +115,8 @@ ANALYSIS_EXAMPLES = (
     'examples/meta-analysis/synthetic-source.txt',
     'examples/meta-analysis/shared-input.json',
     'examples/meta-analysis/shared-source.txt',
+    'examples/meta-analysis/smd-input.json',
+    'examples/meta-analysis/smd-source.txt',
 )
 # Only these explicitly synthetic operational inputs are delivered.
 SEARCH_EXAMPLES = (
@@ -213,12 +216,15 @@ Use `skills/README.md`: `skills/ecology-literature-search/SKILL.md`
 for protocols and bibliographic metadata, or `skills/ecology-meta-extraction/SKILL.md`
 for supplied papers/attachments. Each skill has `agents/openai.yaml` host metadata. Give the entrypoint to your skill-capable host or follow it manually.
 For evidence-backed continuous treatment/control analysis, use
-`skills/ecology-meta-analysis/SKILL.md`. Its Python preparation supports ROM/MD,
+`skills/ecology-meta-analysis/SKILL.md`. Its Python preparation supports ROM/MD and v1 independent-group Hedges g (SMD),
 with an explicit R/metafor runner. Keep prepare.py and all v2 companion modules
 together. R and its
 packages are external dependencies; install them in a project library, then use
 `Rscript --vanilla .../analyze.R PREPARED NEW_OUTPUT --library LIBRARY`.
-The included `examples/meta-analysis/input.json` and `shared-input.json` are
+Read `skills/ecology-meta-analysis/references/hedges-g.md` for exact gamma correction,
+LS variance and SMD boundaries. SMD retains one native outcome/unit per input;
+paired, repeated, clustered, shared-control and block SMD, including v2, remain unsupported.
+The included `examples/meta-analysis/input.json`, `shared-input.json` and `smd-input.json` are
 synthetic, not research data. V1 selects one contrast per study per scenario.
 V2 adds explicit same-time/depth independent treatment arms sharing one identical
 control, full sampling V, same-basis concentration scaling and identified mean

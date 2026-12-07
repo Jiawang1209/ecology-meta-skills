@@ -1,4 +1,4 @@
 interface:
   display_name: "Ecology Meta Analysis"
-  short_description: "Source-backed ecological effect sizes, models and plots"
+  short_description: "Source-backed ROM, MD and Hedges g models and plots"
   default_prompt: "Use $ecology-meta-analysis to prepare my extracted ecological data and run a reproducible analysis with the research table first."

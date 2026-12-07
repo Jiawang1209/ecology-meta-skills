@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare and replay source-pinned independent-group ROM/MD inputs (stdlib only)."""
+"""Prepare and replay source-pinned independent-group ROM/MD/Hedges g inputs (stdlib only)."""
 import argparse
 import csv
 import hashlib
@@ -159,6 +159,36 @@ def csv_bytes(fields, rows):
     return output.getvalue().encode("utf-8")
 
 
+def hedges_g(mt, mc, st, sc, nt, nc):
+    """Pooled-SD exact gamma correction; metafor SMD, correct=TRUE, vtype=LS.
+
+    Scale the pooled SD before squaring to avoid avoidable overflow/underflow.
+    Source SDs remain untouched. This model assumes normal, homoscedastic
+    populations; computability is not evidence that those assumptions hold.
+    """
+    total = nt + nc
+    df = total - 2
+    scale = max(st, sc)
+    require(scale > 0, "SMD requires positive pooled SD")
+    pooled_scaled = math.sqrt((nt-1)/df*(st/scale)**2 + (nc-1)/df*(sc/scale)**2)
+    require(pooled_scaled > 0, "SMD requires positive pooled SD")
+    log_numerator = math.lgamma(df/2)
+    log_denominator = math.lgamma((df-1)/2)
+    log_scale = .5*math.log(df/2)
+    # A declared comparison precision budget for cross-lib lgamma cancellation,
+    # not a proven bound on every platform's libm. Do not accept arbitrarily
+    # imprecise exact-gamma evaluations merely because the results are finite.
+    precision_budget = 8*sys.float_info.epsilon*(1+abs(log_numerator)+abs(log_denominator)+abs(log_scale))
+    require(precision_budget <= 1e-8, "SMD exact gamma evaluation precision budget exceeds supported limit")
+    correction = math.exp(log_numerator - log_scale - log_denominator)
+    require(math.isfinite(correction) and 0 < correction <= 1, "SMD exact gamma correction is not representable")
+    delta = mt - mc
+    standardized = (delta/scale if math.isfinite(delta) else mt/scale-mc/scale)/pooled_scaled
+    yi = correction * standardized
+    vi = 1/nt + 1/nc + (yi / math.sqrt(2*total))**2
+    return yi, vi
+
+
 def _derive_v1(data):
     """Validate finite input schema and return deterministic derived file bytes + pins."""
     obj(data, "input", ("schema_version", "question", "sources", "comparisons", "scenarios"),
@@ -167,7 +197,7 @@ def _derive_v1(data):
     question = obj(data["question"], "question", ("text", "outcome", "unit", "measure"), ("text", "outcome", "unit", "measure"))
     for field in ("text", "outcome", "unit"):
         text(question[field], "question." + field)
-    require(question["measure"] in ("ROM", "MD"), "measure must be ROM or MD")
+    require(question["measure"] in ("ROM", "MD", "SMD"), "measure must be ROM, MD or SMD (Hedges' g)")
     pins = source_mapping(data)
     require(isinstance(data["comparisons"], list) and len(data["comparisons"]) > 0, "comparisons must be nonempty list")
     comparisons = {}
@@ -222,6 +252,9 @@ def _derive_v1(data):
                     require(mt > 0 and mc > 0, "ROM requires positive means")
                     row["yi"] = math.log(mt) - math.log(mc)
                     row["vi"] = (st / mt) ** 2 / nt + (sc / mc) ** 2 / nc
+                elif question["measure"] == "SMD":
+                    row["yi"], row["vi"] = hedges_g(mt, mc, st, sc, nt, nc)
+                    row["effect_unit"] = "dimensionless SD units"
                 else:
                     row["yi"] = mt - mc
                     row["vi"] = st ** 2 / nt + sc ** 2 / nc
@@ -239,13 +272,24 @@ def _derive_v1(data):
                 "input_file": "input.json", "effects_file": "effects.csv", "decisions_file": "decisions.csv", "sources": pins,
                 "variance_method": "LS", "supported_design": "independent_groups",
                 "source_identity": "Hashes and locators establish internal consistency only; original-paper scientific identity requires human review."}
-    return {"effects.csv": csv_bytes(EFFECT_FIELDS, effects), "decisions.csv": csv_bytes(DECISION_FIELDS, decisions),
+    fields = EFFECT_FIELDS
+    if question["measure"] == "SMD":
+        fields = EFFECT_FIELDS + ["effect_unit"]
+        analysis["effect_method"] = {"name": "Hedges' g", "correction": "exact_gamma",
+            "standardizer": "pooled SD", "variance": "LS", "effect_unit": "dimensionless SD units",
+            "native_unit": question["unit"], "direction": "treatment_minus_control",
+            "model_assumptions": "Independent groups with normal outcomes and homoscedastic population variances; not established by arithmetic",
+            "gamma_evaluation": "log gamma; declared cross-library comparison precision budget, not a rigorous libm error bound",
+            "gamma_comparison_budget_limit": 1e-8}
+    return {"effects.csv": csv_bytes(fields, effects), "decisions.csv": csv_bytes(DECISION_FIELDS, decisions),
             "analysis.json": json_bytes(analysis)}, pins
 
 
 def derive(data):
     """Version 1 remains byte-compatible; version 2 requires its bounded companions."""
     if isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 2:
+        require(not isinstance(data.get('question'), dict) or data['question'].get('measure') != 'SMD',
+                'SMD (Hedges g) supports v1 independent groups only; v2 shared-control/block covariance is unsupported')
         try:
             from shared_control import derive_v2
             return derive_v2(data)

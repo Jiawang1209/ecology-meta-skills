@@ -1,0 +1,7 @@
+SYNTHETIC DEMONSTRATION ONLY. Invented independent biological plots, not research evidence.
+Outcome: synthetic soil response; native unit: g/kg soil; same outcome/unit for all cases.
+Each study is an invented independent experiment. Mean, error and biological n describe the same group.
+A: treatment mean 12, SD 2, biological n 4; control mean 10, SD 2, biological n 4.
+B: treatment mean 8, SE 0.5, biological n 5; control mean 10, SE 0.5, biological n 5.
+C: treatment mean 15, SD 3, biological n 6; control mean 12, SD 2, biological n 6.
+These invented finite statistics do not validate the normal/homoscedastic population model.

@@ -50,4 +50,16 @@ Incremental updates retain old captures and reports, verify bounded supplied loc
 - [x] Exercise actual source-byte changes on an isolated PDF copy, preserve originals and old checkpoints, and inspect carried versus invalidated decisions.
 - [x] Add progressive skill routing and exact portable resources; 171 payload files and six validation commands passed after whole-package movement with `-B -S` outside Git.
 - [x] Complete independent SPEC then QUALITY review, targeted regressions and [precise validation records](../../validation/2026-12-07-search-update.md).
-- [ ] Commit the reviewed stage and integrate local main; record the actual receipt outside Git. Do not push.
+- [x] Commit `e90c082` integrated into local main; main repeated 22 continuation and 16 update tests successfully. Actual receipt is outside Git; no push.
+
+## Task 6 implementation
+
+Add one finite measure: independent-group Hedges' g (`SMD`) through the v1 source-pinned preparation, actual R fitting, plots and reporting path. Keep ROM/MD v1 outputs byte-compatible. Fix the method as exact gamma bias correction with pooled SD and metafor's `vtype="LS"`; do not silently use Cohen's d, approximate correction, LS2 or heteroscedastic variants. Preserve native units beside the dimensionless effect. This first extension still requires one defined native outcome/unit and one comparison per independent study per scenario.
+
+- [x] Add failing effect/preparation/R/unsupported-design tests, then implement finite valid statistics and positive pooled SD, retaining original SD/SE/n and existing biological-count guards.
+- [x] Reject SMD in v2 shared-control, paired, repeated, clustered and block routes until their own covariance derivations exist. Do not substitute a study random intercept for sampling covariance.
+- [x] Update actual R correction/independent check, method labels, model/report fields and code-generated plot axes; one study remains descriptive. A capped SMD-only numerical comparison allowance resolves observed moderate-count libm differences without weakening ROM/MD checks.
+- [x] Compare against the independently frozen numerical R reference and run an exposed real-PDF single-comparison regression without ecological generalization or a primary pool.
+- [x] Inspect actual generated figures, fix observed footer overlap, test portable relocation and existing ROM/MD compatibility, and update focused skill/bundle documentation.
+- [x] Complete independent SPEC then QUALITY review and final validation records; ready for the reviewed commit.
+- [ ] Integrate local main and retain the actual integration receipt; no push.

@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "question": {
+    "text": "Synthetic demonstration of Hedges g, not ecological evidence",
+    "outcome": "synthetic soil response",
+    "unit": "g/kg soil",
+    "measure": "SMD"
+  },
+  "sources": [
+    {
+      "id": "synthetic_smd",
+      "path": "smd-source.txt",
+      "sha256": "a4fed9a359261ba450a9b1210eb3902fb3601a2e911dbfdd79986dd4db913c22"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "A",
+      "study_id": "A",
+      "design": "independent_groups",
+      "outcome": "synthetic soil response",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "synthetic_smd",
+        "locator": "line 2",
+        "quote": "Outcome: synthetic soil response; native unit: g/kg soil; same outcome/unit for all cases."
+      },
+      "treatment": {
+        "label": "treatment",
+        "cohort": {
+          "id": "A_treatment",
+          "statement": "Mean, error and biological n refer to the same invented independent biological plots."
+        },
+        "mean": {
+          "value": 12,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 4",
+            "quote": "A: treatment mean 12, SD 2, biological n 4; control mean 10, SD 2, biological n 4."
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 4",
+            "quote": "A: treatment mean 12, SD 2, biological n 4; control mean 10, SD 2, biological n 4."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 4",
+            "quote": "A: treatment mean 12, SD 2, biological n 4; control mean 10, SD 2, biological n 4."
+          }
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "A_control",
+          "statement": "Mean, error and biological n refer to the same invented independent biological plots."
+        },
+        "mean": {
+          "value": 10,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 4",
+            "quote": "A: treatment mean 12, SD 2, biological n 4; control mean 10, SD 2, biological n 4."
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 4",
+            "quote": "A: treatment mean 12, SD 2, biological n 4; control mean 10, SD 2, biological n 4."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 4,
+          "biological_n": 4,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 4",
+            "quote": "A: treatment mean 12, SD 2, biological n 4; control mean 10, SD 2, biological n 4."
+          }
+        },
+        "human_reviewed": false
+      },
+      "source_class": "synthetic",
+      "human_reviewed": false,
+      "assumptions": [
+        "Independent normal groups with homoscedastic population variances are assumed for this synthetic demonstration."
+      ],
+      "risks": [
+        "Invented numbers; no scientific inference or validation of population assumptions."
+      ]
+    },
+    {
+      "id": "B",
+      "study_id": "B",
+      "design": "independent_groups",
+      "outcome": "synthetic soil response",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "synthetic_smd",
+        "locator": "line 2",
+        "quote": "Outcome: synthetic soil response; native unit: g/kg soil; same outcome/unit for all cases."
+      },
+      "treatment": {
+        "label": "treatment",
+        "cohort": {
+          "id": "B_treatment",
+          "statement": "Mean, error and biological n refer to the same invented independent biological plots."
+        },
+        "mean": {
+          "value": 8,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 5",
+            "quote": "B: treatment mean 8, SE 0.5, biological n 5; control mean 10, SE 0.5, biological n 5."
+          }
+        },
+        "error": {
+          "value": 0.5,
+          "type": "SE",
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 5",
+            "quote": "B: treatment mean 8, SE 0.5, biological n 5; control mean 10, SE 0.5, biological n 5."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 5,
+          "biological_n": 5,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 5",
+            "quote": "B: treatment mean 8, SE 0.5, biological n 5; control mean 10, SE 0.5, biological n 5."
+          }
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "B_control",
+          "statement": "Mean, error and biological n refer to the same invented independent biological plots."
+        },
+        "mean": {
+          "value": 10,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 5",
+            "quote": "B: treatment mean 8, SE 0.5, biological n 5; control mean 10, SE 0.5, biological n 5."
+          }
+        },
+        "error": {
+          "value": 0.5,
+          "type": "SE",
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 5",
+            "quote": "B: treatment mean 8, SE 0.5, biological n 5; control mean 10, SE 0.5, biological n 5."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 5,
+          "biological_n": 5,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 5",
+            "quote": "B: treatment mean 8, SE 0.5, biological n 5; control mean 10, SE 0.5, biological n 5."
+          }
+        },
+        "human_reviewed": false
+      },
+      "source_class": "synthetic",
+      "human_reviewed": false,
+      "assumptions": [
+        "Independent normal groups with homoscedastic population variances are assumed for this synthetic demonstration."
+      ],
+      "risks": [
+        "Invented numbers; no scientific inference or validation of population assumptions."
+      ]
+    },
+    {
+      "id": "C",
+      "study_id": "C",
+      "design": "independent_groups",
+      "outcome": "synthetic soil response",
+      "unit": "g/kg soil",
+      "unit_evidence": {
+        "source_id": "synthetic_smd",
+        "locator": "line 2",
+        "quote": "Outcome: synthetic soil response; native unit: g/kg soil; same outcome/unit for all cases."
+      },
+      "treatment": {
+        "label": "treatment",
+        "cohort": {
+          "id": "C_treatment",
+          "statement": "Mean, error and biological n refer to the same invented independent biological plots."
+        },
+        "mean": {
+          "value": 15,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 6",
+            "quote": "C: treatment mean 15, SD 3, biological n 6; control mean 12, SD 2, biological n 6."
+          }
+        },
+        "error": {
+          "value": 3,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 6",
+            "quote": "C: treatment mean 15, SD 3, biological n 6; control mean 12, SD 2, biological n 6."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 6,
+          "biological_n": 6,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 6",
+            "quote": "C: treatment mean 15, SD 3, biological n 6; control mean 12, SD 2, biological n 6."
+          }
+        },
+        "human_reviewed": false
+      },
+      "control": {
+        "label": "control",
+        "cohort": {
+          "id": "C_control",
+          "statement": "Mean, error and biological n refer to the same invented independent biological plots."
+        },
+        "mean": {
+          "value": 12,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 6",
+            "quote": "C: treatment mean 15, SD 3, biological n 6; control mean 12, SD 2, biological n 6."
+          }
+        },
+        "error": {
+          "value": 2,
+          "type": "SD",
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 6",
+            "quote": "C: treatment mean 15, SD 3, biological n 6; control mean 12, SD 2, biological n 6."
+          }
+        },
+        "n": {
+          "status": "reported",
+          "report_n": 6,
+          "biological_n": 6,
+          "adopted_n": null,
+          "evidence": {
+            "source_id": "synthetic_smd",
+            "locator": "line 6",
+            "quote": "C: treatment mean 15, SD 3, biological n 6; control mean 12, SD 2, biological n 6."
+          }
+        },
+        "human_reviewed": false
+      },
+      "source_class": "synthetic",
+      "human_reviewed": false,
+      "assumptions": [
+        "Independent normal groups with homoscedastic population variances are assumed for this synthetic demonstration."
+      ],
+      "risks": [
+        "Invented numbers; no scientific inference or validation of population assumptions."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "synthetic_demo",
+      "kind": "sensitivity",
+      "comparison_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rationale": "Invented independent studies demonstrate the software; not a primary scientific pool."
+    }
+  ]
+}

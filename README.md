@@ -43,7 +43,7 @@
 | [ecology-meta-review](skills/ecology-meta-review/SKILL.md) | 从研究问题或材料启动、协调端到端工作或恢复指定项目 | 简短问题说明、既有契约的显式链接与独立状态视图；[init/status](research_pipeline/review-project-workflow.md) |
 | [ecology-literature-search](skills/ecology-literature-search/SKILL.md) | 研究/检索协议、Europe PMC 有界检索、CSV/RIS 导入、登记显式筛选决定和报告→研究身份 | 可追溯书目、原始捕获与筛选/待补材料记录 |
 | [ecology-meta-extraction](skills/ecology-meta-extraction/SKILL.md) | 读取正文、表格、附件和支持的线性图；按篇独立双读、比较覆盖并回查分歧 | 研究主表、简明缺项、原值/来源及双方封存首稿 |
-| [ecology-meta-analysis](skills/ecology-meta-analysis/SKILL.md) | 对有依据的采用数据计算 ROM/MD、方差、有限依赖结构、R 模型和敏感性 | 同一工作簿中的效应/模型结果、代码生成图表与复现输入/代码 |
+| [ecology-meta-analysis](skills/ecology-meta-analysis/SKILL.md) | 对有依据的采用数据计算 ROM/MD及独立组Hedges g、方差、有限依赖结构、R 模型和敏感性 | 同一工作簿中的效应/模型结果、代码生成图表与复现输入/代码 |
 
 四个入口按任务选用；三个专门技能可独立使用，也可按阶段衔接。科学纳入按研究协议判断；取得书目不等于取得全文，付费正文、缺失附件和不可读材料保留为访问/读取缺口，不能据此推断应排除论文。
 
@@ -59,7 +59,7 @@ flowchart TB
     L --> B["并行执行边界<br/>累计预算、绝对截止时间与真实任务状态"]
     B --> E["ecology-meta-extraction<br/>同原件独立双读，封存后比较<br/>回查分歧与完整目标覆盖"]
     E --> T["一份研究主表 Excel<br/>指标、单位、实际分组、未知项与来源"]
-    T --> A["ecology-meta-analysis<br/>采用资格、兼容池与设计方差检查<br/>ROM/MD、R 模型和预设敏感性"]
+    T --> A["ecology-meta-analysis<br/>采用资格、兼容池与设计方差检查<br/>ROM/MD/Hedges g、R 模型和预设敏感性"]
     A --> M["方法依据与请求结论检查<br/>检索、纳排、身份、评价与缺口"]
     M --> O["工作簿结果、代码图表<br/>完整来源包与可复现代码"]
 ```
@@ -126,12 +126,12 @@ Agent 根据实际宿主能力安排独立读者与并发，首稿先封存再�
 
 - **来源与采用分开。** 作者统计、图形估值、原始行描述汇总和分析派生值分别标明。原文报告的设计/采样/生物 n 与分析采用 n 分列，来源 n 未知时保持未知；有依据的条件采用须保留依据、同队列假设、风险和用途，不能写回作者值。条件采用 n 默认用于敏感性；原文明报的生物 n 照常使用，已知技术重复不能靠改 n 补救。作者回复是可选证据。
 - **主分析资格与合并资格分开。** 来源支持的生物单位、统计成套性与明确采用说明可支持主分析比较；同一实验的多剂量、多时点或多篇报告不会增加独立研究数。一项实验即使有合格主效应，也不生成跨研究合并估计。
-- **v1 独立组。** 支持 ROM（lnRR）/MD、明确的 SE→SD，每情景每独立研究一个比较；R 路径有共同效应、REML＋Knapp–Hartung、预设替代比较及逐研究剔除。
+- **v1 独立组。** 支持 ROM（lnRR）/MD及Hedges g（SMD，合并SD、精确gamma修正、LS方差）、明确的 SE→SD，每情景每独立研究一个比较；R 路径有共同效应、REML＋Knapp–Hartung、预设替代比较及逐研究剔除。
 - **v2 有限转换与共享对照。** 支持同一指标/质量基准的乘法浓度单位换算，以及统计身份、分布、置信水平和必要自由度明确的原尺度均值 CI→SE。支持同时间、同土层的共享对照及完整抽样协方差矩阵 V；GLS/REML 多层工作模型使用研究层 t 自由度，该方法不是 Knapp–Hartung 或 CR2。
 - **有限区组方差。** 有真实完整匹配生物区组的原始地块均值时，可计算均值协方差 S，再由 ROM/MD 的 J 得到 V=JSJ′。区组匹配或相关性未知时，只允许预先声明的 rho 敏感性，不称经验区组校正；来源 SD/SE/n 不随假设改写。
-- **仍不支持。** 缺失区组、任意外部 V/相关结构、重复时间联合方差和其他未适配依赖设计，以及 Hedges g、Meta 回归与自动偏倚结论。多层模型不能补救错误抽样方差。未适配表格/自动整表识别、非线性/断轴/旋转图、遮挡或未知误差身份需另行处理，不猜隐藏值；显式OCR候选不代表扫描表已可靠自动取数。
+- **仍不支持。** 缺失区组、任意外部 V/相关结构、重复时间联合方差和其他未适配依赖设计，以及依赖设计或v2的Hedges g、Meta 回归与自动偏倚结论。多层模型不能补救错误抽样方差。未适配表格/自动整表识别、非线性/断轴/旋转图、遮挡或未知误差身份需另行处理，不猜隐藏值；显式OCR候选不代表扫描表已可靠自动取数。
 
-[主表交付与统计成套规则](skills/ecology-meta-extraction/references/real-paper-review.md#source-sets-and-delivery-acceptance) · [来源与条件采用](research_pipeline/source-yield-workflow.md#conditional-analyst-adoption) · [v1 输入](skills/ecology-meta-analysis/references/analysis-input.md) · [v2 单位/CI/共享对照](skills/ecology-meta-analysis/references/analysis-input-v2.md) · [采用与设计方差](skills/ecology-meta-analysis/references/design-variance.md)
+[主表交付与统计成套规则](skills/ecology-meta-extraction/references/real-paper-review.md#source-sets-and-delivery-acceptance) · [来源与条件采用](research_pipeline/source-yield-workflow.md#conditional-analyst-adoption) · [v1 输入](skills/ecology-meta-analysis/references/analysis-input.md) · [Hedges g 定义与边界](skills/ecology-meta-analysis/references/hedges-g.md) · [v2 单位/CI/共享对照](skills/ecology-meta-analysis/references/analysis-input-v2.md) · [采用与设计方差](skills/ecology-meta-analysis/references/design-variance.md)
 
 ## 当前验证与进展
 

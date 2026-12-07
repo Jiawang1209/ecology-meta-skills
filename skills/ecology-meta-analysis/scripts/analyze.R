@@ -32,6 +32,8 @@ main <- function() {
     stop('Prepared package validation failed: ', paste(check, collapse = '\n'))
   }
   config <- jsonlite::fromJSON(file.path(prepared, 'analysis.json'), simplifyVector = FALSE)
+  smd_mode <- identical(config$question$measure, 'SMD')
+  effect_axis <- if (smd_mode) "Hedges' g (dimensionless SD units)" else NULL
   original <- jsonlite::fromJSON(file.path(prepared, config$input_file), simplifyVector = FALSE)
   # IDs such as "001" and literal "NA" are data identities, never inferred numbers/missing values.
   effects <- read.csv(file.path(prepared, 'effects.csv'), colClasses = 'character',
@@ -174,15 +176,29 @@ main <- function() {
   warnings <- character()
   add_warning <- function(message) warnings <<- unique(c(warnings, message))
   if (nrow(effects)) {
-    # correct=FALSE explicitly fixes the estimand as uncorrected log(mean_t/mean_c).
+    # SMD uses exact gamma correction (Hedges g); ROM remains uncorrected.
     library_effects <- metafor::escalc(measure = config$question$measure,
       m1i = effects$treatment_mean, sd1i = effects$treatment_sd, n1i = effects$treatment_n,
       m2i = effects$control_mean, sd2i = effects$control_sd, n2i = effects$control_n,
-      vtype = 'LS', correct = FALSE)
+      vtype = 'LS', correct = smd_mode)
     difference <- max(abs(c(effects$yi - library_effects$yi, effects$vi[!design_adjusted] - library_effects$vi[!design_adjusted])))
-    if (!is.finite(difference) || any(abs(effects$yi-library_effects$yi) > 1e-12*pmax(1, abs(effects$yi))) ||
-        any(abs(effects$vi[!design_adjusted]-library_effects$vi[!design_adjusted]) >
-            1e-12*pmax(1, abs(effects$vi[!design_adjusted])))) stop('Effect sizes disagree with metafor')
+    yi_tolerance <- 1e-12*pmax(1, abs(effects$yi))
+    vi_tolerance <- 1e-12*pmax(1, abs(effects$vi[!design_adjusted]))
+    if (smd_mode) {
+      N <- effects$treatment_n + effects$control_n; df <- N-2
+      # Cross-library lgamma subtraction can differ by several ulps even at
+      # n=2000. This declared precision budget is not a universal libm bound.
+      budget <- 8*.Machine$double.eps*(1+abs(lgamma(df/2))+abs(lgamma((df-1)/2))+abs(.5*log(df/2)))
+      if (any(!is.finite(budget)) || any(budget > 1e-8)) stop('SMD exact gamma evaluation precision budget exceeds supported limit')
+      yi_tolerance <- yi_tolerance + abs(effects$yi)*budget
+      vi_tolerance <- vi_tolerance + (effects$yi/sqrt(N))*budget*(effects$yi/sqrt(N))
+      effect_check_numerics <- list(method = 'SMD exact log-gamma evaluation with declared cross-library comparison allowance; not a rigorous libm error bound',
+        precision_budget_limit = 1e-8, max_precision_budget = max(budget),
+        max_yi_tolerance = max(yi_tolerance), max_vi_tolerance = max(vi_tolerance))
+    }
+    if (!is.finite(difference) || any(!is.finite(c(yi_tolerance, vi_tolerance))) ||
+        any(abs(effects$yi-library_effects$yi) > yi_tolerance) ||
+        any(abs(effects$vi[!design_adjusted]-library_effects$vi[!design_adjusted]) > vi_tolerance)) stop('Effect sizes disagree with metafor')
     if (config$question$measure == 'ROM' && any(effects$treatment_sd/effects$treatment_mean > 1 | effects$control_sd/effects$control_mean > 1))
       add_warning('Some coefficients of variation exceed one: the uncorrected ROM/LS approximation needs particular caution.')
   } else difference <- 0
@@ -242,6 +258,13 @@ main <- function() {
                 status = 'not_estimable', k = k, comparison_ids = as.list(d$comparison_id),
                 study_ids = as.list(d$study_id), estimate = NA_real_, se = NA_real_, ci_lower = NA_real_,
                 ci_upper = NA_real_, p_value = NA_real_, tau2 = NA_real_, Q = NA_real_, I2 = NA_real_, df = NA_real_, reason = '')
+    if (smd_mode) {
+      row$effect_measure <- "Hedges' g"
+      row$effect_unit <- config$effect_method$effect_unit
+      row$native_unit <- config$question$unit
+      row$bias_correction <- 'exact_gamma'
+      row$variance_method <- 'LS'
+    }
     if (dependent_mode) { row$n_effects <- nrow(d); row$engine <- 'rma.uni'; if (nrow(d)) scenario_matrix(d, scenario) }
     if (!k) { row$test <- 'none'; row$reason <- 'No studies remain after the declared selection or whole-study omission'; return(row) }
     if (anyDuplicated(d$study_id)) stop('A scenario contains repeated studies; covariance is not implemented')
@@ -290,13 +313,20 @@ main <- function() {
   }
   if (!length(primary_scenarios)) add_warning('No primary scenario supplied; all outputs are sensitivity/descriptive only.')
   result <- list(schema_version = 1, question = config$question,
-    effect_definition = if (config$question$measure == 'ROM') 'Uncorrected ln(treatment/control); LS independent-group sampling variance' else 'Treatment minus control; LS independent-group sampling variance',
+    effect_definition = if (smd_mode) "Hedges' g: treatment minus control divided by pooled SD, exact gamma bias correction; LS independent-group sampling variance; dimensionless SD units" else if (config$question$measure == 'ROM') 'Uncorrected ln(treatment/control); LS independent-group sampling variance' else 'Treatment minus control; LS independent-group sampling variance',
     effect_check_max_abs_difference = difference, models = models, leave_one_study = leave_out,
     analyst_context = analyst_context, synthetic_demonstration = synthetic,
     warnings = as.list(warnings), limitations = c('One independent comparison per study per scenario; study identity and eligibility are analyst declarations.',
       'Source pins and arithmetic validation do not certify experimental independence, missingness or unit comparability.',
       'No paired/clustered/shared-control joint model, publication-bias test, moderator analysis or automatic scientific approval.'),
     versions = list(R = R.version.string, metafor = as.character(utils::packageVersion('metafor')), jsonlite = as.character(utils::packageVersion('jsonlite'))))
+  if (smd_mode) {
+    result$effect_method <- config$effect_method
+    result$effect_check_numerics <- effect_check_numerics
+    result$limitations <- c(result$limitations,
+      'Hedges g uses independent normal groups and homoscedastic population variances; computable unequal or zero arm SD does not establish homoscedasticity.',
+      'One source-defined outcome and native unit per input; dimensionless effects do not establish construct equivalence across scales or outcomes.')
+  }
   if (dependent_mode) result$limitations <- c(
     'Only evidenced independent treatment arms and same-time identical shared controls are supported; V is indexed by effect identity.',
     'Independent study count is declared and source-checked, not inferred from DOI or effect rows.',
@@ -362,7 +392,7 @@ main <- function() {
     if (!nrow(d)) { plot.new(); text(.5, .5, 'No eligible effects'); return(invisible(NULL)) }
     metafor::forest(d$yi, vi = d$vi,
       slab = if (dependent_mode) paste(d$study_id, d$comparison_id, sep = ' / ') else d$study_id,
-      xlab = if (config$question$measure == 'ROM') 'Log response ratio (treatment / control)' else paste('Mean difference (', config$question$unit, ')'),
+      xlab = if (smd_mode) effect_axis else if (config$question$measure == 'ROM') 'Log response ratio (treatment / control)' else paste('Mean difference (', config$question$unit, ')'),
       alim = forest_alim, xlim = forest_xlim,
       ylim = c(-3, nrow(d)+3), header = c(if (dependent_mode) 'Study / contrast: pointwise 95% CI' else 'Study: pointwise 95% CI', 'Effect [95% CI]'),
       refline = 0, cex = .85)
@@ -407,9 +437,10 @@ main <- function() {
     if (!length(rows)) { plot.new(); text(.5, .5, 'No estimable scenarios'); return(invisible(NULL)) }
     low <- vapply(rows, function(x) x$ci_lower, numeric(1)); high <- vapply(rows, function(x) x$ci_upper, numeric(1))
     y <- rev(seq_along(rows))
-    par(mar = c(5, 12, 4, 2))
+    # Hedges g's explicit unit label needs space above the method footer.
+    par(mar = c(if (smd_mode) 6 else 5, 12, 4, 2))
     plot(vapply(rows, function(x) x$estimate, numeric(1)), y, xlim = range(c(0, low, high)),
-         ylim = c(.5, length(rows)+.5), yaxt = 'n', ylab = '', xlab = if (config$question$measure == 'ROM') 'Log response ratio with 95% CI' else paste('Mean difference with 95% CI (', config$question$unit, ')'),
+         ylim = c(.5, length(rows)+.5), yaxt = 'n', ylab = '', xlab = if (smd_mode) paste(effect_axis, 'with 95% CI') else if (config$question$measure == 'ROM') 'Log response ratio with 95% CI' else paste('Mean difference with 95% CI (', config$question$unit, ')'),
          pch = 19, main = paste(if (synthetic) 'SYNTHETIC:' else '', config$question$outcome, '- declared sensitivity scenarios'))
     segments(low, y, high, y)
     axis(2, at = y, labels = vapply(rows, function(x) paste0(gsub('_', ' ', x$scenario_id), '\n', if (x$status == 'pooled') x$method else 'Individual', ' (k=', x$k, ')'), character(1)), las = 1, cex.axis = .75)
@@ -423,11 +454,17 @@ main <- function() {
     for (row in Filter(function(x) x$method == 'FE', pooled)) labels <- unique(c(labels,
       if (identical(row$engine, 'rma.mv')) 'FE: GLS' else 'FE: common-effect'))
     footer <- if (!length(pooled)) 'Individual: pointwise normal approximation; no pooled model fitted.' else paste(labels, collapse = '; ')
-    mtext(footer, side = 1, line = 3.5, cex = .7)
+    mtext(footer, side = 1, line = if (smd_mode) 4.5 else 3.5, cex = .7)
   }, height = max(5, length(models)*.35+2))
   report <- c('# Executed ecological meta-analysis', '', config$question$text, '',
-    paste('Outcome:', config$question$outcome, '; unit:', config$question$unit, '; measure:', config$question$measure),
+    if (smd_mode) paste('Outcome:', config$question$outcome, '; native unit:', config$question$unit,
+      "; measure: Hedges' g (SMD); effect unit: dimensionless SD units") else
+      paste('Outcome:', config$question$outcome, '; unit:', config$question$unit, '; measure:', config$question$measure),
     result$effect_definition, '', '## Model results', '')
+  if (smd_mode) report <- c(report,
+    paste('Numerical check:', effect_check_numerics$method),
+    sprintf('Maximum absolute discrepancy: %.6g; maximum allowed yi/vi discrepancies: %.6g / %.6g; maximum gamma comparison precision budget: %.6g (limit 1e-8). These are arithmetic comparison allowances, not statistical uncertainty.',
+      difference, effect_check_numerics$max_yi_tolerance, effect_check_numerics$max_vi_tolerance, effect_check_numerics$max_precision_budget), '')
   for (row in models) report <- c(report, sprintf('- %s / %s: %s; k=%d; test=%s; df=%s; estimate=%s; 95%% CI=[%s, %s]. %s', row$scenario_id, row$method, row$status, row$k,
     row$test, format(row$df), format(row$estimate, digits = 6), format(row$ci_lower, digits = 6), format(row$ci_upper, digits = 6), row$reason))
   report_limitations <- result$limitations
