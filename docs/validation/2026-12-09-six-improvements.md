@@ -15,3 +15,9 @@
 独立QUALITY复查完整身份修复及历史重放，118项（53科学行为、27盲测、38portable）通过，无阻断问题。
 
 其余阶段的实际结果随实现追加。
+
+## 2. CI必须实际执行集成
+
+`tools/run_required_tests.py` 显式加载所选仓库测试，任何skip、空选择、空模块、零执行、加载错误或失败返回非零，并显示被跳过的测试身份。CI的R作业纳入SMD两套测试；新PDF/OCR作业安装实际Poppler、Tesseract和Pillow。纯标准库/可选依赖矩阵保留。
+
+父流程实际运行 `python3 -B -S tools/run_required_tests.py test_run_required_tests test_pdf_tables`：24项通过、零skip，含真实Tesseract OCR、reader重跑、移位后无工具重放和重新封存的篡改拒绝。显式本地R与项目库运行 `test_meta_smd test_meta_smd_r`：12项通过、零skip。实现者还用缺工具PATH模拟，入口非零并列出OCR skip身份；这是失败守卫验证，不是扫描论文的普遍准确率。GitHub-hosted CI未执行。

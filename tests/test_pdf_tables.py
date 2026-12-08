@@ -221,6 +221,39 @@ class PdfTableTests(unittest.TestCase):
         pdf.seal(moved)
         with self.assertRaisesRegex(ValueError,'replay'):pdf.validate(moved)
 
+    @unittest.skipUnless(shutil.which('pdftoppm') and shutil.which('tesseract'),
+                         'Poppler and Tesseract required')
+    def test_actual_ocr_package_replay_relocation_and_tamper_rejection(self):
+        from unittest.mock import patch
+        source = self.make_pdf()
+        reading = pdf.prepare(source, self.root/'ocr-prepared', [1], route='ocr')
+        observations = pdf.load(reading/'observations.json')
+        self.assertEqual(observations['route'], 'ocr_estimate')
+        fragments = observations['pages'][0]['fragments']
+        self.assertTrue(fragments, 'actual Tesseract returned no readable words')
+        self.assertIn('62.7', [f['text'] for f in fragments])
+        self.assertTrue(all(-1 <= f['ocr_confidence'] <= 100 for f in fragments))
+        self.assertIn('62.7', (reading/'raw/page-1.tsv').read_text())
+        f = next(f for f in fragments if f['text'] == '62.7')
+        recipe = dict(regions=[], cells=[dict(id='one', page=1, box=f['box'],
+                      fragments=[f['id']], bindings={}, supplied={}, exclusions=[])])
+        output = pdf.extract(reading, recipe, self.root/'ocr-extracted')
+        self.assertTrue(pdf.validate(output, rerun_reader=True)['validated'])
+        shutil.rmtree(reading)
+        source.unlink()
+        moved = self.root/'ocr-moved'
+        shutil.move(output, moved)
+        with patch.object(pdf, 'tool', side_effect=AssertionError('retained replay invoked tool')):
+            self.assertTrue(pdf.validate(moved)['validated'])
+        # A refreshed closure cannot make invented text a replay of actual TSV.
+        changed = pdf.load(moved/'reading/observations.json')
+        changed['pages'][0]['fragments'][0]['text'] = 'invented OCR text'
+        pdf.save(moved/'reading/observations.json', changed)
+        pdf.seal(moved/'reading')
+        pdf.seal(moved)
+        with self.assertRaisesRegex(ValueError, 'replay'):
+            pdf.validate(moved)
+
     @unittest.skipUnless(shutil.which('pdftohtml') and shutil.which('pdftoppm'),'Poppler required')
     def test_bounds_new_directories_and_source_hash(self):
         source=self.make_pdf()
