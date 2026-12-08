@@ -1,6 +1,17 @@
 # ecology-meta-skills 开发路线
 
-## 当前能力（2026-12-07）
+## 当前能力（2026-12-09）
+
+本轮六项改进已完成，实际开发与验收日期为2026-12-09；Git author/committer日期按用户要求设为2026-12-08，不改写材料或运行时间。分项证据见[完整验收](validation/2026-12-09-six-improvements.md)：
+
+1. [评测语义分区](validation/2026-12-09-six-improvements.md#1-评测语义分区)：来源事实、派生身份与采用判断分开，历史错误保留。
+2. [必须实际执行的集成检查](validation/2026-12-09-six-improvements.md#2-ci必须实际执行集成)：R/PDF/OCR专用入口拒绝skip或零执行；远程CI未运行。
+3. [来源范围与统计身份](../research_pipeline/summary-table-workflow.md#opt-in-context-recipe-v2)：显式v2绑定单位/统计身份及三类计数范围，v1重放不变；来源绑定不认证科学解释。
+4. [三篇新材料源读重放](../benchmarks/fresh-statistics-20261209/README.md)：保留参考92目标分母、72匹配目标及20项范围分歧；网页工具文本不代表原始PDF、扫描表或人工金标准。
+5. [项目产物来源链](../research_pipeline/review-project-workflow.md#explicit-canonical-links)：三条精确保留祖先边可检查；不从哈希相同推断研究独立性或初始问题完成。
+6. [四入口文档整理](../README.md)：简明启动、任务导航与[原字节历史README](history/README-before-2026-12-09.md)并存；授权内自主判断不新增统一人工批准前置。
+
+科学资格仍需有来源依据、记录判断者和理由的评估；仅实际人类工作标为人工审查。所有已读材料后续均为暴露回归，新来源试跑不等同广泛准确率验收。历史README内相对路径以仓库根目录为准。
 
 新增[v1独立组Hedges g（SMD）](../skills/ecology-meta-analysis/references/hedges-g.md)：合并SD、精确gamma偏倚修正、LS方差、实际R及方法一致的报告/图表；保留原生单位与无量纲SD单位。仍限定同一原生指标/单位、每情景每独立研究一个比较；不推断跨量表构念等价，成对/重复/聚类/共享对照/区组和v2 SMD仍不支持。既有ROM/MD方法保持；下方2026-11-15历史快照中的Hedges g未实现状态不覆盖本次扩展。
 
