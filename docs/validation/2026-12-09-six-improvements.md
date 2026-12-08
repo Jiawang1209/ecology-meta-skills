@@ -21,3 +21,19 @@
 `tools/run_required_tests.py` 显式加载所选仓库测试，任何skip、空选择、空模块、零执行、加载错误或失败返回非零，并显示被跳过的测试身份。CI的R作业纳入SMD两套测试；新PDF/OCR作业安装实际Poppler、Tesseract和Pillow。纯标准库/可选依赖矩阵保留。
 
 父流程实际运行 `python3 -B -S tools/run_required_tests.py test_run_required_tests test_pdf_tables`：24项通过、零skip，含真实Tesseract OCR、reader重跑、移位后无工具重放和重新封存的篡改拒绝。显式本地R与项目库运行 `test_meta_smd test_meta_smd_r`：12项通过、零skip。实现者还用缺工具PATH模拟，入口非零并列出OCR skip身份；这是失败守卫验证，不是扫描论文的普遍准确率。GitHub-hosted CI未执行。
+
+补充：第二项合并后在本机按CI专用R作业的完整模块选择执行，202项通过、零skip（117.473秒），包含实际R与输入/设计/图表检查；不能把202项都称为独立实际R模型测试。日志保留在忽略目录 `work/iteration-20261209/evidence/required-r.log`。
+
+## 3. 来源范围与统计身份
+
+新增显式 `summary-table-recipe@2`，保留v1输出/重放。单位、中心/误差身份与三类计数绑定到实际行列及outcome/treatment/time/background范围；不从邻组、邻时间或数字片段借统计身份。有限的mean/SD/SE原文词面及S.E./S.E.M./Standard Error of Mean等明确形式受完整词边界和冲突检查。连续原文摘录不能切掉负号或从meanwhile等词内制造字段。
+
+`design_n`、`sampled_n`、`analysed_n`分别保留count_provenance，n仅别名analysed_n；缺设计/采样计数不会否定已成套的分析统计，但缺分析n仍未知。不乘月份或数据行数，也不认证计数角色或生物独立性。所有analysis_ready/human_reviewed仍false。
+
+最终实现、父流程和独立QUALITY复测50项summary测试通过，含完整填充的v1全包字节与ee5f08d基线一致、v2搬移后无site包重放。SPEC曾发现Day 1标签可从Day 10子串伪造且重封包可通过；先复现失败，再修复所有四维标签的完整来源匹配。
+
+父流程对12月1日两份已暴露DOCX原件（warming16组、drought52组）构建新v2输出：68组中心值/误差与本轮v1投影逐项相同、analysed_n均未知；移动后的package.json重放通过。初次v2真实试跑拒绝作者明确S.E.和Standard Error of Mean形式，保留失败配方并以有限别名修复；一次验收调用误用了manifest.json锚点，改为原生package.json后通过，非产品失败。材料与所有失败/新版本位于 `work/iteration-20261209/context-old-sources/`，原件未改写。
+
+四维范围仍是来源绑定的解释声明；同指标不同单位基准保持独立物理行/列，未自动证明分母或跨格式科学语义。该适配器仍限原生Word汇总表及既有PDF上下文证据，不声称任意扫描表已支持。
+
+QUALITY进一步复现Day 1.5、Control-2等复合标签前缀仍可伪造来源身份。最终v2原生四维标签必须保留整个原单元格，文档上下文/范围匹配区分小数和连字符延续；七类伪标签均拒绝，完整Day 1.5/Control-2仍可重放。最终复查无阻断问题；两份真实源的68组移位包再次重放通过。

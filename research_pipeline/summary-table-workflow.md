@@ -77,6 +77,85 @@ unambiguous proof; a multi-cohort paragraph cannot assign one group's n to anoth
 Source n is not analyst-adopted n, and
 numbers of rows, genotypes, wells or observations are not inferred biological n.
 
+## Opt-in context recipe v2
+
+Existing `summary-table-recipe@1` recipes retain their original interpretation,
+outputs and replay. Choose `schema_version: "summary-table-recipe@2"` explicitly
+for the bounded checks below; packages retain `summary-tables@1` as their envelope
+version and replay the retained recipe version. There is no automatic upgrade.
+
+V2 keeps the same sources, table selection and physical geometry. Bindings for
+`unit`, `centre_kind`, `error_kind`, `design_n`, `sampled_n` and `analysed_n` add
+exactly one `scope` object with all four keys:
+
+```json
+{"outcome": ["Biomass"], "treatment": ["Control", "Treatment"],
+ "time": ["Day 1", "Day 2"], "background": ["Soil A"]}
+```
+
+Each dimension is a nonempty list of exact source labels already bound in the
+recipe, or explicit `null` when the selected context truly remains unknown.
+Omitting a dimension is invalid. Every selected physical row/column must match
+every dimension. Source quotes mentioning a known competing outcome, group,
+time or background are refused even when the declared allowed list is broad.
+Whole-label boundaries distinguish `Day 1` from `Day 10`. This is a finite
+correspondence check, not a general interpretation of prose. The four dimension
+bindings themselves must also match whole source labels. For native row/header
+cells, the dimension `source_text` must equal the entire original cell label
+(ignoring surrounding whitespace), including any annotations or compound label;
+an excerpt cannot turn a composite cell into a simpler label. Thus `Day 1` cannot
+be supported by native `Day 10`, `Day 1.5`, or `Day 1 (morning)` and then trusted
+by a count scope. Document context and scope-mention checks treat decimal/dotted
+numeric suffixes and contiguous ASCII hyphen identifiers as label continuations:
+`Control-2` and `Biomass-C` do not mention `Control` and `Biomass`. Sentence-final
+periods remain delimiters. More general label parsing is not supported.
+
+For mean, `source_text` must be a whole lexical token `mean`, `means`, `average`
+or `averages`. SD permits `SD`, `S.D.`, `standard deviation` or `standard deviations`;
+SE permits `SE`, `SEM`, `S.E.`, `S.E.M.`, `standard error`, `standard errors`, and
+the explicit phrase `standard error of mean` or `standard error of the mean`
+(including plural `errors`; case insensitive). These are finite aliases,
+including observed source spellings, without fuzzy abbreviation inference.
+The selected source wording must occur exactly in the quote with token
+boundaries. Numeric text cannot establish SD; median cannot establish mean.
+Quotes containing both SD and SE (or both mean and median) are refused. `other`
+and `unknown` remain attributed as such; no identity is inferred automatically.
+
+V2 allows `evidence.quote` to be a continuous exact excerpt of its located
+paragraph, cell or PDF line range, so the Agent can explicitly narrow a caption
+to its applicable clause. Invented joins, ellipses and paraphrases do not match.
+Keep the actual locator and explain applicability in `rationale`. Cross-table
+unit evidence still requires the **entire native cell** to be the literal
+`outcome (unit)` label; excerpting arbitrary prose cannot bypass that rule.
+Units and their denominators preserve exact source wording and explicit physical
+selection. V2 has no additional basis dimension or equivalence classifier: two
+MBC assays per soil mass and per SOC mass must retain their distinct unit strings
+and selections. Denominator equivalence beyond declared scope requires source
+and semantic review.
+
+V2 refuses an input `n` binding. Instead each of `design_n` (design count),
+`sampled_n` (sampled count), and `analysed_n` (analysed count) may have its own
+binding with `counting_unit` and the four-dimension `scope` above. Each value and
+`source_text` must be the same original positive unsigned integer token, and the
+counting-unit phrase must be a whole source token/phrase in that binding's exact
+quote. A table-wide count may have an explicitly attributed multi-label scope;
+this does not prove the scientific applicability of that scope. Competing labels
+actually mentioned in a quote must be resolved by a narrower physical excerpt.
+Counts remain attributed source counts, not certified independent replication.
+`No replicates` does not supply an analysed count of 1.
+
+JSON rows expose all three nullable count fields and `count_provenance`, keyed by
+each present count field, retaining `binding_index`, `counting_unit`, `scope` and
+exact `evidence`. The complete original bindings also replay with the package.
+CSV adds the three count columns. Output `n`, `n_counting_unit`, and `n_cohort`
+alias only `analysed_n` and its provenance; a design count of 6 never fills missing
+analysed n. Missing counts each have a visible gap; missing design/sampled counts
+do not prevent `source_bundle_complete` when the required ordinary context and
+analysed count are supported. Repeated months/table rows never multiply any
+count. No conversion or adoption occurs. Both
+`analysis_ready` and `human_reviewed` remain false; source and semantic review
+remain necessary to assess scientific correctness.
+
 ## Readings and review
 
 The adapter parses complete signed decimal/scientific `centre ± error` or

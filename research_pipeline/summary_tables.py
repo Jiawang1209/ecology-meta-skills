@@ -21,6 +21,9 @@ after the outcome or closing parenthesis; arbitrary prose is refused.
 A count quote with any known competing cohort label is refused, even if the
 selected cohort is also mentioned; use an unambiguous physical proof instead.
 No automatic blank filling, unit/error conversion, effect calculation or adoption.
+Opt-in summary-table-recipe@2 adds finite lexical identity checks and explicit
+four-dimension scopes to units/statistics/separate design/sampled/analysed counts.
+See summary-table-workflow.md; v1 keeps its original output and replay contract.
 """
 import argparse
 import copy
@@ -38,6 +41,13 @@ import attachment_readers as readers
 
 VERSION = 'summary-tables@1'
 RECIPE = 'summary-table-recipe@1'
+RECIPE_V2 = 'summary-table-recipe@2'
+COUNTS = ('design_n','sampled_n','analysed_n')
+DIMENSIONS = ('outcome','treatment','time','background')
+SCOPED = ('unit','centre_kind','error_kind')+COUNTS
+IDENTITIES = {'mean': r'(?:means?|averages?)',
+              'SD': r'(?:SD|S\.D\.|standard\s+deviations?)',
+              'SE': r'(?:SE|SEM|S\.E\.(?:M\.)?|standard\s+errors?(?:\s+of\s+(?:the\s+)?mean)?)'}
 LIMIT = 32*1024*1024
 FIELDS = ['outcome','treatment','time','unit','background','centre_kind','error_kind','n']
 NUMBER = r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]{1,4})?'
@@ -138,7 +148,7 @@ def _geometry(table, reading):
     return grid,origins
 
 
-def _evidence(evidence, readings):
+def _evidence(evidence, readings, excerpt=False):
     _object(evidence,{'source_id','locator','quote'},'evidence');io.text(evidence['quote'],'quote')
     io.require(evidence['source_id'] in readings,'Unregistered evidence source')
     reading=readings[evidence['source_id']];loc=evidence['locator'];io.require(type(loc) is dict,'Invalid locator')
@@ -160,13 +170,62 @@ def _evidence(evidence, readings):
         for page in reading['pages']:
             if page['physical_page']==loc['physical_page'] and loc['last_line']<=len(page['lines']):
                 matches.append('\n'.join(x['text'] for x in page['lines'][loc['first_line']-1:loc['last_line']]))
-    io.require(len(matches)==1 and matches[0]==evidence['quote'],'Evidence quote/locator differs from source')
+    quote=evidence['quote']
+    if excerpt:
+        # Cropping must not turn a word fragment or signed/fractional count into
+        # an apparently complete lexical token at the new quote boundary.
+        numeric=r'[\w.+%/,−±-]'
+        before=numeric if quote[0].isdigit() else r'\w'
+        after=numeric if quote[-1].isdigit() else r'\w'
+        supported=len(matches)==1 and re.search(r'(?<!'+before+r')(?<!\w-)'+re.escape(quote)+r'(?!'+after+r')(?!-\w)(?!\.[0-9])',matches[0]) is not None
+    else:supported=len(matches)==1 and matches[0]==quote
+    io.require(supported,'Evidence quote/locator differs from source')
     return native
+
+
+def _full_token(text, quote):
+    return re.search(r'(?<!\w)'+re.escape(text)+r'(?!\w)',quote) is not None
+
+
+def _label_token(text, quote):
+    """Finite label continuations: word characters, decimal suffix, ASCII hyphen."""
+    return re.search(r'(?<!\w)(?<!\w-)'+re.escape(text)+r'(?!\w)(?!-\w)(?!\.[0-9])',quote) is not None
+
+
+def _identity(binding):
+    """Finite lexical support only; unknown/other remain attributed and unconverted."""
+    value=binding['value']
+    if value in ('other','unknown'):return
+    pattern=IDENTITIES[value]
+    io.require(re.fullmatch(pattern,binding['source_text'],re.IGNORECASE) is not None and
+               _full_token(binding['source_text'],binding['evidence']['quote']),
+               'Statistical identity lacks full-token lexical support')
+    candidates=('mean',) if binding['field']=='centre_kind' else ('SD','SE')
+    found={k for k in candidates if re.search(r'(?<!\w)'+IDENTITIES[k]+r'(?!\w)',binding['evidence']['quote'],re.IGNORECASE)}
+    if binding['field']=='centre_kind' and re.search(r'\bmedians?\b',binding['evidence']['quote'],re.IGNORECASE):found.add('median')
+    io.require(found=={value},'Conflicting statistical identity in quote; narrow to continuous source text')
+
+
+def _scope(binding, context, recipe):
+    scope=binding['scope'];_object(scope,DIMENSIONS,'scope')
+    for dimension in DIMENSIONS:
+        allowed=scope[dimension]
+        if allowed is not None:
+            _list(allowed,'scope '+dimension,100)
+            io.require(all(type(x) is str and x and x!='unknown' for x in allowed) and
+                       len(allowed)==len(set(allowed)),'Invalid scope labels')
+        io.require(context[dimension] is None if allowed is None else context[dimension] in allowed,
+                   'Binding scope differs from selected row context: '+dimension)
+        known={b['value'] for b in recipe['bindings'] if b['field']==dimension and b['value']!='unknown'}
+        io.require(allowed is None or set(allowed)<=known,'scope label lacks source context binding')
+        mentioned={label for label in known if _label_token(label,binding['evidence']['quote'])}
+        io.require(not mentioned-{context[dimension]},
+                   'Quote contains known competing scope context: '+dimension)
 
 
 def _shape(recipe):
     _object(recipe,{'schema_version','sources','table','bindings'},'recipe')
-    io.require(recipe['schema_version']==RECIPE,'Unsupported recipe schema')
+    io.require(recipe['schema_version'] in (RECIPE,RECIPE_V2),'Unsupported recipe schema')
     table=recipe['table'];_object(table,{'source_id','table_id','header_rows','data_rows','value_columns'},'table')
     for key in ('header_rows','data_rows','value_columns'):_domain(table[key],key)
     io.require(table['header_rows']==list(range(min(table['header_rows']),max(table['header_rows'])+1)) and max(table['header_rows'])+1==min(table['data_rows']),'Header band must immediately precede data')
@@ -176,31 +235,45 @@ def _shape(recipe):
 
 def _derive(recipe, readings):
     _shape(recipe);selection=recipe['table'];sid=selection['source_id']
+    v2=recipe['schema_version']==RECIPE_V2
+    fields=[f for f in FIELDS if f!='n']+list(COUNTS) if v2 else FIELDS
     io.require(sid in readings and readings[sid]['format']=='docx','Table requires registered native DOCX')
     tables=[t for t in readings[sid]['tables'] if t['table_id']==selection['table_id']]
     io.require(len(tables)==1,'Missing selected table');table=tables[0]; grid,origins=_geometry(table,readings[sid])
     points=[(r,c) for r in selection['data_rows'] for c in selection['value_columns']]
     io.require(all((r,c) in grid for r in selection['header_rows']+selection['data_rows'] for c in selection['value_columns']),'Missing selected physical cell')
     io.require(all(grid[p]['grid_span']==1 and grid[p]['v_merge'] is None for p in points),'Merged value cells ambiguous')
-    bound={p:{} for p in points};covered=set();proofs={p:[] for p in points};foreign_units=[]
+    bound={p:{} for p in points};covered=set();proofs={p:[] for p in points};foreign_units=[];foreign_quotes={}
     for index,binding in enumerate(recipe['bindings']):
         io.require(type(binding) is dict,'Invalid binding object')
-        field=binding.get('field'); extra={'counting_unit','cohort'} if field=='n' else set()
+        field=binding.get('field')
+        if v2:
+            extra=({'counting_unit'} if field in COUNTS else set())|({'scope'} if field in SCOPED else set())
+        else:extra={'counting_unit','cohort'} if field=='n' else set()
         _object(binding,{'field','value','rows','columns','kind','source_text','evidence','rationale'}|extra,'binding')
-        io.require(field in FIELDS,'Unsupported context field');io.text(binding['value'],'binding value');io.text(binding['rationale'],'binding rationale');io.text(binding['source_text'],'source_text')
+        io.require(field in fields,'Unsupported context field');io.text(binding['value'],'binding value');io.text(binding['rationale'],'binding rationale');io.text(binding['source_text'],'source_text')
         for key,domain in (('rows','data_rows'),('columns','value_columns')):
             _domain(binding[key],key);io.require(set(binding[key])<=set(selection[domain]),'Binding exceeds selected scope')
-        native=_evidence(binding['evidence'],readings)
+        native=_evidence(binding['evidence'],readings,excerpt=v2)
         io.require(binding['source_text'] in binding['evidence']['quote'],'source_text absent from quote')
+        if v2 and field in DIMENSIONS:
+            io.require(_label_token(binding['source_text'],binding['evidence']['quote']),
+                       'Context label must match whole source label')
+            if native:
+                io.require(binding['source_text'].strip()==native[2]['text'].strip(),
+                           'Native context label must match the entire cell label')
         if field not in ('centre_kind','error_kind'):io.require(binding['value']==binding['source_text'],'Context value differs from source_text')
         if field=='centre_kind':io.require(binding['value'] in ('mean','other','unknown'),'Invalid centre identity')
         if field=='error_kind':io.require(binding['value'] in ('SD','SE','other','unknown'),'Invalid error identity')
+        if v2 and field in ('centre_kind','error_kind'):_identity(binding)
+        if v2 and field=='unit':io.require(_full_token(binding['source_text'],binding['evidence']['quote']),'Unit must match full source token')
         kind=binding['kind'];io.require(kind in ('header','row','document'),'Unsupported binding kind')
         if native:
             nt,nr,nc=native
             io.require(binding['evidence']['source_id']==sid,'Cross-source cell context forbidden')
             if kind=='document' and field=='unit' and nt['table_id']!=table['table_id']:
                 _geometry(nt,readings[sid]);foreign_units.append(binding)
+                if v2:foreign_quotes[index]=nc['text']
             elif kind=='header':
                 io.require(nt['table_id']==table['table_id'],'Cross-table header forbidden')
                 io.require(nr['row_index'] in selection['header_rows'],'Header evidence outside selected band')
@@ -211,12 +284,14 @@ def _derive(recipe, readings):
                     io.require(origins.get((r,nc['grid_column_start']))==(nr['row_index'],nc),'Row context lacks original merge ancestor')
         else:
             io.require(kind=='document','Document evidence needs explicit document scope')
-            if readings[binding['evidence']['source_id']]['format']=='pdf':io.require(field in ('unit','time','n'),'PDF evidence limited to unit/time/n')
-        if field=='n':
+            if readings[binding['evidence']['source_id']]['format']=='pdf':io.require(field in (('unit','time')+COUNTS if v2 else ('unit','time','n')),'PDF evidence limited to unit/time/count context')
+        if field=='n' or (v2 and field in COUNTS):
             io.require(re.fullmatch(r'[0-9]{1,8}',binding['value']) and int(binding['value'])>0,'Invalid explicit n token')
             io.require(re.search(r'(?<![\w.+%/,−±-])'+re.escape(binding['value'])+r'(?![\w.%/+−±-]|,[0-9])',binding['evidence']['quote']),'n must match a full source count token')
-            io.text(binding['counting_unit'],'n counting_unit');_object(binding['cohort'],{'treatment','time','background'},'n cohort')
+            io.text(binding['counting_unit'],'n counting_unit')
+            if not v2:_object(binding['cohort'],{'treatment','time','background'},'n cohort')
             io.require(binding['counting_unit'] in binding['evidence']['quote'],'n counting unit absent from source quote')
+            if v2:io.require(_full_token(binding['counting_unit'],binding['evidence']['quote']),'n counting unit must match full source token')
         for p in points:
             if p[0] in binding['rows'] and p[1] in binding['columns']:
                 io.require(field not in bound[p],'Conflicting/ambiguous context bindings')
@@ -230,15 +305,22 @@ def _derive(recipe, readings):
     for r,c in points:
         b=bound[r,c];cell=grid[r,c];raw=cell['text'];match=TOKEN.fullmatch(raw) if len(raw)<=2048 else None
         valid=bool(match) and Decimal(match[2])>=0
-        context={field:b[field]['value'] if field in b and b[field]['value']!='unknown' else None for field in FIELDS}
+        context={field:b[field]['value'] if field in b and b[field]['value']!='unknown' else None for field in fields}
+        if v2:context['n']=context['analysed_n']
         gaps=[] if valid else ['unsupported_combined_token']
         for field in ('outcome','treatment','time','unit','centre_kind','error_kind','n'):
             if context[field] is None:gaps.append('unknown_'+field)
+        if v2:
+            for field in COUNTS:
+                if context[field] is None:gaps.append('unknown_'+field)
+            for field in SCOPED:
+                if field in b:_scope(b[field],context,recipe)
         if context['centre_kind'] not in (None,'mean'):gaps.append('centre_not_mean')
         if context['error_kind'] not in (None,'SD','SE'):gaps.append('error_identity_unsupported')
         if b.get('unit') in foreign_units and b.get('unit') is not None:
             label=(r'\s*'+re.escape(context['outcome'])+r'\s*[*†‡]{0,3}\s*\(\s*'+re.escape(context['unit'])+r'\s*\)\s*[*†‡]{0,3}\s*') if context['outcome'] is not None else None
-            io.require(label is not None and re.fullmatch(label,b['unit']['evidence']['quote']),'Cross-table unit requires literal outcome (unit) label')
+            quote=foreign_quotes[recipe['bindings'].index(b['unit'])] if v2 else b['unit']['evidence']['quote']
+            io.require(label is not None and re.fullmatch(label,quote),'Cross-table unit requires literal outcome (unit) label')
         if 'n' in b:
             io.require(b['n']['cohort']=={k:context[k] for k in ('treatment','time','background')},'n cohort differs from row context')
             quote=b['n']['evidence']['quote']
@@ -246,15 +328,21 @@ def _derive(recipe, readings):
                 known={x['value'] for x in recipe['bindings'] if x['field']==key}
                 mentioned={value for value in known if value in quote}
                 io.require(not (mentioned-{context[key]}),'n quote contains known competing cohort context')
+        count_binding=b.get('analysed_n') if v2 else b.get('n')
         rows.append(dict(
             row_id=table['table_id']+':r'+str(r)+'c'+str(c),
             source_id=sid, table_id=table['table_id'], row=r, grid_column=c,
             physical_cell_index=cell['cell_index'], locator=cell['locator'], raw=raw,
             centre=match[1] if valid else None, error=match[2] if valid else None,
             **context,
-            n_counting_unit=b['n']['counting_unit'] if 'n' in b else None,
-            n_cohort=b['n']['cohort'] if 'n' in b else None,
+            n_counting_unit=count_binding['counting_unit'] if count_binding else None,
+            n_cohort=count_binding['scope' if v2 else 'cohort'] if count_binding else None,
             binding_indexes=proofs[r,c], gaps=gaps, source_bundle_complete=not gaps))
+        if v2:
+            rows[-1]['source_bundle_complete']=not set(gaps)-{'unknown_design_n','unknown_sampled_n'}
+            rows[-1]['count_provenance']={field:dict(binding_index=recipe['bindings'].index(b[field]),
+                counting_unit=b[field]['counting_unit'],scope=b[field]['scope'],evidence=b[field]['evidence'])
+                for field in COUNTS if field in b}
     data=dict(analysis_ready=False,human_reviewed=False,rows=rows,bindings=recipe['bindings'])
     audit=dict(
         source_warnings={s:d['warnings'] for s,d in readings.items()},
@@ -269,17 +357,18 @@ def _derive(recipe, readings):
 
 
 
-def _csv(data):
-    stream=streams.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=COLUMNS);writer.writeheader()
+def _csv(data, v2=False):
+    columns=COLUMNS+list(COUNTS) if v2 else COLUMNS
+    stream=streams.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=columns);writer.writeheader()
     for row in data['rows']:
-        writer.writerow({k:io.csv_safe('; '.join(row[k]) if k=='gaps' else row.get(k)) for k in COLUMNS})
+        writer.writerow({k:io.csv_safe('; '.join(row[k]) if k=='gaps' else row.get(k)) for k in columns})
     return ('\ufeff'+stream.getvalue()).encode('utf-8')
 
 
 def _outputs(recipe, readings):
     if recipe is None:return {}
     rows,audit=_derive(recipe,readings)
-    return {'rows.json':rows,'audit.json':audit,'rows.csv':_csv(rows)}
+    return {'rows.json':rows,'audit.json':audit,'rows.csv':_csv(rows,recipe['schema_version']==RECIPE_V2)}
 
 
 def _publish(sources, base, out, recipe=None, original=None):

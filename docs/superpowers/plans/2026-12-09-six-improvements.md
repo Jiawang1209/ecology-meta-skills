@@ -8,7 +8,7 @@
 
 - [x] 1. `benchmarks/scientific_behavior.py`、`tests/test_scientific_behavior.py`：新增可重放的显式 extraction_only 评测范围及事实/身份/采用分区；旧默认评分保持。覆盖错误组别、身份碰撞、错误采用、参考未知、归档移位。
 - [x] 2. `.github/workflows/ci.yml` 与工具测试 runner：纳入 `test_meta_smd_r`、真实PDF/OCR工具测试和关键 skip 检测。实际运行 runner，包括故意 skip 的失败用例。
-- [ ] 3. `research_pipeline/summary_tables.py` 的显式 v2 配方、工作流与测试：复用原生DOCX/PDF证据读取，统计身份需完整词面支持，单位/统计/n逐字段限定组/时间/背景/指标范围，拒绝矛盾声明和借用邻组统计；旧v1结果保留，未知不补造，完整移动重放与portable验收。
+- [x] 3. `research_pipeline/summary_tables.py` 的显式 v2 配方、工作流与测试：复用原生DOCX/PDF证据读取，统计身份需完整词面支持，单位/统计/n逐字段限定组/时间/背景/指标范围，拒绝矛盾声明和借用邻组统计；旧v1结果保留，未知不补造，完整移动重放与portable验收。
 - [ ] 4. 新真实材料 benchmark：冻结来源、目标及暴露登记，独立源读与复核；保存错误、修订、不可读和未知；可复现计数，不声称人工金标准。
 - [ ] 5. `review_project.py`、项目工作流和测试：产物关联的明确检查，来源字节/父包锚点对不上则报告不一致，无证据保持未评估。跨项目混链、正常链、篡改与迁移测试。
 - [ ] 6. `README.md`、`skills/README.md`、历史与验收导航：四入口及最短启动，去除当前/历史口径冲突；归档原全文；核查全部新本地链接。
