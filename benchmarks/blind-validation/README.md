@@ -77,6 +77,12 @@ Groups include `dev`, report-level `holdout`, `verified_family_holdout`, and `un
 
 This harness cannot detect undeclared prior exposure, report aliases, concealed family overlap, invented timestamps, shared model context, altered independently retained anchors, or a biased reference. Hashes establish consistency with supplied anchors, not authorship, isolation or truth. A separately frozen reference controls the target denominator; enrollment alone does not establish exhaustive targets. Interpret independent-AI agreement accordingly and retain unresolved uncertainty/adjudication separately.
 
+## Extraction-only task diagnosis
+
+A case scorer protocol can explicitly set `"assessment_scope": "extraction_only"` (the only supported scope value). Omitting it preserves historical adoption scoring and result structure. The trusted scorer adds per-phase `assessment.before.domains` / `assessment.after.domains` partitions for source facts, derived identity (`canonical_experiment_id`, `cohort`, `control_id`, `compatibility_id`) and adoption, with separate known-reference field agreement and errors. Only missed adoption is excluded from the new `requested_task_errors`; raw case scores and aggregate totals retain every historical error. Wrong/unsupported actual adoption, wrong groups, identity mismatches and collisions remain visible, with no automatic alias matching. Unknown reference fields remain excluded from agreement denominators.
+
+Aggregation preserves these diagnostics in each complete case result and its replay archive; `totals` and `groups` continue to summarize the historical raw scores. Inspect each case's `assessment.review.domains` for corrected, introduced and unchanged errors, including the corresponding requested-task deltas. These changes are reference-relative and do not establish causal review improvement. See the [scorer contract](../scientific-behavior/README.md#requested-extraction-scope-and-diagnostic-partitions) for exact domain assignments and scope semantics. Assessment scope is pinned by each external protocol anchor; enrollment does not separately freeze or authenticate that task declaration.
+
 ## Empty in-scope references are explicit negative cases
 
 Keep every enrolled case even when its independently frozen reference finds no targets in the prespecified scope. Do not expand the scope or drop the case after seeing that result. The evaluator ordinarily rejects empty reference targets. A source-pinned evaluator protocol can opt in with the optional field:

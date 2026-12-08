@@ -21,6 +21,9 @@ NUMERIC = {'mean', 'sd', 'n'}
 FIELDS = {'group', 'time', 'organ', 'unit', 'basis', 'cohort', 'outcome', 'mean', 'sd', 'n',
           'n_type', 'canonical_experiment_id', 'control_id', 'eligible', 'compatibility_id',
           'central_statistic_type', 'error_type', 'measurement_level', 'counting_unit', 'denominator'}
+IDENTITY_FIELDS = {'canonical_experiment_id', 'cohort', 'control_id', 'compatibility_id'}
+DOMAIN_FIELDS = {'source_facts': FIELDS - IDENTITY_FIELDS - {'eligible'},
+                 'derived_identity': IDENTITY_FIELDS, 'adoption': {'eligible'}}
 COMPATIBILITY_FIELDS = {'organ', 'basis', 'outcome', 'time', 'denominator', 'measurement_level',
                         'counting_unit', 'central_statistic_type', 'error_type'}
 LIMITATIONS = [
@@ -219,7 +222,9 @@ class _Inputs:
 
 def _validate(protocol, reference, predictions, crosswalk):
     _keys(protocol, {'schema_version', 'question', 'roles', 'sources', 'reference', 'before', 'after',
-                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact', 'empty_reference_policy'})
+                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact', 'empty_reference_policy', 'assessment_scope'})
+    if 'assessment_scope' in protocol and protocol['assessment_scope'] != 'extraction_only':
+        _fail('Invalid assessment_scope; expected extraction_only')
     _version(protocol, 'protocol'); _text(protocol['question'], 'question')
     roles = protocol['roles']; _keys(roles, {'reference', 'extractor', 'reviewer'})
     for role in roles.values():
@@ -468,6 +473,61 @@ def _score_empty_scope(prediction, tolerance):
     return score
 
 
+def _error_domain(error):
+    """Partition existing error identities without relabeling or alias inference."""
+    if error.startswith(('count:', 'experiment:')):
+        return 'derived_identity'
+    if error.startswith(('effect:', 'pool:')):
+        return 'adoption'
+    if error.startswith('target:'):
+        if ':field:' in error:
+            field = error.rsplit(':field:', 1)[1]
+            for domain, names in DOMAIN_FIELDS.items():
+                if field in names:
+                    return domain
+        if error.endswith((':wrong_adoption', ':unsupported_adoption', ':missed_adoption',
+                           ':false_complete', ':false_resolved')):
+            return 'adoption'
+    # Coverage, duplicate records and negative-scope false positives belong to
+    # source facts. Keep any future structural errors visible here as well.
+    return 'source_facts'
+
+
+def _assessment(targets, scores):
+    """Additional scope diagnosis only; raw historical scores are never modified."""
+    assessment = dict(scope='extraction_only')
+    missed_adoptions = {'target:' + tid + ':missed_adoption' for tid in targets}
+    for phase, score in scores.items():
+        errors = set(score['errors'])
+        domains = {}
+        for domain, names in DOMAIN_FIELDS.items():
+            agreement = dict(denominator=0, correct=0, excluded_unknown_reference=0)
+            for tid, target in targets.items():
+                for name in names:
+                    if target['fields'][name]['status'] != 'known':
+                        agreement['excluded_unknown_reference'] += 1
+                    else:
+                        agreement['denominator'] += 1
+                        agreement['correct'] += int('target:' + tid + ':field:' + name not in errors)
+            domain_errors = sorted(e for e in errors if _error_domain(e) == domain)
+            domains[domain] = dict(field_agreement=agreement, errors=domain_errors,
+                                   requested_task_errors=[e for e in domain_errors if e not in missed_adoptions])
+        assessment[phase] = dict(domains=domains,
+                                 requested_task_errors=sorted(e for d in domains.values() for e in d['requested_task_errors']))
+    review = dict(causal_review_effect_established=False, domains={})
+    for domain in DOMAIN_FIELDS:
+        delta = {}
+        for error_key, prefix in (('errors', ''), ('requested_task_errors', 'requested_task_')):
+            before = set(assessment['before']['domains'][domain][error_key])
+            after = set(assessment['after']['domains'][domain][error_key])
+            delta.update({prefix + 'corrected_errors': sorted(before - after),
+                          prefix + 'introduced_errors': sorted(after - before),
+                          prefix + 'unchanged_errors': sorted(before & after)})
+        review['domains'][domain] = delta
+    assessment['review'] = review
+    return assessment
+
+
 def _evaluate(protocol_path, out_dir, protocol_sha256, archived=None, base=None):
     protocol_path = Path(protocol_path).resolve(); out_dir = Path(out_dir).absolute()
     if out_dir.exists() or out_dir.is_symlink():
@@ -485,7 +545,9 @@ def _evaluate(protocol_path, out_dir, protocol_sha256, archived=None, base=None)
     inputs.entries.append(dict(role='protocol', original_path=archived['protocol']['original_path'] if archived else str(protocol_path), sha256=expected, data=data))
     # Validate keys before using input structure, then verify every original byte pin.
     _keys(protocol, {'schema_version', 'question', 'roles', 'sources', 'reference', 'before', 'after',
-                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact', 'empty_reference_policy'})
+                     'crosswalk', 'numeric_tolerance'}, {'reviewer_artifact', 'empty_reference_policy', 'assessment_scope'})
+    if 'assessment_scope' in protocol and protocol['assessment_scope'] != 'extraction_only':
+        _fail('Invalid assessment_scope; expected extraction_only')
     for source in protocol['sources']:
         _keys(source, {'source_id', 'path', 'sha256'})
         inputs.read(dict(path=source['path'], sha256=source['sha256']), 'source:' + _text(source['source_id'], 'source_id'))
@@ -516,6 +578,10 @@ def _evaluate(protocol_path, out_dir, protocol_sha256, archived=None, base=None)
                               attribution='declared_review_associated_delta' if 'reviewer_artifact' in protocol else 'unattributed_before_after_delta',
                               causal_review_effect_established=False, corrected_errors=sorted(before_errors - after_errors), introduced_errors=sorted(after_errors - before_errors),
                               unchanged_errors=sorted(before_errors & after_errors)), limitations=LIMITATIONS)
+    if 'assessment_scope' in protocol:
+        result['assessment'] = _assessment(targets, scores)
+        result['assessment']['review'].update(
+            review_observed=result['review']['review_observed'], attribution=result['review']['attribution'])
     if not targets:
         result['empty_scope'] = dict(policy=protocol['empty_reference_policy'], agreement_evaluable=False,
                                      sensitivity_evaluable=False, synthesis_validated=False)

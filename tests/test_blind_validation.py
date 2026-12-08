@@ -119,6 +119,23 @@ class BlindValidationTests(unittest.TestCase):
         self.assertEqual(result['totals']['before']['semantic_agreement']['correct'], 17)
         self.assertEqual(result['boundary_status'], 'declared_not_authenticated')
 
+    def test_extraction_scope_diagnostics_survive_trusted_aggregation_without_changing_raw_totals(self):
+        self.fixture.before['records'][0].update(adopted=False, complete=False, resolved=False)
+        digest = self.enroll()
+        submissions = self.archive(lambda p: p.update(assessment_scope='extraction_only'))
+        expected = json.loads((self.root / 'evaluation/results.json').read_text())
+        (self.root / 'evaluation/results.json').write_text('{}')
+        result = self.aggregate(submissions, digest)
+        case = result['cases'][0]
+        self.assertEqual(case['assessment'], expected['assessment'])
+        self.assertIn('target:T1:missed_adoption', case['before']['errors'])
+        self.assertEqual(case['assessment']['before']['requested_task_errors'], [])
+        self.assertIn('target:T1:missed_adoption', case['review']['corrected_errors'])
+        self.assertEqual(result['totals']['review']['corrected_errors'], 1)
+        adoption_review = case['assessment']['review']['domains']['adoption']
+        self.assertEqual(adoption_review['corrected_errors'], ['target:T1:missed_adoption'])
+        self.assertEqual(adoption_review['requested_task_corrected_errors'], [])
+
     def test_question_tolerance_and_source_bindings_cannot_be_substituted(self):
         mutations = [lambda p: p.update(question='Another question'),
                      lambda p: p.update(numeric_tolerance=dict(absolute=100, relative=0)),

@@ -81,6 +81,20 @@ Effects are explicit `{effect_id, treatment_record_id, control_record_id, pool_i
 
 ## Metrics and interpretation
 
+### Requested extraction scope and diagnostic partitions
+
+Omitting `assessment_scope` retains the historical adoption semantics and exact result structure. A protocol may explicitly declare `"assessment_scope": "extraction_only"`; this is the only accepted value. This adds `assessment` with `scope`, `before`, `after` and `review`. Raw top-level before/after metrics, `errors` and review deltas remain unchanged, including `missed_adoption`. Existing externally pinned archives replay with their original result structure; changing an archived scope requires a new external protocol anchor.
+
+Each assessment phase has `domains` and `requested_task_errors`. Every raw error belongs to exactly one domain:
+
+- `source_facts`: all statistical/source fields except the four identity fields and `eligible`; missing targets, duplicate records and negative-case false positives. Structural errors remain visible here.
+- `derived_identity`: exact `canonical_experiment_id`, `cohort`, `control_id`, `compatibility_id` fields and count/experiment declaration errors, including identity mismatches and duplicate canonical counts.
+- `adoption`: `eligible`, wrong/unsupported/missed adoption, effect and pool errors, and `complete`/`resolved` assertion errors. These last two are conservative whole-record assertions; this partition does not infer which underlying fact caused them.
+
+Each domain reports `field_agreement` over its fields (denominator, correct and excluded unknown-reference counts), its raw `errors`, and `requested_task_errors`. The three field denominators sum to the historical full field denominator. Unknown reference fields remain excluded; no label aliases or inferred equivalence are introduced. Only `missed_adoption` is excluded from the new requested-task diagnosis for extraction-only work. Wrong or unsupported actual adoption, group mistakes, identity mismatches/collisions, false completeness/resolution claims and invalid synthesis declarations remain visible. Scope does not validate an effect or an independent experiment count.
+
+`assessment.review.domains` reports `corrected_errors`, `introduced_errors`, `unchanged_errors` and their `requested_task_` counterparts for each domain. Review presence/attribution remains declared and `causal_review_effect_established` is false. These are reference-relative before/after changes, not evidence that a reviewer caused an improvement. `assessment` is additive only for an explicitly scoped protocol and is recomputed by trusted archive replay.
+
 ### Explicit empty-scope negative cases
 
 The default requires a nonempty reference target list. A protocol may explicitly set `empty_reference_policy: "score_false_positives"` only when its independently retained reference has zero targets under the frozen scope. Crosswalk mappings must then be empty. Every predicted record is a `false_positive_records` error; effects are invalid and experiment-count declarations unsupported. Target, numeric and semantic agreement denominators remain zero, with `empty_scope` flags stating that agreement, sensitivity and synthesis validity cannot be evaluated. An empty result is not 100% agreement or evidence of scientific accuracy. The [blind-validation harness](../blind-validation/README.md) retains these cases alongside positive-scope cases without dropping them from enrollment. Missing, uninspected or inaccessible material does not itself justify a zero-target reference.

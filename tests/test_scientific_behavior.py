@@ -90,6 +90,145 @@ class ScientificBehaviorTests(unittest.TestCase):
         path, digest = self.protocol()
         return self.api().evaluate(path, self.root / 'output', protocol_sha256=digest)
 
+    def scoped_evaluate(self, scope='extraction_only', output='output'):
+        path, _ = self.protocol()
+        self.protocol_data['assessment_scope'] = scope
+        path = self.write('protocol.json', self.protocol_data)
+        digest = self.pin(path)['sha256']
+        return self.api().evaluate(path, self.root / output, protocol_sha256=digest), digest
+
+    def test_extraction_scope_preserves_raw_scores_and_partitions_requested_errors(self):
+        self.before['records'][0].update(adopted=False, complete=False, resolved=False)
+        self.after['records'][0].update(adopted=False, complete=False, resolved=False)
+        self.before['records'][0]['fields']['group'] = known('wrong group')
+        self.before['records'][0]['fields']['cohort'] = known('renamed-cohort')
+        historical = self.evaluate()
+        result, _ = self.scoped_evaluate(output='scoped')
+        for key in historical:
+            self.assertEqual(result[key], historical[key])
+        assessment = result['assessment']
+        before = assessment['before']
+        self.assertIn('target:T1:missed_adoption', result['before']['errors'])
+        self.assertNotIn('target:T1:missed_adoption', before['requested_task_errors'])
+        self.assertIn('target:T1:missed_adoption', before['domains']['adoption']['errors'])
+        self.assertEqual(before['domains']['source_facts']['errors'], ['target:T1:field:group'])
+        self.assertEqual(before['domains']['derived_identity']['errors'], ['target:T1:field:cohort'])
+        self.assertEqual(before['domains']['derived_identity']['field_agreement'],
+                         dict(denominator=4, correct=3, excluded_unknown_reference=0))
+        for counter in ('denominator', 'correct', 'excluded_unknown_reference'):
+            self.assertEqual(sum(d['field_agreement'][counter] for d in before['domains'].values()),
+                             result['before']['field_agreement'][counter])
+        partition = [e for d in before['domains'].values() for e in d['errors']]
+        self.assertEqual(sorted(partition), result['before']['errors'])
+        review = assessment['review']
+        self.assertFalse(review['causal_review_effect_established'])
+        self.assertEqual(review['domains']['source_facts']['corrected_errors'], ['target:T1:field:group'])
+        self.assertEqual(review['domains']['derived_identity']['corrected_errors'], ['target:T1:field:cohort'])
+        self.assertNotIn('assessment', historical)
+
+    def test_scope_retains_wrong_and_unsupported_adoption_and_unknown_exclusion(self):
+        self.add_treatment()
+        self.target['fields']['eligible'] = known(False)
+        self.reference['targets'][1]['fields']['eligible'] = unknown()
+        self.target['fields']['sd'] = unknown('not_reported')
+        result, _ = self.scoped_evaluate()
+        phase = result['assessment']['before']
+        for error in ('target:T1:wrong_adoption', 'target:T2:unsupported_adoption'):
+            self.assertIn(error, phase['requested_task_errors'])
+            self.assertIn(error, phase['domains']['adoption']['errors'])
+        facts = phase['domains']['source_facts']['field_agreement']
+        self.assertEqual(facts['excluded_unknown_reference'], 1)
+        self.assertNotIn('target:T1:field:sd', phase['requested_task_errors'])
+
+    def test_scope_retains_identity_collisions_and_exact_identity_mismatches(self):
+        self.add_treatment()
+        self.before['records'][0]['fields']['canonical_experiment_id'] = known('alias-A')
+        self.before['effects'] = [dict(effect_id='E1', treatment_record_id='R2', control_record_id='R1', pool_id='P')]
+        self.before['counted_experiments'] = [dict(count_id='K1', canonical_experiment_id='alias-A', effect_ids=['E1']),
+                                               dict(count_id='K2', canonical_experiment_id='experiment-A', effect_ids=['E1'])]
+        result, _ = self.scoped_evaluate()
+        errors = result['assessment']['before']['domains']['derived_identity']['errors']
+        for error in ('target:T1:field:canonical_experiment_id', 'count:K1:wrong_experiment', 'experiment:experiment-A:duplicate_count'):
+            self.assertIn(error, errors)
+            self.assertIn(error, result['assessment']['before']['requested_task_errors'])
+
+    def test_scope_keeps_all_identity_fields_exact_and_unknown_identity_excluded(self):
+        identity_fields = ('canonical_experiment_id', 'cohort', 'control_id', 'compatibility_id')
+        for field in identity_fields:
+            self.before['records'][0]['fields'][field] = known('alias-' + field)
+        self.target['fields']['compatibility_id'] = unknown()
+        result, _ = self.scoped_evaluate()
+        identity = result['assessment']['before']['domains']['derived_identity']
+        self.assertEqual(identity['field_agreement'], dict(denominator=3, correct=0, excluded_unknown_reference=1))
+        self.assertEqual(identity['errors'], sorted('target:T1:field:' + f for f in identity_fields[:-1]))
+
+    def test_scope_empty_negative_case_keeps_invented_records_effects_and_counts(self):
+        path, _ = self.negative_scope(invented=True)
+        self.protocol_data['assessment_scope'] = 'extraction_only'
+        path = self.write('protocol.json', self.protocol_data)
+        result = self.api().evaluate(path, self.root / 'output', protocol_sha256=self.pin(path)['sha256'])
+        phase = result['assessment']['before']
+        self.assertEqual(phase['requested_task_errors'], result['before']['errors'])
+        self.assertEqual(phase['domains']['source_facts']['errors'], ['record:R1:false_positive', 'record:R2:false_positive'])
+        self.assertEqual(phase['domains']['adoption']['errors'], ['effect:E:invalid'])
+        self.assertEqual(phase['domains']['derived_identity']['errors'], ['count:K:unsupported'])
+        for domain in phase['domains'].values():
+            self.assertEqual(domain['field_agreement'], dict(denominator=0, correct=0, excluded_unknown_reference=0))
+
+    def test_scope_review_partitions_corrected_introduced_and_unchanged(self):
+        self.before['records'][0]['fields']['n'] = known(10)
+        self.before['records'][0]['fields']['cohort'] = known('bad')
+        self.after['records'][0]['fields']['cohort'] = known('bad')
+        self.after['records'][0]['fields']['control_id'] = known('new-bad')
+        result, _ = self.scoped_evaluate()
+        domains = result['assessment']['review']['domains']
+        self.assertIn('target:T1:field:n', domains['source_facts']['corrected_errors'])
+        self.assertIn('target:T1:field:cohort', domains['derived_identity']['unchanged_errors'])
+        self.assertIn('target:T1:field:control_id', domains['derived_identity']['introduced_errors'])
+
+    def test_target_id_suffix_cannot_hide_incompatible_pool_error(self):
+        target = copy.deepcopy(self.target)
+        target.update(target_id='T2:missed_adoption', locator='table 1/root')
+        target['fields']['organ'] = known('root')
+        self.reference['targets'].append(target)
+        for phase, prediction in [('before', self.before), ('after', self.after)]:
+            row = copy.deepcopy(prediction['records'][0])
+            row.update(record_id='R2', locator=target['locator'], fields=copy.deepcopy(target['fields']))
+            prediction['records'].append(row)
+            prediction['effects'] = [dict(effect_id='E1', treatment_record_id='R1', control_record_id='R2', pool_id='P')]
+            self.crosswalk['mappings'].append(dict(phase=phase, record_id='R2', target_id=target['target_id']))
+        result, _ = self.scoped_evaluate()
+        error = 'pool:P:incompatible:T1:T2:missed_adoption'
+        self.assertIn(error, result['before']['errors'])
+        self.assertIn(error, result['assessment']['before']['requested_task_errors'])
+
+    def test_unknown_assessment_scope_rejected_by_validation_and_evaluation(self):
+        path, _ = self.protocol()
+        for scope in ('adoption', '', None, 1, ['extraction_only']):
+            with self.subTest(scope=scope):
+                self.protocol_data['assessment_scope'] = scope
+                path = self.write('protocol.json', self.protocol_data)
+                api = self.api()
+                with self.assertRaisesRegex(ValueError, 'assessment_scope'):
+                    api._validate(self.protocol_data, self.reference,
+                                  dict(before=self.before, after=self.after), self.crosswalk)
+                with self.assertRaisesRegex(ValueError, 'assessment_scope'):
+                    api.evaluate(path, self.root / 'bad', protocol_sha256=self.pin(path)['sha256'])
+
+    def test_scoped_archive_relocation_trusted_replay_and_tamper(self):
+        result, digest = self.scoped_evaluate()
+        moved = self.root / 'moved'; shutil.move(self.root / 'output', moved)
+        for original in list(self.root.glob('*.json')) + list(self.root.glob('*.txt')):
+            original.unlink()
+        (moved / 'results.json').write_text('{}')
+        (moved / 'evaluator.py').write_text('raise RuntimeError("untrusted code")')
+        self.assertEqual(self.api().replay(moved, self.root / 'replayed', protocol_sha256=digest), result)
+        pins = json.loads((moved / 'pins.json').read_text())
+        protocol_copy = next(p['copy'] for p in pins['inputs'] if p['role'] == 'protocol')
+        (moved / protocol_copy).write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'external protocol'):
+            self.api().replay(moved, self.root / 'tampered', protocol_sha256=digest)
+
     def negative_scope(self, *, invented=False):
         self.reference['targets'] = []; self.crosswalk['mappings'] = []
         if invented:

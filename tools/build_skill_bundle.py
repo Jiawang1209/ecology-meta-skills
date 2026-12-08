@@ -167,6 +167,7 @@ LOCAL_RESOURCES = (
     'research_pipeline/portable-runtime-workflow.md',
     'benchmarks/blind_validation.py',
     'benchmarks/scientific_behavior.py',
+    'benchmarks/scientific-behavior/README.md',
     'benchmarks/blind-validation/README.md',
     'benchmarks/blind-validation/real-trial-20261207.md',
     'benchmarks/blind-validation/source-manifest.json',
