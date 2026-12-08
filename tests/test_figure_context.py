@@ -13,6 +13,11 @@ from unittest import mock
 import zipfile
 import zlib
 
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
 MODULE = Path(__file__).resolve().parents[1] / 'research_pipeline/figure_context.py'
 
 
@@ -100,6 +105,7 @@ class ContextTest(unittest.TestCase):
         panel['fields']['unit']={'status':'reported','value':'g','evidence':[copy.deepcopy(image)]}
         return reading
 
+    @unittest.skipUnless(Image is not None, 'Pillow needed to decode image evidence')
     def test_visual_only_evidence_retained_compared_and_moved_without_fabricated_quotes(self):
         visual=self.image_reading()
         # Labels A/B exist in the raster, not the actual retained DOCX text blocks.
@@ -123,6 +129,7 @@ class ContextTest(unittest.TestCase):
         shutil.rmtree(self.inputs)
         self.assertEqual(self.context.validate(moved/'manifest.json')['summary'],result['summary'])
 
+    @unittest.skipUnless(Image is not None, 'Pillow needed to decode image evidence')
     def test_text_first_reader_may_declare_actual_scoped_image_evidence(self):
         reading=self.image_reading('text')
         result=self.context.validate(self.seal(reading,'text-image'))
@@ -212,6 +219,7 @@ class ContextTest(unittest.TestCase):
         self.context.validate(out)
 
 
+    @unittest.skipUnless(Image is not None, 'Pillow needed to decode image evidence')
     def test_visual_evidence_rejects_header_only_png_and_jpeg_without_publication(self):
         headers=[label_png()[:29], b'\xff\xd8\xff\xc0'+struct.pack('>H',17)+b'\x08'+struct.pack('>HH',1,1)+b'\x03'+b'\x01\x11\x00\x02\x11\x00\x03\x11\x00']
         for index,body in enumerate(headers):
@@ -241,6 +249,17 @@ class ContextTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Pillow'):
                 self.seal(self.image_reading(),'image-without-pillow')
             self.assertFalse((self.root/'image-without-pillow').exists())
+
+    def test_missing_pillow_refuses_image_semantic_seal_for_either_reader(self):
+        # Run even without Pillow: encoded fixtures do not require a decoder to
+        # prepare, but neither reader may publish a seal from undecoded pixels.
+        with mock.patch.dict(sys.modules, {'PIL': None, 'PIL.Image': None}):
+            for role in ('visual', 'text'):
+                with self.subTest(role=role):
+                    name = 'missing-decoder-' + role
+                    with self.assertRaisesRegex(ValueError, 'Pillow'):
+                        self.seal(self.image_reading(role), name)
+                    self.assertFalse((self.root / name).exists())
 
     def test_source_bound_both_complete_readings_and_standalone_report(self):
         v, t = self.reading(), self.reading('text')

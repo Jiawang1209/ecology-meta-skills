@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from xml.sax.saxutils import escape
 
 from research_pipeline import figure_geometry_io as geometry
@@ -41,6 +42,8 @@ def _withheld(status):
 
 
 def _figure(root, lower_y=42):
+    if Image is None:
+        raise unittest.SkipTest('Pillow needed for figure fixture')
     root.mkdir()
     image = Image.new('RGB', (100, 100), 'white')
     draw = ImageDraw.Draw(image)
@@ -95,6 +98,25 @@ def _workbook(rows, *, hidden=False, formula=False, merged=False, numeric=False,
         parts += '<mergeCells><mergeCell ref="M2:N2"/></mergeCells>'
     return workbook(''.join(body), sheets=f'<sheet name="{title}" sheetId="42" r:id="rActual"/>',
                     sheet_extra=parts)
+
+
+class FigureFixtureDependencyTests(unittest.TestCase):
+    def test_missing_pillow_skips_consumers_before_creating_output(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = Path(temporary) / 'fixture'
+
+            class Consumer(unittest.TestCase):
+                def runTest(self):
+                    _figure(target)
+
+            result = unittest.TestResult()
+            with mock.patch(__name__ + '.Image', None):
+                Consumer().run(result)
+            self.assertEqual(result.errors, [])
+            self.assertEqual(result.failures, [])
+            self.assertEqual(len(result.skipped), 1)
+            self.assertIn('Pillow', result.skipped[0][1])
+            self.assertFalse(target.exists())
 
 
 @unittest.skipUnless(Image is not None, 'Pillow needed for figure review')
