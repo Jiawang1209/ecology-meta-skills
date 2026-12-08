@@ -1,0 +1,208 @@
+{
+  "chronology": "Reference, extractor and reviewer were parallel cold readings, not a reference sealed before extraction. Adjudication followed both drafts. This is not authenticated blind enrollment or a successful existing blind-harness run.",
+  "counts": {
+    "adjudicated_rows": 72,
+    "extractor_rows": 72,
+    "final_rows_by_source": {
+      "PMC5931515": 60,
+      "PMC6234839": 4,
+      "PMC6638988": 8
+    },
+    "matched_central_values": 72,
+    "matched_defined_mean_error_identity": 12,
+    "matched_reported_errors": 70,
+    "reference_only_proportion_rows": 20,
+    "reference_rows": 92,
+    "reviewer_rows": 72,
+    "sources": 3
+  },
+  "exposure": "Coordinator saw search snippets; report novelty is based on a repository search only. Family novelty remains unverified.",
+  "files": [
+    {
+      "bytes": 166820,
+      "path": "PMC5931515.capture.json",
+      "sha256": "e0682083b219994566ec5411ef63f3e70532a2f74762f6393b01c0b0799cd13e"
+    },
+    {
+      "bytes": 71019,
+      "path": "PMC5931515.capture.txt",
+      "sha256": "f3cc97e08d30e8ab20195873f83a96b0ae284f3cbc3ded8c057b7878e1799243"
+    },
+    {
+      "bytes": 26950,
+      "path": "PMC5931515.web.json",
+      "sha256": "45a13114805f253a128207146e019b4c925d3c7a53cfb39212f21e0358a314da"
+    },
+    {
+      "bytes": 173909,
+      "path": "PMC6234839.capture.json",
+      "sha256": "f04bfd2511717e8e2cb88635bea1bbe22ff8073b5974d4803ea923494bf79cfa"
+    },
+    {
+      "bytes": 114926,
+      "path": "PMC6234839.capture.txt",
+      "sha256": "faa6a2c9b796355e25b518ee74c0bc4acfc363030a872432d5a48c8158f6623e"
+    },
+    {
+      "bytes": 26840,
+      "path": "PMC6234839.web.json",
+      "sha256": "6f67a16c6d81877b8a83ff63daae9ec4ed0fea4e1a5b47d39e78551aef7a1c02"
+    },
+    {
+      "bytes": 156499,
+      "path": "PMC6638988.capture.json",
+      "sha256": "02f55af23b24c0dce4754e4db0454aca4eac74da37358cb038bfe33881662995"
+    },
+    {
+      "bytes": 77576,
+      "path": "PMC6638988.capture.txt",
+      "sha256": "7da26b55a09941ac01cd22ebe563b59f163791ce5b180f5212493e987220c1e1"
+    },
+    {
+      "bytes": 28576,
+      "path": "PMC6638988.web.json",
+      "sha256": "745f589ac16b0cea17d2ce67885692ae5cc4bc6c84f23617d11536b0a4f2c4d4"
+    },
+    {
+      "bytes": 811,
+      "path": "access-failures.json",
+      "sha256": "6823aba4890dcb2e0f8ac09ba4657f1074f243ff7b6b58d1919351ac24f9ca6a"
+    },
+    {
+      "bytes": 424,
+      "path": "acquisition.json",
+      "sha256": "1315d54bef13800a0517b3918b528e5808bf131e119f581af175810bac25cbf7"
+    },
+    {
+      "bytes": 183058,
+      "path": "adjudication.json",
+      "sha256": "22f86a57faba4e3ef5875deab5de2beb2259a36d330243e339df6851908c9ac4"
+    },
+    {
+      "bytes": 67068,
+      "path": "crosswalk.json",
+      "sha256": "8f0ac7e934191a753f58d3d7fb626d17ee0b0fdd2343c35b6410faf6fb8671bc"
+    },
+    {
+      "bytes": 153748,
+      "path": "extractor.json",
+      "sha256": "c2ada13b7eef86fd2169a3510deb81acc6cc28e0f475476e1b64a893f91a91f8"
+    },
+    {
+      "bytes": 2616,
+      "path": "reading-protocol.json",
+      "sha256": "f820d6704949795410c4aa9a8a01e73e6527e47604f0c47d6cd622933377b885"
+    },
+    {
+      "bytes": 114414,
+      "path": "reference.json",
+      "sha256": "4515b715bc8d517a904cf043bd09644f0fd10b22d609f4525163891783c4f4a2"
+    },
+    {
+      "bytes": 151129,
+      "path": "reviewer.json",
+      "sha256": "495411082f151dd8f8fa55133f450114c6d9636d407739cd7184dca1e228e62d"
+    }
+  ],
+  "limitations": [
+    "Original sealed reference has 92 targets, including 20 Proportion BC-C percentage cells excluded by the other readings and source-scope adjudication. Its denominator remains 92; no reference editing or accuracy optimization.",
+    "Agreement with an independent AI reference is not scientific truth; reference scope and identities can be wrong or unresolved.",
+    "All three captures are web-tool text plus exact retained raw tool JSON. Original HTML/PDF downloads failed; access-failures.json and acquisition.json retain failures. No scanned-table, OCR or lossless-extraction generalization claim.",
+    "Only 12 matched cells explicitly identify mean with SE or SD. The 60 matched PMC5931515 central/error identities remain unknown.",
+    "The reviewer inferred n=1 for two unreplicated cells; reference/extractor retain null and final adjudication rejects that inference. Design/replicate n=3 or n=6 is not certified analyzed or independent n.",
+    "The 60 PMC5931515 expressions include 30 alternate normalization expressions; they are not 60 independent observations.",
+    "No effects, pooled analysis, adoption, scientific accuracy or causal reviewer-effect claim is made.",
+    "Declared actor roles and timestamps do not authenticate isolation, authorship, enrollment timing or undisclosed exposure.",
+    "The public receipt distributes hashes, URLs, counts and limitations, not private papers or full answer rows. Replay requires the unchanged complete retained packet."
+  ],
+  "packet_kind": "retained private parallel cold readings",
+  "readings": {
+    "adjudication": {
+      "actor_id": "fresh-adjudicator",
+      "sealed_at": "2026-12-09T02:26:08.410811+00:00",
+      "started_at": "2026-12-09T02:24:35.715175+00:00"
+    },
+    "extractor": {
+      "actor_id": "fresh-extractor",
+      "sealed_at": "2026-12-09T02:19:42.457852+00:00",
+      "started_at": "2026-12-09T02:18:25.837328+00:00"
+    },
+    "reference": {
+      "actor_id": "fresh-reference",
+      "sealed_at": "2026-12-09T02:23:51.020206+00:00",
+      "started_at": "2026-12-09T02:19:08Z"
+    },
+    "reviewer": {
+      "actor_id": "fresh-reviewer",
+      "sealed_at": "2026-12-09T02:21:49.123758+00:00",
+      "started_at": "2026-12-09T02:20:23.785645+00:00"
+    }
+  },
+  "reference_kind": "independent_ai",
+  "schema_version": "fresh-statistics-receipt/1",
+  "scope_exclusions": {
+    "PMC5931515:L248:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L248:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L248:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L248:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L248:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L249:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L249:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L249:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L249:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L249:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L253:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L253:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L253:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L253:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L253:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L254:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L254:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L254:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L254:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+    "PMC5931515:L254:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope."
+  },
+  "sources": [
+    {
+      "format": "web_tool_text",
+      "source_id": "PMC5931515",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5931515/",
+      "value_columns": {
+        "245": 5,
+        "246": 5,
+        "247": 5,
+        "248": 5,
+        "249": 5,
+        "250": 5,
+        "251": 5,
+        "252": 5,
+        "253": 5,
+        "254": 5,
+        "255": 5,
+        "256": 5,
+        "257": 5,
+        "258": 5,
+        "259": 5,
+        "260": 5
+      }
+    },
+    {
+      "format": "web_tool_text",
+      "source_id": "PMC6234839",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6234839/",
+      "value_columns": {
+        "327": 2,
+        "334": 2
+      }
+    },
+    {
+      "format": "web_tool_text",
+      "source_id": "PMC6638988",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6638988/",
+      "value_columns": {
+        "318": 4,
+        "319": 4
+      }
+    }
+  ]
+}

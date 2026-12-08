@@ -1,0 +1,648 @@
+{
+  "chronology": "Reference, extractor and reviewer were parallel cold readings, not a reference sealed before extraction. Adjudication followed both drafts. This is not authenticated blind enrollment or a successful existing blind-harness run.",
+  "comparisons": {
+    "extractor_to_adjudication": {
+      "extra_targets": [],
+      "field_differences": [],
+      "fields": {
+        "central_statistic_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 60
+        },
+        "central_value": {
+          "agree": 72,
+          "comparable_known": 72,
+          "differ": 0,
+          "known_reference_total": 72,
+          "matched_unknown": 0,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 0
+        },
+        "error_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 60
+        },
+        "error_value": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 70,
+          "matched_unknown": 2,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 2
+        },
+        "n": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 70,
+          "matched_unknown": 2,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 2
+        }
+      },
+      "label_diagnostic_meaning": "Literal label differences are not classified as scientific errors.",
+      "label_differences": {
+        "group": 0,
+        "n_counting_unit": 0,
+        "n_scope": 0,
+        "outcome": 0,
+        "time": 0,
+        "unit": 0
+      },
+      "matched_targets": 72,
+      "missing_targets": [],
+      "raw_reference_relative_error_count": 0,
+      "reading_targets": 72,
+      "reference_targets": 72,
+      "scope_exclusions_among_missing": {}
+    },
+    "extractor_to_reviewer": {
+      "extra_targets": [],
+      "field_differences": [
+        {
+          "field": "n",
+          "kind": "assertion_against_unknown_reference",
+          "physical_id": "PMC5931515:L245:value-column-1"
+        },
+        {
+          "field": "n",
+          "kind": "assertion_against_unknown_reference",
+          "physical_id": "PMC5931515:L255:value-column-1"
+        }
+      ],
+      "fields": {
+        "central_statistic_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 60
+        },
+        "central_value": {
+          "agree": 72,
+          "comparable_known": 72,
+          "differ": 0,
+          "known_reference_total": 72,
+          "matched_unknown": 0,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 0
+        },
+        "error_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 60
+        },
+        "error_value": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 70,
+          "matched_unknown": 2,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 2
+        },
+        "n": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 70,
+          "matched_unknown": 2,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 2,
+          "unknown_reference_total": 2
+        }
+      },
+      "label_diagnostic_meaning": "Literal label differences are not classified as scientific errors.",
+      "label_differences": {
+        "group": 68,
+        "n_counting_unit": 72,
+        "n_scope": 72,
+        "outcome": 72,
+        "time": 72,
+        "unit": 64
+      },
+      "matched_targets": 72,
+      "missing_targets": [],
+      "raw_reference_relative_error_count": 2,
+      "reading_targets": 72,
+      "reference_targets": 72,
+      "scope_exclusions_among_missing": {}
+    },
+    "reference_to_adjudication": {
+      "extra_targets": [],
+      "field_differences": [],
+      "fields": {
+        "central_statistic_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 20,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 80
+        },
+        "central_value": {
+          "agree": 72,
+          "comparable_known": 72,
+          "differ": 0,
+          "known_reference_total": 92,
+          "matched_unknown": 0,
+          "missing_known": 20,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 0
+        },
+        "error_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 20,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 80
+        },
+        "error_value": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 90,
+          "matched_unknown": 2,
+          "missing_known": 20,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 2
+        },
+        "n": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 80,
+          "matched_unknown": 2,
+          "missing_known": 10,
+          "missing_unknown": 10,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 12
+        }
+      },
+      "label_diagnostic_meaning": "Literal label differences are not classified as scientific errors.",
+      "label_differences": {
+        "group": 68,
+        "n_counting_unit": 60,
+        "n_scope": 72,
+        "outcome": 72,
+        "time": 72,
+        "unit": 4
+      },
+      "matched_targets": 72,
+      "missing_targets": [
+        "PMC5931515:L248:value-column-1",
+        "PMC5931515:L248:value-column-2",
+        "PMC5931515:L248:value-column-3",
+        "PMC5931515:L248:value-column-4",
+        "PMC5931515:L248:value-column-5",
+        "PMC5931515:L249:value-column-1",
+        "PMC5931515:L249:value-column-2",
+        "PMC5931515:L249:value-column-3",
+        "PMC5931515:L249:value-column-4",
+        "PMC5931515:L249:value-column-5",
+        "PMC5931515:L253:value-column-1",
+        "PMC5931515:L253:value-column-2",
+        "PMC5931515:L253:value-column-3",
+        "PMC5931515:L253:value-column-4",
+        "PMC5931515:L253:value-column-5",
+        "PMC5931515:L254:value-column-1",
+        "PMC5931515:L254:value-column-2",
+        "PMC5931515:L254:value-column-3",
+        "PMC5931515:L254:value-column-4",
+        "PMC5931515:L254:value-column-5"
+      ],
+      "raw_reference_relative_error_count": 20,
+      "reading_targets": 72,
+      "reference_targets": 92,
+      "scope_exclusions_among_missing": {
+        "PMC5931515:L248:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope."
+      }
+    },
+    "reference_to_extractor": {
+      "extra_targets": [],
+      "field_differences": [],
+      "fields": {
+        "central_statistic_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 20,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 80
+        },
+        "central_value": {
+          "agree": 72,
+          "comparable_known": 72,
+          "differ": 0,
+          "known_reference_total": 92,
+          "matched_unknown": 0,
+          "missing_known": 20,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 0
+        },
+        "error_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 20,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 80
+        },
+        "error_value": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 90,
+          "matched_unknown": 2,
+          "missing_known": 20,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 2
+        },
+        "n": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 80,
+          "matched_unknown": 2,
+          "missing_known": 10,
+          "missing_unknown": 10,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 12
+        }
+      },
+      "label_diagnostic_meaning": "Literal label differences are not classified as scientific errors.",
+      "label_differences": {
+        "group": 68,
+        "n_counting_unit": 60,
+        "n_scope": 72,
+        "outcome": 72,
+        "time": 72,
+        "unit": 4
+      },
+      "matched_targets": 72,
+      "missing_targets": [
+        "PMC5931515:L248:value-column-1",
+        "PMC5931515:L248:value-column-2",
+        "PMC5931515:L248:value-column-3",
+        "PMC5931515:L248:value-column-4",
+        "PMC5931515:L248:value-column-5",
+        "PMC5931515:L249:value-column-1",
+        "PMC5931515:L249:value-column-2",
+        "PMC5931515:L249:value-column-3",
+        "PMC5931515:L249:value-column-4",
+        "PMC5931515:L249:value-column-5",
+        "PMC5931515:L253:value-column-1",
+        "PMC5931515:L253:value-column-2",
+        "PMC5931515:L253:value-column-3",
+        "PMC5931515:L253:value-column-4",
+        "PMC5931515:L253:value-column-5",
+        "PMC5931515:L254:value-column-1",
+        "PMC5931515:L254:value-column-2",
+        "PMC5931515:L254:value-column-3",
+        "PMC5931515:L254:value-column-4",
+        "PMC5931515:L254:value-column-5"
+      ],
+      "raw_reference_relative_error_count": 20,
+      "reading_targets": 72,
+      "reference_targets": 92,
+      "scope_exclusions_among_missing": {
+        "PMC5931515:L248:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope."
+      }
+    },
+    "reference_to_reviewer": {
+      "extra_targets": [],
+      "field_differences": [
+        {
+          "field": "n",
+          "kind": "assertion_against_unknown_reference",
+          "physical_id": "PMC5931515:L245:value-column-1"
+        },
+        {
+          "field": "n",
+          "kind": "assertion_against_unknown_reference",
+          "physical_id": "PMC5931515:L255:value-column-1"
+        }
+      ],
+      "fields": {
+        "central_statistic_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 20,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 80
+        },
+        "central_value": {
+          "agree": 72,
+          "comparable_known": 72,
+          "differ": 0,
+          "known_reference_total": 92,
+          "matched_unknown": 0,
+          "missing_known": 20,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 0
+        },
+        "error_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 20,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 80
+        },
+        "error_value": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 90,
+          "matched_unknown": 2,
+          "missing_known": 20,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 2
+        },
+        "n": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 80,
+          "matched_unknown": 2,
+          "missing_known": 10,
+          "missing_unknown": 10,
+          "unknown_assertions": 2,
+          "unknown_reference_total": 12
+        }
+      },
+      "label_diagnostic_meaning": "Literal label differences are not classified as scientific errors.",
+      "label_differences": {
+        "group": 8,
+        "n_counting_unit": 72,
+        "n_scope": 72,
+        "outcome": 72,
+        "time": 72,
+        "unit": 64
+      },
+      "matched_targets": 72,
+      "missing_targets": [
+        "PMC5931515:L248:value-column-1",
+        "PMC5931515:L248:value-column-2",
+        "PMC5931515:L248:value-column-3",
+        "PMC5931515:L248:value-column-4",
+        "PMC5931515:L248:value-column-5",
+        "PMC5931515:L249:value-column-1",
+        "PMC5931515:L249:value-column-2",
+        "PMC5931515:L249:value-column-3",
+        "PMC5931515:L249:value-column-4",
+        "PMC5931515:L249:value-column-5",
+        "PMC5931515:L253:value-column-1",
+        "PMC5931515:L253:value-column-2",
+        "PMC5931515:L253:value-column-3",
+        "PMC5931515:L253:value-column-4",
+        "PMC5931515:L253:value-column-5",
+        "PMC5931515:L254:value-column-1",
+        "PMC5931515:L254:value-column-2",
+        "PMC5931515:L254:value-column-3",
+        "PMC5931515:L254:value-column-4",
+        "PMC5931515:L254:value-column-5"
+      ],
+      "raw_reference_relative_error_count": 22,
+      "reading_targets": 72,
+      "reference_targets": 92,
+      "scope_exclusions_among_missing": {
+        "PMC5931515:L248:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L248:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L249:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L253:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-1": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-2": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-3": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-4": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope.",
+        "PMC5931515:L254:value-column-5": "Reference includes Proportion BC-C percentage; extractor, reviewer and adjudication exclude it from total MBC scope."
+      }
+    },
+    "reviewer_to_adjudication": {
+      "extra_targets": [],
+      "field_differences": [
+        {
+          "field": "n",
+          "kind": "known_reference_difference",
+          "physical_id": "PMC5931515:L245:value-column-1"
+        },
+        {
+          "field": "n",
+          "kind": "known_reference_difference",
+          "physical_id": "PMC5931515:L255:value-column-1"
+        }
+      ],
+      "fields": {
+        "central_statistic_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 60
+        },
+        "central_value": {
+          "agree": 72,
+          "comparable_known": 72,
+          "differ": 0,
+          "known_reference_total": 72,
+          "matched_unknown": 0,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 0
+        },
+        "error_type": {
+          "agree": 12,
+          "comparable_known": 12,
+          "differ": 0,
+          "known_reference_total": 12,
+          "matched_unknown": 60,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 60
+        },
+        "error_value": {
+          "agree": 70,
+          "comparable_known": 70,
+          "differ": 0,
+          "known_reference_total": 70,
+          "matched_unknown": 2,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 2
+        },
+        "n": {
+          "agree": 70,
+          "comparable_known": 72,
+          "differ": 2,
+          "known_reference_total": 72,
+          "matched_unknown": 0,
+          "missing_known": 0,
+          "missing_unknown": 0,
+          "unknown_assertions": 0,
+          "unknown_reference_total": 0
+        }
+      },
+      "label_diagnostic_meaning": "Literal label differences are not classified as scientific errors.",
+      "label_differences": {
+        "group": 68,
+        "n_counting_unit": 72,
+        "n_scope": 72,
+        "outcome": 72,
+        "time": 72,
+        "unit": 64
+      },
+      "matched_targets": 72,
+      "missing_targets": [],
+      "raw_reference_relative_error_count": 2,
+      "reading_targets": 72,
+      "reference_targets": 72,
+      "scope_exclusions_among_missing": {}
+    }
+  },
+  "defined_mean_with_SE_or_SD_by_phase": {
+    "adjudication": 12,
+    "extractor": 12,
+    "reference": 12,
+    "reviewer": 12
+  },
+  "interpretation": "Literal reading agreement only; no scientific accuracy claim.",
+  "limitations": [
+    "Original sealed reference has 92 targets, including 20 Proportion BC-C percentage cells excluded by the other readings and source-scope adjudication. Its denominator remains 92; no reference editing or accuracy optimization.",
+    "Agreement with an independent AI reference is not scientific truth; reference scope and identities can be wrong or unresolved.",
+    "All three captures are web-tool text plus exact retained raw tool JSON. Original HTML/PDF downloads failed; access-failures.json and acquisition.json retain failures. No scanned-table, OCR or lossless-extraction generalization claim.",
+    "Only 12 matched cells explicitly identify mean with SE or SD. The 60 matched PMC5931515 central/error identities remain unknown.",
+    "The reviewer inferred n=1 for two unreplicated cells; reference/extractor retain null and final adjudication rejects that inference. Design/replicate n=3 or n=6 is not certified analyzed or independent n.",
+    "The 60 PMC5931515 expressions include 30 alternate normalization expressions; they are not 60 independent observations.",
+    "No effects, pooled analysis, adoption, scientific accuracy or causal reviewer-effect claim is made.",
+    "Declared actor roles and timestamps do not authenticate isolation, authorship, enrollment timing or undisclosed exposure.",
+    "The public receipt distributes hashes, URLs, counts and limitations, not private papers or full answer rows. Replay requires the unchanged complete retained packet."
+  ],
+  "packet_files_rehashed": 17,
+  "receipt_sha256": "1eab56430c549633ebae8235a3dff653b9ade6fee7d393180410c16114f112fe",
+  "rows_by_phase": {
+    "adjudication": 72,
+    "extractor": 72,
+    "reference": 92,
+    "reviewer": 72
+  },
+  "schema_version": "fresh-statistics-results/1",
+  "source_count": 3
+}
