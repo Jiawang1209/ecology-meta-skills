@@ -49,3 +49,13 @@ QUALITY进一步复现Day 1.5、Control-2等复合标签前缀仍可伪造来源
 新增只读stdlib重放，逐一验字节和协议/角色/显式物理行列映射，不按数值或行次猜匹配；保留未知参考、缺目标、标签约定和作用域分歧。9个合成工程测试先RED后GREEN；相关118项检查通过、零skip。真实17文件包复制并改名到临时目录，在审计钩子拒绝原目录读入时仍输出28947字节相同结果，前后原包和副本哈希不变。原材料/读数在忽略目录 `work/iteration-20261209/fresh-sources/`，不随Git发布。
 
 验证范围仍是一个明确研究问题、三篇网页文本来源；不同问题、原生PDF/真实扫描表和更大独立家族样本尚待扩展，不能把本轮当成广泛科研准确率或完整综述验收。
+
+## 5. 项目产物的机器来源链
+
+`review_project.status`新增三条只读检查：准备包是否被运行包保留、运行包是否被派生报告保留、准备包是否被报告保留。比较原生manifest精确SHA并重验canonical闭包/锚点，按契约类型分开祖先，拒绝越界和符号链接的保留路径。不按相同ID、数值、文件名或mtime拼接。
+
+`matched`仅证明保留的精确输入/来源包关联；`not_found`表示未发现该精确祖先，可能是尚未采用或替代准备包，不据此宣布项目/科学无效；缺失、失效或不支持的路径为`not_assessed`。适配器/Excel/科学身份仍单列未评估，项目workflow_complete/requested_inference_fulfilled仍null。
+
+实现者92项相关检查、38项portable通过；父流程85项project/lineage/delivery/run检查通过。独立SPEC及QUALITY分别复跑新9项与既有17项项目检查，均通过。覆盖正常原生链、同ID不同字节、相同字节但类型不同的路径名、损坏依赖不抹除其他视图、内部整包迁移、无写入/无子进程和原生仍允许但lineage不支持的../保留路径。
+
+父流程用前轮明确封存的真实 `stage7-real/delivery-real-v003`（外部manifest SHA 28c25dd1b6af50a2043ae0603306b9fdb12fa560efe028764793fcf4c8a75238）创建新的指针，三条来源链均matched。报告包75文件前后SHA相同，初始研究问题仍null，未重跑R或修改旧源。实际结果在 `work/iteration-20261209/project-lineage-real/actual-status.json`。该验证复用已暴露两试验pilot，不增加独立研究数。

@@ -220,6 +220,93 @@ def _artifact_view(root, meta, kind):
         return dict(state='invalid', location=ref['location'], error_type=type(exc).__name__, reason=str(exc))
 
 
+def _lineage_path(root, name):
+    """Consumer paths are local retained data, never replacement search hints."""
+    _require(isinstance(name, str) and name and '\\' not in name and '\0' not in name
+             and not Path(name).is_absolute()
+             and all(part not in ('', '.', '..') for part in name.split('/')),
+             'Unsupported retained lineage path')
+    path = root
+    for part in name.split('/'):
+        path = path / part
+        _require(not path.is_symlink(), 'Retained lineage symlink forbidden')
+    return path
+
+
+def _lineage_snapshot(root, ref, kind):
+    """Recheck canonical closure and read only exact manifest-pinned data.
+
+    This is an ordinary local-filesystem consistency check, not authentication.
+    Canonical validators retain ownership of package integrity and semantics.
+    """
+    path = _reference(root, ref)
+    anchor = _lineage_path(path, ref['anchor']['name'])
+    _require(_sha(anchor.read_bytes()) == ref['anchor']['sha256'], 'Linked artifact anchor changed')
+    manifest_path = _lineage_path(path, 'manifest.json')
+    raw = manifest_path.read_bytes()
+    _canonical(kind, path)
+    manifest = json.loads(raw)
+    files = manifest['files']
+
+    def retained(name):
+        target = _lineage_path(path, name)
+        _require(name in files, 'Lineage file absent from canonical inventory')
+        data = target.read_bytes()
+        _require(_sha(data) == files[name], 'Retained lineage file changed')
+        return data
+
+    ancestors = dict(analysis_prepared=[], run_contract=[])
+    if kind == 'run_contract':
+        evidence = json.loads(retained('evidence.json'))
+        for item in evidence['analyses']:
+            name = item['path'] + '/manifest.json'
+            ancestors['analysis_prepared'].append((name, _sha(retained(name))))
+    elif kind == 'research_delivery':
+        ancestors['run_contract'].append(('methods/run/manifest.json', _sha(retained('methods/run/manifest.json'))))
+        summary = json.loads(retained('summary.json'))
+        for item in summary['analyses']:
+            name = item['prepared_path'] + '/manifest.json'
+            ancestors['analysis_prepared'].append((name, _sha(retained(name))))
+    # Recheck closure after consuming pinned files, including the unpinned run
+    # manifest, and reject changed anchors rather than trusting earlier views.
+    _canonical(kind, path)
+    _require(manifest_path.read_bytes() == raw and
+             _sha(anchor.read_bytes()) == ref['anchor']['sha256'], 'Lineage package changed during read')
+    return dict(manifest_sha256=_sha(raw), ancestors=ancestors)
+
+
+def _lineage(root, meta, views):
+    snapshots = {}
+    for kind in ('analysis_prepared', 'run_contract', 'research_delivery'):
+        if views[kind]['state'] != 'validated':
+            snapshots[kind] = dict(reason='Required registered artifact is missing or invalid')
+            continue
+        try:
+            snapshots[kind] = _lineage_snapshot(root, meta['artifacts'][kind], kind)
+        except Exception as exc:
+            snapshots[kind] = dict(reason='Lineage recheck failed: ' + str(exc))
+    checks = {}
+    for ancestor, consumer in (('analysis_prepared', 'run_contract'),
+                               ('run_contract', 'research_delivery'),
+                               ('analysis_prepared', 'research_delivery')):
+        key = ancestor + '_to_' + consumer
+        left, right = snapshots[ancestor], snapshots[consumer]
+        if 'reason' in left or 'reason' in right:
+            checks[key] = dict(state='not_assessed', reason=left.get('reason') or right['reason'])
+            continue
+        candidates = right['ancestors'][ancestor]
+        matches = sorted(name for name, sha in candidates if sha == left['manifest_sha256'])
+        checks[key] = dict(state='matched' if matches else 'not_found',
+                           ancestor_manifest_sha256=left['manifest_sha256'], retained_paths=matches,
+                           reason='Exact retained manifest bytes match' if matches else
+                           'No retained exact ancestor; a future or alternative preparation may still be valid')
+    return dict(checks=checks, scientific_linkage='not_assessed', adaptive_project='not_assessed',
+                excel_export='not_assessed', limits=[
+                    'Exact manifest hashes bind retained input and source bytes, not scientific truth or execution.',
+                    'No identity, dependent-effect semantics, or initial-question fulfillment is inferred.',
+                    'not_found reports structural absence, not project or scientific invalidity.'])
+
+
 def status(project, *, source_root=None, expected_sha256=None):
     """Read-only independent stage views. No checkpoint, search, reader or model run."""
     path, meta, brief = _load(project, expected_sha256)
@@ -240,6 +327,7 @@ def status(project, *, source_root=None, expected_sha256=None):
     else:
         _require(source_root is None, 'No inventory available for source verification')
     views = {kind: _artifact_view(path.parent, meta, kind) for kind in KINDS}
+    lineage = _lineage(path.parent, meta, views)
     states = {'run_contract': 'validated_run_receipt', 'adaptive_project': 'validated_reading_status',
               'analysis_prepared': 'validated_preparation', 'excel_export': 'validated_evidence_export', 'research_delivery': 'validated_research_delivery'}
     for kind, view in views.items():
@@ -254,7 +342,7 @@ def status(project, *, source_root=None, expected_sha256=None):
                 capabilities=_read(path.parent / meta['capabilities']['path']),
                 reading=views['adaptive_project'], run_goals=views['run_contract'],
                 analysis=views['analysis_prepared'], reporting=views['excel_export'], delivery=views['research_delivery'],
-                workflow_complete=None,
+                lineage=lineage, workflow_complete=None,
                 requested_inference_fulfilled=None,
                 relationships='independently_validated_references_not_cross_artifact_scientific_linkage',
                 human_reviewed=False, scientific_readiness_assessed=False)
